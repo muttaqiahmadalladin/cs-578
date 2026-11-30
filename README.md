@@ -13,7 +13,7 @@ The [LM Studio Qwen experiments](lm_studio_qwen_experiments/README.md) contain a
 | Finite-score theory | Done and numerically verified (`bon/core.py`, `experiments/verify.py`) |
 | Synthetic verifiers with matched global metrics | Done (`experiments/synthetic.py`, `figures/`) |
 | Real LLM pilot (24 problems x 16 answers, 5 verifier votes) | Done (`results/llm_pilot.json`) |
-| Real LLM full run (102 problems x 64 answers) | **Partly done.** 85 problems have all 64 answers and are scored with 1-2 verifier votes (3 votes on 58). Stopped by the weekly Gemini quota |
+| Real LLM full run (102 problems x 64 answers) | **Partly done.** 85 of 102 problems have all 64 answers, and 85 have complete five-vote scores. |
 | MATH-500 second task | Probe only (`results/llm_math_probe.json`): Gemini Flash is 88% correct, only levels 4-5 are usable |
 | Final report, AI-use statement, presentation | Not started |
 
@@ -25,23 +25,23 @@ N < 64 averages over random subsets of the 64 answers; intervals resample proble
 
 | Verifier | Problems | N=1 | 2 | 4 | 8 | 16 | 32 | 64 | Change 8 to 64 (95% CI) |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 vote, all | 85 | 0.503 | 0.551 | 0.578 | 0.589 | 0.590 | 0.588 | 0.581 | -0.007 (-0.030, +0.007) |
-| 1 vote, 5 digits | 34 | 0.783 | 0.817 | 0.834 | 0.836 | 0.833 | 0.826 | 0.811 | -0.025 (-0.077, +0.001) |
-| 1 vote, 6 digits | 34 | 0.399 | 0.467 | 0.511 | 0.530 | 0.537 | 0.538 | 0.538 | +0.008 (-0.001, +0.021) |
-| 1 vote, 7 digits | 17 | 0.150 | 0.185 | 0.202 | 0.212 | 0.210 | 0.211 | 0.210 | -0.002 (-0.007, +0.002) |
-| 2 votes, all | 84 | 0.505 | 0.574 | 0.625 | 0.654 | 0.663 | 0.664 | 0.664 | +0.010 (+0.002, +0.019) |
-| 3 votes, 6 digits | 33 | 0.404 | 0.528 | 0.639 | 0.706 | 0.725 | 0.727 | 0.727 | +0.021 (+0.006, +0.038) |
-| 3 votes, 7 digits | 17 | 0.149 | 0.212 | 0.284 | 0.351 | 0.392 | 0.404 | 0.404 | +0.053 (+0.003, +0.114) |
+| 1 vote, all | 85 | 0.503 | 0.551 | 0.578 | 0.589 | 0.590 | 0.588 | 0.581 | -0.007 (-0.0304, +0.0070) |
+| 1 vote, 5 digits | 34 | 0.783 | 0.817 | 0.834 | 0.836 | 0.833 | 0.826 | 0.811 | -0.025 (-0.0772, +0.0013) |
+| 1 vote, 6 digits | 34 | 0.399 | 0.467 | 0.510 | 0.530 | 0.537 | 0.538 | 0.538 | +0.008 (-0.0010, +0.0213) |
+| 1 vote, 7 digits | 17 | 0.150 | 0.185 | 0.202 | 0.212 | 0.210 | 0.211 | 0.210 | -0.002 (-0.0065, +0.0021) |
+| 2 votes, all | 85 | 0.502 | 0.571 | 0.623 | 0.651 | 0.660 | 0.661 | 0.660 | +0.009 (+0.0022, +0.0184) |
+| 3 votes, all | 85 | 0.502 | 0.581 | 0.650 | 0.696 | 0.716 | 0.718 | 0.718 | +0.023 (+0.0099, +0.0378) |
+| 3 votes, 5 digits | 34 | 0.782 | 0.825 | 0.854 | 0.870 | 0.875 | 0.875 | 0.875 | +0.005 (-0.0010, +0.0165) |
+| 3 votes, 6 digits | 34 | 0.398 | 0.523 | 0.630 | 0.696 | 0.718 | 0.718 | 0.719 | +0.022 (+0.0071, +0.0406) |
+| 3 votes, 7 digits | 17 | 0.151 | 0.210 | 0.281 | 0.346 | 0.392 | 0.404 | 0.404 | +0.058 (+0.0087, +0.1180) |
+| 5 votes, all | 85 | 0.503 | 0.599 | 0.697 | 0.777 | 0.816 | 0.823 | 0.812 | +0.036 (-0.0004, +0.0694) |
+| 5 votes, 5 digits | 34 | 0.783 | 0.843 | 0.891 | 0.923 | 0.935 | 0.935 | 0.928 | +0.005 (-0.0265, +0.0320) |
+| 5 votes, 6 digits | 34 | 0.399 | 0.541 | 0.684 | 0.786 | 0.824 | 0.824 | 0.813 | +0.028 (-0.0219, +0.0711) |
+| 5 votes, 7 digits | 17 | 0.151 | 0.225 | 0.331 | 0.465 | 0.562 | 0.598 | 0.578 | +0.113 (-0.0293, +0.2353) |
 
-- With a single verifier vote, accuracy stops improving by N = 16 and is lower at N = 64 than at
-  N = 8 overall and on 5-digit problems. The intervals include zero, so this is a plateau with a
-  suggestive dip, not an established decline. Four of 85 problems decline individually.
-- Averaging verifier votes raises the plateau: at N = 64, 7-digit accuracy is 0.21, 0.29 and 0.40
-  with 1, 2 and 3 votes, and no decline remains.
-- 3-vote scores exist for only 8 of 34 five-digit problems, so there is no 3-vote "all" row.
-- Not run: 16 seven-digit problems (no answers), votes 4-5, and the MATH-500 task. The Gemini
-  quota is exhausted until about 5 Dec. `scripts/queue.sh start` resumes generation and
-  `python -m experiments.score_priority` resumes the votes; both skip saved calls.
+- With one vote, overall accuracy changes by -0.8 percentage points from N = 8 to N = 64. The confidence interval includes zero.
+- Across the same 85 problems at N = 64, accuracy is 58.1% with one vote and 81.2% with five votes.
+- Generation has saved 5,462 of 6,528 answers. 17 problems still need candidates.
 
 ## Run
 
