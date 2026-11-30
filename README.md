@@ -1,0 +1,115 @@
+# When Does More Sampling Hurt? Best-of-N with an Imperfect Verifier
+
+CS 578 final project (Nalin Rajput, Muttaqi Ahmad Alladin, Sai Dhanush Bharata).
+
+## Status (30 Nov 2026)
+
+| Part of the proposal | State |
+|---|---|
+| Finite-score theory | Done and numerically verified (`bon/core.py`, `experiments/verify.py`) |
+| Synthetic verifiers with matched global metrics | Done (`experiments/synthetic.py`, `figures/`) |
+| Real LLM pilot (24 problems x 16 answers, 5 verifier votes) | Done (`results/llm_pilot.json`) |
+| Real LLM full run (102 problems x 64 answers) | **Incomplete.** 5,462 of 6,528 answers generated; verifier scoring not started |
+| MATH-500 second task | Probe only (`results/llm_math_probe.json`): Gemini Flash is 88% correct, only levels 4-5 are usable |
+| Final report, AI-use statement, presentation | Not started |
+
+### Where the full run stands
+
+- Task: mental multiplication of two 5-, 6- or 7-digit integers, 34 problems each (`llm/tasks.py`).
+- Generator and verifier: Gemini 3.8 Flash (low) through the Antigravity CLI (`llm/agy.py`).
+- Saved in `data/full_mul/generations.jsonl`: all 64 answers for 85 problems (34 five-digit,
+  34 six-digit, 17 seven-digit); 16 seven-digit problems have none and one is partial.
+  Base accuracy so far: 0.78 / 0.40 / 0.15 for 5 / 6 / 7 digits.
+- Still to do: 1,066 answers, then 5 verifier votes on each distinct answer (879 distinct so far,
+  about 4,400 calls, of which the pilot's 685 are saved). Until the votes exist there is no
+  Best-of-N curve beyond the pilot.
+- Resume with `scripts/queue.sh start`. It skips saved calls, starts at most 45 calls a minute,
+  waits out quota resets, and deletes the conversation the CLI stores for each call.
+- The run stopped twice on Gemini quota and once because the CLI lost its sign-in.
+
+## Run
+
+```bash
+python -m experiments.verify
+```
+
+```bash
+python -m experiments.synthetic
+```
+
+Needs numpy, scipy, matplotlib. The second command rewrites `figures/` and `results/synthetic.json`.
+
+The LLM experiments need the Antigravity CLI (`agy`) signed in. The MATH-500 task also needs the
+CS 577 HW2 folder at `~/cs-577/HW2` for its grader; the multiplication task does not.
+
+```bash
+python -m experiments.llm_run --tag pilot --task mul --per-stratum 8 --responses 16 --votes 5
+```
+
+## Model
+
+One prompt, IID responses, score `S` in `{s_1 < ... < s_K}`, correctness `U`.
+`p_j = P(S = s_j)`, `m_j = P(U = 1 | S = s_j)`, `F_j = P(S <= s_j)`.
+
+    A(N)          = sum_j m_j (F_j^N - F_{j-1}^N)
+    A(N+1) - A(N) = sum_{j<K} (m_{j+1} - m_j) F_j^N (1 - F_j)
+
+## Results so far
+
+Each item is checked in `experiments/verify.py` unless marked otherwise.
+
+1. **Endpoints.** `A(1)` is the generator's base accuracy and `A(N) -> m_K`. Large-N BoN is
+   decided by one number, the conditional correctness at the top score level.
+2. **AUROC only fixes N = 2.** `A(2) = pi^2 + 2 pi (1 - pi) AUROC` with `pi = A(1)`. Beyond
+   N = 2 the curve is not a function of AUROC and base accuracy.
+3. **Shape.** The number of sign changes of `A(N+1) - A(N)` in N is at most the number of sign
+   changes of `m_{j+1} - m_j` (Descartes/Laguerre rule for sums of exponentials). So monotone
+   `m` gives monotone `A`, and a single-peaked `m` gives a single-peaked `A` with one best
+   budget. Verified on 2000 random verifiers; the proof still has to be written out.
+4. **Best budget, K = 3** with `m_1 < m_2 > m_3`: `N* = max(1, ceil(t*))`,
+   `t* = log[(m_2 - m_1)(1 - F_1) / ((m_2 - m_3)(1 - F_2))] / log(F_2 / F_1)`. (Fig. 3)
+5. **Global metrics can match exactly while scaling differs.** Fig. 1 has two verifiers on
+   the same score grid that agree on base accuracy, threshold accuracy, ECE, Brier score
+   and AUROC to 1e-9. One has `m = 0.3` on the top 2% of score mass, the other is monotone.
+
+   | N | 1 | 2 | 4 | 8 | 16 | 32 | 64 |
+   |---|---|---|---|---|---|---|---|
+   | tail-flawed | 0.495 | 0.575 | 0.630 | 0.653 | 0.633 | 0.560 | 0.444 |
+   | monotone    | 0.495 | 0.575 | 0.636 | 0.666 | 0.674 | 0.675 | 0.675 |
+
+   The tail-flawed verifier peaks at N = 9 and falls below its own N = 1 accuracy by N = 64.
+6. **Sampling horizon.** Lowering `m` by `delta` on a top level of mass `eps` moves ECE and
+   base accuracy by `eps * delta` but costs exactly `delta (1 - (1 - eps)^N)` in BoN accuracy.
+   The flaw is invisible for `N << 1/eps` and fully paid for `N >> 1/eps`. (Fig. 2)
+7. **Predicting the curve from N = 1 data.** The plug-in estimate of `A(N)` from n scored
+   single responses has RMSE at N = 64 of 0.16 (n = 300), 0.045 (n = 3000) and 0.016
+   (n = 30000) on the Fig. 1 verifier; error grows roughly like `sqrt(N / n)`. (Fig. 4,
+   simulation with 400 repetitions)
+8. **Pooling across prompts breaks the prediction.** BoN maximises within a prompt, so the
+   pooled `m(s)` does not determine `A(N)`. Fig. 5 has a population whose pooled `m` is
+   monotone with AUROC 0.69, yet BoN gives no gain at all because the score only tracks
+   prompt difficulty, and another whose pooled `m` is monotone while BoN falls from 0.50 to
+   0.35. The real experiment must estimate `m` within prompt (or within difficulty strata).
+
+## What the real-LLM experiment needs to test
+
+- Does the measured `A(N)` match the plug-in prediction built from per-prompt score/correctness data?
+- Does tail conditional correctness (top 1/N of scores within a prompt) predict the change
+  from `A(8)` to `A(64)` better than AUROC, ECE or pooled calibration do?
+- Is any gap to the prediction explained by result 8 (prompt heterogeneity)?
+
+## Pilot on real LLM output
+
+24 multiplication problems, 16 Gemini Flash answers each, every distinct answer scored by 5
+independent Gemini Flash verifier calls (score = mean). Wide intervals: 24 problems.
+
+| N | 1 | 2 | 4 | 8 | 16 |
+|---|---|---|---|---|---|
+| Measured BoN accuracy | 0.476 | 0.569 | 0.666 | 0.761 | 0.836 |
+| Predicted, within-problem scores | 0.474 | 0.563 | 0.649 | 0.729 | 0.790 |
+| Predicted, pooled scores | 0.474 | 0.701 | 0.878 | 0.936 | 0.941 |
+
+- A single verifier call returns almost only 0 or 100 and says 100 to most wrong answers.
+  Accuracy at N = 16 is 0.54 with 1 vote, 0.67 with 3 and 0.84 with 5.
+- The pooled prediction overshoots, as result 8 predicts.
+- No decline with N yet. On 5 of 24 problems a wrong answer was scored 100 by all five votes.

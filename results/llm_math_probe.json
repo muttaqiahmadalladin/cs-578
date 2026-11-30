@@ -1,0 +1,81 @@
+{
+  "task": "math500",
+  "generator": "gemini-3.8-flash-low",
+  "verifier": "gemini-3.8-flash-low",
+  "calls": 858,
+  "calls_expected": 858,
+  "calls_with_extra_turns": 0,
+  "total_tokens": 6604047,
+  "unparsed_answers": 0,
+  "unparsed_scores": 0,
+  "problems": 200,
+  "responses_per_problem": 3,
+  "N": [
+    1,
+    2
+  ],
+  "bon_accuracy": [
+    0.8786,
+    0.9066
+  ],
+  "bon_accuracy_ci95": [
+    [
+      0.8436,
+      0.9131
+    ],
+    [
+      0.8732,
+      0.939
+    ]
+  ],
+  "predicted_within_prompt": [
+    0.8783,
+    0.8972
+  ],
+  "predicted_pooled": [
+    0.8783,
+    0.9419
+  ],
+  "distinct_answers_per_problem_mean": 1.29,
+  "score_table": [
+    {
+      "score": 0,
+      "share": 0.0917,
+      "P(correct)": 0.2727,
+      "n": 55
+    },
+    {
+      "score": 95,
+      "share": 0.0117,
+      "P(correct)": 0.4286,
+      "n": 7
+    },
+    {
+      "score": 98,
+      "share": 0.0033,
+      "P(correct)": 0.0,
+      "n": 2
+    },
+    {
+      "score": 99,
+      "share": 0.0033,
+      "P(correct)": 1.0,
+      "n": 2
+    },
+    {
+      "score": 100,
+      "share": 0.89,
+      "P(correct)": 0.9494,
+      "n": 534
+    }
+  ],
+  "accuracy_by_stratum": {
+    "level 1": 1.0,
+    "level 2": 0.991,
+    "level 3": 0.9375,
+    "level 4": 0.8819,
+    "level 5": 0.6871
+  },
+  "problems_all_correct": 156,
+  "problems_all_wrong": 7
+}

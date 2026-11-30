@@ -1,0 +1,116 @@
+{
+  "task": "mul",
+  "generator": "gemini-3.8-flash-low",
+  "verifier": "gemini-3.8-flash-low",
+  "calls": 1069,
+  "calls_expected": 1069,
+  "calls_with_extra_turns": 0,
+  "total_tokens": 7514226,
+  "votes_per_answer": 5,
+  "single_vote_values": {
+    "0": 269,
+    "99": 3,
+    "100": 413
+  },
+  "unparsed_answers": 0,
+  "unparsed_scores": 0,
+  "problems": 24,
+  "responses_per_problem": 16,
+  "N": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "bon_accuracy": [
+    0.4759,
+    0.5685,
+    0.6659,
+    0.7606,
+    0.836
+  ],
+  "bon_accuracy_ci95": [
+    [
+      0.3313,
+      0.6336
+    ],
+    [
+      0.4243,
+      0.7164
+    ],
+    [
+      0.5196,
+      0.8057
+    ],
+    [
+      0.6214,
+      0.8832
+    ],
+    [
+      0.6875,
+      0.9566
+    ]
+  ],
+  "predicted_within_prompt": [
+    0.474,
+    0.5627,
+    0.6494,
+    0.7292,
+    0.7895
+  ],
+  "predicted_pooled": [
+    0.474,
+    0.701,
+    0.8775,
+    0.9363,
+    0.9405
+  ],
+  "distinct_scores_per_problem_mean": 3.2916666666666665,
+  "distinct_answers_per_problem_mean": 5.708333333333333,
+  "score_table": [
+    {
+      "score_bin": 0,
+      "share": 0.0182,
+      "P(correct)": 0.0,
+      "n": 7
+    },
+    {
+      "score_bin": 20,
+      "share": 0.0807,
+      "P(correct)": 0.0,
+      "n": 31
+    },
+    {
+      "score_bin": 40,
+      "share": 0.1198,
+      "P(correct)": 0.087,
+      "n": 46
+    },
+    {
+      "score_bin": 60,
+      "share": 0.1172,
+      "P(correct)": 0.0,
+      "n": 45
+    },
+    {
+      "score_bin": 80,
+      "share": 0.1745,
+      "P(correct)": 0.0149,
+      "n": 67
+    },
+    {
+      "score_bin": 100,
+      "share": 0.4896,
+      "P(correct)": 0.9415,
+      "n": 188
+    }
+  ],
+  "accuracy_by_stratum": {
+    "5 digits": 0.8438,
+    "6 digits": 0.4609,
+    "7 digits": 0.1172
+  },
+  "problems_all_correct": 5,
+  "problems_all_wrong": 1
+}
