@@ -13,7 +13,7 @@ The [LM Studio Qwen experiments](lm_studio_qwen_experiments/README.md) contain a
 | Finite-score theory | Done and numerically verified (`bon/core.py`, `experiments/verify.py`) |
 | Synthetic verifiers with matched global metrics | Done (`experiments/synthetic.py`, `figures/`) |
 | Real LLM pilot (24 problems x 16 answers, 5 verifier votes) | Done (`results/llm_pilot.json`) |
-| Real LLM full run (102 problems x 64 answers) | **Partly done.** 85 of 102 problems have all 64 answers, and 85 have complete five-vote scores. |
+| Real LLM full run (102 problems x 64 answers) | **Partly done.** 96 of 102 problems have all 64 answers, and 85 have complete five-vote scores. |
 | MATH-500 second task | Probe only (`results/llm_math_probe.json`): Gemini Flash is 88% correct, only levels 4-5 are usable |
 | Final report, AI-use statement, presentation | Not started |
 
@@ -41,7 +41,8 @@ N < 64 averages over random subsets of the 64 answers; intervals resample proble
 
 - With one vote, overall accuracy changes by -0.8 percentage points from N = 8 to N = 64. The confidence interval includes zero.
 - Across the same 85 problems at N = 64, accuracy is 58.1% with one vote and 81.2% with five votes.
-- Generation has saved 5,462 of 6,528 answers. 17 problems still need candidates.
+- Generation has saved 6,202 of 6,528 answers. 6 problems still need candidates.
+- 11 complete candidate pools still need five usable votes for every distinct answer.
 
 ## Run
 
