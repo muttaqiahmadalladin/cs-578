@@ -15,7 +15,7 @@ The [LM Studio Qwen experiments](lm_studio_qwen_experiments/README.md) contain a
 | Real LLM pilot (24 problems x 16 answers, 5 verifier votes) | Done (`results/llm_pilot.json`) |
 | Real LLM full run (102 problems x 64 answers) | **Partly done.** 96 of 102 problems have all 64 answers, and 85 have complete five-vote scores. |
 | MATH-500 second task | Probe only (`results/llm_math_probe.json`): Gemini Flash is 88% correct, only levels 4-5 are usable |
-| Final report, AI-use statement, presentation | Not started |
+| Final report, AI-use statement, presentation | Workshop paper draft in [paper/](paper/main.pdf) (`python paper/make_figures.py`, then `latexmk -pdf main.tex` in `paper/`); slides in `slides/` |
 
 ### Full run: results so far (`results/llm_full_mul.json`, `figures/fig6_llm_full_mul.png`)
 

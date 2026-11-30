@@ -1,0 +1,366 @@
+\documentclass[10pt]{article}
+% Workshop format: 5.5in x 9in text block, Times, as in the ICLR/ICML workshop templates.
+% Before submitting, move the body into the venue's official style file.
+\usepackage[letterpaper, textwidth=5.5in, textheight=9in, top=1in, headheight=0pt, headsep=0pt]{geometry}
+\usepackage{times}\renewcommand{\ttdefault}{cmtt}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx, booktabs}
+\usepackage[numbers, sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+% \anonymoustrue for a double-blind submission; \anonymousfalse for the camera-ready.
+\newif\ifanonymous
+\anonymousfalse
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\newcommand{\A}{A}
+\newcommand{\sgn}{\operatorname{sgn}}
+\DeclareMathOperator{\AUROC}{AUROC}
+
+\title{\textbf{When Does More Sampling Hurt?\\Best-of-$N$ Is Decided by the Verifier's Top Scores}}
+\ifanonymous
+  \author{Anonymous authors\\Paper under double-blind review}
+\else
+  \author{Muttaqi Ahmad Alladin \quad Sai Dhanush Bharata \quad Nalin Rajput\\
+  Department of Computer Science, Purdue University}
+\fi
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Best-of-$N$ sampling draws $N$ answers and returns the one a verifier scores highest. With an
+imperfect verifier, accuracy can fall as $N$ grows. We give an exact account of when this
+happens for verifiers with finitely many score levels. Accuracy at large $N$ equals the
+verifier's correctness at its single top score level. Base accuracy and AUROC fix only
+$N \le 2$. The number of times the accuracy curve turns is bounded by the number of times
+correctness-given-score turns, so a verifier whose top level is less reliable than the level
+below has exactly one best budget, after which more sampling strictly hurts. Global metrics
+(ECE, Brier score) weight a flaw on the top $\varepsilon$ of scores by $\varepsilon$, while
+Best-of-$N$ pays it in full once $N \gg 1/\varepsilon$. We test this on mental multiplication with
+a Gemini Flash generator and five verifiers. With a fine-grained single-call verifier, accuracy
+over 96 problems peaks at $N=4$ (0.522) and falls to 0.440 at $N=64$, below the single-sample
+accuracy of 0.463. The drop from $N=8$ to $64$ is $-0.081$ (95\% CI $[-0.124,-0.043]$). The
+theory accounts for it problem by problem: none of the 48 problems whose top score level is the
+most reliable declines, and 47 of the 48 whose top level holds only wrong answers do. A
+one-vote Gemini verifier with the same within-problem AUROC (0.69) does not decline, because
+its coarse scores keep the correct answer tied at the top.
+\end{abstract}
+
+\section{Introduction}
+
+Repeated sampling with a selector is one of the simplest ways to spend more compute at
+inference time. A generator proposes $N$ candidate answers, a verifier scores them, and the
+top-scored answer is returned~\citep{cobbe2021training,nakano2021webgpt,lightman2023lets,snell2024scaling}.
+With a perfect verifier, accuracy rises to the coverage, the chance that some sample is
+correct~\citep{brown2024monkeys}. Real verifiers are imperfect, and two kinds of failure have
+been reported. Accuracy can plateau well below coverage~\citep{stroebl2024flaws}, and optimizing
+against a learned reward model can eventually lower true quality~\citep{gao2023scaling}.
+
+This paper asks a narrower question with an exact answer: \emph{for a given verifier, what is
+the shape of the Best-of-$N$ accuracy curve $\A(N)$, and which properties of the verifier decide
+it?} We model the verifier as a function with finitely many score levels and derive $\A(N)$ in
+closed form. Our contributions are:
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Exact curve and its limit} (\S\ref{sec:theory}). $\A(N)$ depends on the score
+distribution and on $m_j$, the probability that an answer with score level $j$ is correct. As
+$N \to \infty$, $\A(N) \to m_K$, the correctness at the top level. Base accuracy and AUROC fix
+$\A(2)$ and nothing beyond.
+\item \textbf{A shape theorem} (Theorem~\ref{thm:shape}). The increments $\A(N+1)-\A(N)$ change
+sign at most as often as $m_{j+1}-m_j$ does. A verifier whose $m$ rises and then dips at the top
+has one best budget $N^*$ and loses accuracy beyond it. The proof uses Laguerre's extension of
+Descartes' rule of signs.
+\item \textbf{Why standard metrics miss it} (Proposition~\ref{prop:horizon}). A flaw on the top
+$\varepsilon$ of scores moves ECE, Brier score and base accuracy by at most $\varepsilon\delta$,
+but costs Best-of-$N$ exactly $\delta(1-(1-\varepsilon)^N)$.
+\item \textbf{A measured decline on real LLM outputs} (\S\ref{sec:exp}). On 96 multiplication
+problems with 64 Gemini answers each, a fine-grained single-call verifier makes accuracy fall
+significantly with $N$. The theory explains which problems decline and why a coarser verifier
+with the same AUROC does not.
+\end{itemize}
+
+\section{Exact theory of \texorpdfstring{Best-of-$N$}{Best-of-N} with a finite-score verifier}
+\label{sec:theory}
+
+Fix a prompt. The generator draws IID responses, each with a verifier score
+$S \in \{s_1 < \dots < s_K\}$ and a correctness bit $U \in \{0,1\}$. Let $p_j = P(S=s_j) > 0$,
+$m_j = P(U=1 \mid S=s_j)$, $F_j = \sum_{i\le j} p_i$ (with $F_0=0$, $F_K=1$) and
+$\Delta_j = m_{j+1}-m_j$. Best-of-$N$ returns a top-scoring response, breaking ties uniformly.
+
+\begin{proposition}[Exact accuracy]\label{prop:formula}
+\[
+\A(N) = \sum_{j=1}^K m_j\,(F_j^N - F_{j-1}^N) = m_K - \sum_{j<K} \Delta_j F_j^N,
+\qquad
+\A(N+1)-\A(N) = \sum_{j<K} \Delta_j F_j^N (1-F_j).
+\]
+\end{proposition}
+
+The top of $N$ scores is $s_j$ with probability $F_j^N - F_{j-1}^N$, and a uniform pick among
+responses tied at $s_j$ is correct with probability $m_j$. Summation by parts gives the second
+form (proofs are in Appendix~\ref{app:proofs}). Two consequences follow at once. First,
+$\A(1) = \pi := P(U=1)$ and $\A(N) \to m_K$: \emph{at large $N$, Best-of-$N$ is exactly as good
+as the verifier's top score level}. Second, for two draws:
+
+\begin{proposition}\label{prop:auroc}
+$\A(2) = \pi^2 + 2\pi(1-\pi)\,\AUROC$, where AUROC compares a random correct response with a
+random incorrect one, counting ties as $\tfrac12$.
+\end{proposition}
+
+So $\pi$ and AUROC determine $\A(1)$ and $\A(2)$, but not the rest of the curve. Section~\ref{sec:synth} gives two
+verifiers that agree on $\pi$, AUROC, ECE~\citep{guo2017calibration}, Brier score and threshold
+accuracy to $10^{-9}$, yet one rises to 0.675 and the other falls to 0.444.
+
+\paragraph{Shape.} Let $V(x)$ count the sign changes in a sequence, ignoring zeros.
+
+\begin{theorem}\label{thm:shape}
+Let $\Delta = (\Delta_1,\dots,\Delta_{K-1})$. The increments $\A(N+1)-\A(N)$, $N = 1, 2, \dots$, change sign at most $V(\Delta)$ times.
+\end{theorem}
+
+\emph{Proof sketch.} Write the increment as $D(t) = \sum_{j<K} c_j e^{\lambda_j t}$ with
+$\lambda_j = \ln F_j$ strictly increasing and $c_j = \Delta_j(1-F_j)$, so
+$\sgn c_j = \sgn \Delta_j$. By Laguerre's rule of signs~\citep{polya1998problems,jameson2006counting},
+an exponential sum has at most as many real zeros as its coefficients have sign changes:
+multiply by $e^{-\mu t}$ with $\mu$ between two rates whose coefficients differ in sign,
+differentiate to remove that sign change, apply Rolle's theorem and induct. A sign change of
+the integer sequence forces a real zero in between. \hfill$\square$
+
+\begin{corollary}\label{cor:shape}
+(i) If $m$ is nondecreasing, $\A(N)$ never decreases. (ii) If $m_1 \le \dots \le m_r \ge \dots \ge m_K$
+with $m_r > m_K$, there is a unique best budget $N^*$: $\A$ rises up to $N^*$ and falls afterwards
+to $m_K < \A(N^*)$. (iii) For $K=3$ with $m_1<m_2>m_3$, $N^* = \max(1,\lceil t^*\rceil)$ with
+$t^* = \ln\!\big[\tfrac{(m_2-m_1)(1-F_1)}{(m_2-m_3)(1-F_2)}\big] \big/ \ln(F_2/F_1)$.
+\end{corollary}
+
+More sampling can hurt only when a higher score is less often correct than a lower one. The
+smaller the mass of the flawed top level, the later the peak.
+
+\paragraph{Sampling horizon.} Global calibration metrics average over the score distribution,
+whereas Best-of-$N$ looks at its maximum.
+
+\begin{proposition}\label{prop:horizon}
+Lowering $m_K$ by $\delta$ on a top level of mass $\varepsilon$ changes base accuracy, ECE and
+Brier score by at most $\varepsilon\delta$ each, and changes $\A(N)$ by exactly $-\delta\,(1-(1-\varepsilon)^N)$.
+\end{proposition}
+
+The flaw is invisible for $N \ll 1/\varepsilon$ and fully paid for $N \gg 1/\varepsilon$
+(Figure~\ref{fig:synth}b). For $\varepsilon = 1\%$ and $\delta = 0.6$, ECE moves by 0.006 while
+accuracy at $N=64$ drops by 0.28.
+
+\paragraph{Predict within prompts, not pooled.} Proposition~\ref{prop:formula} needs only
+$(p_j, m_j)$, which single scored samples estimate. The estimate predicts the whole curve, but
+it must be built \emph{per prompt}: Best-of-$N$ maximizes within a prompt, so the population
+curve is $\sum_i w_i \A_i(N)$, not the curve of the pooled verifier. If the score tracks only
+prompt difficulty (easy prompts score high and are 90\% correct, hard ones score low and are
+10\% correct), the pooled data predicts $0.9 - 0.8\cdot 2^{-N}$ while Best-of-$N$ stays at 0.5.
+In simulation, the per-prompt plug-in estimate at $N=64$ has RMSE 0.16, 0.048 and 0.017 from
+300, 3{,}000 and 30{,}000 scored samples, roughly $\sqrt{N/n}$, because only the top $1/N$ of
+the samples inform it.
+
+\section{Synthetic illustration}
+\label{sec:synth}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_synthetic.pdf}
+\caption{(a) Two verifiers on one score grid, matched in base accuracy (0.495), AUROC (0.660),
+ECE, Brier score and threshold accuracy to $10^{-9}$. The tail-flawed one is correct 30\% of the time on its
+top 2\% of scores, peaks at $N^*=9$ and ends below its own $\A(1)$. (b) Accuracy lost to a top-$\varepsilon$
+flaw of size $\delta=0.6$ (Proposition~\ref{prop:horizon}). ECE moves by only $0.6\varepsilon$.}
+\label{fig:synth}
+\end{figure}
+
+Figure~\ref{fig:synth}a shows that matching every common verifier metric does not match the
+scaling curve. The two verifiers differ only in how $m$ behaves on the top 2\% of scores. One
+plateaus at $m_K = 0.675$. The other follows Corollary~\ref{cor:shape}(ii): it peaks at $N=9$
+(0.653) and falls to 0.444 at $N=64$, on its way to $m_K = 0.30$.
+
+\section{Experiments: mental multiplication}
+\label{sec:exp}
+
+\paragraph{Setup.} Problems ask for the product of two random $d$-digit integers, $d\in\{5,6,7\}$,
+computed mentally and answered with a single integer. Correctness is exact. The generator is
+Gemini Flash (\texttt{gemini-3.8-flash-low}, low reasoning effort, no tools), sampled 64
+times per problem. We have all 64 answers for 96 of 102 problems (34/34/28 by digit count; base
+accuracy 0.78/0.40/0.15). Every distinct answer is scored by each verifier, so copies of an
+answer share a score. \textbf{Gemini, $k$ votes}: the same model rates the proposed answer
+0--100 without working it out, and the score is the mean of $k$ independent calls. One call
+returns almost only 0 or 100, so averaging votes refines the score. \textbf{Jev}: a separate
+commercial model (TypeSafe's System One, \texttt{jev-1.14.0}) that returns, in one call, a
+probability that a yes/no question about a JSON state is true. We ask whether
+\texttt{claimed\_product} equals $a\times b$, with one request per distinct answer (1{,}171
+requests), so scores are independent across a problem's answers. $\A(N)$ for $N<64$ averages
+over random size-$N$ subsets of the 64 answers. Intervals resample problems (2{,}000
+bootstrap draws).
+
+\begin{table}[t]
+\centering
+\caption{Best-of-$N$ on the 85 problems scored by every verifier. AUROC is within problem,
+averaged. ``Top wrong'' counts problems whose top score level is mostly wrong ($m_K<0.5$).}
+\label{tab:real}
+\small
+\resizebox{\linewidth}{!}{\input{tab_real.tex}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_real.pdf}
+\caption{(a) The same 85 problems and 64 answers per problem under five verifiers. More Gemini
+votes raise the plateau. Jev peaks at $N=8$ and falls. (b) Jev on all 96 problems, split by
+whether the top score level is the most reliable one. Curves are exact for drawing from each
+problem's 64 answers (Appendix~\ref{app:proofs}, Proposition~\ref{prop:pool}).}
+\label{fig:real}
+\end{figure}
+
+\paragraph{Finding 1: accuracy falls with $N$.} With Jev, accuracy on all 96 problems rises
+from 0.463 to 0.522 at $N=4$, then falls to 0.440 at $N=64$, below the single-sample accuracy.
+The change from $N=8$ to $64$ is $-0.081$ (95\% CI $[-0.124, -0.043]$). It is largest on the
+hardest problems: on 7-digit problems accuracy falls from 0.205 to 0.070. On the 85 problems
+shared with Gemini (Table~\ref{tab:real}), Jev ends at 0.486, while the five-vote Gemini verifier
+reaches 0.812 on the same answers. None of the Gemini verifiers shows a decline whose
+interval excludes zero.
+
+\paragraph{Finding 2: the theory sorts the problems.} For each problem, the empirical
+$(p_j, m_j)$ of Jev's scores over its 64 answers determine its curve. On 48 problems the top
+score level is the most often correct ($m_K = \max_j m_j$). None of them declines, as the
+theory requires (mean change from $N=8$ to 64: $+0.029$). On the other 48, every answer at
+Jev's top score is wrong ($m_K = 0$), and 47 decline (mean $-0.192$). The 48th is already at
+zero by $N=8$. Figure~\ref{fig:real}b shows the two groups, and Corollary~\ref{cor:shape} gives
+the shape. The per-problem prediction from Proposition~\ref{prop:formula} gives 0.451 at $N=64$,
+against 0.440 measured. The pooled prediction gives 0.80.
+
+\paragraph{Finding 3: equal AUROC, opposite behaviour.} One-vote Gemini and Jev have the same
+within-problem AUROC (0.69) and the same number of problems with a mostly wrong top level (43
+of 85), yet one plateaus at 0.58 and the other falls to 0.49. The difference is resolution at
+the top. A single Gemini vote ties on average 5.8 distinct answers, covering 75\% of samples, at
+its top level, and the correct answer is among them on 93\% of problems. So $m_K$ is a
+moderate average. Jev's graded score breaks those ties: its top level is a single answer on
+71\% of problems and contains the correct answer on only 54\%. In the terms of
+Proposition~\ref{prop:formula}, a finer score is better only if its top level becomes purer.
+Finer scores also make the top level rarer, so Proposition~\ref{prop:horizon} sets in.
+
+\paragraph{Pilot and per-problem prediction.} In a 24-problem pilot with 16 answers each and
+five votes, measured accuracy at $N=16$ was 0.836. The per-problem plug-in prediction was
+0.790 and the pooled one 0.941, consistent with \S\ref{sec:theory}.
+
+\section{Related work}
+
+Best-of-$N$ with a learned verifier goes back to verifier-guided math
+solving~\citep{cobbe2021training} and rejection sampling in WebGPT~\citep{nakano2021webgpt}.
+Process supervision and the MATH-500 split come from \citet{lightman2023lets}.
+\citet{brown2024monkeys} show that coverage grows log-linearly with samples, and
+\citet{snell2024scaling} study compute-optimal test-time scaling. \citet{stroebl2024flaws} argue
+that imperfect verifiers cap resampling gains, and \citet{gao2023scaling} find that optimizing
+against a proxy reward eventually lowers true reward as the KL budget grows.
+\citet{beirami2024theoretical} analyse the KL divergence of the Best-of-$N$ policy, and
+\citet{huang2025bestofn} study when Best-of-$N$ is optimal and propose alternatives that avoid
+reward hacking. Our analysis is complementary: it is exact for finite-score verifiers, it
+characterizes the \emph{shape} of the curve through the sign pattern of $m$, and it explains
+why common verifier metrics do not predict it.
+
+\section{Limitations and conclusion}
+
+Our real-data evidence uses one task, one generator and verifiers that rate an answer without
+working it out. The decline appears for one of five verifiers and is explained by its top
+level, not predicted in advance from held-out data. A larger MATH-500 study is limited because
+the generator is 88\% correct and only 37 of 200 problems have disagreeing samples
+(Appendix~\ref{app:more}). The formula is exact for each problem's empirical distribution, so
+Finding~2 is a consistency check rather than an independent test. What the data adds is that a
+plausible verifier puts a wrong answer strictly on top in half of the problems.
+
+The practical message is simple. To know whether more samples will help, measure the verifier
+where Best-of-$N$ looks: the correctness of its top scores \emph{within} a prompt. AUROC, ECE and
+pooled calibration curves cannot tell a verifier that scales from one that hurts.
+
+\paragraph{Use of LLMs.} The authors used AI coding and writing assistants to write experiment
+code, run analyses and draft text. All results were checked against the saved model outputs.
+
+\bibliographystyle{abbrvnat}
+\bibliography{references}
+
+\appendix
+\section{Proofs}
+\label{app:proofs}
+
+\paragraph{Proposition~\ref{prop:formula}.} The maximum of $N$ IID scores is $\le s_j$ with
+probability $F_j^N$, so it equals $s_j$ with probability $F_j^N - F_{j-1}^N$. Conditioned on this,
+the returned response is uniform among the sampled responses at $s_j$. Each response's
+correctness depends only on its own score, so it is correct with probability $m_j$. For the
+second form,
+$\sum_{j=1}^K m_j F_j^N - \sum_{j=1}^K m_j F_{j-1}^N = m_K + \sum_{j<K} (m_j - m_{j+1}) F_j^N$.
+Differencing in $N$ gives the increment. \hfill$\square$
+
+\begin{proposition}[Finite pool]\label{prop:pool}
+Drawing $N$ of $R$ stored responses without replacement, with $n_j$ at level $j$ and
+$n_{\le j} = \sum_{i\le j} n_i$,
+$\A_R(N) = \sum_j m_j \big[\binom{n_{\le j}}{N} - \binom{n_{\le j}-n_j}{N}\big] / \binom{R}{N}$.
+In particular $\A_R(R) = m_K$, and $\A_R(N) \le m_K$ for all $N$ when $m_K = \max_j m_j$.
+\end{proposition}
+\emph{Proof.} The bracket over $\binom RN$ is the probability that the draw's top level is $j$.
+By symmetry the pick is then uniform over the pool's $n_j$ responses at that level. \hfill$\square$
+
+\paragraph{Proposition~\ref{prop:auroc}.} Of two draws, both are correct with probability $\pi^2$
+and both wrong with $(1-\pi)^2$. With probability $2\pi(1-\pi)$ exactly one is correct, its
+score is distributed as $S^+$ and the other's as $S^-$, and the correct one wins with
+probability $P(S^+>S^-) + \tfrac12 P(S^+=S^-)$. \hfill$\square$
+
+\begin{lemma}[Laguerre]
+If $f(t) = \sum_{j=1}^n a_j e^{\lambda_j t}$ with $\lambda_1<\dots<\lambda_n$ and not all $a_j=0$,
+then the number $Z(f)$ of real zeros of $f$, counted with multiplicity, is at most $V(a)$.
+\end{lemma}
+\emph{Proof.} Induct on $V(a)$. If $V(a)=0$, all nonzero terms have one sign and $f$ has no
+zero. Otherwise take consecutive nonzero $a_k, a_l$ ($k<l$) of opposite sign and
+$\mu\in(\lambda_k,\lambda_l)$. Then $g = e^{-\mu t} f$ has the zeros of $f$, and
+$g'(t) = \sum_j a_j(\lambda_j-\mu)e^{(\lambda_j-\mu)t}$. Its coefficients flip sign for $j\le k$
+and keep it for $j \ge l$, which removes exactly the change between $k$ and $l$. So
+$V = V(a)-1$ for $g'$, and its coefficients are not all zero. By Rolle's theorem with
+multiplicities, $Z(g) \le Z(g')+1 \le V(a)$. \hfill$\square$\vspace{2pt}
+
+\paragraph{Theorem~\ref{thm:shape}.} Apply the lemma to $D(t)$ in the sketch. Since $1-F_j>0$,
+$V(c) = V(\Delta)$. If $D(N)$ and $D(N')$ have opposite signs, $D$ has a zero between them.
+\hfill$\square$
+
+\paragraph{Corollary~\ref{cor:shape}.} (i) Every term of the increment is nonnegative.
+(ii) $V(\Delta)\le 1$. Let $q$ be the largest $j$ with $\Delta_j \ne 0$, so $\Delta_q < 0$. Then
+$D(N)/F_q^N \to c_q < 0$, so the increments are $\ge 0$ up to some $N^*$, $\le 0$ after it and
+eventually negative. Hence $\A(N^*) - m_K = -\sum_{N\ge N^*} D(N) > 0$. (iii) With $c_1>0>c_2$,
+$D(N)>0 \iff (F_2/F_1)^N < c_1/|c_2| \iff N < t^*$. \hfill$\square$
+
+\paragraph{Proposition~\ref{prop:horizon}.} $m_K$ enters $\A(N)$ with weight
+$F_K^N - F_{K-1}^N = 1-(1-\varepsilon)^N$ and enters base accuracy with weight $\varepsilon$.
+ECE is $\sum_j p_j|s_j-m_j|$, whose $K$-th term moves by at most $\varepsilon\delta$. Brier is
+linear in $m_K$ with slope $\varepsilon(1-2s_K)$, and $|1-2s_K| \le 1$. \hfill$\square$
+
+All statements are also checked numerically (random verifiers, Monte Carlo, brute force) in the
+accompanying code.
+
+\section{Additional results}
+\label{app:more}
+
+\paragraph{Gemini by difficulty.} With five votes, accuracy at $N=64$ is 0.928, 0.813 and 0.578
+for 5-, 6- and 7-digit problems. The largest gain is on 7-digit problems (0.151 at $N=1$).
+The five-vote curve dips slightly from $N=32$ to $64$ in all three groups ($-0.011$ overall,
+95\% CI $[-0.028, +0.002]$), which is not significant.
+
+\paragraph{MATH-500 probe.} On the 200 MATH-500 problems~\citep{hendrycks2021math,lightman2023lets}
+with three samples each, the generator is 88\% correct. 156 problems have all three samples
+correct, and only 37 have both correct and incorrect samples, mostly at levels 4--5. The
+one-call verifier gives exactly 100 to 89\% of answers. Best-of-$N$ can change the outcome only
+on the 37 contested problems, so this task needs a weaker generator or harder problems.
+
+\paragraph{A second generator.} In a separate run, Qwen~3.5 9B (thinking disabled) answered 240
+integer-answer questions in four families, 64 times each. Two rule-based checkers raised
+accuracy from 4.2\% at $N=1$ to 27.9\% at $N=64$, against a coverage of 32.5\%. The checkers
+use the true answer's residue, so a correct answer always receives the top residue score. This
+run measures coverage by a weak generator rather than verifier failure.
+
+\paragraph{Cost.} The 24-problem pilot used 1{,}069 Gemini calls (7.5M tokens). Jev scoring of
+all 1{,}171 distinct answers used about 0.4M input tokens.
+
+\end{document}
