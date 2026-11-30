@@ -23,7 +23,7 @@
 \newcommand{\sgn}{\operatorname{sgn}}
 \DeclareMathOperator{\AUROC}{AUROC}
 
-\title{\textbf{When Does More Sampling Hurt?\\Best-of-$N$ Is Decided by the Verifier's Top Scores}}
+\title{\textbf{When Does More Sampling Hurt?\\The Shape of Best-of-$N$ Accuracy under an Imperfect Verifier}}
 \ifanonymous
   \author{Anonymous authors\\Paper under double-blind review}
 \else
@@ -37,12 +37,12 @@
 
 \begin{abstract}
 Best-of-$N$ sampling draws $N$ answers and returns the one a verifier scores highest. With an
-imperfect verifier, accuracy can fall as $N$ grows. We give an exact account of when this
-happens for verifiers with finitely many score levels. Accuracy at large $N$ equals the
-verifier's correctness at its single top score level. Base accuracy and AUROC fix only
-$N \le 2$. The number of times the accuracy curve turns is bounded by the number of times
-correctness-given-score turns, so a verifier whose top level is less reliable than the level
-below has exactly one best budget, after which more sampling strictly hurts. Global metrics
+imperfect verifier, accuracy can fall as $N$ grows. Recent theory shows that the curve is
+fixed by the verifier's ROC curve and that its limit depends only on the top of the score
+range. We study the \emph{shape} of the curve for verifiers with finitely many score levels.
+The number of times accuracy turns is bounded by the number of times correctness-given-score
+turns, so a verifier whose correctness rises with the score and then dips at the top has one
+best budget, after which more sampling hurts. Global metrics
 (ECE, Brier score) weight a flaw on the top $\varepsilon$ of scores by $\varepsilon$, while
 Best-of-$N$ pays it in full once $N \gg 1/\varepsilon$. We test this on mental multiplication with
 a Gemini Flash generator and five verifiers. With a fine-grained single-call verifier, accuracy
@@ -64,26 +64,33 @@ correct~\citep{brown2024monkeys}. Real verifiers are imperfect, and two kinds of
 been reported. Accuracy can plateau well below coverage~\citep{stroebl2024flaws}, and optimizing
 against a learned reward model can eventually lower true quality~\citep{gao2023scaling}.
 
-This paper asks a narrower question with an exact answer: \emph{for a given verifier, what is
-the shape of the Best-of-$N$ accuracy curve $\A(N)$, and which properties of the verifier decide
-it?} We model the verifier as a function with finitely many score levels and derive $\A(N)$ in
-closed form. Our contributions are:
+Three recent papers explain much of this. \citet{dorner2025rocnreroll} show that Best-of-$N$
+accuracy is determined by base accuracy and the verifier's ROC curve, that its limit depends
+only on the slope of the ROC curve at the origin, that a concave ROC curve gives a
+nondecreasing curve, and that low-$N$ observations cannot predict high-$N$ accuracy.
+\citet{yano2026tail} describe Best-of-$N$ as a competition between the score tails of correct
+and incorrect answers and classify its asymptotic regimes with extreme value theory.
+\citet{khalaf2025inference} show that a rise and then fall of true reward is typical of a
+broad class of inference-time mechanisms and tune the sampling parameter to avoid it.
+
+We build on these and ask a narrower question: \emph{when the curve is not monotone, what
+shape can it take, and does a decline show up on real model outputs?} We work with a verifier
+that has finitely many score levels, where the curve is an explicit sum of exponentials. Our
+contributions are:
 \begin{itemize}\setlength\itemsep{1pt}
-\item \textbf{Exact curve and its limit} (\S\ref{sec:theory}). $\A(N)$ depends on the score
-distribution and on $m_j$, the probability that an answer with score level $j$ is correct. As
-$N \to \infty$, $\A(N) \to m_K$, the correctness at the top level. Base accuracy and AUROC fix
-$\A(2)$ and nothing beyond.
-\item \textbf{A shape theorem} (Theorem~\ref{thm:shape}). The increments $\A(N+1)-\A(N)$ change
+\item \textbf{A shape theorem} (Theorem~\ref{thm:shape}). In the finite-score form of the
+known curve (\S\ref{sec:theory}), $\A(N)$ depends on the score distribution and on $m_j$, the
+probability that an answer at score level $j$ is correct, and tends to $m_K$. The increments $\A(N+1)-\A(N)$ change
 sign at most as often as $m_{j+1}-m_j$ does. A verifier whose $m$ rises and then dips at the top
 has one best budget $N^*$ and loses accuracy beyond it. The proof uses Laguerre's extension of
 Descartes' rule of signs.
-\item \textbf{Why standard metrics miss it} (Proposition~\ref{prop:horizon}). A flaw on the top
+\item \textbf{A sampling horizon} (Proposition~\ref{prop:horizon}). A flaw on the top
 $\varepsilon$ of scores moves ECE, Brier score and base accuracy by at most $\varepsilon\delta$,
 but costs Best-of-$N$ exactly $\delta(1-(1-\varepsilon)^N)$.
 \item \textbf{A measured decline on real LLM outputs} (\S\ref{sec:exp}). On 96 multiplication
 problems with 64 Gemini answers each, a fine-grained single-call verifier makes accuracy fall
-significantly with $N$. The theory explains which problems decline and why a coarser verifier
-with the same AUROC does not.
+significantly with $N$. A coarser verifier with the same within-problem AUROC does not decline,
+and the difference is the purity of the top score level.
 \end{itemize}
 
 \section{Exact theory of \texorpdfstring{Best-of-$N$}{Best-of-N} with a finite-score verifier}
@@ -104,11 +111,14 @@ $\Delta_j = m_{j+1}-m_j$. Best-of-$N$ returns a top-scoring response, breaking t
 
 The top of $N$ scores is $s_j$ with probability $F_j^N - F_{j-1}^N$, and a uniform pick among
 responses tied at $s_j$ is correct with probability $m_j$. Summation by parts gives the second
-form (proofs are in Appendix~\ref{app:proofs}). Two consequences follow at once. First,
+form (proofs are in Appendix~\ref{app:proofs}). This is the discrete counterpart of the
+ROC-curve formula of \citet{dorner2025rocnreroll}: the pairs $(p_j, m_j)$ and the pair (base
+accuracy, ROC curve) carry the same information, and $m_K$ is their limit expressed through the
+ROC slope at the origin. Two consequences follow at once. First,
 $\A(1) = \pi := P(U=1)$ and $\A(N) \to m_K$: \emph{at large $N$, Best-of-$N$ is exactly as good
 as the verifier's top score level}. Second, for two draws:
 
-\begin{proposition}\label{prop:auroc}
+\begin{proposition}[\citealp{dorner2025rocnreroll}]\label{prop:auroc}
 $\A(2) = \pi^2 + 2\pi(1-\pi)\,\AUROC$, where AUROC compares a random correct response with a
 random incorrect one, counting ties as $\tfrac12$.
 \end{proposition}
@@ -133,13 +143,17 @@ the integer sequence forces a real zero in between. \hfill$\square$
 
 \begin{corollary}\label{cor:shape}
 (i) If $m$ is nondecreasing, $\A(N)$ never decreases. (ii) If $m_1 \le \dots \le m_r \ge \dots \ge m_K$
-with $m_r > m_K$, there is a unique best budget $N^*$: $\A$ rises up to $N^*$ and falls afterwards
-to $m_K < \A(N^*)$. (iii) For $K=3$ with $m_1<m_2>m_3$, $N^* = \max(1,\lceil t^*\rceil)$ with
+with $m_r > m_K$, there is a best budget $N^*$: $\A$ is nondecreasing up to $N^*$ and nonincreasing
+afterwards, with limit $m_K < \A(N^*)$. The maximizer is unique except that $\A(N^*)=\A(N^*+1)$
+is possible. (iii) For $K=3$ with $m_1<m_2>m_3$, $N^* = \max(1,\lceil t^*\rceil)$ with
 $t^* = \ln\!\big[\tfrac{(m_2-m_1)(1-F_1)}{(m_2-m_3)(1-F_2)}\big] \big/ \ln(F_2/F_1)$.
 \end{corollary}
 
-More sampling can hurt only when a higher score is less often correct than a lower one. The
-smaller the mass of the flawed top level, the later the peak.
+Part (i) is the finite-score case of the concave-ROC result of \citet{dorner2025rocnreroll},
+since $m$ is nondecreasing exactly when the ROC curve is concave. Parts (ii) and (iii) and
+Theorem~\ref{thm:shape} are new to our knowledge. More sampling can hurt only when a higher
+score is less often correct than a lower one. The smaller the mass of the flawed top level, the
+later the peak.
 
 \paragraph{Sampling horizon.} Global calibration metrics average over the score distribution,
 whereas Best-of-$N$ looks at its maximum.
@@ -186,8 +200,9 @@ plateaus at $m_K = 0.675$. The other follows Corollary~\ref{cor:shape}(ii): it p
 
 \paragraph{Setup.} Problems ask for the product of two random $d$-digit integers, $d\in\{5,6,7\}$,
 computed mentally and answered with a single integer. Correctness is exact. The generator is
-Gemini Flash (\texttt{gemini-3.8-flash-low}, low reasoning effort, no tools), sampled 64
-times per problem. We have all 64 answers for 96 of 102 problems (34/34/28 by digit count; base
+Gemini Flash (\texttt{gemini-3.8-flash-low}, low reasoning effort), called through an agent
+command-line client with a fresh conversation per sample. The prompt forbids tools and code, and
+every saved call finished in a single turn. Each problem is sampled 64 times. We have all 64 answers for 96 of 102 problems (34/34/28 by digit count; base
 accuracy 0.78/0.40/0.15). Every distinct answer is scored by each verifier, so copies of an
 answer share a score. \textbf{Gemini, $k$ votes}: the same model rates the proposed answer
 0--100 without working it out, and the score is the mean of $k$ independent calls. One call
@@ -195,9 +210,10 @@ returns almost only 0 or 100, so averaging votes refines the score. \textbf{Jev}
 commercial model (TypeSafe's System One, \texttt{jev-1.14.0}) that returns, in one call, a
 probability that a yes/no question about a JSON state is true. We ask whether
 \texttt{claimed\_product} equals $a\times b$, with one request per distinct answer (1{,}171
-requests), so scores are independent across a problem's answers. $\A(N)$ for $N<64$ averages
-over random size-$N$ subsets of the 64 answers. Intervals resample problems (2{,}000
-bootstrap draws).
+requests), so scores are independent across a problem's answers. Jev reports probabilities to two
+decimals. $\A(N)$ is computed exactly for drawing $N$ of a problem's 64 answers without
+replacement (Proposition~\ref{prop:pool}), which is an unbiased estimate of the population
+curve at each $N \le 64$. Intervals resample problems (2{,}000 bootstrap draws).
 
 \begin{table}[t]
 \centering
@@ -221,7 +237,8 @@ problem's 64 answers (Appendix~\ref{app:proofs}, Proposition~\ref{prop:pool}).}
 \paragraph{Finding 1: accuracy falls with $N$.} With Jev, accuracy on all 96 problems rises
 from 0.463 to 0.522 at $N=4$, then falls to 0.440 at $N=64$, below the single-sample accuracy.
 The change from $N=8$ to $64$ is $-0.081$ (95\% CI $[-0.124, -0.043]$). It is largest on the
-hardest problems: on 7-digit problems accuracy falls from 0.205 to 0.070. On the 85 problems
+hardest problems: on 7-digit problems accuracy falls from 0.205 at $N=8$ to 0.070 at $N=64$,
+below their single-sample accuracy of 0.152. On the 85 problems
 shared with Gemini (Table~\ref{tab:real}), Jev ends at 0.486, while the five-vote Gemini verifier
 reaches 0.812 on the same answers. None of the Gemini verifiers shows a decline whose
 interval excludes zero.
@@ -260,15 +277,24 @@ that imperfect verifiers cap resampling gains, and \citet{gao2023scaling} find t
 against a proxy reward eventually lowers true reward as the KL budget grows.
 \citet{beirami2024theoretical} analyse the KL divergence of the Best-of-$N$ policy, and
 \citet{huang2025bestofn} study when Best-of-$N$ is optimal and propose alternatives that avoid
-reward hacking. Our analysis is complementary: it is exact for finite-score verifiers, it
-characterizes the \emph{shape} of the curve through the sign pattern of $m$, and it explains
-why common verifier metrics do not predict it.
+reward hacking. Closest to us, \citet{dorner2025rocnreroll} derive Best-of-$N$ and rejection-sampling accuracy from
+the ROC curve, including the limit, the $N=2$ identity with AUROC and monotonicity for concave
+ROC curves, and note that overoptimization requires a non-concave ROC curve.
+\citet{yano2026tail} analyse the same limit through the tails of the score distributions of
+correct and incorrect answers. \citet{khalaf2025inference} prove that true reward rises and
+then falls for a class of mechanisms that includes Best-of-$N$ and choose the parameter by
+hedging. What we add is a bound on how many times the curve can turn in terms of the sign
+pattern of $m$, a closed form for the best budget in the three-level case, a quantitative
+comparison with calibration metrics, and a decline measured on real model outputs together
+with the reason a coarser verifier of equal AUROC avoids it.
 
 \section{Limitations and conclusion}
 
 Our real-data evidence uses one task, one generator and verifiers that rate an answer without
-working it out. The decline appears for one of five verifiers and is explained by its top
-level, not predicted in advance from held-out data. A larger MATH-500 study is limited because
+working it out. The decline appears for one of five verifiers, which we added after the Gemini
+verifiers showed none, and it is explained by its top level, not predicted in advance from
+held-out data. The basic curve, its limit and the role of AUROC are due to prior
+work~\citep{dorner2025rocnreroll}; our theory concerns the shape. A larger MATH-500 study is limited because
 the generator is 88\% correct and only 37 of 200 problems have disagreeing samples
 (Appendix~\ref{app:more}). The formula is exact for each problem's empirical distribution, so
 Finding~2 is a consistency check rather than an independent test. What the data adds is that a

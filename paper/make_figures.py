@@ -131,10 +131,21 @@ def ci(lo, hi):
 
 rows = []
 for k in ["1", "2", "3", "5"]:
-    r = full[f"{k}_votes"]["all"]
-    A = r["bon_accuracy"]
-    rows.append((f"Gemini, {k} vote{'s' if k != '1' else ''}", A[0], A[3], A[6], max(A), r["best_N"],
-                 r["change_8_to_64"], r["change_8_to_64_ci95"], gemini_auroc(int(k)), r["problems_where_top_score_is_wrong"]))
+    # Exact finite-pool curves on the 85 problems, with a seeded problem bootstrap (2000 draws).
+    Ck, tw = [], 0
+    for pid in sorted(shared85):
+        g = answers[pid]
+        S = np.array([-1.0 if key is None else np.mean([votes[(pid, key)][j] for j in range(int(k))]) for key, _ in g])
+        U = np.array([c for _, c in g], float)
+        Ck.append([finite_pool(S, U, n) for n in N7])
+        tw += U[S == S.max()].mean() < 0.5
+    Ck = np.array(Ck)
+    A = Ck.mean(0)
+    rk = np.random.default_rng(0)
+    bk = np.array([Ck[rk.integers(0, len(Ck), len(Ck))].mean(0) for _ in range(2000)])
+    best = N7[int(np.argmax(np.round(A, 3)))]  # smallest N reaching the maximum to three decimals
+    rows.append((f"Gemini, {k} vote{'s' if k != '1' else ''}", A[0], A[3], A[6], A.max(), best,
+                 A[6] - A[3], list(np.percentile(bk[:, 6] - bk[:, 3], [2.5, 97.5])), gemini_auroc(int(k)), tw))
 j85 = jth["gemini_85"]["exact_finite_pool"]
 # The 85-problem Jev interval is a problem bootstrap like the others (seeded, 2000 draws).
 rng = np.random.default_rng(0)
