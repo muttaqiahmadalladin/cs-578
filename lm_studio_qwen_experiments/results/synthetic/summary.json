@@ -1,0 +1,44 @@
+{
+  "seed": 578,
+  "trials": 20000,
+  "matched_metrics": [
+    "candidate_accuracy",
+    "threshold_accuracy",
+    "brier_score",
+    "ece"
+  ],
+  "verifiers": {
+    "monotone": {
+      "global_metrics": {
+        "candidate_accuracy": 0.5156,
+        "threshold_accuracy": 0.7616,
+        "brier_score": 0.20356,
+        "ece": 0.12359999999999997
+      },
+      "highest_score": 0.6,
+      "highest_score_probability": 0.03,
+      "highest_score_accuracy": 0.96,
+      "accuracy_at_n1": 0.5156000000000001,
+      "accuracy_at_n64": 0.9400694613919538,
+      "finite_peak_n": null,
+      "finite_peak_accuracy": null,
+      "limiting_accuracy": 0.96
+    },
+    "upper_tail_failure": {
+      "global_metrics": {
+        "candidate_accuracy": 0.5156,
+        "threshold_accuracy": 0.7616,
+        "brier_score": 0.20356,
+        "ece": 0.12359999999999999
+      },
+      "highest_score": 0.6,
+      "highest_score_probability": 0.03,
+      "highest_score_accuracy": 0.64,
+      "accuracy_at_n1": 0.5156000000000001,
+      "accuracy_at_n64": 0.6770138563490805,
+      "finite_peak_n": 9,
+      "finite_peak_accuracy": 0.8210385305594265,
+      "limiting_accuracy": 0.64
+    }
+  }
+}
