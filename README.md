@@ -2,6 +2,8 @@
 
 CS 578 final project (Nalin Rajput, Muttaqi Ahmad Alladin, Sai Dhanush Bharata).
 
+**Continuing the Gemini run with your own quota? Read [CONTINUE.md](CONTINUE.md).**
+
 The [LM Studio Qwen experiments](lm_studio_qwen_experiments/README.md) contain a separate completed run with 240 integer-answer prompts, raw responses, and results.
 
 ## Status (30 Nov 2026)
