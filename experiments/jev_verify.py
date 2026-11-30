@@ -81,6 +81,17 @@ def call(payload, key, tries=6):
             raise SystemExit(f"Network error reaching {URL}: {e}")
 
 
+def secret_key():
+    """typesafe_api_key from the git-ignored secrets.yaml at the repository root, if present."""
+    path = ROOT / "secrets.yaml"
+    if path.exists():
+        for line in path.read_text().splitlines():
+            name, _, value = line.partition(":")
+            if name.strip() == "typesafe_api_key":
+                return value.strip().strip("\"'") or None
+    return None
+
+
 def out_path(mode):
     return DATA / f"jev_scores_{mode}.jsonl"
 
@@ -92,7 +103,8 @@ def collect(args):
         print(f"mode {args.mode}: {len(todo)} requests, about {chars // 4:,} input tokens")
         print(json.dumps(todo[0][1], indent=1)[:900])
         return
-    key = os.environ.get("TYPESAFE_API_KEY") or sys.exit("Set TYPESAFE_API_KEY in the environment first.")
+    key = os.environ.get("TYPESAFE_API_KEY") or secret_key() or sys.exit(
+        "Set TYPESAFE_API_KEY or put typesafe_api_key in secrets.yaml (git-ignored).")
     out = out_path(args.mode)
     seen = {json.loads(l)["id"] for l in out.read_text().splitlines()} if out.exists() else set()
     with out.open("a") as f:

@@ -11,6 +11,9 @@ score: the setting where accuracy is most likely to fall as N grows.
 
 ## State
 
+- **Done 30 Nov 2026:** steps 1-4 and 6. All 1,171 answers scored by `jev-1.14.0`; results in
+  `results/llm_full_mul_jev_single.json` and the README table. Step 5 (batch mode) not run.
+
 - `experiments/jev_verify.py` is written and tested on one problem. It collects scores, resumes
   from saved calls, and computes the curves.
 - A full run was started and stopped partway. Whatever it saved is in
@@ -21,7 +24,8 @@ score: the setting where accuracy is most likely to fall as N grows.
 
 ## Steps
 
-1. Get a TypeSafe API key from Muttaqi and export it. Never write it to a file or commit it.
+1. Get a TypeSafe API key from Muttaqi and export it, or put `typesafe_api_key: "..."` in
+   `secrets.yaml` at the repository root (git-ignored). Never commit it.
 
    ```bash
    export TYPESAFE_API_KEY=...

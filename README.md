@@ -38,6 +38,26 @@ N < 64 averages over random subsets of the 64 answers; intervals resample proble
 | 5 votes, 5 digits | 34 | 0.783 | 0.843 | 0.891 | 0.923 | 0.935 | 0.935 | 0.928 | +0.005 (-0.0265, +0.0320) |
 | 5 votes, 6 digits | 34 | 0.399 | 0.541 | 0.684 | 0.786 | 0.824 | 0.824 | 0.813 | +0.028 (-0.0219, +0.0711) |
 | 5 votes, 7 digits | 17 | 0.151 | 0.225 | 0.331 | 0.465 | 0.562 | 0.598 | 0.578 | +0.113 (-0.0293, +0.2353) |
+| Jev, Gemini's 85 | 85 | 0.502 | 0.543 | 0.569 | 0.571 | 0.544 | 0.509 | 0.486 | -0.085 (-0.1318, -0.0405) |
+| Jev, all | 96 | 0.463 | 0.499 | 0.522 | 0.521 | 0.493 | 0.460 | 0.440 | -0.081 (-0.1235, -0.0426) |
+| Jev, 5 digits | 34 | 0.783 | 0.806 | 0.815 | 0.817 | 0.806 | 0.793 | 0.790 | -0.027 (-0.0812, +0.0136) |
+| Jev, 6 digits | 34 | 0.399 | 0.453 | 0.490 | 0.485 | 0.444 | 0.406 | 0.395 | -0.091 (-0.1696, -0.0172) |
+| Jev, 7 digits | 28 | 0.152 | 0.182 | 0.205 | 0.205 | 0.172 | 0.120 | 0.070 | -0.135 (-0.2210, -0.0599) |
+
+**Jev verifier** (`experiments/jev_verify.py`, `results/llm_full_mul_jev_single.json`): TypeSafe's
+Jev (`jev-1.14.0`) scores each distinct answer once with a probability that the claimed
+product is exact, one request per answer (1,171 requests), so scores are independent across a
+problem's answers. It covers all 96 complete problems; the "Gemini's 85" row uses the same
+problems as the Gemini rows.
+
+- **First established decline on real data.** Accuracy peaks at N = 4-8 and falls by 8.1
+  points from N = 8 to N = 64 (interval excludes zero). At N = 64 it is below the N = 1 base
+  accuracy (0.440 vs 0.463); on 7-digit problems it falls from 0.205 to 0.070.
+- Jev's within-problem AUROC is 0.68, so it does separate right from wrong on average, yet the
+  top score is a wrong answer on 53 of 96 problems. This is result 1 above: large-N BoN follows
+  `m_K`, the correctness at the top score, not AUROC.
+- Scores are graded (85 distinct values). The pooled plug-in prediction rises to 0.80 at
+  N = 64 while the measured curve falls to 0.44, the gap that result 8 predicts.
 
 - With one vote, overall accuracy changes by -0.8 percentage points from N = 8 to N = 64. The confidence interval includes zero.
 - Across the same 85 problems at N = 64, accuracy is 58.1% with one vote and 81.2% with five votes.
