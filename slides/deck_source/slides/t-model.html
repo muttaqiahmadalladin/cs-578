@@ -5,6 +5,7 @@
 <div class="col">
 <p class="lead">Score levels s<sub>1</sub> &lt; … &lt; s<sub>K</sub>. m<sub>j</sub> = P(correct | score s<sub>j</sub>), F<sub>j</sub> = P(score ≤ s<sub>j</sub>).</p>
 <p class="callout">A(N) = Σ<sub>j</sub> m<sub>j</sub> (F<sub>j</sub><sup>N</sup> − F<sub>j−1</sub><sup>N</sup>)</p>
+<p class="note2">F<sub>j</sub><sup>N</sup> − F<sub>j−1</sub><sup>N</sup> is the chance that the best of N scores is s<sub>j</sub>.</p>
 <ul class="list">
 <li>A(1) is the generator’s base accuracy.</li>
 <li>As N → ∞, A(N) → m<sub>K</sub>, correctness at the top score level.</li>
@@ -13,20 +14,22 @@
 </div>
 <div class="mini">
 <h3>Chance the top 2% of scores is in the sample</h3>
-<div class="chart2" style="width:720px; height:464px">
-<div class="plot" style="left:80px; top:0px; width:640px; height:420px"><svg aria-label="Accuracy against N. 1 − 0.98^N: N=1 0.020, N=2 0.040, N=4 0.078, N=8 0.149, N=16 0.276, N=32 0.476, N=64 0.726" width="640" height="420" viewBox="0 0 640 420"><line x1="0" y1="408.0" x2="640" y2="408.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="309.0" x2="640" y2="309.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="210.0" x2="640" y2="210.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="111.0" x2="640" y2="111.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="12.0" x2="640" y2="12.0" stroke="#D5D2C8" stroke-width="2"/><polyline fill="none" stroke="#E07A2F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" points="24.0,400.1 122.7,392.3 221.3,377.3 320.0,348.9 418.7,298.6 517.3,219.5 616.0,120.7"/><circle cx="24.0" cy="400.1" r="7" fill="#E07A2F"/><circle cx="122.7" cy="392.3" r="7" fill="#E07A2F"/><circle cx="221.3" cy="377.3" r="7" fill="#E07A2F"/><circle cx="320.0" cy="348.9" r="7" fill="#E07A2F"/><circle cx="418.7" cy="298.6" r="7" fill="#E07A2F"/><circle cx="517.3" cy="219.5" r="7" fill="#E07A2F"/><circle cx="616.0" cy="120.7" r="7" fill="#E07A2F"/></svg></div>
-<p class="yt" style="left:0px; top:392px">0</p>
-<p class="yt" style="left:0px; top:293px">0.25</p>
-<p class="yt" style="left:0px; top:194px">0.50</p>
-<p class="yt" style="left:0px; top:95px">0.75</p>
-<p class="yt" style="left:0px; top:-4px">1.0</p>
-<p class="xt" style="left:64px; top:426px">1</p>
-<p class="xt" style="left:163px; top:426px">2</p>
-<p class="xt" style="left:261px; top:426px">4</p>
-<p class="xt" style="left:360px; top:426px">8</p>
-<p class="xt" style="left:459px; top:426px">16</p>
-<p class="xt" style="left:557px; top:426px">32</p>
-<p class="xt" style="left:656px; top:426px">64</p>
+<div class="chart2" style="width:756px; height:484px">
+<div class="plot" style="left:116px; top:0px; width:640px; height:400px"><svg aria-label="Accuracy against N. 1 − 0.98^N: N=1 0.020, N=2 0.040, N=4 0.078, N=8 0.149, N=16 0.276, N=32 0.476, N=64 0.726" width="640" height="400" viewBox="0 0 640 400"><line x1="0" y1="388.0" x2="640" y2="388.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="294.0" x2="640" y2="294.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="200.0" x2="640" y2="200.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="106.0" x2="640" y2="106.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="12.0" x2="640" y2="12.0" stroke="#D5D2C8" stroke-width="2"/><polyline fill="none" stroke="#E07A2F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" points="24.0,380.5 122.7,373.1 221.3,358.8 320.0,331.9 418.7,284.1 517.3,209.0 616.0,115.2"/><circle cx="24.0" cy="380.5" r="7" fill="#E07A2F"/><circle cx="122.7" cy="373.1" r="7" fill="#E07A2F"/><circle cx="221.3" cy="358.8" r="7" fill="#E07A2F"/><circle cx="320.0" cy="331.9" r="7" fill="#E07A2F"/><circle cx="418.7" cy="284.1" r="7" fill="#E07A2F"/><circle cx="517.3" cy="209.0" r="7" fill="#E07A2F"/><circle cx="616.0" cy="115.2" r="7" fill="#E07A2F"/></svg></div>
+<p class="yt" style="left:36px; top:372px">0</p>
+<p class="yt" style="left:36px; top:278px">0.25</p>
+<p class="yt" style="left:36px; top:184px">0.50</p>
+<p class="yt" style="left:36px; top:90px">0.75</p>
+<p class="yt" style="left:36px; top:-4px">1.0</p>
+<p class="ytitle" style="left:0px; top:200px; width:400px">Probability</p>
+<p class="xtitle" style="left:116px; top:444px; width:640px">N, answers sampled</p>
+<p class="xt" style="left:100px; top:406px">1</p>
+<p class="xt" style="left:199px; top:406px">2</p>
+<p class="xt" style="left:297px; top:406px">4</p>
+<p class="xt" style="left:396px; top:406px">8</p>
+<p class="xt" style="left:495px; top:406px">16</p>
+<p class="xt" style="left:593px; top:406px">32</p>
+<p class="xt" style="left:692px; top:406px">64</p>
 </div>
 <p class="note">1 − 0.98<sup>N</sup>: 2% at N = 1, 15% at 8, 73% at 64</p>
 </div>

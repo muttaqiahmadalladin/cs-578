@@ -59,3 +59,18 @@ ul.list li { margin-bottom:14px; }
 #r-digits { gap:28px; }
 .note2 { font-size:26px; line-height:1.4; color:#4A5568; margin:0; }
 .col .card { flex:none; padding:32px; }
+table { border-collapse:collapse; }
+th { text-align:left; font-weight:600; padding:12px 24px 12px 0; border-bottom:3px solid #14213D; }
+td { padding:12px 24px 12px 0; border-bottom:1px solid #D5D2C8; font-variant-numeric:tabular-nums; }
+.chart2 .xtitle { position:absolute; text-align:center; font-size:24px; color:#4A5568; margin:0; }
+.chart2 .ytitle { position:absolute; text-align:center; font-size:24px; color:#4A5568; margin:0; transform-origin:0 0; transform:translate(0, 50%) rotate(-90deg) translate(-50%, 0); white-space:nowrap; }
+.stat .num.sm { font-size:48px; }
+.side b, .mini b { color:#14213D; }
+.dark h3 { color:#F0A46B; }
+.dark .col { gap:20px; }
+#r-qwen h2, #r-votes h2 { font-size:60px; }
+#r-digits .lead { font-size:28px; }
+.callout { white-space:nowrap; }
+.legend2 { align-items:center; }
+.legend2 .lead { font-size:28px; margin-right:24px; }
+.minis { justify-content:space-between; }
