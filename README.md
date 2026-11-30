@@ -10,7 +10,7 @@ The [LM Studio Qwen experiments](lm_studio_qwen_experiments/README.md) contain a
 
 | Part of the proposal | State |
 |---|---|
-| Finite-score theory | Done and numerically verified (`bon/core.py`, `experiments/verify.py`) |
+| Finite-score theory | Done: proofs in [THEORY.md](THEORY.md), numerically verified (`bon/core.py`, `experiments/verify.py`) |
 | Synthetic verifiers with matched global metrics | Done (`experiments/synthetic.py`, `figures/`) |
 | Real LLM pilot (24 problems x 16 answers, 5 verifier votes) | Done (`results/llm_pilot.json`) |
 | Real LLM full run (102 problems x 64 answers) | **Partly done.** 96 of 102 problems have all 64 answers, and 85 have complete five-vote scores. |
@@ -58,6 +58,10 @@ problems as the Gemini rows.
   `m_K`, the correctness at the top score, not AUROC.
 - Scores are graded (85 distinct values). The pooled plug-in prediction rises to 0.80 at
   N = 64 while the measured curve falls to 0.44, the gap that result 8 predicts.
+- **The theory explains it problem by problem** (`python -m experiments.jev_theory`,
+  [THEORY.md](THEORY.md) section 8). On the 48 problems where Jev's top score level is its
+  most often correct, none declines. On the other 48, every answer at Jev's top score is wrong,
+  and 47 decline (the last is at zero by N = 8).
 
 - With one vote, overall accuracy changes by -0.8 percentage points from N = 8 to N = 64. The confidence interval includes zero.
 - Across the same 85 problems at N = 64, accuracy is 58.1% with one vote and 81.2% with five votes.
@@ -93,7 +97,7 @@ One prompt, IID responses, score `S` in `{s_1 < ... < s_K}`, correctness `U`.
 
 ## Results so far
 
-Each item is checked in `experiments/verify.py` unless marked otherwise.
+Derivations are in [THEORY.md](THEORY.md). Each item is checked in `experiments/verify.py` unless marked otherwise.
 
 1. **Endpoints.** `A(1)` is the generator's base accuracy and `A(N) -> m_K`. Large-N BoN is
    decided by one number, the conditional correctness at the top score level.
@@ -102,7 +106,8 @@ Each item is checked in `experiments/verify.py` unless marked otherwise.
 3. **Shape.** The number of sign changes of `A(N+1) - A(N)` in N is at most the number of sign
    changes of `m_{j+1} - m_j` (Descartes/Laguerre rule for sums of exponentials). So monotone
    `m` gives monotone `A`, and a single-peaked `m` gives a single-peaked `A` with one best
-   budget. Verified on 2000 random verifiers; the proof still has to be written out.
+   budget. Proved in [THEORY.md](THEORY.md) (Theorem 3, via Laguerre's rule of signs) and
+   verified on 2000 random verifiers.
 4. **Best budget, K = 3** with `m_1 < m_2 > m_3`: `N* = max(1, ceil(t*))`,
    `t* = log[(m_2 - m_1)(1 - F_1) / ((m_2 - m_3)(1 - F_2))] / log(F_2 / F_1)`. (Fig. 3)
 5. **Global metrics can match exactly while scaling differs.** Fig. 1 has two verifiers on

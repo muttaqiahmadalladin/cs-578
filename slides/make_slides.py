@@ -14,6 +14,8 @@ OUT.mkdir(parents=True, exist_ok=True)
 full = json.load(open(REPO / "results/llm_full_mul.json"))
 syn = json.load(open(REPO / "results/synthetic.json"))["matched_metrics"]
 pilot = json.load(open(REPO / "results/llm_pilot.json"))
+jev = json.load(open(REPO / "results/llm_full_mul_jev_single.json"))
+jth = json.load(open(REPO / "results/llm_full_mul_jev_theory.json"))
 def qwen(v):
     rows = list(csv.DictReader(open(REPO / f"lm_studio_qwen_experiments/results/qwen/{v}/curve.csv")))
     return [float(r["accuracy"]) for r in rows], [float(r["oracle_accuracy"]) for r in rows]
@@ -95,7 +97,7 @@ slides["t-model"] = f'''<section id="t-model">
 <p class="note">1 − 0.98<sup>N</sup>: 2% at N = 1, 15% at 8, 73% at 64</p>
 </div>
 </div>
-<aside>Increment: A(N+1) − A(N) = Σ_{{j&lt;K}} (m_{{j+1}} − m_j) F_j^N (1 − F_j). Its sign changes in N are at most the sign changes of m_{{j+1}} − m_j (Descartes rule for sums of exponentials), checked on 2000 random verifiers; the written proof is still to do.</aside>
+<aside>Increment: A(N+1) − A(N) = Σ_{{j&lt;K}} (m_{{j+1}} − m_j) F_j^N (1 − F_j). Its sign changes in N are at most the sign changes of m_{{j+1}} − m_j: Laguerre’s rule of signs for sums of exponentials, proved in THEORY.md (Theorem 3) and checked on 2000 random verifiers.</aside>
 </section>'''
 
 # T2. Theory: why global metrics miss it
@@ -116,6 +118,27 @@ slides["t-metrics"] = f'''<section id="t-metrics" class="alt">
 <div class="col">
 <div class="card"><h3>AUROC</h3><p class="txt">P(a random correct answer outscores a random wrong one). N = 2 is one such comparison, so A(2) = π² + 2π(1 − π)·AUROC. Beyond N = 2 it does not fix A(N).</p></div>
 <div class="card"><h3>Brier and ECE</h3><p class="txt">Averages weighted by how often each score occurs. A flaw on 1% of scores moves them about 1%, but at large N that 1% decides the pick.</p></div>
+</div>
+</div>
+</section>'''
+
+# T3. Theory: the proof that a single-peaked m gives one best budget
+slides["t-proof"] = f'''<section id="t-proof">
+<p class="eyebrow">THEORY · PROOF SKETCH (THEORY.md, THEOREM 3)</p>
+<h2>A dip at the top gives exactly one best budget</h2>
+<div class="row">
+<div class="col">
+<p class="callout">A(N+1) − A(N) = Σ<sub>j&lt;K</sub> c<sub>j</sub> e<sup>N ln F<sub>j</sub></sup>, &nbsp; c<sub>j</sub> = (m<sub>j+1</sub> − m<sub>j</sub>)(1 − F<sub>j</sub>)</p>
+<ul class="list">
+<li>A sum of exponentials in N with distinct rates ln F<sub>1</sub> &lt; … &lt; ln F<sub>K−1</sub>, and sign c<sub>j</sub> = sign(m<sub>j+1</sub> − m<sub>j</sub>).</li>
+<li><b>Laguerre’s rule:</b> such a sum has at most as many real zeros as its coefficients have sign changes. Proof: multiply by e<sup>−μN</sup> with μ between two rates whose coefficients differ in sign, differentiate (that sign change disappears), apply Rolle, induct.</li>
+<li>So the increments change sign at most as often as m does.</li>
+</ul>
+</div>
+<div class="col">
+<div class="card"><h3>m rises with score</h3><p class="txt">No sign change: A(N) never falls. More samples never hurt.</p></div>
+<div class="card"><h3>m rises, then dips at the top</h3><p class="txt">One sign change, and the largest rate has c &lt; 0, so increments end negative. A(N) rises to one best budget N*, then falls to m<sub>K</sub> &lt; A(N*).</p></div>
+<div class="card"><h3>Three levels</h3><p class="txt">N* = ⌈t*⌉, t* = ln[(m<sub>2</sub>−m<sub>1</sub>)(1−F<sub>1</sub>) / ((m<sub>2</sub>−m<sub>3</sub>)(1−F<sub>2</sub>))] / ln(F<sub>2</sub>/F<sub>1</sub>)</p></div>
 </div>
 </div>
 </section>'''
@@ -197,6 +220,39 @@ slides["r-pilot"] = f'''<section id="r-pilot" class="alt">
 </div>
 </section>'''
 
+# 4b. Jev: the decline
+ja = jev["all"]; jlo = [c[0] for c in ja["ci95"]]; jhi = [c[1] for c in ja["ci95"]]
+peak = ja["bon_accuracy"].index(max(ja["bon_accuracy"]))
+j7 = jev["7 digits"]["bon_accuracy"]
+g85 = jth["gemini_85"]["exact_finite_pool"][-1]
+slides["r-jev"] = f'''<section id="r-jev">
+<p class="eyebrow">JEV (TYPESAFE SYSTEM ONE) AS VERIFIER · {ja["problems"]} PROBLEMS × 64 GEMINI ANSWERS · ONE SCORE PER ANSWER</p>
+<h2>With a weaker verifier, more sampling hurts</h2>
+<div class="row">
+{chart(N7, [(ja["bon_accuracy"], ORANGE, False, "Jev"), (jth["all"]["predicted"], BLUE, True, "Theory")], 860, 520, 0.30, 0.65, [0.3, 0.4, 0.5, 0.6], band=(jlo, jhi, "#E9B48A"), mark=(0, peak))}
+<div class="side">
+<div class="stat"><p class="num">{pm(ja["change_8_to_64"])}</p><p class="note">Change from N = 8 to 64, 95% CI {pm(ja["change_8_to_64_ci95"][0])} to {pm(ja["change_8_to_64_ci95"][1])}. The first decline on real data whose interval excludes zero.</p></div>
+<div class="stat"><p class="num">{ja["bon_accuracy"][-1]:.2f} &lt; {ja["bon_accuracy"][0]:.2f}</p><p class="note">At N = 64, worse than taking one answer at random. 7 digits: {j7[3]:.2f} at N = 8, {j7[-1]:.2f} at N = 64.</p></div>
+<p class="note">Theory (dashed): Proposition 1 from each problem’s own scores, averaged. Same 85 problems: Gemini with 5 votes ends at {full["5_votes"]["all"]["bon_accuracy"][-1]:.2f}, Jev at {g85:.2f}.</p>
+</div>
+</div>
+</section>'''
+
+# 4c. Jev: why
+mono, dip = jth["monotone_m"], jth["top_dip_m"]
+slides["r-jev-why"] = f'''<section id="r-jev-why" class="alt">
+<p class="eyebrow">JEV · PROBLEMS SPLIT BY WHETHER A WRONG ANSWER HOLDS THE TOP SCORE</p>
+<h2>The whole decline comes from a wrong answer on top</h2>
+<div class="row">
+{chart(N7, [(mono["exact_finite_pool"], BLUE, False, f"Top score right ({mono['problems']})"), (dip["exact_finite_pool"], ORANGE, False, f"Wrong on top ({dip['problems']})")], 820, 520, 0.0, 1.0, [0.0, 0.25, 0.5, 0.75, 1.0], label_w=330)}
+<div class="side">
+<div class="stat"><p class="num">{mono["problems_declining_8_to_64"]} of {mono["problems"]}</p><p class="note">Problems where Jev’s top score level is its most often correct: none can decline, none does ({pm(mono["change_8_to_64_exact"])} from N = 8 to 64).</p></div>
+<div class="stat"><p class="num">{dip["problems_declining_8_to_64"]} of {dip["problems"]}</p><p class="note">Problems where every answer at Jev’s top score is wrong decline ({pm(dip["change_8_to_64_exact"])}); the last is already at 0 by N = 8.</p></div>
+<p class="note">Exact Best-of-N on each problem’s 64 saved answers, drawn without replacement.</p>
+</div>
+</div>
+</section>'''
+
 # 5. Qwen
 pa, orc = qwen("plausibility")
 ma, _ = qwen("modular_control")
@@ -225,14 +281,16 @@ slides["r-claims"] = f'''<section id="r-claims" class="dark">
 <li>At large N, Best-of-N accuracy is the verifier’s correctness at its top scores. Base accuracy, AUROC, ECE and Brier do not determine it.</li>
 <li>Gemini, 85 problems: a better verifier moves the plateau from {a64[0]:.2f} to {a64[1]:.2f} at N = 64.</li>
 <li>Pooled score data overpredicts Best-of-N; per-problem data tracks it.</li>
+<li>More sampling can hurt on real data: with Jev, {pm(ja["change_8_to_64"])} from N = 8 to 64, 95% CI {pm(ja["change_8_to_64_ci95"][0])} to {pm(ja["change_8_to_64_ci95"][1])}, exactly where a wrong answer holds the top score.</li>
+<li>Proved: a single-peaked m gives one best budget, then a fall to m<sub>K</sub>.</li>
 </ul>
 </div>
 <div class="col">
 <h3>Not yet shown</h3>
 <ul class="list">
-<li>A decline on real data. The 5-vote dip from N = 32 to 64 is {pm(f5["change_32_to_64"])}, 95% CI {pm(f5["change_32_to_64_ci95"][0])} to {pm(f5["change_32_to_64_ci95"][1])}.</li>
-<li>17 of 102 problems are not scored yet.</li>
-<li>The proof that a single-peaked m gives a single best budget is checked numerically only.</li>
+<li>A decline with Gemini as verifier. Its 5-vote dip from N = 32 to 64 is {pm(f5["change_32_to_64"])}, 95% CI {pm(f5["change_32_to_64_ci95"][0])} to {pm(f5["change_32_to_64_ci95"][1])}.</li>
+<li>6 of 102 problems have no answers yet; 11 more lack full Gemini votes.</li>
+<li>Whether the pattern holds on a second task (MATH-500 levels 4–5).</li>
 </ul>
 </div>
 </div>

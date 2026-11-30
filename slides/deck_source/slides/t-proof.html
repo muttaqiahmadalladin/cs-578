@@ -1,0 +1,19 @@
+<section id="t-proof">
+<p class="eyebrow">THEORY · PROOF SKETCH (THEORY.md, THEOREM 3)</p>
+<h2>A dip at the top gives exactly one best budget</h2>
+<div class="row">
+<div class="col">
+<p class="callout">A(N+1) − A(N) = Σ<sub>j&lt;K</sub> c<sub>j</sub> e<sup>N ln F<sub>j</sub></sup>, &nbsp; c<sub>j</sub> = (m<sub>j+1</sub> − m<sub>j</sub>)(1 − F<sub>j</sub>)</p>
+<ul class="list">
+<li>A sum of exponentials in N with distinct rates ln F<sub>1</sub> &lt; … &lt; ln F<sub>K−1</sub>, and sign c<sub>j</sub> = sign(m<sub>j+1</sub> − m<sub>j</sub>).</li>
+<li><b>Laguerre’s rule:</b> such a sum has at most as many real zeros as its coefficients have sign changes. Proof: multiply by e<sup>−μN</sup> with μ between two rates whose coefficients differ in sign, differentiate (that sign change disappears), apply Rolle, induct.</li>
+<li>So the increments change sign at most as often as m does.</li>
+</ul>
+</div>
+<div class="col">
+<div class="card"><h3>m rises with score</h3><p class="txt">No sign change: A(N) never falls. More samples never hurt.</p></div>
+<div class="card"><h3>m rises, then dips at the top</h3><p class="txt">One sign change, and the largest rate has c &lt; 0, so increments end negative. A(N) rises to one best budget N*, then falls to m<sub>K</sub> &lt; A(N*).</p></div>
+<div class="card"><h3>Three levels</h3><p class="txt">N* = ⌈t*⌉, t* = ln[(m<sub>2</sub>−m<sub>1</sub>)(1−F<sub>1</sub>) / ((m<sub>2</sub>−m<sub>3</sub>)(1−F<sub>2</sub>))] / ln(F<sub>2</sub>/F<sub>1</sub>)</p></div>
+</div>
+</div>
+</section>

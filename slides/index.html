@@ -124,7 +124,7 @@ html, body { margin:0; height:100%; background:#0B1222; overflow:hidden; }
 <p class="note">1 − 0.98<sup>N</sup>: 2% at N = 1, 15% at 8, 73% at 64</p>
 </div>
 </div>
-<aside>Increment: A(N+1) − A(N) = Σ_{j&lt;K} (m_{j+1} − m_j) F_j^N (1 − F_j). Its sign changes in N are at most the sign changes of m_{j+1} − m_j (Descartes rule for sums of exponentials), checked on 2000 random verifiers; the written proof is still to do.</aside>
+<aside>Increment: A(N+1) − A(N) = Σ_{j&lt;K} (m_{j+1} − m_j) F_j^N (1 − F_j). Its sign changes in N are at most the sign changes of m_{j+1} − m_j: Laguerre’s rule of signs for sums of exponentials, proved in THEORY.md (Theorem 3) and checked on 2000 random verifiers.</aside>
 </section>
 <section id="t-metrics" class="alt">
 <p class="eyebrow">THEORY · WHY THE USUAL METRICS MISS IT</p>
@@ -141,6 +141,25 @@ html, body { margin:0; height:100%; background:#0B1222; overflow:hidden; }
 <div class="col">
 <div class="card"><h3>AUROC</h3><p class="txt">P(a random correct answer outscores a random wrong one). N = 2 is one such comparison, so A(2) = π² + 2π(1 − π)·AUROC. Beyond N = 2 it does not fix A(N).</p></div>
 <div class="card"><h3>Brier and ECE</h3><p class="txt">Averages weighted by how often each score occurs. A flaw on 1% of scores moves them about 1%, but at large N that 1% decides the pick.</p></div>
+</div>
+</div>
+</section>
+<section id="t-proof">
+<p class="eyebrow">THEORY · PROOF SKETCH (THEORY.md, THEOREM 3)</p>
+<h2>A dip at the top gives exactly one best budget</h2>
+<div class="row">
+<div class="col">
+<p class="callout">A(N+1) − A(N) = Σ<sub>j&lt;K</sub> c<sub>j</sub> e<sup>N ln F<sub>j</sub></sup>, &nbsp; c<sub>j</sub> = (m<sub>j+1</sub> − m<sub>j</sub>)(1 − F<sub>j</sub>)</p>
+<ul class="list">
+<li>A sum of exponentials in N with distinct rates ln F<sub>1</sub> &lt; … &lt; ln F<sub>K−1</sub>, and sign c<sub>j</sub> = sign(m<sub>j+1</sub> − m<sub>j</sub>).</li>
+<li><b>Laguerre’s rule:</b> such a sum has at most as many real zeros as its coefficients have sign changes. Proof: multiply by e<sup>−μN</sup> with μ between two rates whose coefficients differ in sign, differentiate (that sign change disappears), apply Rolle, induct.</li>
+<li>So the increments change sign at most as often as m does.</li>
+</ul>
+</div>
+<div class="col">
+<div class="card"><h3>m rises with score</h3><p class="txt">No sign change: A(N) never falls. More samples never hurt.</p></div>
+<div class="card"><h3>m rises, then dips at the top</h3><p class="txt">One sign change, and the largest rate has c &lt; 0, so increments end negative. A(N) rises to one best budget N*, then falls to m<sub>K</sub> &lt; A(N*).</p></div>
+<div class="card"><h3>Three levels</h3><p class="txt">N* = ⌈t*⌉, t* = ln[(m<sub>2</sub>−m<sub>1</sub>)(1−F<sub>1</sub>) / ((m<sub>2</sub>−m<sub>3</sub>)(1−F<sub>2</sub>))] / ln(F<sub>2</sub>/F<sub>1</sub>)</p></div>
 </div>
 </div>
 </section>
@@ -303,6 +322,65 @@ html, body { margin:0; height:100%; background:#0B1222; overflow:hidden; }
 </div>
 </div>
 </section>
+<section id="r-jev">
+<p class="eyebrow">JEV (TYPESAFE SYSTEM ONE) AS VERIFIER · 96 PROBLEMS × 64 GEMINI ANSWERS · ONE SCORE PER ANSWER</p>
+<h2>With a weaker verifier, more sampling hurts</h2>
+<div class="row">
+<div class="chart2" style="width:1222px; height:604px">
+<div class="plot" style="left:116px; top:0px; width:860px; height:520px"><svg aria-label="Accuracy against N. Jev: N=1 0.463, N=2 0.499, N=4 0.522, N=8 0.521, N=16 0.493, N=32 0.460, N=64 0.440; Theory: N=1 0.463, N=2 0.499, N=4 0.521, N=8 0.522, N=16 0.499, N=32 0.470, N=64 0.451" width="860" height="520" viewBox="0 0 860 520"><line x1="0" y1="508.0" x2="860" y2="508.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="366.3" x2="860" y2="366.3" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="224.6" x2="860" y2="224.6" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="82.9" x2="860" y2="82.9" stroke="#D5D2C8" stroke-width="2"/><polygon points="24.0,170.9 159.3,121.1 294.7,85.7 430.0,81.4 565.3,114.2 700.7,155.3 836.0,182.9 836.0,445.6 700.7,414.5 565.3,358.6 430.0,308.6 294.7,300.0 159.3,327.9 24.0,379.6" fill="#E9B48A" opacity="0.35"/><polyline fill="none" stroke="#E07A2F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" points="24.0,277.1 159.3,226.3 294.7,193.7 430.0,195.1 565.3,234.6 700.7,281.7 836.0,309.7"/><circle cx="24.0" cy="277.1" r="7" fill="#E07A2F"/><circle cx="159.3" cy="226.3" r="7" fill="#E07A2F"/><circle cx="294.7" cy="193.7" r="7" fill="#E07A2F"/><circle cx="430.0" cy="195.1" r="7" fill="#E07A2F"/><circle cx="565.3" cy="234.6" r="7" fill="#E07A2F"/><circle cx="700.7" cy="281.7" r="7" fill="#E07A2F"/><circle cx="836.0" cy="309.7" r="7" fill="#E07A2F"/><polyline fill="none" stroke="#1F4E9C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="18 10" points="24.0,276.9 159.3,226.3 294.7,195.0 430.0,193.5 565.3,226.4 700.7,266.9 836.0,293.4"/><circle cx="24.0" cy="276.9" r="7" fill="#1F4E9C"/><circle cx="159.3" cy="226.3" r="7" fill="#1F4E9C"/><circle cx="294.7" cy="195.0" r="7" fill="#1F4E9C"/><circle cx="430.0" cy="193.5" r="7" fill="#1F4E9C"/><circle cx="565.3" cy="226.4" r="7" fill="#1F4E9C"/><circle cx="700.7" cy="266.9" r="7" fill="#1F4E9C"/><circle cx="836.0" cy="293.4" r="7" fill="#1F4E9C"/><circle cx="294.7" cy="193.7" r="17" fill="none" stroke="#E07A2F" stroke-width="4"/></svg></div>
+<p class="yt" style="left:36px; top:492px">0.30</p>
+<p class="yt" style="left:36px; top:350px">0.40</p>
+<p class="yt" style="left:36px; top:209px">0.50</p>
+<p class="yt" style="left:36px; top:67px">0.60</p>
+<p class="ytitle" style="left:0px; top:260px; width:520px">Best-of-N accuracy</p>
+<p class="xtitle" style="left:116px; top:564px; width:860px">N, answers sampled per problem</p>
+<p class="xt" style="left:100px; top:526px">1</p>
+<p class="xt" style="left:235px; top:526px">2</p>
+<p class="xt" style="left:371px; top:526px">4</p>
+<p class="xt" style="left:506px; top:526px">8</p>
+<p class="xt" style="left:641px; top:526px">16</p>
+<p class="xt" style="left:777px; top:526px">32</p>
+<p class="xt" style="left:912px; top:526px">64</p>
+<p class="el" style="left:992px; top:277px; width:230px; color:#1F4E9C">Theory 0.45</p>
+<p class="el" style="left:992px; top:313px; width:230px; color:#E07A2F">Jev 0.44</p>
+</div>
+<div class="side">
+<div class="stat"><p class="num">−0.081</p><p class="note">Change from N = 8 to 64, 95% CI −0.123 to −0.043. The first decline on real data whose interval excludes zero.</p></div>
+<div class="stat"><p class="num">0.44 &lt; 0.46</p><p class="note">At N = 64, worse than taking one answer at random. 7 digits: 0.20 at N = 8, 0.07 at N = 64.</p></div>
+<p class="note">Theory (dashed): Proposition 1 from each problem’s own scores, averaged. Same 85 problems: Gemini with 5 votes ends at 0.81, Jev at 0.49.</p>
+</div>
+</div>
+</section>
+<section id="r-jev-why" class="alt">
+<p class="eyebrow">JEV · PROBLEMS SPLIT BY WHETHER A WRONG ANSWER HOLDS THE TOP SCORE</p>
+<h2>The whole decline comes from a wrong answer on top</h2>
+<div class="row">
+<div class="chart2" style="width:1282px; height:604px">
+<div class="plot" style="left:116px; top:0px; width:820px; height:520px"><svg aria-label="Accuracy against N. Top score right (48): N=1 0.675, N=2 0.738, N=4 0.801, N=8 0.850, N=16 0.873, N=32 0.879, N=64 0.879; Wrong on top (48): N=1 0.251, N=2 0.261, N=4 0.242, N=8 0.192, N=16 0.112, N=32 0.041, N=64 0.000" width="820" height="520" viewBox="0 0 820 520"><line x1="0" y1="508.0" x2="820" y2="508.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="384.0" x2="820" y2="384.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="260.0" x2="820" y2="260.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="136.0" x2="820" y2="136.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="12.0" x2="820" y2="12.0" stroke="#D5D2C8" stroke-width="2"/><polyline fill="none" stroke="#1F4E9C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" points="24.0,173.3 152.7,142.1 281.3,110.8 410.0,86.4 538.7,74.8 667.3,72.1 796.0,72.0"/><circle cx="24.0" cy="173.3" r="7" fill="#1F4E9C"/><circle cx="152.7" cy="142.1" r="7" fill="#1F4E9C"/><circle cx="281.3" cy="110.8" r="7" fill="#1F4E9C"/><circle cx="410.0" cy="86.4" r="7" fill="#1F4E9C"/><circle cx="538.7" cy="74.8" r="7" fill="#1F4E9C"/><circle cx="667.3" cy="72.1" r="7" fill="#1F4E9C"/><circle cx="796.0" cy="72.0" r="7" fill="#1F4E9C"/><polyline fill="none" stroke="#E07A2F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" points="24.0,383.4 152.7,378.6 281.3,387.8 410.0,412.9 538.7,452.3 667.3,487.7 796.0,508.0"/><circle cx="24.0" cy="383.4" r="7" fill="#E07A2F"/><circle cx="152.7" cy="378.6" r="7" fill="#E07A2F"/><circle cx="281.3" cy="387.8" r="7" fill="#E07A2F"/><circle cx="410.0" cy="412.9" r="7" fill="#E07A2F"/><circle cx="538.7" cy="452.3" r="7" fill="#E07A2F"/><circle cx="667.3" cy="487.7" r="7" fill="#E07A2F"/><circle cx="796.0" cy="508.0" r="7" fill="#E07A2F"/></svg></div>
+<p class="yt" style="left:36px; top:492px">0</p>
+<p class="yt" style="left:36px; top:368px">0.25</p>
+<p class="yt" style="left:36px; top:244px">0.50</p>
+<p class="yt" style="left:36px; top:120px">0.75</p>
+<p class="yt" style="left:36px; top:-4px">1.0</p>
+<p class="ytitle" style="left:0px; top:260px; width:520px">Best-of-N accuracy</p>
+<p class="xtitle" style="left:116px; top:564px; width:820px">N, answers sampled per problem</p>
+<p class="xt" style="left:100px; top:526px">1</p>
+<p class="xt" style="left:229px; top:526px">2</p>
+<p class="xt" style="left:357px; top:526px">4</p>
+<p class="xt" style="left:486px; top:526px">8</p>
+<p class="xt" style="left:615px; top:526px">16</p>
+<p class="xt" style="left:743px; top:526px">32</p>
+<p class="xt" style="left:872px; top:526px">64</p>
+<p class="el" style="left:952px; top:56px; width:330px; color:#1F4E9C">Top score right (48) 0.88</p>
+<p class="el" style="left:952px; top:492px; width:330px; color:#E07A2F">Wrong on top (48) 0.00</p>
+</div>
+<div class="side">
+<div class="stat"><p class="num">0 of 48</p><p class="note">Problems where Jev’s top score level is its most often correct: none can decline, none does (+0.029 from N = 8 to 64).</p></div>
+<div class="stat"><p class="num">47 of 48</p><p class="note">Problems where every answer at Jev’s top score is wrong decline (−0.192); the last is already at 0 by N = 8.</p></div>
+<p class="note">Exact Best-of-N on each problem’s 64 saved answers, drawn without replacement.</p>
+</div>
+</div>
+</section>
 <section id="r-qwen">
 <p class="eyebrow">QWEN 3.5 9B · 240 QUESTIONS × 64 ANSWERS · RULE-BASED CHECKERS</p>
 <h2>Qwen: accuracy tracks answer coverage</h2>
@@ -344,14 +422,16 @@ html, body { margin:0; height:100%; background:#0B1222; overflow:hidden; }
 <li>At large N, Best-of-N accuracy is the verifier’s correctness at its top scores. Base accuracy, AUROC, ECE and Brier do not determine it.</li>
 <li>Gemini, 85 problems: a better verifier moves the plateau from 0.58 to 0.81 at N = 64.</li>
 <li>Pooled score data overpredicts Best-of-N; per-problem data tracks it.</li>
+<li>More sampling can hurt on real data: with Jev, −0.081 from N = 8 to 64, 95% CI −0.123 to −0.043, exactly where a wrong answer holds the top score.</li>
+<li>Proved: a single-peaked m gives one best budget, then a fall to m<sub>K</sub>.</li>
 </ul>
 </div>
 <div class="col">
 <h3>Not yet shown</h3>
 <ul class="list">
-<li>A decline on real data. The 5-vote dip from N = 32 to 64 is −0.011, 95% CI −0.028 to +0.002.</li>
-<li>17 of 102 problems are not scored yet.</li>
-<li>The proof that a single-peaked m gives a single best budget is checked numerically only.</li>
+<li>A decline with Gemini as verifier. Its 5-vote dip from N = 32 to 64 is −0.011, 95% CI −0.028 to +0.002.</li>
+<li>6 of 102 problems have no answers yet; 11 more lack full Gemini votes.</li>
+<li>Whether the pattern holds on a second task (MATH-500 levels 4–5).</li>
 </ul>
 </div>
 </div>

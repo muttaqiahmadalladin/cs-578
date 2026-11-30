@@ -1,0 +1,29 @@
+<section id="r-jev">
+<p class="eyebrow">JEV (TYPESAFE SYSTEM ONE) AS VERIFIER · 96 PROBLEMS × 64 GEMINI ANSWERS · ONE SCORE PER ANSWER</p>
+<h2>With a weaker verifier, more sampling hurts</h2>
+<div class="row">
+<div class="chart2" style="width:1222px; height:604px">
+<div class="plot" style="left:116px; top:0px; width:860px; height:520px"><svg aria-label="Accuracy against N. Jev: N=1 0.463, N=2 0.499, N=4 0.522, N=8 0.521, N=16 0.493, N=32 0.460, N=64 0.440; Theory: N=1 0.463, N=2 0.499, N=4 0.521, N=8 0.522, N=16 0.499, N=32 0.470, N=64 0.451" width="860" height="520" viewBox="0 0 860 520"><line x1="0" y1="508.0" x2="860" y2="508.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="366.3" x2="860" y2="366.3" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="224.6" x2="860" y2="224.6" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="82.9" x2="860" y2="82.9" stroke="#D5D2C8" stroke-width="2"/><polygon points="24.0,170.9 159.3,121.1 294.7,85.7 430.0,81.4 565.3,114.2 700.7,155.3 836.0,182.9 836.0,445.6 700.7,414.5 565.3,358.6 430.0,308.6 294.7,300.0 159.3,327.9 24.0,379.6" fill="#E9B48A" opacity="0.35"/><polyline fill="none" stroke="#E07A2F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" points="24.0,277.1 159.3,226.3 294.7,193.7 430.0,195.1 565.3,234.6 700.7,281.7 836.0,309.7"/><circle cx="24.0" cy="277.1" r="7" fill="#E07A2F"/><circle cx="159.3" cy="226.3" r="7" fill="#E07A2F"/><circle cx="294.7" cy="193.7" r="7" fill="#E07A2F"/><circle cx="430.0" cy="195.1" r="7" fill="#E07A2F"/><circle cx="565.3" cy="234.6" r="7" fill="#E07A2F"/><circle cx="700.7" cy="281.7" r="7" fill="#E07A2F"/><circle cx="836.0" cy="309.7" r="7" fill="#E07A2F"/><polyline fill="none" stroke="#1F4E9C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="18 10" points="24.0,276.9 159.3,226.3 294.7,195.0 430.0,193.5 565.3,226.4 700.7,266.9 836.0,293.4"/><circle cx="24.0" cy="276.9" r="7" fill="#1F4E9C"/><circle cx="159.3" cy="226.3" r="7" fill="#1F4E9C"/><circle cx="294.7" cy="195.0" r="7" fill="#1F4E9C"/><circle cx="430.0" cy="193.5" r="7" fill="#1F4E9C"/><circle cx="565.3" cy="226.4" r="7" fill="#1F4E9C"/><circle cx="700.7" cy="266.9" r="7" fill="#1F4E9C"/><circle cx="836.0" cy="293.4" r="7" fill="#1F4E9C"/><circle cx="294.7" cy="193.7" r="17" fill="none" stroke="#E07A2F" stroke-width="4"/></svg></div>
+<p class="yt" style="left:36px; top:492px">0.30</p>
+<p class="yt" style="left:36px; top:350px">0.40</p>
+<p class="yt" style="left:36px; top:209px">0.50</p>
+<p class="yt" style="left:36px; top:67px">0.60</p>
+<p class="ytitle" style="left:0px; top:260px; width:520px">Best-of-N accuracy</p>
+<p class="xtitle" style="left:116px; top:564px; width:860px">N, answers sampled per problem</p>
+<p class="xt" style="left:100px; top:526px">1</p>
+<p class="xt" style="left:235px; top:526px">2</p>
+<p class="xt" style="left:371px; top:526px">4</p>
+<p class="xt" style="left:506px; top:526px">8</p>
+<p class="xt" style="left:641px; top:526px">16</p>
+<p class="xt" style="left:777px; top:526px">32</p>
+<p class="xt" style="left:912px; top:526px">64</p>
+<p class="el" style="left:992px; top:277px; width:230px; color:#1F4E9C">Theory 0.45</p>
+<p class="el" style="left:992px; top:313px; width:230px; color:#E07A2F">Jev 0.44</p>
+</div>
+<div class="side">
+<div class="stat"><p class="num">−0.081</p><p class="note">Change from N = 8 to 64, 95% CI −0.123 to −0.043. The first decline on real data whose interval excludes zero.</p></div>
+<div class="stat"><p class="num">0.44 &lt; 0.46</p><p class="note">At N = 64, worse than taking one answer at random. 7 digits: 0.20 at N = 8, 0.07 at N = 64.</p></div>
+<p class="note">Theory (dashed): Proposition 1 from each problem’s own scores, averaged. Same 85 problems: Gemini with 5 votes ends at 0.81, Jev at 0.49.</p>
+</div>
+</div>
+</section>

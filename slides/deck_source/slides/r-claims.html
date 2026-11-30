@@ -8,14 +8,16 @@
 <li>At large N, Best-of-N accuracy is the verifier’s correctness at its top scores. Base accuracy, AUROC, ECE and Brier do not determine it.</li>
 <li>Gemini, 85 problems: a better verifier moves the plateau from 0.58 to 0.81 at N = 64.</li>
 <li>Pooled score data overpredicts Best-of-N; per-problem data tracks it.</li>
+<li>More sampling can hurt on real data: with Jev, −0.081 from N = 8 to 64, 95% CI −0.123 to −0.043, exactly where a wrong answer holds the top score.</li>
+<li>Proved: a single-peaked m gives one best budget, then a fall to m<sub>K</sub>.</li>
 </ul>
 </div>
 <div class="col">
 <h3>Not yet shown</h3>
 <ul class="list">
-<li>A decline on real data. The 5-vote dip from N = 32 to 64 is −0.011, 95% CI −0.028 to +0.002.</li>
-<li>17 of 102 problems are not scored yet.</li>
-<li>The proof that a single-peaked m gives a single best budget is checked numerically only.</li>
+<li>A decline with Gemini as verifier. Its 5-vote dip from N = 32 to 64 is −0.011, 95% CI −0.028 to +0.002.</li>
+<li>6 of 102 problems have no answers yet; 11 more lack full Gemini votes.</li>
+<li>Whether the pattern holds on a second task (MATH-500 levels 4–5).</li>
 </ul>
 </div>
 </div>
