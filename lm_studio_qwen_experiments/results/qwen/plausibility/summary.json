@@ -1,0 +1,145 @@
+{
+  "prompt_count": 240,
+  "candidate_count": 15360,
+  "metadata": {
+    "base_url": "http://127.0.0.1:1234/v1",
+    "model": "qwen/qwen3.5-9b",
+    "seed": 578,
+    "temperature": 0.85,
+    "top_p": 0.95,
+    "max_tokens": 24,
+    "thinking": "disabled in request",
+    "capture_version": 1,
+    "task_profile": "mixed",
+    "requested_prompts": 240,
+    "prompt_families": {
+      "modular_updates": 60,
+      "grid_paths": 60,
+      "inventory": 60,
+      "bounded_coins": 60
+    },
+    "prompt_difficulties": {
+      "easy": 80,
+      "medium": 80,
+      "hard": 80
+    },
+    "unparseable_candidates": 64,
+    "finish_reasons": {
+      "stop": 15297,
+      "length": 63
+    },
+    "model_fingerprints": [
+      "qwen/qwen3.5-9b"
+    ],
+    "verifier": "plausibility"
+  },
+  "empirical_best_n": 64,
+  "global_metrics": {
+    "candidate_accuracy": 0.03619791666666667,
+    "classification_accuracy_at_50": 0.86015625,
+    "brier_score": 0.11284111979166665,
+    "expected_calibration_error_10_bins": 0.2668125
+  },
+  "curve": [
+    {
+      "n": 1,
+      "accuracy": 0.041666666666666664,
+      "accuracy_ci95_low": 0.02072916666666667,
+      "accuracy_ci95_high": 0.06677083333333277,
+      "oracle_accuracy": 0.041666666666666664,
+      "oracle_ci95_low": 0.02072916666666667,
+      "oracle_ci95_high": 0.06677083333333277,
+      "delta_vs_n1": 0.0,
+      "delta_vs_n1_ci95_low": 0.0,
+      "delta_vs_n1_ci95_high": 0.0,
+      "prompt_plugin_accuracy": 0.03619791666666667
+    },
+    {
+      "n": 2,
+      "accuracy": 0.07083333333333333,
+      "accuracy_ci95_low": 0.041666666666666664,
+      "accuracy_ci95_high": 0.10416666666666667,
+      "oracle_accuracy": 0.07083333333333333,
+      "oracle_ci95_low": 0.041666666666666664,
+      "oracle_ci95_high": 0.10416666666666667,
+      "delta_vs_n1": 0.029166666666666667,
+      "delta_vs_n1_ci95_low": 0.012499999999999997,
+      "delta_vs_n1_ci95_high": 0.054166666666666655,
+      "prompt_plugin_accuracy": 0.055450439453125
+    },
+    {
+      "n": 4,
+      "accuracy": 0.1125,
+      "accuracy_ci95_low": 0.075,
+      "accuracy_ci95_high": 0.15416666666666667,
+      "oracle_accuracy": 0.1125,
+      "oracle_ci95_low": 0.075,
+      "oracle_ci95_high": 0.15416666666666667,
+      "delta_vs_n1": 0.07083333333333333,
+      "delta_vs_n1_ci95_low": 0.041666666666666664,
+      "delta_vs_n1_ci95_high": 0.10416666666666667,
+      "prompt_plugin_accuracy": 0.08354199975728989
+    },
+    {
+      "n": 8,
+      "accuracy": 0.15,
+      "accuracy_ci95_low": 0.10833333333333334,
+      "accuracy_ci95_high": 0.19583333333333333,
+      "oracle_accuracy": 0.15,
+      "oracle_ci95_low": 0.10833333333333334,
+      "oracle_ci95_high": 0.19583333333333333,
+      "delta_vs_n1": 0.10833333333333334,
+      "delta_vs_n1_ci95_low": 0.07083333333333333,
+      "delta_vs_n1_ci95_high": 0.15,
+      "prompt_plugin_accuracy": 0.121640800384706
+    },
+    {
+      "n": 16,
+      "accuracy": 0.19166666666666668,
+      "accuracy_ci95_low": 0.14583333333333334,
+      "accuracy_ci95_high": 0.24166666666666667,
+      "oracle_accuracy": 0.20416666666666666,
+      "oracle_ci95_low": 0.15416666666666667,
+      "oracle_ci95_high": 0.25833333333333336,
+      "delta_vs_n1": 0.15000000000000002,
+      "delta_vs_n1_ci95_low": 0.10833333333333334,
+      "delta_vs_n1_ci95_high": 0.19583333333333333,
+      "prompt_plugin_accuracy": 0.16578725856376939
+    },
+    {
+      "n": 32,
+      "accuracy": 0.24166666666666667,
+      "accuracy_ci95_low": 0.1875,
+      "accuracy_ci95_high": 0.29583333333333334,
+      "oracle_accuracy": 0.2625,
+      "oracle_ci95_low": 0.20833333333333334,
+      "oracle_ci95_high": 0.32083333333333336,
+      "delta_vs_n1": 0.2,
+      "delta_vs_n1_ci95_low": 0.15,
+      "delta_vs_n1_ci95_high": 0.25416666666666665,
+      "prompt_plugin_accuracy": 0.20825556597497663
+    },
+    {
+      "n": 64,
+      "accuracy": 0.2791666666666667,
+      "accuracy_ci95_low": 0.225,
+      "accuracy_ci95_high": 0.3375,
+      "oracle_accuracy": 0.325,
+      "oracle_ci95_low": 0.26666666666666666,
+      "oracle_ci95_high": 0.38333333333333336,
+      "delta_vs_n1": 0.23750000000000002,
+      "delta_vs_n1_ci95_low": 0.1875,
+      "delta_vs_n1_ci95_high": 0.2916666666666667,
+      "prompt_plugin_accuracy": 0.24356715540663484
+    }
+  ],
+  "method": {
+    "selection": "Nested candidate prefixes, breaking score ties by earliest candidate.",
+    "oracle_accuracy": "Fraction of prompts with any correct candidate in the prefix.",
+    "intervals": "Pointwise 95% paired percentile intervals from resampling whole prompts. Intervals require at least two completed prompts.",
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 578,
+    "prompt_plugin_accuracy": "Theoretical formula using each prompt's observed joint score-correctness distribution, then averaging over prompts. This diagnostic models resampling with replacement from the observed candidates.",
+    "global_metrics": "Computed across pooled candidates. Calibration metrics interpret score/100 as predicted correctness probability. ECE uses ten equal-width score bins."
+  }
+}

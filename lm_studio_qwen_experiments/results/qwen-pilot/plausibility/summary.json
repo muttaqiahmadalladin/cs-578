@@ -1,0 +1,143 @@
+{
+  "prompt_count": 8,
+  "candidate_count": 512,
+  "metadata": {
+    "base_url": "http://127.0.0.1:1234/v1",
+    "model": "qwen/qwen3.5-9b",
+    "seed": 578,
+    "temperature": 0.85,
+    "top_p": 0.95,
+    "max_tokens": 24,
+    "thinking": "disabled in request",
+    "capture_version": 1,
+    "requested_prompts": 8,
+    "prompt_families": {
+      "modular_updates": 2,
+      "grid_paths": 2,
+      "inventory": 2,
+      "bounded_coins": 2
+    },
+    "prompt_difficulties": {
+      "hard": 8
+    },
+    "task_profile": "hard",
+    "unparseable_candidates": 4,
+    "finish_reasons": {
+      "stop": 508,
+      "length": 4
+    },
+    "model_fingerprints": [
+      "qwen/qwen3.5-9b"
+    ],
+    "verifier": "plausibility"
+  },
+  "empirical_best_n": 16,
+  "global_metrics": {
+    "candidate_accuracy": 0.00390625,
+    "classification_accuracy_at_50": 0.837890625,
+    "brier_score": 0.12244140625000001,
+    "expected_calibration_error_10_bins": 0.29390625
+  },
+  "curve": [
+    {
+      "n": 1,
+      "accuracy": 0.0,
+      "accuracy_ci95_low": 0.0,
+      "accuracy_ci95_high": 0.0,
+      "oracle_accuracy": 0.0,
+      "oracle_ci95_low": 0.0,
+      "oracle_ci95_high": 0.0,
+      "delta_vs_n1": 0.0,
+      "delta_vs_n1_ci95_low": 0.0,
+      "delta_vs_n1_ci95_high": 0.0,
+      "prompt_plugin_accuracy": 0.00390625
+    },
+    {
+      "n": 2,
+      "accuracy": 0.0,
+      "accuracy_ci95_low": 0.0,
+      "accuracy_ci95_high": 0.0,
+      "oracle_accuracy": 0.0,
+      "oracle_ci95_low": 0.0,
+      "oracle_ci95_high": 0.0,
+      "delta_vs_n1": 0.0,
+      "delta_vs_n1_ci95_low": 0.0,
+      "delta_vs_n1_ci95_high": 0.0,
+      "prompt_plugin_accuracy": 0.0076904296875
+    },
+    {
+      "n": 4,
+      "accuracy": 0.0,
+      "accuracy_ci95_low": 0.0,
+      "accuracy_ci95_high": 0.0,
+      "oracle_accuracy": 0.0,
+      "oracle_ci95_low": 0.0,
+      "oracle_ci95_high": 0.0,
+      "delta_vs_n1": 0.0,
+      "delta_vs_n1_ci95_low": 0.0,
+      "delta_vs_n1_ci95_high": 0.0,
+      "prompt_plugin_accuracy": 0.01490771770477295
+    },
+    {
+      "n": 8,
+      "accuracy": 0.0,
+      "accuracy_ci95_low": 0.0,
+      "accuracy_ci95_high": 0.0,
+      "oracle_accuracy": 0.0,
+      "oracle_ci95_low": 0.0,
+      "oracle_ci95_high": 0.0,
+      "delta_vs_n1": 0.0,
+      "delta_vs_n1_ci95_low": 0.0,
+      "delta_vs_n1_ci95_high": 0.0,
+      "prompt_plugin_accuracy": 0.02803751503222429
+    },
+    {
+      "n": 16,
+      "accuracy": 0.125,
+      "accuracy_ci95_low": 0.0,
+      "accuracy_ci95_high": 0.375,
+      "oracle_accuracy": 0.125,
+      "oracle_ci95_low": 0.0,
+      "oracle_ci95_high": 0.375,
+      "delta_vs_n1": 0.125,
+      "delta_vs_n1_ci95_low": 0.0,
+      "delta_vs_n1_ci95_high": 0.375,
+      "prompt_plugin_accuracy": 0.04978621207099096
+    },
+    {
+      "n": 32,
+      "accuracy": 0.125,
+      "accuracy_ci95_low": 0.0,
+      "accuracy_ci95_high": 0.375,
+      "oracle_accuracy": 0.125,
+      "oracle_ci95_low": 0.0,
+      "oracle_ci95_high": 0.375,
+      "delta_vs_n1": 0.125,
+      "delta_vs_n1_ci95_low": 0.0,
+      "delta_vs_n1_ci95_high": 0.375,
+      "prompt_plugin_accuracy": 0.07974308884296043
+    },
+    {
+      "n": 64,
+      "accuracy": 0.125,
+      "accuracy_ci95_low": 0.0,
+      "accuracy_ci95_high": 0.375,
+      "oracle_accuracy": 0.125,
+      "oracle_ci95_low": 0.0,
+      "oracle_ci95_high": 0.375,
+      "delta_vs_n1": 0.125,
+      "delta_vs_n1_ci95_low": 0.0,
+      "delta_vs_n1_ci95_high": 0.375,
+      "prompt_plugin_accuracy": 0.10861449594019063
+    }
+  ],
+  "method": {
+    "selection": "Nested candidate prefixes, breaking score ties by earliest candidate.",
+    "oracle_accuracy": "Fraction of prompts with any correct candidate in the prefix.",
+    "intervals": "Pointwise 95% paired percentile intervals from resampling whole prompts. Intervals require at least two completed prompts.",
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 578,
+    "prompt_plugin_accuracy": "Theoretical formula using each prompt's observed joint score-correctness distribution, then averaging over prompts. This diagnostic models resampling with replacement from the observed candidates.",
+    "global_metrics": "Computed across pooled candidates. Calibration metrics interpret score/100 as predicted correctness probability. ECE uses ten equal-width score bins."
+  }
+}
