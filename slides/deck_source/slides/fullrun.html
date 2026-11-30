@@ -1,0 +1,16 @@
+<section id="fullrun" class="alt">
+<p class="eyebrow">REAL LLM · GEMINI FULL RUN · 85 PROBLEMS × 64 ANSWERS</p>
+<h2>More verifier votes raise the ceiling that large N converges to</h2>
+<table>
+<tr><th style="width:20%">Votes</th><th>N=1</th><th>8</th><th>16</th><th>32</th><th>64</th><th style="width:28%">Problems with m<sub>top</sub> &lt; 0.5</th></tr>
+<tr><td>1</td><td>0.503</td><td>0.589</td><td>0.590</td><td>0.588</td><td>0.581</td><td>43 of 85</td></tr>
+<tr><td>2</td><td>0.502</td><td>0.651</td><td>0.660</td><td>0.661</td><td>0.660</td><td>31</td></tr>
+<tr><td>3</td><td>0.502</td><td>0.696</td><td>0.716</td><td>0.718</td><td>0.718</td><td>23</td></tr>
+<tr><td>5</td><td>0.503</td><td>0.777</td><td>0.816</td><td>0.823</td><td>0.812</td><td>14</td></tr>
+</table>
+<div class="cards">
+<div class="card"><p class="num">58% → 81%</p><p class="txt">Accuracy at N = 64 with 1 vs 5 votes, same problems and answers</p></div>
+<div class="card"><p class="num">Plateau</p><p class="txt">1 vote: −0.007 from N = 8 to 64; 5 votes: −0.011 from 32 to 64. Both 95% CIs include zero</p></div>
+</div>
+<aside>Votes make the top of the score scale more trustworthy (raise m_top), and the plateau rises with it — the theory’s prediction on real data. 7-digit problems at N = 64: 0.21 / 0.29 / 0.40 / 0.58 with 1 / 2 / 3 / 5 votes. Dips are suggestive, not significant. 96 of 102 problems have all 64 answers; 85 have complete five-vote scores.</aside>
+</section>

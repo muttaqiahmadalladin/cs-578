@@ -1,0 +1,11 @@
+<section id="pilot">
+<p class="eyebrow">REAL LLM · GEMINI PILOT</p>
+<h2>Within-problem prediction tracks the real curve; pooled overshoots</h2>
+<table>
+<tr><th style="width:40%">N</th><th>1</th><th>2</th><th>4</th><th>8</th><th>16</th></tr>
+<tr><td>Measured Best-of-N accuracy</td><td>0.476</td><td>0.569</td><td>0.666</td><td>0.761</td><td>0.836</td></tr>
+<tr><td>Predicted, within-problem scores</td><td>0.474</td><td>0.563</td><td>0.649</td><td>0.729</td><td>0.790</td></tr>
+<tr><td>Predicted, pooled scores</td><td>0.474</td><td>0.701</td><td>0.878</td><td>0.936</td><td>0.941</td></tr>
+</table>
+<p class="lead">24 multiplication problems × 16 Gemini Flash answers; score = mean of 5 verifier votes. A single vote is almost always 0 or 100 and says 100 to most wrong answers: at N = 16, accuracy is 0.54 / 0.67 / 0.84 with 1 / 3 / 5 votes.</p>
+</section>

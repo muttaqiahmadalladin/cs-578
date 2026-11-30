@@ -1,0 +1,31 @@
+<section id="matched">
+<p class="eyebrow">SYNTHETIC · FIG. 1</p>
+<h2>Identical metrics, opposite scaling</h2>
+<div class="row">
+<div class="chart">
+<svg aria-label="Best-of-N accuracy against N from 1 to 64. Both verifiers start at 0.495. The monotone verifier rises to 0.675. The tail-flawed verifier peaks at 0.653 near N = 8 and falls to 0.444 at N = 64." width="900" height="520" viewBox="0 0 900 520">
+<line x1="40" y1="406.7" x2="880" y2="406.7" stroke="#D5D2C8" stroke-width="2"/>
+<line x1="40" y1="260" x2="880" y2="260" stroke="#D5D2C8" stroke-width="2"/>
+<line x1="40" y1="113.3" x2="880" y2="113.3" stroke="#D5D2C8" stroke-width="2"/>
+<line x1="40" y1="480" x2="880" y2="480" stroke="#14213D" stroke-width="2"/>
+<polyline fill="none" stroke="#1F4E9C" stroke-width="6" stroke-linejoin="round" points="60,340.7 190,223.3 320,133.9 450,89.9 580,78.1 710,76.7 840,76.7"/>
+<polyline fill="none" stroke="#E07A2F" stroke-width="6" stroke-dasharray="18 10" stroke-linejoin="round" points="60,340.7 190,223.3 320,142.7 450,108.9 580,138.3 710,245.3 840,415.5"/>
+<circle cx="840" cy="76.7" r="10" fill="#1F4E9C"/>
+<circle cx="840" cy="415.5" r="10" fill="#E07A2F"/>
+<circle cx="60" cy="340.7" r="10" fill="#14213D"/>
+</svg>
+<div class="ticks"><p>N=1</p><p>2</p><p>4</p><p>8</p><p>16</p><p>32</p><p>64</p></div>
+<p class="ylab" style="top:392px">0.45</p>
+<p class="ylab" style="top:245px">0.55</p>
+<p class="ylab" style="top:98px">0.65</p>
+</div>
+<div class="col">
+<p class="lead">Both verifiers match base accuracy, threshold accuracy, ECE, Brier and AUROC to 10⁻⁹.</p>
+<div class="legend">
+<div class="key"><div class="swatch b"></div><p>Monotone: rises to 0.675</p></div>
+<div class="key"><div class="swatch o"></div><p>Tail-flawed (dashed): m = 0.3 on top 2% of scores. Peaks at N = 9 (0.653), ends at 0.444</p></div>
+</div>
+<p class="lead">The flawed one ends below its own N = 1 accuracy.</p>
+</div>
+</div>
+</section>

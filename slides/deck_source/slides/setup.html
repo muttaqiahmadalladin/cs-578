@@ -1,0 +1,15 @@
+<section id="setup">
+<p class="eyebrow">THE SETUP</p>
+<h2>Best-of-N: sample N answers, submit the one the verifier scores highest</h2>
+<div class="flow">
+<div class="card"><h3>Generator</h3><p class="txt">An LLM answers the same question N times</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="card"><h3>Verifier</h3><p class="txt">Another model or a heuristic scores each answer</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="card"><h3>Select</h3><p class="txt">Keep the highest-scoring answer</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="card"><h3>A(N)</h3><p class="txt">Chance the kept answer is correct</p></div>
+</div>
+<p class="callout">Question: as N grows, does A(N) keep rising, level off, or fall? And which verifier property predicts it?</p>
+<aside>A(N) is the outcome we care about. The point is not that accuracy is a bad metric; it’s that single-answer verifier metrics don’t predict A(N) at large N.</aside>
+</section>

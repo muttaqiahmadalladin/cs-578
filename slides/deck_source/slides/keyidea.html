@@ -1,0 +1,21 @@
+<section id="keyidea">
+<p class="eyebrow">THE CORE IDEA</p>
+<h2>At large N, only the top scores matter</h2>
+<div class="row">
+<div class="col">
+<p class="lead"><b>m<sub>top</sub></b> = P(correct | the verifier’s highest score level)</p>
+<p class="lead">A(1) is the generator’s base accuracy. As N → ∞, A(N) → m<sub>top</sub>.</p>
+<p class="lead">Example: 2% of answers are wrong but get the top score. How often does one land in the sample?</p>
+</div>
+<div class="col">
+<table>
+<tr><th style="width:30%">N</th><th>Chance one is in the sample (1 − 0.98<sup>N</sup>)</th></tr>
+<tr><td>1</td><td>2%</td></tr>
+<tr><td>8</td><td>15%</td></tr>
+<tr><td>64</td><td>73%</td></tr>
+</table>
+</div>
+</div>
+<p class="callout">More samples give a confidently wrong answer more chances to appear, and when it appears it wins.</p>
+<aside>A(N) = Σ_j m_j (F_j^N − F_{j−1}^N). The increment A(N+1) − A(N) = Σ_{j&lt;K} (m_{j+1} − m_j) F_j^N (1 − F_j). Shape result: sign changes of the increment ≤ sign changes of m_{j+1} − m_j. Monotone m gives monotone A; single-peaked m gives one best budget.</aside>
+</section>

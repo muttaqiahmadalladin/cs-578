@@ -1,0 +1,10 @@
+<section id="metrics" class="alt">
+<p class="eyebrow">THEORY</p>
+<h2>Global metrics average the tail away</h2>
+<div class="cards">
+<div class="card"><h3>AUROC</h3><p class="txt">P(a random correct answer outscores a random wrong one). It fixes A(2) exactly: A(2) = π² + 2π(1 − π)·AUROC. Beyond N = 2 it does not.</p></div>
+<div class="card"><h3>Brier score</h3><p class="txt">Mean squared gap between score-as-probability and truth. Weighted by how often answers occur, so a 2% pocket moves it about 2%.</p></div>
+<div class="card"><h3>ECE</h3><p class="txt">Average gap between stated confidence and actual accuracy across score bins. Same frequency weighting.</p></div>
+</div>
+<p class="callout">Sampling horizon: lowering correctness by δ on a top slice of mass ε moves ECE by εδ, but costs δ(1 − (1 − ε)<sup>N</sup>) in Best-of-N accuracy. Invisible for N ≪ 1/ε, fully paid for N ≫ 1/ε.</p>
+</section>
