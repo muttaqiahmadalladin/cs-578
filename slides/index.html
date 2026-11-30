@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>When More Sampling Hurts</title>
+<title>When More Sampling Hurts: Results</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
 <style>
 :root { --ink:#14213D; --paper:#F7F6F2; --paper2:#ECEAE3; --card:#FDFCF9; --soft:#4A5568; --accent:#B5541A; --orange:#E07A2F; --blue:#1F4E9C; }
@@ -46,6 +46,22 @@ table { font-size:28px; color:#14213D; width:100%; }
 ul.list { font-size:30px; line-height:1.45; color:#4A5568; margin:0; padding-left:40px; }
 .dark ul.list { color:#E3E8F0; }
 ul.list li { margin-bottom:14px; }
+.chart2 { position:relative; flex:none; }
+.chart2 .plot { position:absolute; }
+.chart2 .yt { position:absolute; width:64px; text-align:right; font-size:24px; color:#4A5568; margin:0; }
+.chart2 .xt { position:absolute; width:80px; text-align:center; font-size:24px; color:#4A5568; margin:0; }
+.chart2 .el { position:absolute; font-size:26px; font-weight:600; margin:0; line-height:1.2; }
+.side { flex:1; display:flex; flex-direction:column; gap:32px; padding-top:8px; }
+.side .note, .mini .note { font-size:26px; line-height:1.4; color:#4A5568; margin:0; }
+.stat { display:flex; flex-direction:column; gap:8px; }
+.stat .num { font-family:'Space Grotesk', Arial, sans-serif; font-size:64px; font-weight:700; color:#B5541A; margin:0; line-height:1; }
+.side table { font-size:26px; }
+.legend2 { display:flex; gap:48px; }
+.minis { display:flex; gap:48px; }
+.mini { display:flex; flex-direction:column; gap:12px; }
+.mini h3 { font-size:32px; }
+.muted { color:#4A5568; font-weight:400; }
+#r-digits { gap:28px; }
 
 html, body { margin:0; height:100%; background:#0B1222; overflow:hidden; }
 #stage { position:absolute; left:50%; top:50%; width:1920px; height:1080px; transform-origin:0 0; }
@@ -55,181 +71,186 @@ html, body { margin:0; height:100%; background:#0B1222; overflow:hidden; }
 #pg { position:fixed; right:16px; bottom:10px; color:#8892A6; font:14px Inter, Arial, sans-serif; }
 </style></head><body>
 <div id="stage">
-<section id="cover" class="dark">
-<p class="eyebrow">CS 578 FINAL PROJECT · PROGRESS CHECK</p>
-<h1>When does more sampling hurt?</h1>
-<p class="lead">Best-of-N with an imperfect verifier</p>
-<p class="small">Nalin Rajput · Muttaqi Ahmad Alladin · Sai Dhanush Bharata · 30 Nov 2026</p>
-<aside>One line pitch: Best-of-N accuracy at large N is decided by how often the verifier’s top-scored answers are correct, and the usual verifier metrics (AUROC, Brier, ECE) average that away.</aside>
-</section>
-
-<section id="setup">
-<p class="eyebrow">THE SETUP</p>
-<h2>Best-of-N: sample N answers, submit the one the verifier scores highest</h2>
-<div class="flow">
-<div class="card"><h3>Generator</h3><p class="txt">An LLM answers the same question N times</p></div>
-<x-shape kind="arrow-right"></x-shape>
-<div class="card"><h3>Verifier</h3><p class="txt">Another model or a heuristic scores each answer</p></div>
-<x-shape kind="arrow-right"></x-shape>
-<div class="card"><h3>Select</h3><p class="txt">Keep the highest-scoring answer</p></div>
-<x-shape kind="arrow-right"></x-shape>
-<div class="card"><h3>A(N)</h3><p class="txt">Chance the kept answer is correct</p></div>
-</div>
-<p class="callout">Question: as N grows, does A(N) keep rising, level off, or fall? And which verifier property predicts it?</p>
-<aside>A(N) is the outcome we care about. The point is not that accuracy is a bad metric; it’s that single-answer verifier metrics don’t predict A(N) at large N.</aside>
-</section>
-
-<section id="keyidea">
-<p class="eyebrow">THE CORE IDEA</p>
-<h2>At large N, only the top scores matter</h2>
+<section id="r-synth">
+<p class="eyebrow">SYNTHETIC · BEST-OF-N ACCURACY VS N</p>
+<h2>Same global metrics, opposite curves</h2>
 <div class="row">
-<div class="col">
-<p class="lead"><b>m<sub>top</sub></b> = P(correct | the verifier’s highest score level)</p>
-<p class="lead">A(1) is the generator’s base accuracy. As N → ∞, A(N) → m<sub>top</sub>.</p>
-<p class="lead">Example: 2% of answers are wrong but get the top score. How often does one land in the sample?</p>
+<div class="chart2" style="width:1226px; height:604px">
+<div class="plot" style="left:80px; top:0px; width:900px; height:560px"><svg aria-label="Accuracy against N. Monotone: N=1 0.495, N=2 0.575, N=4 0.636, N=8 0.666, N=16 0.674, N=32 0.674, N=64 0.674; Tail-flawed: N=1 0.495, N=2 0.575, N=4 0.630, N=8 0.653, N=16 0.633, N=32 0.560, N=64 0.444" width="900" height="560" viewBox="0 0 900 560"><line x1="0" y1="548.0" x2="900" y2="548.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="369.3" x2="900" y2="369.3" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="190.7" x2="900" y2="190.7" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="12.0" x2="900" y2="12.0" stroke="#D5D2C8" stroke-width="2"/><polyline fill="none" stroke="#1F4E9C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" points="24.0,378.4 166.0,235.2 308.0,127.1 450.0,72.0 592.0,58.5 734.0,57.6 876.0,57.6"/><circle cx="24.0" cy="378.4" r="7" fill="#1F4E9C"/><circle cx="166.0" cy="235.2" r="7" fill="#1F4E9C"/><circle cx="308.0" cy="127.1" r="7" fill="#1F4E9C"/><circle cx="450.0" cy="72.0" r="7" fill="#1F4E9C"/><circle cx="592.0" cy="58.5" r="7" fill="#1F4E9C"/><circle cx="734.0" cy="57.6" r="7" fill="#1F4E9C"/><circle cx="876.0" cy="57.6" r="7" fill="#1F4E9C"/><polyline fill="none" stroke="#E07A2F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="18 10" points="24.0,378.4 166.0,235.2 308.0,137.1 450.0,95.8 592.0,131.2 734.0,262.3 876.0,470.3"/><circle cx="24.0" cy="378.4" r="7" fill="#E07A2F"/><circle cx="166.0" cy="235.2" r="7" fill="#E07A2F"/><circle cx="308.0" cy="137.1" r="7" fill="#E07A2F"/><circle cx="450.0" cy="95.8" r="7" fill="#E07A2F"/><circle cx="592.0" cy="131.2" r="7" fill="#E07A2F"/><circle cx="734.0" cy="262.3" r="7" fill="#E07A2F"/><circle cx="876.0" cy="470.3" r="7" fill="#E07A2F"/></svg></div>
+<p class="yt" style="left:0px; top:532px">0.40</p>
+<p class="yt" style="left:0px; top:353px">0.50</p>
+<p class="yt" style="left:0px; top:175px">0.60</p>
+<p class="yt" style="left:0px; top:-4px">0.70</p>
+<p class="xt" style="left:64px; top:566px">1</p>
+<p class="xt" style="left:206px; top:566px">2</p>
+<p class="xt" style="left:348px; top:566px">4</p>
+<p class="xt" style="left:490px; top:566px">8</p>
+<p class="xt" style="left:632px; top:566px">16</p>
+<p class="xt" style="left:774px; top:566px">32</p>
+<p class="xt" style="left:916px; top:566px">64</p>
+<p class="el" style="left:996px; top:42px; width:230px; color:#1F4E9C">Monotone 0.67</p>
+<p class="el" style="left:996px; top:454px; width:230px; color:#E07A2F">Tail-flawed 0.44</p>
 </div>
-<div class="col">
+<div class="side">
 <table>
-<tr><th style="width:30%">N</th><th>Chance one is in the sample (1 − 0.98<sup>N</sup>)</th></tr>
-<tr><td>1</td><td>2%</td></tr>
-<tr><td>8</td><td>15%</td></tr>
-<tr><td>64</td><td>73%</td></tr>
+<tr><th style="width:44%">Metric</th><th>Both verifiers</th></tr>
+<tr><td>Base acc.</td><td>0.495</td></tr>
+<tr><td>AUROC</td><td>0.660</td></tr>
+<tr><td>ECE</td><td>0.056</td></tr>
+<tr><td>Brier</td><td>0.237</td></tr>
 </table>
+<p class="note">Equal to 10⁻⁹. The tail-flawed verifier is right only 30% of the time on its top 2% of scores: it peaks at N = 9 and ends below its own N = 1.</p>
 </div>
 </div>
-<p class="callout">More samples give a confidently wrong answer more chances to appear, and when it appears it wins.</p>
-<aside>A(N) = Σ_j m_j (F_j^N − F_{j−1}^N). The increment A(N+1) − A(N) = Σ_{j&lt;K} (m_{j+1} − m_j) F_j^N (1 − F_j). Shape result: sign changes of the increment ≤ sign changes of m_{j+1} − m_j. Monotone m gives monotone A; single-peaked m gives one best budget.</aside>
 </section>
 
-<section id="metrics" class="alt">
-<p class="eyebrow">THEORY</p>
-<h2>Global metrics average the tail away</h2>
-<div class="cards">
-<div class="card"><h3>AUROC</h3><p class="txt">P(a random correct answer outscores a random wrong one). It fixes A(2) exactly: A(2) = π² + 2π(1 − π)·AUROC. Beyond N = 2 it does not.</p></div>
-<div class="card"><h3>Brier score</h3><p class="txt">Mean squared gap between score-as-probability and truth. Weighted by how often answers occur, so a 2% pocket moves it about 2%.</p></div>
-<div class="card"><h3>ECE</h3><p class="txt">Average gap between stated confidence and actual accuracy across score bins. Same frequency weighting.</p></div>
-</div>
-<p class="callout">Sampling horizon: lowering correctness by δ on a top slice of mass ε moves ECE by εδ, but costs δ(1 − (1 − ε)<sup>N</sup>) in Best-of-N accuracy. Invisible for N ≪ 1/ε, fully paid for N ≫ 1/ε.</p>
-</section>
-
-<section id="matched">
-<p class="eyebrow">SYNTHETIC · FIG. 1</p>
-<h2>Identical metrics, opposite scaling</h2>
+<section id="r-votes" class="alt">
+<p class="eyebrow">GEMINI FLASH · 85 MULTIPLICATION PROBLEMS × 64 ANSWERS</p>
+<h2>More verifier votes lift the ceiling</h2>
 <div class="row">
-<div class="chart">
-<svg aria-label="Best-of-N accuracy against N from 1 to 64. Both verifiers start at 0.495. The monotone verifier rises to 0.675. The tail-flawed verifier peaks at 0.653 near N = 8 and falls to 0.444 at N = 64." width="900" height="520" viewBox="0 0 900 520">
-<line x1="40" y1="406.7" x2="880" y2="406.7" stroke="#D5D2C8" stroke-width="2"/>
-<line x1="40" y1="260" x2="880" y2="260" stroke="#D5D2C8" stroke-width="2"/>
-<line x1="40" y1="113.3" x2="880" y2="113.3" stroke="#D5D2C8" stroke-width="2"/>
-<line x1="40" y1="480" x2="880" y2="480" stroke="#14213D" stroke-width="2"/>
-<polyline fill="none" stroke="#1F4E9C" stroke-width="6" stroke-linejoin="round" points="60,340.7 190,223.3 320,133.9 450,89.9 580,78.1 710,76.7 840,76.7"/>
-<polyline fill="none" stroke="#E07A2F" stroke-width="6" stroke-dasharray="18 10" stroke-linejoin="round" points="60,340.7 190,223.3 320,142.7 450,108.9 580,138.3 710,245.3 840,415.5"/>
-<circle cx="840" cy="76.7" r="10" fill="#1F4E9C"/>
-<circle cx="840" cy="415.5" r="10" fill="#E07A2F"/>
-<circle cx="60" cy="340.7" r="10" fill="#14213D"/>
-</svg>
-<div class="ticks"><p>N=1</p><p>2</p><p>4</p><p>8</p><p>16</p><p>32</p><p>64</p></div>
-<p class="ylab" style="top:392px">0.45</p>
-<p class="ylab" style="top:245px">0.55</p>
-<p class="ylab" style="top:98px">0.65</p>
+<div class="chart2" style="width:1226px; height:604px">
+<div class="plot" style="left:80px; top:0px; width:900px; height:560px"><svg aria-label="Accuracy against N. 1 vote: N=1 0.503, N=2 0.551, N=4 0.578, N=8 0.589, N=16 0.590, N=32 0.588, N=64 0.581; 2 votes: N=1 0.502, N=2 0.571, N=4 0.623, N=8 0.651, N=16 0.660, N=32 0.661, N=64 0.660; 3 votes: N=1 0.502, N=2 0.581, N=4 0.650, N=8 0.696, N=16 0.716, N=32 0.718, N=64 0.718; 5 votes: N=1 0.503, N=2 0.599, N=4 0.697, N=8 0.777, N=16 0.816, N=32 0.823, N=64 0.812" width="900" height="560" viewBox="0 0 900 560"><line x1="0" y1="481.0" x2="900" y2="481.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="347.0" x2="900" y2="347.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="213.0" x2="900" y2="213.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="79.0" x2="900" y2="79.0" stroke="#D5D2C8" stroke-width="2"/><polyline fill="none" stroke="#E07A2F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="18 10" points="24.0,477.4 166.0,413.1 308.0,376.5 450.0,361.9 592.0,360.5 734.0,363.8 876.0,371.9"/><circle cx="24.0" cy="477.4" r="7" fill="#E07A2F"/><circle cx="166.0" cy="413.1" r="7" fill="#E07A2F"/><circle cx="308.0" cy="376.5" r="7" fill="#E07A2F"/><circle cx="450.0" cy="361.9" r="7" fill="#E07A2F"/><circle cx="592.0" cy="360.5" r="7" fill="#E07A2F"/><circle cx="734.0" cy="363.8" r="7" fill="#E07A2F"/><circle cx="876.0" cy="371.9" r="7" fill="#E07A2F"/><polyline fill="none" stroke="#9DB4DE" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" points="24.0,478.1 166.0,386.4 308.0,316.7 450.0,279.1 592.0,267.0 734.0,265.4 876.0,266.7"/><circle cx="24.0" cy="478.1" r="7" fill="#9DB4DE"/><circle cx="166.0" cy="386.4" r="7" fill="#9DB4DE"/><circle cx="308.0" cy="316.7" r="7" fill="#9DB4DE"/><circle cx="450.0" cy="279.1" r="7" fill="#9DB4DE"/><circle cx="592.0" cy="267.0" r="7" fill="#9DB4DE"/><circle cx="734.0" cy="265.4" r="7" fill="#9DB4DE"/><circle cx="876.0" cy="266.7" r="7" fill="#9DB4DE"/><polyline fill="none" stroke="#5A82C9" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" points="24.0,477.8 166.0,372.3 308.0,279.9 450.0,218.9 592.0,192.0 734.0,188.5 876.0,188.3"/><circle cx="24.0" cy="477.8" r="7" fill="#5A82C9"/><circle cx="166.0" cy="372.3" r="7" fill="#5A82C9"/><circle cx="308.0" cy="279.9" r="7" fill="#5A82C9"/><circle cx="450.0" cy="218.9" r="7" fill="#5A82C9"/><circle cx="592.0" cy="192.0" r="7" fill="#5A82C9"/><circle cx="734.0" cy="188.5" r="7" fill="#5A82C9"/><circle cx="876.0" cy="188.3" r="7" fill="#5A82C9"/><polyline fill="none" stroke="#1F4E9C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" points="24.0,476.6 166.0,348.3 308.0,217.6 450.0,110.4 592.0,57.7 734.0,47.9 876.0,62.4"/><circle cx="24.0" cy="476.6" r="7" fill="#1F4E9C"/><circle cx="166.0" cy="348.3" r="7" fill="#1F4E9C"/><circle cx="308.0" cy="217.6" r="7" fill="#1F4E9C"/><circle cx="450.0" cy="110.4" r="7" fill="#1F4E9C"/><circle cx="592.0" cy="57.7" r="7" fill="#1F4E9C"/><circle cx="734.0" cy="47.9" r="7" fill="#1F4E9C"/><circle cx="876.0" cy="62.4" r="7" fill="#1F4E9C"/></svg></div>
+<p class="yt" style="left:0px; top:465px">0.50</p>
+<p class="yt" style="left:0px; top:331px">0.60</p>
+<p class="yt" style="left:0px; top:197px">0.70</p>
+<p class="yt" style="left:0px; top:63px">0.80</p>
+<p class="xt" style="left:64px; top:566px">1</p>
+<p class="xt" style="left:206px; top:566px">2</p>
+<p class="xt" style="left:348px; top:566px">4</p>
+<p class="xt" style="left:490px; top:566px">8</p>
+<p class="xt" style="left:632px; top:566px">16</p>
+<p class="xt" style="left:774px; top:566px">32</p>
+<p class="xt" style="left:916px; top:566px">64</p>
+<p class="el" style="left:996px; top:46px; width:230px; color:#1F4E9C">5 votes 0.81</p>
+<p class="el" style="left:996px; top:172px; width:230px; color:#5A82C9">3 votes 0.72</p>
+<p class="el" style="left:996px; top:251px; width:230px; color:#14213D">2 votes 0.66</p>
+<p class="el" style="left:996px; top:356px; width:230px; color:#E07A2F">1 vote 0.58</p>
 </div>
-<div class="col">
-<p class="lead">Both verifiers match base accuracy, threshold accuracy, ECE, Brier and AUROC to 10⁻⁹.</p>
-<div class="legend">
-<div class="key"><div class="swatch b"></div><p>Monotone: rises to 0.675</p></div>
-<div class="key"><div class="swatch o"></div><p>Tail-flawed (dashed): m = 0.3 on top 2% of scores. Peaks at N = 9 (0.653), ends at 0.444</p></div>
-</div>
-<p class="lead">The flawed one ends below its own N = 1 accuracy.</p>
+<div class="side">
+<div class="stat"><p class="num">58% → 81%</p><p class="note">Accuracy at N = 64, 1 vote vs 5 votes, same answers</p></div>
+<div class="stat"><p class="num">43 → 14</p><p class="note">Problems whose top score level is mostly wrong (m<sub>top</sub> &lt; 0.5): 43, 31, 23, 14 for 1, 2, 3, 5 votes</p></div>
+<p class="note">Curves flatten by N ≈ 16. Small dips at 64 are not significant: 95% CIs include 0.</p>
 </div>
 </div>
 </section>
 
-<section id="synth" class="alt">
-<p class="eyebrow">SYNTHETIC · FIGS. 2–5</p>
-<h2>What this means for measuring a real verifier</h2>
-<div class="cards">
-<div class="card"><h3>Best budget has a formula</h3><p class="txt">Single-peaked m gives one best N*. For 3 score levels: N* = max(1, ⌈t*⌉), closed form in m and F. (Fig. 3)</p></div>
-<div class="card"><h3>Predicting the curve needs data</h3><p class="txt">Plug-in A(64) from n scored single answers: RMSE 0.16 (n = 300), 0.045 (3,000), 0.016 (30,000). Error grows like √(N/n). (Fig. 4)</p></div>
-<div class="card"><h3>Measure within a prompt</h3><p class="txt">Best-of-N picks within one question. A pooled AUROC of 0.69 can give zero gain if the score only tracks question difficulty. (Fig. 5)</p></div>
+<section id="r-digits">
+<p class="eyebrow">GEMINI FLASH · BY DIFFICULTY</p>
+<h2>Harder problems gain most from a better verifier</h2>
+<div class="legend2"><div class="key"><div class="swatch o"></div><p>1 vote (dashed)</p></div><div class="key"><div class="swatch b"></div><p>5 votes</p></div></div>
+<div class="minis">
+<div class="mini">
+<h3>5 digits <span class="muted">(34 problems)</span></h3>
+<div class="chart2" style="width:480px; height:444px">
+<div class="plot" style="left:80px; top:0px; width:400px; height:400px"><svg aria-label="Accuracy against N. 1 vote: N=1 0.783, N=2 0.817, N=4 0.834, N=8 0.836, N=16 0.833, N=32 0.826, N=64 0.811; 5 votes: N=1 0.783, N=2 0.843, N=4 0.891, N=8 0.923, N=16 0.935, N=32 0.935, N=64 0.928" width="400" height="400" viewBox="0 0 400 400"><line x1="0" y1="388.0" x2="400" y2="388.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="294.0" x2="400" y2="294.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="200.0" x2="400" y2="200.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="106.0" x2="400" y2="106.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="12.0" x2="400" y2="12.0" stroke="#D5D2C8" stroke-width="2"/><polyline fill="none" stroke="#E07A2F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="18 10" points="24.0,93.7 82.7,80.8 141.3,74.6 200.0,73.7 258.7,74.8 317.3,77.6 376.0,83.2"/><circle cx="24.0" cy="93.7" r="7" fill="#E07A2F"/><circle cx="82.7" cy="80.8" r="7" fill="#E07A2F"/><circle cx="141.3" cy="74.6" r="7" fill="#E07A2F"/><circle cx="200.0" cy="73.7" r="7" fill="#E07A2F"/><circle cx="258.7" cy="74.8" r="7" fill="#E07A2F"/><circle cx="317.3" cy="77.6" r="7" fill="#E07A2F"/><circle cx="376.0" cy="83.2" r="7" fill="#E07A2F"/><polyline fill="none" stroke="#1F4E9C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" points="24.0,93.4 82.7,70.9 141.3,52.8 200.0,40.9 258.7,36.5 317.3,36.4 376.0,38.9"/><circle cx="24.0" cy="93.4" r="7" fill="#1F4E9C"/><circle cx="82.7" cy="70.9" r="7" fill="#1F4E9C"/><circle cx="141.3" cy="52.8" r="7" fill="#1F4E9C"/><circle cx="200.0" cy="40.9" r="7" fill="#1F4E9C"/><circle cx="258.7" cy="36.5" r="7" fill="#1F4E9C"/><circle cx="317.3" cy="36.4" r="7" fill="#1F4E9C"/><circle cx="376.0" cy="38.9" r="7" fill="#1F4E9C"/></svg></div>
+<p class="yt" style="left:0px; top:372px">0</p>
+<p class="yt" style="left:0px; top:278px">0.25</p>
+<p class="yt" style="left:0px; top:184px">0.50</p>
+<p class="yt" style="left:0px; top:90px">0.75</p>
+<p class="yt" style="left:0px; top:-4px">1.0</p>
+<p class="xt" style="left:64px; top:406px">1</p>
+<p class="xt" style="left:123px; top:406px">2</p>
+<p class="xt" style="left:181px; top:406px">4</p>
+<p class="xt" style="left:240px; top:406px">8</p>
+<p class="xt" style="left:299px; top:406px">16</p>
+<p class="xt" style="left:357px; top:406px">32</p>
+<p class="xt" style="left:416px; top:406px">64</p>
 </div>
-<p class="lead">So the real experiment estimates score-vs-correctness per problem, then checks whether the top tail predicts A(N).</p>
-</section>
-
-<section id="pilot">
-<p class="eyebrow">REAL LLM · GEMINI PILOT</p>
-<h2>Within-problem prediction tracks the real curve; pooled overshoots</h2>
-<table>
-<tr><th style="width:40%">N</th><th>1</th><th>2</th><th>4</th><th>8</th><th>16</th></tr>
-<tr><td>Measured Best-of-N accuracy</td><td>0.476</td><td>0.569</td><td>0.666</td><td>0.761</td><td>0.836</td></tr>
-<tr><td>Predicted, within-problem scores</td><td>0.474</td><td>0.563</td><td>0.649</td><td>0.729</td><td>0.790</td></tr>
-<tr><td>Predicted, pooled scores</td><td>0.474</td><td>0.701</td><td>0.878</td><td>0.936</td><td>0.941</td></tr>
-</table>
-<p class="lead">24 multiplication problems × 16 Gemini Flash answers; score = mean of 5 verifier votes. A single vote is almost always 0 or 100 and says 100 to most wrong answers: at N = 16, accuracy is 0.54 / 0.67 / 0.84 with 1 / 3 / 5 votes.</p>
-</section>
-
-<section id="fullrun" class="alt">
-<p class="eyebrow">REAL LLM · GEMINI FULL RUN · 85 PROBLEMS × 64 ANSWERS</p>
-<h2>More verifier votes raise the ceiling that large N converges to</h2>
-<table>
-<tr><th style="width:20%">Votes</th><th>N=1</th><th>8</th><th>16</th><th>32</th><th>64</th><th style="width:28%">Problems with m<sub>top</sub> &lt; 0.5</th></tr>
-<tr><td>1</td><td>0.503</td><td>0.589</td><td>0.590</td><td>0.588</td><td>0.581</td><td>43 of 85</td></tr>
-<tr><td>2</td><td>0.502</td><td>0.651</td><td>0.660</td><td>0.661</td><td>0.660</td><td>31</td></tr>
-<tr><td>3</td><td>0.502</td><td>0.696</td><td>0.716</td><td>0.718</td><td>0.718</td><td>23</td></tr>
-<tr><td>5</td><td>0.503</td><td>0.777</td><td>0.816</td><td>0.823</td><td>0.812</td><td>14</td></tr>
-</table>
-<div class="cards">
-<div class="card"><p class="num">58% → 81%</p><p class="txt">Accuracy at N = 64 with 1 vs 5 votes, same problems and answers</p></div>
-<div class="card"><p class="num">Plateau</p><p class="txt">1 vote: −0.007 from N = 8 to 64; 5 votes: −0.011 from 32 to 64. Both 95% CIs include zero</p></div>
+<p class="note">N = 64: <b>0.81</b> → <b>0.93</b></p>
+</div><div class="mini">
+<h3>6 digits <span class="muted">(34 problems)</span></h3>
+<div class="chart2" style="width:480px; height:444px">
+<div class="plot" style="left:80px; top:0px; width:400px; height:400px"><svg aria-label="Accuracy against N. 1 vote: N=1 0.399, N=2 0.467, N=4 0.510, N=8 0.530, N=16 0.537, N=32 0.538, N=64 0.538; 5 votes: N=1 0.399, N=2 0.541, N=4 0.684, N=8 0.786, N=16 0.824, N=32 0.824, N=64 0.813" width="400" height="400" viewBox="0 0 400 400"><line x1="0" y1="388.0" x2="400" y2="388.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="294.0" x2="400" y2="294.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="200.0" x2="400" y2="200.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="106.0" x2="400" y2="106.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="12.0" x2="400" y2="12.0" stroke="#D5D2C8" stroke-width="2"/><polyline fill="none" stroke="#E07A2F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="18 10" points="24.0,237.8 82.7,212.4 141.3,196.1 200.0,188.6 258.7,186.2 317.3,185.7 376.0,185.7"/><circle cx="24.0" cy="237.8" r="7" fill="#E07A2F"/><circle cx="82.7" cy="212.4" r="7" fill="#E07A2F"/><circle cx="141.3" cy="196.1" r="7" fill="#E07A2F"/><circle cx="200.0" cy="188.6" r="7" fill="#E07A2F"/><circle cx="258.7" cy="186.2" r="7" fill="#E07A2F"/><circle cx="317.3" cy="185.7" r="7" fill="#E07A2F"/><circle cx="376.0" cy="185.7" r="7" fill="#E07A2F"/><polyline fill="none" stroke="#1F4E9C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" points="24.0,237.9 82.7,184.4 141.3,130.6 200.0,92.6 258.7,78.3 317.3,78.3 376.0,82.2"/><circle cx="24.0" cy="237.9" r="7" fill="#1F4E9C"/><circle cx="82.7" cy="184.4" r="7" fill="#1F4E9C"/><circle cx="141.3" cy="130.6" r="7" fill="#1F4E9C"/><circle cx="200.0" cy="92.6" r="7" fill="#1F4E9C"/><circle cx="258.7" cy="78.3" r="7" fill="#1F4E9C"/><circle cx="317.3" cy="78.3" r="7" fill="#1F4E9C"/><circle cx="376.0" cy="82.2" r="7" fill="#1F4E9C"/></svg></div>
+<p class="yt" style="left:0px; top:372px">0</p>
+<p class="yt" style="left:0px; top:278px">0.25</p>
+<p class="yt" style="left:0px; top:184px">0.50</p>
+<p class="yt" style="left:0px; top:90px">0.75</p>
+<p class="yt" style="left:0px; top:-4px">1.0</p>
+<p class="xt" style="left:64px; top:406px">1</p>
+<p class="xt" style="left:123px; top:406px">2</p>
+<p class="xt" style="left:181px; top:406px">4</p>
+<p class="xt" style="left:240px; top:406px">8</p>
+<p class="xt" style="left:299px; top:406px">16</p>
+<p class="xt" style="left:357px; top:406px">32</p>
+<p class="xt" style="left:416px; top:406px">64</p>
 </div>
-<aside>Votes make the top of the score scale more trustworthy (raise m_top), and the plateau rises with it — the theory’s prediction on real data. 7-digit problems at N = 64: 0.21 / 0.29 / 0.40 / 0.58 with 1 / 2 / 3 / 5 votes. Dips are suggestive, not significant. 96 of 102 problems have all 64 answers; 85 have complete five-vote scores.</aside>
-</section>
-
-<section id="qwen">
-<p class="eyebrow">REAL LLM · QWEN 3.5 9B IN LM STUDIO</p>
-<h2>A second generator with heuristic verifiers</h2>
-<div class="cards">
-<div class="card"><p class="num">4.2% → 27.9%</p><p class="txt">Best-of-N accuracy from N = 1 to N = 64, both verifiers</p></div>
-<div class="card"><p class="num">78 / 240</p><p class="txt">Questions with any correct answer among 64; the verifier picked it on 67</p></div>
-<div class="card"><p class="num">+12 / −3</p><p class="txt">From 32 to 64 tries: correct picks gained vs lost to a higher-scoring wrong answer</p></div>
+<p class="note">N = 64: <b>0.54</b> → <b>0.81</b></p>
+</div><div class="mini">
+<h3>7 digits <span class="muted">(17 problems)</span></h3>
+<div class="chart2" style="width:480px; height:444px">
+<div class="plot" style="left:80px; top:0px; width:400px; height:400px"><svg aria-label="Accuracy against N. 1 vote: N=1 0.150, N=2 0.185, N=4 0.202, N=8 0.212, N=16 0.210, N=32 0.211, N=64 0.210; 5 votes: N=1 0.151, N=2 0.225, N=4 0.331, N=8 0.465, N=16 0.562, N=32 0.598, N=64 0.578" width="400" height="400" viewBox="0 0 400 400"><line x1="0" y1="388.0" x2="400" y2="388.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="294.0" x2="400" y2="294.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="200.0" x2="400" y2="200.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="106.0" x2="400" y2="106.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="12.0" x2="400" y2="12.0" stroke="#D5D2C8" stroke-width="2"/><polyline fill="none" stroke="#E07A2F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="18 10" points="24.0,331.8 82.7,318.3 141.3,312.0 200.0,308.3 258.7,309.0 317.3,308.8 376.0,309.1"/><circle cx="24.0" cy="331.8" r="7" fill="#E07A2F"/><circle cx="82.7" cy="318.3" r="7" fill="#E07A2F"/><circle cx="141.3" cy="312.0" r="7" fill="#E07A2F"/><circle cx="200.0" cy="308.3" r="7" fill="#E07A2F"/><circle cx="258.7" cy="309.0" r="7" fill="#E07A2F"/><circle cx="317.3" cy="308.8" r="7" fill="#E07A2F"/><circle cx="376.0" cy="309.1" r="7" fill="#E07A2F"/><polyline fill="none" stroke="#1F4E9C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" points="24.0,331.0 82.7,303.2 141.3,263.5 200.0,213.1 258.7,176.5 317.3,163.0 376.0,170.6"/><circle cx="24.0" cy="331.0" r="7" fill="#1F4E9C"/><circle cx="82.7" cy="303.2" r="7" fill="#1F4E9C"/><circle cx="141.3" cy="263.5" r="7" fill="#1F4E9C"/><circle cx="200.0" cy="213.1" r="7" fill="#1F4E9C"/><circle cx="258.7" cy="176.5" r="7" fill="#1F4E9C"/><circle cx="317.3" cy="163.0" r="7" fill="#1F4E9C"/><circle cx="376.0" cy="170.6" r="7" fill="#1F4E9C"/></svg></div>
+<p class="yt" style="left:0px; top:372px">0</p>
+<p class="yt" style="left:0px; top:278px">0.25</p>
+<p class="yt" style="left:0px; top:184px">0.50</p>
+<p class="yt" style="left:0px; top:90px">0.75</p>
+<p class="yt" style="left:0px; top:-4px">1.0</p>
+<p class="xt" style="left:64px; top:406px">1</p>
+<p class="xt" style="left:123px; top:406px">2</p>
+<p class="xt" style="left:181px; top:406px">4</p>
+<p class="xt" style="left:240px; top:406px">8</p>
+<p class="xt" style="left:299px; top:406px">16</p>
+<p class="xt" style="left:357px; top:406px">32</p>
+<p class="xt" style="left:416px; top:406px">64</p>
 </div>
-<p class="lead">240 integer-answer questions (4 task families × 3 difficulties), 64 answers each. Its simulation repeats Fig. 1: matched-metric verifiers, one peaks at 82.1% (N = 9) and falls to 67.7%, the other reaches 94.0%.</p>
+<p class="note">N = 64: <b>0.21</b> → <b>0.58</b></p>
+</div>
+</div>
 </section>
 
-<section id="status" class="alt">
-<p class="eyebrow">STATUS · 30 NOV</p>
-<h2>Where we are</h2>
+<section id="r-pilot" class="alt">
+<p class="eyebrow">GEMINI PILOT · 24 PROBLEMS × 16 ANSWERS · 5 VOTES</p>
+<h2>Predict per problem, not pooled</h2>
 <div class="row">
-<div class="col">
-<h3>Done</h3>
-<ul class="list">
-<li>Finite-score theory, numerically verified</li>
-<li>Synthetic experiments (Figs. 1–5)</li>
-<li>Gemini pilot: 24 problems, 5 votes</li>
-<li>Gemini full run: 85 problems, 1–5 votes</li>
-<li>Qwen run: 240 questions × 64 answers</li>
-</ul>
+<div class="chart2" style="width:1226px; height:604px">
+<div class="plot" style="left:80px; top:0px; width:900px; height:560px"><svg aria-label="Accuracy against N. Measured: N=1 0.476, N=2 0.569, N=4 0.666, N=8 0.761, N=16 0.836; Per-problem: N=1 0.474, N=2 0.563, N=4 0.649, N=8 0.729, N=16 0.789; Pooled: N=1 0.474, N=2 0.701, N=4 0.877, N=8 0.936, N=16 0.941" width="900" height="560" viewBox="0 0 900 560"><line x1="0" y1="548.0" x2="900" y2="548.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="369.3" x2="900" y2="369.3" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="190.7" x2="900" y2="190.7" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="12.0" x2="900" y2="12.0" stroke="#D5D2C8" stroke-width="2"/><polygon points="24.0,339.3 237.0,265.3 450.0,185.6 663.0,116.3 876.0,50.8 876.0,291.2 663.0,350.2 450.0,441.2 237.0,526.3 24.0,609.4" fill="#8A94A6" opacity="0.35"/><polyline fill="none" stroke="#14213D" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" points="24.0,480.2 237.0,397.5 450.0,310.5 663.0,225.9 876.0,158.5"/><circle cx="24.0" cy="480.2" r="7" fill="#14213D"/><circle cx="237.0" cy="397.5" r="7" fill="#14213D"/><circle cx="450.0" cy="310.5" r="7" fill="#14213D"/><circle cx="663.0" cy="225.9" r="7" fill="#14213D"/><circle cx="876.0" cy="158.5" r="7" fill="#14213D"/><polyline fill="none" stroke="#1F4E9C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="18 10" points="24.0,481.9 237.0,402.7 450.0,325.2 663.0,253.9 876.0,200.0"/><circle cx="24.0" cy="481.9" r="7" fill="#1F4E9C"/><circle cx="237.0" cy="402.7" r="7" fill="#1F4E9C"/><circle cx="450.0" cy="325.2" r="7" fill="#1F4E9C"/><circle cx="663.0" cy="253.9" r="7" fill="#1F4E9C"/><circle cx="876.0" cy="200.0" r="7" fill="#1F4E9C"/><polyline fill="none" stroke="#E07A2F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="18 10" points="24.0,481.9 237.0,279.1 450.0,121.4 663.0,68.9 876.0,65.2"/><circle cx="24.0" cy="481.9" r="7" fill="#E07A2F"/><circle cx="237.0" cy="279.1" r="7" fill="#E07A2F"/><circle cx="450.0" cy="121.4" r="7" fill="#E07A2F"/><circle cx="663.0" cy="68.9" r="7" fill="#E07A2F"/><circle cx="876.0" cy="65.2" r="7" fill="#E07A2F"/></svg></div>
+<p class="yt" style="left:0px; top:532px">0.40</p>
+<p class="yt" style="left:0px; top:353px">0.60</p>
+<p class="yt" style="left:0px; top:175px">0.80</p>
+<p class="yt" style="left:0px; top:-4px">1.0</p>
+<p class="xt" style="left:64px; top:566px">1</p>
+<p class="xt" style="left:277px; top:566px">2</p>
+<p class="xt" style="left:490px; top:566px">4</p>
+<p class="xt" style="left:703px; top:566px">8</p>
+<p class="xt" style="left:916px; top:566px">16</p>
+<p class="el" style="left:996px; top:49px; width:230px; color:#E07A2F">Pooled 0.94</p>
+<p class="el" style="left:996px; top:143px; width:230px; color:#14213D">Measured 0.84</p>
+<p class="el" style="left:996px; top:184px; width:230px; color:#1F4E9C">Per-problem 0.79</p>
 </div>
-<div class="col">
-<h3>Left</h3>
-<ul class="list">
-<li>6 problems need answers; 11 need full 5-vote scores (Gemini quota)</li>
-<li>MATH-500: Gemini is 88% correct, only levels 4–5 usable</li>
-<li>Write out the proof of the shape result</li>
-<li>Final report, AI-use statement, presentation</li>
-</ul>
+<div class="side">
+<p class="note">Predictions use only N = 1 score and correctness data. Grey band: 95% CI of the measured curve.</p>
+<div class="stat"><p class="num">−0.05</p><p class="note">Per-problem prediction error at N = 16</p></div>
+<div class="stat"><p class="num">+0.10</p><p class="note">Pooled prediction error at N = 16: it mixes problem difficulty into the score</p></div>
 </div>
 </div>
 </section>
 
-<section id="questions" class="dark">
-<p class="eyebrow">FOR DISCUSSION</p>
-<h2>Questions for you</h2>
-<ul class="list">
-<li>Real data shows a plateau that more votes lift, but no significant decline. Is that enough, or should we hunt for a verifier that visibly declines?</li>
-<li>MATH-500: keep only levels 4–5, or drop it for the multiplication task alone?</li>
-<li>How formal should the shape result (sign-change bound) be in the report?</li>
-<li>Qwen run: main results or appendix?</li>
-</ul>
+<section id="r-qwen">
+<p class="eyebrow">QWEN 3.5 9B · 240 QUESTIONS × 64 ANSWERS · HEURISTIC VERIFIERS</p>
+<h2>A second generator keeps climbing to N = 64</h2>
+<div class="row">
+<div class="chart2" style="width:1226px; height:604px">
+<div class="plot" style="left:80px; top:0px; width:900px; height:560px"><svg aria-label="Accuracy against N. Any correct: N=1 0.042, N=2 0.071, N=4 0.113, N=8 0.150, N=16 0.204, N=32 0.263, N=64 0.325; Plausibility: N=1 0.042, N=2 0.071, N=4 0.113, N=8 0.150, N=16 0.192, N=32 0.242, N=64 0.279; Remainder: N=1 0.042, N=2 0.071, N=4 0.108, N=8 0.146, N=16 0.200, N=32 0.246, N=64 0.279" width="900" height="560" viewBox="0 0 900 560"><line x1="0" y1="548.0" x2="900" y2="548.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="394.9" x2="900" y2="394.9" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="241.7" x2="900" y2="241.7" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="88.6" x2="900" y2="88.6" stroke="#D5D2C8" stroke-width="2"/><polyline fill="none" stroke="#8A94A6" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="18 10" points="24.0,484.2 166.0,439.5 308.0,375.7 450.0,318.3 592.0,235.3 734.0,146.0 876.0,50.3"/><circle cx="24.0" cy="484.2" r="7" fill="#8A94A6"/><circle cx="166.0" cy="439.5" r="7" fill="#8A94A6"/><circle cx="308.0" cy="375.7" r="7" fill="#8A94A6"/><circle cx="450.0" cy="318.3" r="7" fill="#8A94A6"/><circle cx="592.0" cy="235.3" r="7" fill="#8A94A6"/><circle cx="734.0" cy="146.0" r="7" fill="#8A94A6"/><circle cx="876.0" cy="50.3" r="7" fill="#8A94A6"/><polyline fill="none" stroke="#1F4E9C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" points="24.0,484.2 166.0,439.5 308.0,375.7 450.0,318.3 592.0,254.5 734.0,177.9 876.0,120.5"/><circle cx="24.0" cy="484.2" r="7" fill="#1F4E9C"/><circle cx="166.0" cy="439.5" r="7" fill="#1F4E9C"/><circle cx="308.0" cy="375.7" r="7" fill="#1F4E9C"/><circle cx="450.0" cy="318.3" r="7" fill="#1F4E9C"/><circle cx="592.0" cy="254.5" r="7" fill="#1F4E9C"/><circle cx="734.0" cy="177.9" r="7" fill="#1F4E9C"/><circle cx="876.0" cy="120.5" r="7" fill="#1F4E9C"/><polyline fill="none" stroke="#E07A2F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" points="24.0,484.2 166.0,439.5 308.0,382.1 450.0,324.7 592.0,241.7 734.0,171.5 876.0,120.5"/><circle cx="24.0" cy="484.2" r="7" fill="#E07A2F"/><circle cx="166.0" cy="439.5" r="7" fill="#E07A2F"/><circle cx="308.0" cy="382.1" r="7" fill="#E07A2F"/><circle cx="450.0" cy="324.7" r="7" fill="#E07A2F"/><circle cx="592.0" cy="241.7" r="7" fill="#E07A2F"/><circle cx="734.0" cy="171.5" r="7" fill="#E07A2F"/><circle cx="876.0" cy="120.5" r="7" fill="#E07A2F"/></svg></div>
+<p class="yt" style="left:0px; top:532px">0</p>
+<p class="yt" style="left:0px; top:379px">0.10</p>
+<p class="yt" style="left:0px; top:226px">0.20</p>
+<p class="yt" style="left:0px; top:73px">0.30</p>
+<p class="xt" style="left:64px; top:566px">1</p>
+<p class="xt" style="left:206px; top:566px">2</p>
+<p class="xt" style="left:348px; top:566px">4</p>
+<p class="xt" style="left:490px; top:566px">8</p>
+<p class="xt" style="left:632px; top:566px">16</p>
+<p class="xt" style="left:774px; top:566px">32</p>
+<p class="xt" style="left:916px; top:566px">64</p>
+<p class="el" style="left:996px; top:34px; width:230px; color:#8A94A6">Any correct 0.33</p>
+<p class="el" style="left:996px; top:104px; width:230px; color:#1F4E9C">Plausibility 0.28</p>
+<p class="el" style="left:996px; top:140px; width:230px; color:#E07A2F">Remainder 0.28</p>
+</div>
+<div class="side">
+<div class="stat"><p class="num">4% → 28%</p><p class="note">Accuracy from N = 1 to 64, both verifiers</p></div>
+<p class="note">Grey: share of questions with at least one correct answer in the sample, the ceiling for any verifier. At 64 the verifier picks it on 67 of 78 such questions.</p>
+<p class="note">From 32 to 64: 12 correct picks gained, 3 lost to a higher-scoring wrong answer.</p>
+</div>
+</div>
 </section>
 
 </div>

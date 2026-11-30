@@ -1,0 +1,32 @@
+<section id="r-synth">
+<p class="eyebrow">SYNTHETIC · BEST-OF-N ACCURACY VS N</p>
+<h2>Same global metrics, opposite curves</h2>
+<div class="row">
+<div class="chart2" style="width:1226px; height:604px">
+<div class="plot" style="left:80px; top:0px; width:900px; height:560px"><svg aria-label="Accuracy against N. Monotone: N=1 0.495, N=2 0.575, N=4 0.636, N=8 0.666, N=16 0.674, N=32 0.674, N=64 0.674; Tail-flawed: N=1 0.495, N=2 0.575, N=4 0.630, N=8 0.653, N=16 0.633, N=32 0.560, N=64 0.444" width="900" height="560" viewBox="0 0 900 560"><line x1="0" y1="548.0" x2="900" y2="548.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="369.3" x2="900" y2="369.3" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="190.7" x2="900" y2="190.7" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="12.0" x2="900" y2="12.0" stroke="#D5D2C8" stroke-width="2"/><polyline fill="none" stroke="#1F4E9C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" points="24.0,378.4 166.0,235.2 308.0,127.1 450.0,72.0 592.0,58.5 734.0,57.6 876.0,57.6"/><circle cx="24.0" cy="378.4" r="7" fill="#1F4E9C"/><circle cx="166.0" cy="235.2" r="7" fill="#1F4E9C"/><circle cx="308.0" cy="127.1" r="7" fill="#1F4E9C"/><circle cx="450.0" cy="72.0" r="7" fill="#1F4E9C"/><circle cx="592.0" cy="58.5" r="7" fill="#1F4E9C"/><circle cx="734.0" cy="57.6" r="7" fill="#1F4E9C"/><circle cx="876.0" cy="57.6" r="7" fill="#1F4E9C"/><polyline fill="none" stroke="#E07A2F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="18 10" points="24.0,378.4 166.0,235.2 308.0,137.1 450.0,95.8 592.0,131.2 734.0,262.3 876.0,470.3"/><circle cx="24.0" cy="378.4" r="7" fill="#E07A2F"/><circle cx="166.0" cy="235.2" r="7" fill="#E07A2F"/><circle cx="308.0" cy="137.1" r="7" fill="#E07A2F"/><circle cx="450.0" cy="95.8" r="7" fill="#E07A2F"/><circle cx="592.0" cy="131.2" r="7" fill="#E07A2F"/><circle cx="734.0" cy="262.3" r="7" fill="#E07A2F"/><circle cx="876.0" cy="470.3" r="7" fill="#E07A2F"/></svg></div>
+<p class="yt" style="left:0px; top:532px">0.40</p>
+<p class="yt" style="left:0px; top:353px">0.50</p>
+<p class="yt" style="left:0px; top:175px">0.60</p>
+<p class="yt" style="left:0px; top:-4px">0.70</p>
+<p class="xt" style="left:64px; top:566px">1</p>
+<p class="xt" style="left:206px; top:566px">2</p>
+<p class="xt" style="left:348px; top:566px">4</p>
+<p class="xt" style="left:490px; top:566px">8</p>
+<p class="xt" style="left:632px; top:566px">16</p>
+<p class="xt" style="left:774px; top:566px">32</p>
+<p class="xt" style="left:916px; top:566px">64</p>
+<p class="el" style="left:996px; top:42px; width:230px; color:#1F4E9C">Monotone 0.67</p>
+<p class="el" style="left:996px; top:454px; width:230px; color:#E07A2F">Tail-flawed 0.44</p>
+</div>
+<div class="side">
+<table>
+<tr><th style="width:44%">Metric</th><th>Both verifiers</th></tr>
+<tr><td>Base acc.</td><td>0.495</td></tr>
+<tr><td>AUROC</td><td>0.660</td></tr>
+<tr><td>ECE</td><td>0.056</td></tr>
+<tr><td>Brier</td><td>0.237</td></tr>
+</table>
+<p class="note">Equal to 10⁻⁹. The tail-flawed verifier is right only 30% of the time on its top 2% of scores: it peaks at N = 9 and ends below its own N = 1.</p>
+</div>
+</div>
+</section>

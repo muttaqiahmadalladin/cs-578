@@ -1,0 +1,28 @@
+<section id="r-qwen">
+<p class="eyebrow">QWEN 3.5 9B · 240 QUESTIONS × 64 ANSWERS · HEURISTIC VERIFIERS</p>
+<h2>A second generator keeps climbing to N = 64</h2>
+<div class="row">
+<div class="chart2" style="width:1226px; height:604px">
+<div class="plot" style="left:80px; top:0px; width:900px; height:560px"><svg aria-label="Accuracy against N. Any correct: N=1 0.042, N=2 0.071, N=4 0.113, N=8 0.150, N=16 0.204, N=32 0.263, N=64 0.325; Plausibility: N=1 0.042, N=2 0.071, N=4 0.113, N=8 0.150, N=16 0.192, N=32 0.242, N=64 0.279; Remainder: N=1 0.042, N=2 0.071, N=4 0.108, N=8 0.146, N=16 0.200, N=32 0.246, N=64 0.279" width="900" height="560" viewBox="0 0 900 560"><line x1="0" y1="548.0" x2="900" y2="548.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="394.9" x2="900" y2="394.9" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="241.7" x2="900" y2="241.7" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="88.6" x2="900" y2="88.6" stroke="#D5D2C8" stroke-width="2"/><polyline fill="none" stroke="#8A94A6" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="18 10" points="24.0,484.2 166.0,439.5 308.0,375.7 450.0,318.3 592.0,235.3 734.0,146.0 876.0,50.3"/><circle cx="24.0" cy="484.2" r="7" fill="#8A94A6"/><circle cx="166.0" cy="439.5" r="7" fill="#8A94A6"/><circle cx="308.0" cy="375.7" r="7" fill="#8A94A6"/><circle cx="450.0" cy="318.3" r="7" fill="#8A94A6"/><circle cx="592.0" cy="235.3" r="7" fill="#8A94A6"/><circle cx="734.0" cy="146.0" r="7" fill="#8A94A6"/><circle cx="876.0" cy="50.3" r="7" fill="#8A94A6"/><polyline fill="none" stroke="#1F4E9C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" points="24.0,484.2 166.0,439.5 308.0,375.7 450.0,318.3 592.0,254.5 734.0,177.9 876.0,120.5"/><circle cx="24.0" cy="484.2" r="7" fill="#1F4E9C"/><circle cx="166.0" cy="439.5" r="7" fill="#1F4E9C"/><circle cx="308.0" cy="375.7" r="7" fill="#1F4E9C"/><circle cx="450.0" cy="318.3" r="7" fill="#1F4E9C"/><circle cx="592.0" cy="254.5" r="7" fill="#1F4E9C"/><circle cx="734.0" cy="177.9" r="7" fill="#1F4E9C"/><circle cx="876.0" cy="120.5" r="7" fill="#1F4E9C"/><polyline fill="none" stroke="#E07A2F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" points="24.0,484.2 166.0,439.5 308.0,382.1 450.0,324.7 592.0,241.7 734.0,171.5 876.0,120.5"/><circle cx="24.0" cy="484.2" r="7" fill="#E07A2F"/><circle cx="166.0" cy="439.5" r="7" fill="#E07A2F"/><circle cx="308.0" cy="382.1" r="7" fill="#E07A2F"/><circle cx="450.0" cy="324.7" r="7" fill="#E07A2F"/><circle cx="592.0" cy="241.7" r="7" fill="#E07A2F"/><circle cx="734.0" cy="171.5" r="7" fill="#E07A2F"/><circle cx="876.0" cy="120.5" r="7" fill="#E07A2F"/></svg></div>
+<p class="yt" style="left:0px; top:532px">0</p>
+<p class="yt" style="left:0px; top:379px">0.10</p>
+<p class="yt" style="left:0px; top:226px">0.20</p>
+<p class="yt" style="left:0px; top:73px">0.30</p>
+<p class="xt" style="left:64px; top:566px">1</p>
+<p class="xt" style="left:206px; top:566px">2</p>
+<p class="xt" style="left:348px; top:566px">4</p>
+<p class="xt" style="left:490px; top:566px">8</p>
+<p class="xt" style="left:632px; top:566px">16</p>
+<p class="xt" style="left:774px; top:566px">32</p>
+<p class="xt" style="left:916px; top:566px">64</p>
+<p class="el" style="left:996px; top:34px; width:230px; color:#8A94A6">Any correct 0.33</p>
+<p class="el" style="left:996px; top:104px; width:230px; color:#1F4E9C">Plausibility 0.28</p>
+<p class="el" style="left:996px; top:140px; width:230px; color:#E07A2F">Remainder 0.28</p>
+</div>
+<div class="side">
+<div class="stat"><p class="num">4% → 28%</p><p class="note">Accuracy from N = 1 to 64, both verifiers</p></div>
+<p class="note">Grey: share of questions with at least one correct answer in the sample, the ceiling for any verifier. At 64 the verifier picks it on 67 of 78 such questions.</p>
+<p class="note">From 32 to 64: 12 correct picks gained, 3 lost to a higher-scoring wrong answer.</p>
+</div>
+</div>
+</section>
