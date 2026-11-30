@@ -54,6 +54,53 @@ def chart(Ns, series, W, H, ylo, yhi, yticks, label_w=230, band=None, end_labels
 N7 = [1, 2, 4, 8, 16, 32, 64]
 slides = {}
 
+# T1. Theory: large N samples the top of the score distribution
+eps = 0.02
+reach = [1 - (1 - eps) ** n for n in N7]
+slides["t-model"] = f'''<section id="t-model">
+<p class="eyebrow">THEORY · ONE PROMPT, N INDEPENDENT ANSWERS</p>
+<h2>Large N picks from the verifier’s top scores</h2>
+<div class="row">
+<div class="col">
+<p class="lead">Score levels s<sub>1</sub> &lt; … &lt; s<sub>K</sub>. m<sub>j</sub> = P(correct | score s<sub>j</sub>), F<sub>j</sub> = P(score ≤ s<sub>j</sub>).</p>
+<p class="callout">A(N) = Σ<sub>j</sub> m<sub>j</sub> (F<sub>j</sub><sup>N</sup> − F<sub>j−1</sub><sup>N</sup>)</p>
+<ul class="list">
+<li>A(1) is the generator’s base accuracy.</li>
+<li>As N → ∞, A(N) → m<sub>K</sub>, correctness at the top score level.</li>
+<li>m rising with score: A(N) only rises. m dipping at the top: A(N) rises, peaks once, then falls.</li>
+</ul>
+</div>
+<div class="mini">
+<h3>Chance the top 2% of scores is in the sample</h3>
+{chart(N7, [(reach, ORANGE, False, "1 − 0.98^N")], 640, 420, 0.0, 1.0, [0.0, 0.25, 0.5, 0.75, 1.0], end_labels=False)}
+<p class="note">1 − 0.98<sup>N</sup>: 2% at N = 1, 15% at 8, 73% at 64</p>
+</div>
+</div>
+<aside>Increment: A(N+1) − A(N) = Σ_{{j&lt;K}} (m_{{j+1}} − m_j) F_j^N (1 − F_j). Its sign changes in N are at most the sign changes of m_{{j+1}} − m_j (Descartes rule for sums of exponentials), checked on 2000 random verifiers; the written proof is still to do.</aside>
+</section>'''
+
+# T2. Theory: why global metrics miss it
+hz = json.load(open(REPO / "results/synthetic.json"))["horizon"]
+rows = "".join(f'<tr><td>{float(e)*100:g}%</td><td>{v["ece_shift"]:.3f}</td><td>{v["loss_at_N64"]:.2f}</td></tr>' for e, v in hz.items())
+slides["t-metrics"] = f'''<section id="t-metrics" class="alt">
+<p class="eyebrow">THEORY · WHY THE USUAL METRICS MISS IT</p>
+<h2>Global metrics can’t see the top tail</h2>
+<div class="row">
+<div class="col">
+<p class="lead">Lower P(correct) by 0.6 on the top ε of scores:</p>
+<table>
+<tr><th>ε (share of scores)</th><th>ECE change</th><th>Best-of-N loss at N = 64</th></tr>
+{rows}
+</table>
+<p class="note2">Loss = δ(1 − (1 − ε)<sup>N</sup>): invisible while N ≪ 1/ε, fully paid once N ≫ 1/ε.</p>
+</div>
+<div class="col">
+<div class="card"><h3>AUROC</h3><p class="txt">P(a random correct answer outscores a random wrong one). N = 2 is one such comparison, so A(2) = π² + 2π(1 − π)·AUROC. Beyond N = 2 it does not fix A(N).</p></div>
+<div class="card"><h3>Brier and ECE</h3><p class="txt">Averages weighted by how often each score occurs. A flaw on 1% of scores moves them about 1%, but at large N that 1% decides the pick.</p></div>
+</div>
+</div>
+</section>'''
+
 # 1. Synthetic matched metrics
 tf = [syn["A_tail_flawed"][str(n)] for n in N7]
 mo = [syn["A_monotone"][str(n)] for n in N7]

@@ -1,0 +1,18 @@
+<section id="t-metrics" class="alt">
+<p class="eyebrow">THEORY · WHY THE USUAL METRICS MISS IT</p>
+<h2>Global metrics can’t see the top tail</h2>
+<div class="row">
+<div class="col">
+<p class="lead">Lower P(correct) by 0.6 on the top ε of scores:</p>
+<table>
+<tr><th>ε (share of scores)</th><th>ECE change</th><th>Best-of-N loss at N = 64</th></tr>
+<tr><td>10%</td><td>0.060</td><td>0.60</td></tr><tr><td>3%</td><td>0.018</td><td>0.51</td></tr><tr><td>1%</td><td>0.006</td><td>0.28</td></tr><tr><td>0.3%</td><td>0.002</td><td>0.10</td></tr>
+</table>
+<p class="note2">Loss = δ(1 − (1 − ε)<sup>N</sup>): invisible while N ≪ 1/ε, fully paid once N ≫ 1/ε.</p>
+</div>
+<div class="col">
+<div class="card"><h3>AUROC</h3><p class="txt">P(a random correct answer outscores a random wrong one). N = 2 is one such comparison, so A(2) = π² + 2π(1 − π)·AUROC. Beyond N = 2 it does not fix A(N).</p></div>
+<div class="card"><h3>Brier and ECE</h3><p class="txt">Averages weighted by how often each score occurs. A flaw on 1% of scores moves them about 1%, but at large N that 1% decides the pick.</p></div>
+</div>
+</div>
+</section>

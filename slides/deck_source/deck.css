@@ -57,3 +57,5 @@ ul.list li { margin-bottom:14px; }
 .mini h3 { font-size:32px; }
 .muted { color:#4A5568; font-weight:400; }
 #r-digits { gap:28px; }
+.note2 { font-size:26px; line-height:1.4; color:#4A5568; margin:0; }
+.col .card { flex:none; padding:32px; }

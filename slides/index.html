@@ -62,6 +62,8 @@ ul.list li { margin-bottom:14px; }
 .mini h3 { font-size:32px; }
 .muted { color:#4A5568; font-weight:400; }
 #r-digits { gap:28px; }
+.note2 { font-size:26px; line-height:1.4; color:#4A5568; margin:0; }
+.col .card { flex:none; padding:32px; }
 
 html, body { margin:0; height:100%; background:#0B1222; overflow:hidden; }
 #stage { position:absolute; left:50%; top:50%; width:1920px; height:1080px; transform-origin:0 0; }
@@ -71,6 +73,61 @@ html, body { margin:0; height:100%; background:#0B1222; overflow:hidden; }
 #pg { position:fixed; right:16px; bottom:10px; color:#8892A6; font:14px Inter, Arial, sans-serif; }
 </style></head><body>
 <div id="stage">
+<section id="t-model">
+<p class="eyebrow">THEORY · ONE PROMPT, N INDEPENDENT ANSWERS</p>
+<h2>Large N picks from the verifier’s top scores</h2>
+<div class="row">
+<div class="col">
+<p class="lead">Score levels s<sub>1</sub> &lt; … &lt; s<sub>K</sub>. m<sub>j</sub> = P(correct | score s<sub>j</sub>), F<sub>j</sub> = P(score ≤ s<sub>j</sub>).</p>
+<p class="callout">A(N) = Σ<sub>j</sub> m<sub>j</sub> (F<sub>j</sub><sup>N</sup> − F<sub>j−1</sub><sup>N</sup>)</p>
+<ul class="list">
+<li>A(1) is the generator’s base accuracy.</li>
+<li>As N → ∞, A(N) → m<sub>K</sub>, correctness at the top score level.</li>
+<li>m rising with score: A(N) only rises. m dipping at the top: A(N) rises, peaks once, then falls.</li>
+</ul>
+</div>
+<div class="mini">
+<h3>Chance the top 2% of scores is in the sample</h3>
+<div class="chart2" style="width:720px; height:464px">
+<div class="plot" style="left:80px; top:0px; width:640px; height:420px"><svg aria-label="Accuracy against N. 1 − 0.98^N: N=1 0.020, N=2 0.040, N=4 0.078, N=8 0.149, N=16 0.276, N=32 0.476, N=64 0.726" width="640" height="420" viewBox="0 0 640 420"><line x1="0" y1="408.0" x2="640" y2="408.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="309.0" x2="640" y2="309.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="210.0" x2="640" y2="210.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="111.0" x2="640" y2="111.0" stroke="#D5D2C8" stroke-width="2"/><line x1="0" y1="12.0" x2="640" y2="12.0" stroke="#D5D2C8" stroke-width="2"/><polyline fill="none" stroke="#E07A2F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" points="24.0,400.1 122.7,392.3 221.3,377.3 320.0,348.9 418.7,298.6 517.3,219.5 616.0,120.7"/><circle cx="24.0" cy="400.1" r="7" fill="#E07A2F"/><circle cx="122.7" cy="392.3" r="7" fill="#E07A2F"/><circle cx="221.3" cy="377.3" r="7" fill="#E07A2F"/><circle cx="320.0" cy="348.9" r="7" fill="#E07A2F"/><circle cx="418.7" cy="298.6" r="7" fill="#E07A2F"/><circle cx="517.3" cy="219.5" r="7" fill="#E07A2F"/><circle cx="616.0" cy="120.7" r="7" fill="#E07A2F"/></svg></div>
+<p class="yt" style="left:0px; top:392px">0</p>
+<p class="yt" style="left:0px; top:293px">0.25</p>
+<p class="yt" style="left:0px; top:194px">0.50</p>
+<p class="yt" style="left:0px; top:95px">0.75</p>
+<p class="yt" style="left:0px; top:-4px">1.0</p>
+<p class="xt" style="left:64px; top:426px">1</p>
+<p class="xt" style="left:163px; top:426px">2</p>
+<p class="xt" style="left:261px; top:426px">4</p>
+<p class="xt" style="left:360px; top:426px">8</p>
+<p class="xt" style="left:459px; top:426px">16</p>
+<p class="xt" style="left:557px; top:426px">32</p>
+<p class="xt" style="left:656px; top:426px">64</p>
+</div>
+<p class="note">1 − 0.98<sup>N</sup>: 2% at N = 1, 15% at 8, 73% at 64</p>
+</div>
+</div>
+<aside>Increment: A(N+1) − A(N) = Σ_{j&lt;K} (m_{j+1} − m_j) F_j^N (1 − F_j). Its sign changes in N are at most the sign changes of m_{j+1} − m_j (Descartes rule for sums of exponentials), checked on 2000 random verifiers; the written proof is still to do.</aside>
+</section>
+
+<section id="t-metrics" class="alt">
+<p class="eyebrow">THEORY · WHY THE USUAL METRICS MISS IT</p>
+<h2>Global metrics can’t see the top tail</h2>
+<div class="row">
+<div class="col">
+<p class="lead">Lower P(correct) by 0.6 on the top ε of scores:</p>
+<table>
+<tr><th>ε (share of scores)</th><th>ECE change</th><th>Best-of-N loss at N = 64</th></tr>
+<tr><td>10%</td><td>0.060</td><td>0.60</td></tr><tr><td>3%</td><td>0.018</td><td>0.51</td></tr><tr><td>1%</td><td>0.006</td><td>0.28</td></tr><tr><td>0.3%</td><td>0.002</td><td>0.10</td></tr>
+</table>
+<p class="note2">Loss = δ(1 − (1 − ε)<sup>N</sup>): invisible while N ≪ 1/ε, fully paid once N ≫ 1/ε.</p>
+</div>
+<div class="col">
+<div class="card"><h3>AUROC</h3><p class="txt">P(a random correct answer outscores a random wrong one). N = 2 is one such comparison, so A(2) = π² + 2π(1 − π)·AUROC. Beyond N = 2 it does not fix A(N).</p></div>
+<div class="card"><h3>Brier and ECE</h3><p class="txt">Averages weighted by how often each score occurs. A flaw on 1% of scores moves them about 1%, but at large N that 1% decides the pick.</p></div>
+</div>
+</div>
+</section>
+
 <section id="r-synth">
 <p class="eyebrow">SYNTHETIC · BEST-OF-N ACCURACY VS N</p>
 <h2>Same global metrics, opposite curves</h2>
