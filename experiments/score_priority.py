@@ -111,6 +111,10 @@ def analyse(args):
                 # Paired change over problems; negative means more sampling hurt.
                 "change_16_to_64": round(float((C[:, 6] - C[:, 4]).mean()), 4),
                 "change_16_to_64_ci95": np.percentile((boot[:, 6] - boot[:, 4]), [2.5, 97.5]).round(4).tolist(),
+                "change_32_to_64": round(float((C[:, 6] - C[:, 5]).mean()), 4),
+                "change_32_to_64_ci95": np.percentile((boot[:, 6] - boot[:, 5]), [2.5, 97.5]).round(4).tolist(),
+                "problems_lower_at_64_than_32": int(np.sum(C[:, 5] - C[:, 6] > 0.02)),
+                "problems_higher_at_64_than_32": int(np.sum(C[:, 6] - C[:, 5] > 0.02)),
                 "change_8_to_64": round(float((C[:, 6] - C[:, 3]).mean()), 4),
                 "change_8_to_64_ci95": np.percentile((boot[:, 6] - boot[:, 3]), [2.5, 97.5]).round(4).tolist(),
             }
