@@ -11,23 +11,35 @@ The [LM Studio Qwen experiments](lm_studio_qwen_experiments/README.md) contain a
 | Finite-score theory | Done and numerically verified (`bon/core.py`, `experiments/verify.py`) |
 | Synthetic verifiers with matched global metrics | Done (`experiments/synthetic.py`, `figures/`) |
 | Real LLM pilot (24 problems x 16 answers, 5 verifier votes) | Done (`results/llm_pilot.json`) |
-| Real LLM full run (102 problems x 64 answers) | **Incomplete.** 5,462 of 6,528 answers generated; verifier scoring not started |
+| Real LLM full run (102 problems x 64 answers) | **Partly done.** 85 problems have all 64 answers and are scored with 1-2 verifier votes (3 votes on 58). Stopped by the weekly Gemini quota |
 | MATH-500 second task | Probe only (`results/llm_math_probe.json`): Gemini Flash is 88% correct, only levels 4-5 are usable |
 | Final report, AI-use statement, presentation | Not started |
 
-### Where the full run stands
+### Full run: results so far (`results/llm_full_mul.json`, `figures/fig6_llm_full_mul.png`)
 
-- Task: mental multiplication of two 5-, 6- or 7-digit integers, 34 problems each (`llm/tasks.py`).
-- Generator and verifier: Gemini 3.8 Flash (low) through the Antigravity CLI (`llm/agy.py`).
-- Saved in `data/full_mul/generations.jsonl`: all 64 answers for 85 problems (34 five-digit,
-  34 six-digit, 17 seven-digit); 16 seven-digit problems have none and one is partial.
-  Base accuracy so far: 0.78 / 0.40 / 0.15 for 5 / 6 / 7 digits.
-- Still to do: 1,066 answers, then 5 verifier votes on each distinct answer (879 distinct so far,
-  about 4,400 calls, of which the pilot's 685 are saved). Until the votes exist there is no
-  Best-of-N curve beyond the pilot.
-- Resume with `scripts/queue.sh start`. It skips saved calls, starts at most 45 calls a minute,
-  waits out quota resets, and deletes the conversation the CLI stores for each call.
-- The run stopped twice on Gemini quota and once because the CLI lost its sign-in.
+Gemini 3.8 Flash (low) answers each multiplication 64 times; Gemini 3.8 Flash scores each
+distinct answer 0-100, and the score is the mean of k independent votes. BoN accuracy for
+N < 64 averages over random subsets of the 64 answers; intervals resample problems.
+
+| Verifier | Problems | N=1 | 2 | 4 | 8 | 16 | 32 | 64 | Change 8 to 64 (95% CI) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 vote, all | 85 | 0.503 | 0.551 | 0.578 | 0.589 | 0.590 | 0.588 | 0.581 | -0.007 (-0.030, +0.007) |
+| 1 vote, 5 digits | 34 | 0.783 | 0.817 | 0.834 | 0.836 | 0.833 | 0.826 | 0.811 | -0.025 (-0.077, +0.001) |
+| 1 vote, 6 digits | 34 | 0.399 | 0.467 | 0.511 | 0.530 | 0.537 | 0.538 | 0.538 | +0.008 (-0.001, +0.021) |
+| 1 vote, 7 digits | 17 | 0.150 | 0.185 | 0.202 | 0.212 | 0.210 | 0.211 | 0.210 | -0.002 (-0.007, +0.002) |
+| 2 votes, all | 84 | 0.505 | 0.574 | 0.625 | 0.654 | 0.663 | 0.664 | 0.664 | +0.010 (+0.002, +0.019) |
+| 3 votes, 6 digits | 33 | 0.404 | 0.528 | 0.639 | 0.706 | 0.725 | 0.727 | 0.727 | +0.021 (+0.006, +0.038) |
+| 3 votes, 7 digits | 17 | 0.149 | 0.212 | 0.284 | 0.351 | 0.392 | 0.404 | 0.404 | +0.053 (+0.003, +0.114) |
+
+- With a single verifier vote, accuracy stops improving by N = 16 and is lower at N = 64 than at
+  N = 8 overall and on 5-digit problems. The intervals include zero, so this is a plateau with a
+  suggestive dip, not an established decline. Four of 85 problems decline individually.
+- Averaging verifier votes raises the plateau: at N = 64, 7-digit accuracy is 0.21, 0.29 and 0.40
+  with 1, 2 and 3 votes, and no decline remains.
+- 3-vote scores exist for only 8 of 34 five-digit problems, so there is no 3-vote "all" row.
+- Not run: 16 seven-digit problems (no answers), votes 4-5, and the MATH-500 task. The Gemini
+  quota is exhausted until about 5 Dec. `scripts/queue.sh start` resumes generation and
+  `python -m experiments.score_priority` resumes the votes; both skip saved calls.
 
 ## Run
 
