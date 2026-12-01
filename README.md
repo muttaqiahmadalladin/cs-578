@@ -4,11 +4,18 @@ CS 578 final project (Nalin Rajput, Muttaqi Ahmad Alladin, Sai Dhanush Bharata).
 
 Archived snapshot (paper, code and data as of 1 Dec 2026): [doi:10.5281/zenodo.24727509](https://doi.org/10.5281/zenodo.24727509) (v2; [all versions](https://doi.org/10.5281/zenodo.24727222)).
 
+The [current workshop paper](paper/main.pdf) compares one through five verifier calls on the same
+85 multiplication problems. Five calls improve the accuracy change from 8 to 64 candidates by
+3.48 percentage points for Gemini and worsen it by 4.49 points for GPT Luna. The paired
+difference is 7.97 points (95% CI 2.54 to 13.33). Jev's estimate is −1.05 points (−3.53 to 1.43).
+On trivia, Best-of-64 scores below a single draw for both tested verifiers. Neither preregistered
+prediction about changing the scores was confirmed.
+
 **Continuing the Gemini run with your own quota? Read [CONTINUE.md](CONTINUE.md).**
 
 The [LM Studio Qwen experiments](lm_studio_qwen_experiments/README.md) contain a separate completed run with 240 integer-answer prompts, raw responses, and results.
 
-## Status (30 Nov 2026)
+## Status (1 Dec 2026)
 
 | Part of the proposal | State |
 |---|---|
@@ -16,8 +23,9 @@ The [LM Studio Qwen experiments](lm_studio_qwen_experiments/README.md) contain a
 | Synthetic verifiers with matched global metrics | Done (`experiments/synthetic.py`, `figures/`) |
 | Real LLM pilot (24 problems x 16 answers, 5 verifier votes) | Done (`results/llm_pilot.json`) |
 | Real LLM full run (102 problems x 64 answers) | **Partly done.** 96 of 102 problems have all 64 answers, and 85 have complete five-vote scores. |
-| MATH-500 second task | Probe only (`results/llm_math_probe.json`): Gemini Flash is 88% correct, only levels 4-5 are usable |
-| Final report, AI-use statement, presentation | Workshop paper draft in [paper/](paper/main.pdf) (`python paper/make_figures.py`, then `latexmk -pdf main.tex` in `paper/`); slides in `slides/` |
+| MATH-500 feasibility probe | Gemini Flash is 88% correct and only 37 of 200 problems have both correct and incorrect answers (`results/llm_math_probe.json`). |
+| SimpleQA number and date questions | 100 questions, 64 answers each, scored by Jev and GPT Luna. [Preregistration](data/trivia/PREREGISTRATION.md) and [results](results/trivia_checks.json) |
+| Final report, AI-use statement, presentation | [Workshop paper](paper/main.pdf) and [slides](slides/). To rebuild the paper, run `python paper/make_figures.py` and `python paper/make_votes_figure.py`, then `latexmk -pdf main.tex` in `paper/`. |
 
 ### Gemini Flash extension to N=128
 
@@ -65,9 +73,9 @@ product is exact, one request per answer (1,171 requests), so scores are indepen
 problem's answers. It covers all 96 complete problems; the "Gemini's 85" row uses the same
 problems as the Gemini rows.
 
-- **First established decline on real data.** Accuracy peaks at N = 4-8 and falls by 8.1
-  points from N = 8 to N = 64 (interval excludes zero). At N = 64 it is below the N = 1 base
-  accuracy (0.440 vs 0.463); on 7-digit problems it falls from 0.205 to 0.070.
+- On all 96 problems, Jev peaks at N = 6 when every integer budget is evaluated. Accuracy
+  falls by 8.1 points from N = 8 to 64. The separate comparison of N = 64 with a single draw is
+  −2.4 points (95% CI −9.2 to +4.8).
 - Jev's within-problem AUROC is 0.68, so it does separate right from wrong on average, yet the
   top score is a wrong answer on 53 of 96 problems. This is result 1 above: large-N BoN follows
   `m_K`, the correctness at the top score, not AUROC.
@@ -85,7 +93,8 @@ problems as the Gemini rows.
 
 ## Generator by verifier results (1 Dec 2026)
 
-Mental multiplication. Change is from N = 8 to the largest N, with a 95% interval over problems.
+Mental multiplication. The peak column searches powers of two. Change is from N = 8 to the
+largest N, with a 95% interval over problems.
 Details, tables and figures are in the paper draft, [paper/main.pdf](paper/main.pdf).
 
 | Generator | Verifier | Problems | A(1) | Peak | A(largest N) | Change | Reading |
@@ -96,24 +105,20 @@ Details, tables and figures are in the paper draft, [paper/main.pdf](paper/main.
 | GPT Luna | Jev, one call | 50 | 0.276 | 0.362 at N=16 | 0.341 at 128 | -0.015 (-0.075, +0.038) | not significant |
 | GPT Luna | GPT Luna, 5 votes | 50 | 0.276 | 0.312 at N=4 | 0.279 at 128 | -0.032 (-0.068, -0.005) | decline |
 
-- A strong verifier plateaus; weak verifiers peak early and fall, for both generators.
-- Averaging verifier votes raises the strong verifier's plateau and deepens the weak one's decline
-  (GPT Luna on Gemini's answers: -0.040, -0.091, -0.101 with 1, 3, 5 votes).
+- When Luna verifies its own answers, accuracy at N = 128 is 27.86% with the average single
+  call and 27.90% with five calls. The paired difference is +0.035 points (95% CI −3.44 to +3.74).
 - Coarsening a weak verifier's score reduces its decline: rounding Jev's score from two decimals
   to one raises accuracy at N = 64 from 0.440 to 0.519 on the same answers
   (`experiments/revision_checks.py`).
-- Held-out check, corrected: fitting on one half of each problem's answers and measuring on the
-  other, per-problem changes correlate at 0.32 to 0.98 depending on the setting (0.56 for GPT Luna
-  on Gemini's answers). An earlier figure of 0.94 averaged the two directions before correlating
-  and was inflated.
+- Fitting on one half of each problem's answers and measuring on the other gives correlations
+  of 0.32 to 0.98 across multiplication settings and 0.23 to 0.98 including trivia. Repeated
+  answers share a cached score across halves.
 - The shape theorem is the finite-score case of Gui et al. (arXiv:2610.34375), not a new result.
   Jev's peak over every budget is N = 6 (0.525); its accuracy at N = 64 is not significantly
   below the single-sample accuracy.
 - GPT Luna ran through the Codex CLI with tools disabled (`llm/codex.py`, `experiments/gpt_run.py`,
   `experiments/gpt_verify.py`, `experiments/gpt_jev.py`). Its problems use 4- and 5-digit factors
   and 128 answers each, because it is much weaker at this task than Gemini Flash.
-- A trivia task is prepared ([data/trivia/README.md](data/trivia/README.md)): GPT Luna has
-  answered 100 questions 64 times each, but no verifier has scored them yet.
 
 ## Second task: trivia (1 Dec 2026)
 
@@ -127,14 +132,16 @@ votes. The analysis and two predictions were committed before any scoring
 | Jev | 0.297 | 0.260 | 0.239 | -0.058 (-0.113, -0.004) |
 | GPT Luna, 5 votes | 0.297 | 0.282 | 0.233 | -0.065 (-0.121, -0.009) |
 
-- Best-of-64 is significantly worse than a single sample for both verifiers. Within a question
-  both are at chance (AUROC 0.50 and 0.51).
+- The descriptive comparison puts Best-of-64 below a single draw for both verifiers. Mean
+  within-question AUROC is 0.50 and 0.51 on questions with correct and incorrect answers.
 - Neither prediction was confirmed: rounding Jev's score to one decimal changes A(64) by -0.001
   (-0.026, +0.019), and five Luna votes shift the 8-to-64 change by -0.016 (-0.048, +0.013).
 - So the vote and score-resolution effects are established on multiplication only.
 
-`paper/fig_votes.pdf` shows Best-of-N for 1 to 5 averaged calls of each verifier on the same 85
-multiplication problems (`paper/make_votes_figure.py`).
+[Figure 1](paper/fig_votes.pdf) averages selection accuracy over all subsets of each size from
+the five saved passes. The [curve data and paired intervals](results/votes_1_to_5.json) can
+be regenerated with `python paper/make_votes_figure.py`. The descriptive trivia comparisons
+and preregistered tests can be regenerated with `python -m experiments.trivia_checks`.
 
 ## Run
 

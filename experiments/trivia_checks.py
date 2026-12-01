@@ -46,6 +46,7 @@ def summary(C):
     A = C.mean(0)
     return {"A1": round(float(A[0]), 4), "A8": round(float(A[7]), 4), "A64": round(float(A[63]), 4),
             "peak_N": int(A.argmax()) + 1, "peak_accuracy": round(float(A.max()), 4),
+            "change_1_to_64": {"change": round(float(A[63] - A[0]), 4), "ci95": boot_ci(C[:, 63] - C[:, 0])},
             "change_8_to_64": {"change": round(float(A[63] - A[7]), 4), "ci95": boot_ci(C[:, 63] - C[:, 7])}}
 
 

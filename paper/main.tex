@@ -6,6 +6,7 @@
 \usepackage{amsmath, amssymb, amsthm}
 \usepackage{graphicx, booktabs}
 \usepackage[numbers, sort&compress]{natbib}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
 \usepackage[hidelinks]{hyperref}
 \usepackage{xcolor}
 
@@ -23,7 +24,7 @@
 \newcommand{\sgn}{\operatorname{sgn}}
 \DeclareMathOperator{\AUROC}{AUROC}
 
-\title{\textbf{When Does More Sampling Hurt?\\The Shape of Best-of-$N$ Accuracy under an Imperfect Verifier}}
+\title{\textbf{When Does More Sampling Hurt? The Shape of Best-of-$N$ Accuracy under an Imperfect Verifier}}
 \ifanonymous
   \author{Anonymous authors\\Paper under double-blind review}
 \else
@@ -36,428 +37,214 @@
 \maketitle
 
 \begin{abstract}
-Best-of-$N$ sampling draws $N$ answers and returns the one a verifier scores highest. With an
-imperfect verifier, accuracy can fall as $N$ grows, and recent theory shows that this is decided
-by how often the verifier's top-scored answers are correct. We restate that theory for verifiers
-with finitely many score levels and ask an empirical question: what makes a real verifier's top
-scores wrong, and what changes it? On mental multiplication with two generators (Gemini Flash
-and GPT Luna) and three verifier families, a strong verifier plateaus (Gemini judging its own
-answers with five averaged votes reaches 0.81) while two weak verifiers peak early and decline.
-On the same 96 Gemini problems, a fine-grained single-call verifier peaks at $N=6$ (0.525) and
-falls to 0.440 at $N=64$ (change from $N=8$: $-0.081$, 95\% CI $[-0.124,-0.043]$), and GPT Luna
-as verifier falls from 0.496 to 0.382 ($-0.101$, $[-0.151,-0.059]$). Two interventions on the
-score, with the answers held fixed, move the curve in opposite directions depending on the
-verifier. On Gemini's answers, averaging five votes instead of one improves the change from
-$N=8$ to 64 by 0.035 for the strong verifier and worsens it by 0.045 for the weak one; on GPT
-Luna's own answers, where its votes do make the top level purer, they lift its curve slightly.
-Averaging five calls of the fine-grained verifier changes neither its decline nor its accuracy at
-$N=64$: its errors at the top are systematic, not noise. Coarsening the weak
-single-call verifier's score from two decimals to one raises its accuracy at $N=64$ from 0.440 to
-0.519. A finer score helps only when it makes the top score level purer. The decline also appears, smaller, when GPT Luna generates and verifies. On a second task (trivia questions from SimpleQA, with the analysis fixed in advance) both verifiers are at chance within a question and Best-of-64 is significantly worse than a single sample, but our two predictions about votes and rounding are not confirmed there.
+Best-of-$N$ returns the highest-scoring of $N$ sampled answers. We ask how spending
+more calls on the verifier changes the return from sampling more answers. On the same 85
+multiplication problems and the same 64 answers per problem, we vary the number of calls
+from one to five for each of three verifiers. Five calls improve the accuracy change from
+$N=8$ to $64$ by 3.5 percentage points for Gemini and worsen it by 4.5 points for GPT Luna.
+The paired difference between these effects is 8.0 points (95\% CI $[2.5,13.3]$).
+For Jev the estimated effect is $-1.1$ points ($[-3.5,1.4]$).
+On 100 number and date questions from SimpleQA, Best-of-64 falls below single-sample
+accuracy by 5.8 points with Jev and 6.5 points with Luna. Neither of our preregistered
+predictions about averaging votes and rounding scores was confirmed on trivia.
 \end{abstract}
 
 \section{Introduction}
 
-Repeated sampling with a selector is one of the simplest ways to spend more compute at
-inference time. A generator proposes $N$ candidate answers, a verifier scores them, and the
-top-scored answer is returned~\citep{cobbe2021training,nakano2021webgpt,lightman2023lets,snell2024scaling}.
-With a perfect verifier, accuracy rises to the coverage, the chance that some sample is
-correct~\citep{brown2024monkeys}. Real verifiers are imperfect, and two kinds of failure have
-been reported. Accuracy can plateau well below coverage~\citep{stroebl2024flaws}, and optimizing
-against a learned reward model can eventually lower true quality~\citep{gao2023scaling}.
+A verifier can choose among several answers to the same question~\citep{cobbe2021training,nakano2021webgpt,lightman2023lets}.
+More draws increase the chance that one answer is correct~\citep{brown2024monkeys}. They
+also give incorrect answers more chances to earn a high score. The resulting accuracy
+depends on the verifier's within-question ranking~\citep{dorner2025rocnreroll,gui2026whether}.
+We keep the answers and rating prompt fixed and ask how averaging repeated verifier calls
+changes the return from sampling more candidates.
 
-Recent papers explain much of this. \citet{dorner2025rocnreroll} show that Best-of-$N$
-accuracy is determined by base accuracy and the verifier's ROC curve, that its limit depends
-only on the slope of the ROC curve at the origin, that a concave ROC curve gives a
-nondecreasing curve, and that low-$N$ observations cannot predict high-$N$ accuracy.
-\citet{yano2026tail} describe Best-of-$N$ as a competition between the score tails of correct
-and incorrect answers and classify its asymptotic regimes with extreme value theory.
-\citet{khalaf2025inference} show that a rise and then fall of true reward is typical of a
-broad class of inference-time mechanisms and tune the sampling parameter to avoid it.
-
-\citet{gui2026whether} write Best-of-$N$ value as a weighted integral of a calibration curve over score
-quantiles and prove that the curve in $N$ can turn no more often than that calibration curve
-does, so a decline needs the calibration curve to turn down in its upper tail. A decline with
-$N$ was already visible in \citet{cobbe2021training}, where verifier-selected accuracy fell
-beyond about 400 candidates.
-
-The theory is therefore largely in place. We restate it for verifiers with finitely many score
-levels, where it is elementary, and ask what the theory leaves open: \emph{which real verifiers
-have unreliable top scores, and what happens to the curve when the same verifier's score is
-made finer or coarser?} Our contributions are:
-\begin{itemize}\setlength\itemsep{1pt}
-\item \textbf{Votes and score resolution} (\S\ref{sec:exp}). Holding the sampled answers fixed, we
-change only how finely a verifier scores them. On Gemini's answers, averaging more verifier votes
-raises the plateau of a strong verifier and deepens the decline of a weak one; where the votes
-make the weak verifier's top level purer (GPT Luna on its own answers), they lift its curve
-instead, and where they leave it unchanged (repeated Jev calls) they do nothing. Rounding a weak verifier's
-fine-grained score to fewer levels reduces its decline.
-\item \textbf{Measured declines on real LLM outputs.} Across two generators and three verifier
-families, the strong verifier plateaus and the weak ones lose accuracy significantly after an
-early peak.
-\item \textbf{A finite-score account of the known theory} (\S\ref{sec:theory}). Exact accuracy,
-its limit, the role of AUROC and the shape bound, with short proofs, plus a closed form for the
-best budget with three score levels and a comparison with calibration metrics
-(Proposition~\ref{prop:horizon}).
-\end{itemize}
-
-\section{Exact theory of \texorpdfstring{Best-of-$N$}{Best-of-N} with a finite-score verifier}
-\label{sec:theory}
-
-Fix a prompt. The generator draws IID responses, each with a verifier score
-$S \in \{s_1 < \dots < s_K\}$ and a correctness bit $U \in \{0,1\}$. Let $p_j = P(S=s_j) > 0$,
-$m_j = P(U=1 \mid S=s_j)$, $F_j = \sum_{i\le j} p_i$ (with $F_0=0$, $F_K=1$) and
-$\Delta_j = m_{j+1}-m_j$. Best-of-$N$ returns a top-scoring response, breaking ties uniformly.
-
-\begin{proposition}[Exact accuracy]\label{prop:formula}
-\[
-\A(N) = \sum_{j=1}^K m_j\,(F_j^N - F_{j-1}^N) = m_K - \sum_{j<K} \Delta_j F_j^N,
-\qquad
-\A(N+1)-\A(N) = \sum_{j<K} \Delta_j F_j^N (1-F_j).
-\]
-\end{proposition}
-
-The top of $N$ scores is $s_j$ with probability $F_j^N - F_{j-1}^N$, and a uniform pick among
-responses tied at $s_j$ is correct with probability $m_j$. Summation by parts gives the second
-form (proofs are in Appendix~\ref{app:proofs}). This is the discrete counterpart of the
-ROC-curve formula of \citet{dorner2025rocnreroll}: the pairs $(p_j, m_j)$ and the pair (base
-accuracy, ROC curve) carry the same information, and $m_K$ is their limit expressed through the
-ROC slope at the origin. Two consequences follow at once. First,
-$\A(1) = \pi := P(U=1)$ and $\A(N) \to m_K$: \emph{at large $N$, Best-of-$N$ is exactly as good
-as the verifier's top score level}. Second, for two draws:
-
-\begin{proposition}[\citealp{dorner2025rocnreroll}]\label{prop:auroc}
-$\A(2) = \pi^2 + 2\pi(1-\pi)\,\AUROC$, where AUROC compares a random correct response with a
-random incorrect one, counting ties as $\tfrac12$.
-\end{proposition}
-
-So $\pi$ and AUROC determine $\A(1)$ and $\A(2)$, but not the rest of the curve. Section~\ref{sec:synth} gives two
-verifiers that agree on $\pi$, AUROC, ECE~\citep{guo2017calibration}, Brier score and threshold
-accuracy to $10^{-9}$, yet one rises to 0.675 and the other falls to 0.444.
-
-\paragraph{Shape.} Let $V(x)$ count the sign changes in a sequence, ignoring zeros.
-
-\begin{theorem}[finite-score case of \citealp{gui2026whether}, Theorem 3.2]\label{thm:shape}
-Let $\Delta = (\Delta_1,\dots,\Delta_{K-1})$. The increments $\A(N+1)-\A(N)$, $N = 1, 2, \dots$, change sign at most $V(\Delta)$ times.
-\end{theorem}
-
-\emph{Proof sketch.} Write the increment as $D(t) = \sum_{j<K} c_j e^{\lambda_j t}$ with
-$\lambda_j = \ln F_j$ strictly increasing and $c_j = \Delta_j(1-F_j)$, so
-$\sgn c_j = \sgn \Delta_j$. By Laguerre's rule of signs~\citep{polya1998problems,jameson2006counting},
-an exponential sum has at most as many real zeros as its coefficients have sign changes:
-multiply by $e^{-\mu t}$ with $\mu$ between two rates whose coefficients differ in sign,
-differentiate to remove that sign change, apply Rolle's theorem and induct. A sign change of
-the integer sequence forces a real zero in between. \hfill$\square$
-
-\begin{corollary}\label{cor:shape}
-(i) If $m$ is nondecreasing, $\A(N)$ never decreases. (ii) If $m_1 \le \dots \le m_r \ge \dots \ge m_K$
-with $m_r > m_K$, there is a best budget $N^*$: $\A$ is nondecreasing up to $N^*$ and nonincreasing
-afterwards, with limit $m_K < \A(N^*)$. The maximizer is unique except that $\A(N^*)=\A(N^*+1)$
-is possible. (iii) For $K=3$ with $m_1<m_2>m_3$, $N^* = \max(1,\lceil t^*\rceil)$ with
-$t^* = \ln\!\big[\tfrac{(m_2-m_1)(1-F_1)}{(m_2-m_3)(1-F_2)}\big] \big/ \ln(F_2/F_1)$.
-\end{corollary}
-
-Part (i) is the finite-score case of the concave-ROC result of \citet{dorner2025rocnreroll},
-since $m$ is nondecreasing exactly when the ROC curve is concave. Theorem~\ref{thm:shape} and part (ii) are the finite-score case of the shape-transfer theorem of \citet{gui2026whether}, who prove it for continuous scores by the same Laguerre argument and also treat finite pools with tied scores: spreading each score level over its own rank interval turns our $m_{j+1}-m_j$ into the jumps of their calibration curve. Part (iii), the closed form for three levels, is the piece we have not found elsewhere. More sampling can hurt only when a higher
-score is less often correct than a lower one. The smaller the mass of the flawed top level, the
-later the peak.
-
-\paragraph{Sampling horizon.} Global calibration metrics average over the score distribution,
-whereas Best-of-$N$ looks at its maximum.
-
-\begin{proposition}\label{prop:horizon}
-Lowering $m_K$ by $\delta$ on a top level of mass $\varepsilon$ changes base accuracy, ECE and
-Brier score by at most $\varepsilon\delta$ each, and changes $\A(N)$ by exactly $-\delta\,(1-(1-\varepsilon)^N)$.
-\end{proposition}
-
-The flaw is invisible for $N \ll 1/\varepsilon$ and fully paid for $N \gg 1/\varepsilon$
-(Figure~\ref{fig:synth}b). For $\varepsilon = 1\%$ and $\delta = 0.6$, ECE moves by 0.006 while
-accuracy at $N=64$ drops by 0.28.
-
-\paragraph{Predict within prompts, not pooled.} Proposition~\ref{prop:formula} needs only
-$(p_j, m_j)$, which single scored samples estimate. The estimate predicts the whole curve, but
-it must be built \emph{per prompt}: Best-of-$N$ maximizes within a prompt, so the population
-curve is $\sum_i w_i \A_i(N)$, not the curve of the pooled verifier. If the score tracks only
-prompt difficulty (easy prompts score high and are 90\% correct, hard ones score low and are
-10\% correct), the pooled data predicts $0.9 - 0.8\cdot 2^{-N}$ while Best-of-$N$ stays at 0.5.
-In simulation, the per-prompt plug-in estimate at $N=64$ has RMSE 0.16, 0.048 and 0.017 from
-300, 3{,}000 and 30{,}000 scored samples, roughly $\sqrt{N/n}$, because only the top $1/N$ of
-the samples inform it.
-
-\section{Synthetic illustration}
-\label{sec:synth}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{fig_synthetic.pdf}
-\caption{(a) Two verifiers on one score grid, matched in base accuracy (0.495), AUROC (0.660),
-ECE, Brier score and threshold accuracy to $10^{-9}$. The tail-flawed one is correct 30\% of the time on its
-top 2\% of scores, peaks at $N^*=9$ and ends below its own $\A(1)$. (b) Accuracy lost to a top-$\varepsilon$
-flaw of size $\delta=0.6$ (Proposition~\ref{prop:horizon}). ECE moves by only $0.6\varepsilon$.}
-\label{fig:synth}
-\end{figure}
-
-Figure~\ref{fig:synth}a shows that matching every common verifier metric does not match the
-scaling curve. The tail-flawed verifier is correct only 30\% of the time on its top 2\% of scores. The other was found numerically to have a nondecreasing $m$ and the same global metrics, and it differs from the first at lower score levels as well. One
-plateaus at $m_K = 0.675$. The other follows Corollary~\ref{cor:shape}(ii): it peaks at $N=9$
-(0.653) and falls to 0.444 at $N=64$, on its way to $m_K = 0.30$.
-
-\section{Experiments: mental multiplication}
-\label{sec:exp}
-
-\paragraph{Setup.} Problems ask for the product of two random $d$-digit integers, $d\in\{5,6,7\}$,
-computed mentally and answered with a single integer. Correctness is exact. The generator is
-Gemini Flash (\texttt{gemini-3.8-flash-low}, low reasoning effort), called through an agent
-command-line client with a fresh conversation per sample. The prompt forbids tools and code, and
-every saved call finished in a single turn. Each problem is sampled 64 times. We have all 64 answers for 96 of 102 problems (34/34/28 by digit count; base
-accuracy 0.78/0.40/0.15). Every distinct answer is scored by each verifier, so copies of an
-answer share a score. \textbf{Gemini, $k$ votes}: the same model rates the proposed answer
-0--100 without working it out, and the score is the mean of $k$ independent calls. One call
-returns almost only 0 or 100, so averaging votes refines the score. \textbf{Jev}: a separate
-commercial model (TypeSafe's System One, \texttt{jev-1.14.0}) that returns, in one call, a
-probability that a yes/no question about a JSON state is true. We ask whether
-\texttt{claimed\_product} equals $a\times b$, with one request per distinct answer (1{,}171
-requests), so scores are independent across a problem's answers. Jev reports probabilities to two
-decimals and is not deterministic, so we repeated the same 1{,}171 requests four more times and
-also report the mean of five calls. \textbf{Luna, $k$ votes}: GPT Luna (\texttt{gpt-6-luna}, no reasoning), called through
-the Codex command-line client with every tool feature disabled, given the same rating prompt as
-the Gemini verifier and averaged over $k$ calls. Luna is far weaker than Gemini at this task
-(below), so it is a weak verifier of Gemini's answers. \textbf{Second generator}: GPT Luna answers
-25 problems each with 4- and 5-digit factors, 128 times per problem (base accuracy 0.48 and
-0.07), scored by Jev and by Luna itself. $\A(N)$ is computed exactly for drawing $N$ of a problem's saved answers (64 for Gemini, 128 for
-GPT Luna) without replacement (Proposition~\ref{prop:pool}), which is an unbiased estimate of the
-population curve at each $N$ up to the pool size. Intervals resample problems (2{,}000 bootstrap draws).
-
-\begin{table}[t]
-\centering
-\caption{Gemini's answers: Best-of-$N$ on the 85 problems scored by every verifier. AUROC is
-within problem, averaged. ``Top wrong'' counts problems whose top score level is mostly wrong ($m_K<0.5$). Best $N$ is searched over powers of two.}
-\label{tab:real}
-\small
-\resizebox{\linewidth}{!}{\input{tab_real.tex}}
-\end{table}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{fig_real.pdf}
-\caption{(a) The same 85 problems and 64 answers per problem under six verifiers. More Gemini
-votes raise the plateau. Jev and Luna peak early and fall. (b) Jev on all 96 problems, split by
-whether the top score level is the most reliable one. Curves are exact for drawing from each
-problem's 64 answers (Appendix~\ref{app:proofs}, Proposition~\ref{prop:pool}).}
-\label{fig:real}
-\end{figure}
-
-\paragraph{Finding 1: accuracy falls with $N$.} With Jev, accuracy on all 96 problems rises from 0.463 to a peak of 0.525 at $N=6$ (searching every budget from 1 to 64), then falls to 0.440 at $N=64$. The change from $N=8$ to $64$ is $-0.081$ (95\% CI $[-0.124, -0.043]$), and from the peak it is $-$0.085 ([$-$0.131,$-$0.043]). The endpoint is 0.024 below the single-sample accuracy, but that comparison is not significant ([$-$0.092,$+$0.048]): the data support a decline after an early peak, not a fall below the baseline. The decline is largest on the hardest problems: on 7-digit problems accuracy falls from 0.205 at $N=8$ to 0.070 at $N=64$. On the 85 problems
-shared with Gemini (Table~\ref{tab:real}), Jev ends at 0.486, while the five-vote Gemini verifier
-reaches 0.812 on the same answers. None of the Gemini verifiers shows a decline whose
-interval excludes zero. Luna declines for every vote count. On all 96 problems with five votes
-it rises from 0.463 to 0.496 at $N=4$ and falls to 0.382 at $N=64$ (change from $N=8$: $-0.101$,
-95\% CI $[-0.151,-0.059]$); on 7-digit problems it falls from 0.161 at $N=8$ to 0.020 at $N=64$.
-
-\paragraph{Finding 2: the theory sorts the problems.} For each problem, the empirical
-$(p_j, m_j)$ of Jev's scores over its 64 answers determine its curve. On 48 problems the top
-score level is the most often correct ($m_K = \max_j m_j$). None of them declines, as the
-theory requires (mean change from $N=8$ to 64: $+0.029$). On the other 48, every answer at
-Jev's top score is wrong ($m_K = 0$), and 47 decline (mean $-0.192$). The 48th is already at
-zero by $N=8$. Figure~\ref{fig:real}b shows the two groups, and Corollary~\ref{cor:shape} gives
-the shape. The per-problem prediction from Proposition~\ref{prop:formula} gives 0.451 at $N=64$,
-against 0.440 measured. The pooled prediction gives 0.80.
-
-This split is partly mechanical. A problem has one correct integer and every copy of it gets the
-same score, so only one score level per problem can hold correct answers: either the correct
-answer sits in the top level or the top level is entirely wrong. The figure illustrates the
-mechanism; the interventions below are the stronger evidence.
-
-\paragraph{Finding 3: equal AUROC, opposite behaviour.} One-vote Gemini and Jev have the same
-within-problem AUROC (0.69) and the same number of problems with a mostly wrong top level (43
-of 85), yet one plateaus at 0.58 and the other falls to 0.49. The difference is resolution at
-the top. A single Gemini vote ties on average 5.8 distinct answers, covering 75\% of samples, at
-its top level, and the correct answer is among them on 93\% of problems. So $m_K$ is a
-moderate average. Jev's graded score breaks those ties: its top level is a single answer on
-71\% of problems and contains the correct answer on only 54\%. In the terms of
-Proposition~\ref{prop:formula}, a finer score is better only if its top level becomes purer.
-Finer scores also make the top level rarer, so Proposition~\ref{prop:horizon} sets in.
-
-\paragraph{Finding 4: votes help only when they make the top level purer.} Averaging $k$ calls
-makes a score finer in both cases. For Gemini it also makes the top level purer: within-problem
-AUROC goes from 0.69 to 0.90 and the plateau from 0.58 to 0.81. For Luna on the same answers it
-does not: AUROC rises only from 0.55 to 0.61 (Table~\ref{tab:real}), and the change from $N=8$ to 64 on the 96 problems goes from
-$-0.040$ $[-0.069,-0.014]$ with one vote to $-0.091$ $[-0.134,-0.051]$ with three and $-0.101$
-with five (Figure~\ref{fig:luna}a). A finer score from a verifier that is wrong at the top
-only breaks more ties in favour of wrong answers.
-
-\begin{figure}[t]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\linewidth]{fig_votes.pdf}
-\caption{Best-of-$N$ accuracy when the verifier's score is the mean of 1, 2, 3, 4 or 5 calls, on the
-same Gemini answers and the same 85 problems. Each added Gemini vote raises the curve. GPT Luna's
-decline deepens from three votes on. Jev's curve does not move.}
+\caption{The same 85 multiplication problems and 64 Gemini answers per problem, scored
+by three verifiers. Each curve averages over all ways to choose $k$ of five saved passes.
+More calls raise Gemini's accuracy at $N=64$ and deepen Luna's decline from $N=8$ to 64.
+Jev declines at every call count.}
 \label{fig:votes}
 \end{figure}
 
-Figure~\ref{fig:votes} shows every vote count from one to five for the three verifiers on the same
-85 problems. For Gemini, accuracy at $N=64$ rises with each added vote (0.581, 0.660, 0.718, 0.768, 0.812).
-For Luna the change from $N=8$ to 64 is $-$0.043 and $-$0.044 with one and two votes and about
-$-$0.088 from three votes on. For Jev it stays between $-$0.085 and $-$0.096 for
-every count.
+\section{Repeated verifier calls on the same answers}\label{sec:exp}
 
-The comparison does not depend on which single vote is used. On the 85 problems scored by every
-verifier, taking each of the five votes in turn as the one-vote verifier and averaging, five
-votes shift the change from $N=8$ to 64 by $+$0.035 ([$+$0.001,$+$0.068]) for Gemini and by
-$-$0.045 ([$-$0.088,$-$0.003]) for Luna.
+Gemini Flash generated 64 answers to each multiplication problem. We score each distinct
+integer once per verifier pass and reuse that score wherever the answer repeats. Gemini
+and GPT Luna each rate an answer from 0 to 100 without working out the product. Jev returns
+a probability, in hundredths, that the proposed product is correct. Each verifier uses its
+own fixed prompt for all five passes. Of the 96 problems with complete answer pools, 85 have
+five scores for every distinct answer under all three verifiers. Every comparison in
+Figure~\ref{fig:votes} and Table~\ref{tab:votes} uses those same 85 problems. Model identifiers,
+difficulty counts and collection details are in Appendix~\ref{app:more}.
 
-The direction is set by the top level, not by the verifier's name. On GPT Luna's own answers
-(Table~\ref{tab:luna}), Luna's votes do make its top level purer: AUROC rises from 0.61 to 0.67,
-and $\A(128)$, which equals the mean top-level correctness $m_K$ because the whole pool is drawn,
-rises from 0.263 to 0.279. The whole curve lifts ($\A(8)$ from 0.289 to 0.311), while the change
-from $N=8$ to 128 stays about the same ($-0.026$ with one vote, $-0.032$ with five).
+We write $A_k(N)$ for the mean probability of selecting a correct answer using $k$ calls per
+distinct answer. For a given set of passes, we average their scores, draw $N$ answers without
+replacement, and select uniformly among the sampled answers tied for the highest score.
+We calculate that probability exactly for each saved pool (Proposition~\ref{prop:pool}).
+We then average the resulting accuracies over the $\binom{5}{k}$ subsets of passes and give
+each problem equal weight. In particular, the one-call baseline averages five separate
+one-call selection curves.
 
-Jev is the case where votes leave the top level as it is. Repeat calls return probabilities that
-differ from the first by 0.037 on average (17\% are identical). Averaging five calls makes the
-score finer (269 distinct levels on the 96 problems instead of 85) and raises AUROC only from
-0.68 to 0.70. $\A(64)$ moves from 0.440 to 0.429, and the change from $N=8$ to 64 from $-0.081$
-to $-0.091$ ($[-0.140,-0.048]$). Against the average of the five single-call verifiers, five
-calls shift that change by $-0.012$ ($[-0.038,+0.012]$) and $\A(64)$ by $-0.004$
-($[-0.035,+0.029]$), both indistinguishable from zero (Table~\ref{tab:real}, ``Jev, 5 calls''). Jev's
-wrong answers at the top are systematic rather than call-to-call noise, so averaging cannot
-remove them.
-
-\paragraph{Finding 5: a coarser score from a weak verifier declines less.} Comparing Jev with
-one-vote Gemini changes the verifier as well as the resolution. To isolate resolution we keep
-Jev's scores and only round them (96 problems):
-
-\begin{center}\small
-\begin{tabular}{lcccc}
-\toprule
-Jev score & levels & $A(8)$ & $A(64)$ & $A(64)-A(8)$ [95\% CI] \\
-\midrule
-as returned (two decimals) & 85 & 0.521 & 0.440 & $-$0.081 [$-$0.123,$-$0.043] \\
-rounded to one decimal & 11 & 0.544 & 0.519 & $-$0.025 [$-$0.056,$+$0.003] \\
-two levels, cut at 0.5 & 2 & 0.490 & 0.491 & $+$0.000 [$+$0.000,$+$0.001] \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-Rounding to one decimal raises accuracy at $N=64$ by 0.079 ([$+$0.027,$+$0.138]) and removes most
-of the decline. Two levels remove it entirely but give up accuracy at small $N$. The extra
-precision in Jev's score mostly orders wrong answers above the correct one. The rounding rules
-were chosen after seeing the data, so this needs confirming on another task before it is
-treated as a recommendation.
-
-\begin{table}[t]
+\begin{table}[!htb]
 \centering
-\caption{GPT Luna's answers: 50 problems (25 each with 4- and 5-digit factors), 128 answers per
-problem. ``Top all wrong'' counts problems whose top score level holds only wrong answers.}
-\label{tab:luna}
+\caption{Effect of using five verifier calls instead of one, in percentage points. The
+first column of estimates measures the change in the gain from drawing 64 rather than 8
+answers. The second measures the change in accuracy at 64 answers. Brackets give pointwise
+95\% percentile intervals from 4,000 paired bootstrap draws over the 85 problems.}
+\label{tab:votes}
 \small
-\resizebox{\linewidth}{!}{\input{tab_luna.tex}}
+\input{tab_votes_paired.tex}
 \end{table}
 
-\begin{figure}[t]
+For Gemini, five calls raise accuracy at $N=64$ from 58.5\% to 81.2\%. For Luna,
+accuracy falls between $N=8$ and 64 with either call budget. That decline grows from
+4.3 points with one call to 8.8 with five. The interval for Luna's change in $A(64)$
+alone includes zero. Jev loses 8.1 points from $N=8$ to 64 with one call and 9.1 with
+five. Its intervals allow modest benefits or harms from averaging. Pairing the two
+effects on each problem, extra Gemini calls improve the $8$-to-$64$ change
+by 8.0 points more than extra Luna calls (Table~\ref{tab:votes}).
+
+\section{Does the decline replicate on trivia?}\label{sec:trivia}
+
+We selected 100 SimpleQA questions~\citep{wei2024simpleqa}, 25 each with a numeric, year,
+month-and-year or full-date answer (seed 578). GPT Luna generated 64 answers per question.
+We graded normalized answers by exact match. Sixty-eight questions have at least one correct
+answer, and 52 have both correct and incorrect answers. Before verifier scoring, we committed
+two directional predictions, their decision rules and the analysis code in the
+\ifanonymous study protocol\else\href{https://github.com/muttaqiahmadalladin/cs-578/blob/944c4db2e2513a2be1b8e8e9b790c6f2c5e96d12/data/trivia/PREREGISTRATION.md}{study protocol}\fi.
+The plan designated
+the overall decline as descriptive. All trivia intervals use 4,000 paired bootstrap draws
+over questions.
+
+\begin{table}[!htb]
 \centering
-\includegraphics[width=\linewidth]{fig_luna.pdf}
-\caption{(a) GPT Luna verifying Gemini's answers on all 96 problems: more votes deepen the
-decline. (b) GPT Luna as generator, up to $N=128$, under Jev and under Luna itself.}
-\label{fig:luna}
-\end{figure}
-
-\paragraph{Finding 6: a second generator.} With GPT Luna as generator (Table~\ref{tab:luna},
-Figure~\ref{fig:luna}b), Luna as its own verifier peaks at $N=4$ for every vote count and loses
-most of the gain by $N=128$: with five votes, 0.276, 0.312 and 0.279 at $N=1$, 4 and 128
-(change from $N=8$ to 128: $-0.032$, 95\% CI $[-0.068,-0.005]$). Jev is a better verifier on
-these smaller numbers (AUROC 0.79). It peaks at $N=16$ and its overall change is not significant
-($-0.015$ $[-0.075,+0.038]$); on 5-digit problems it falls from 0.076 at $N=8$ to 0.040 at
-$N=128$ ($-0.036$, $[-0.104,-0.000]$). These declines are smaller than with Gemini's answers
-and partly limited by the task: only 7 of the 25 five-digit problems have any correct answer
-among Luna's 128.
-
-\paragraph{Finding 7: a second task, with the analysis fixed in advance.} To test the two
-interventions outside arithmetic we built a trivia task from SimpleQA~\citep{wei2024simpleqa}:
-the questions whose answer is a number, a year, a month and year or a full date, so that grading
-is an exact comparison. GPT Luna answered 100 of them 64 times each (base accuracy
-0.297; 68 questions have a correct answer among the 64). Jev scored every distinct answer
-once and GPT Luna five times. Before any verifier saw these answers we committed the analysis
-code and two predictions: (H1) rounding Jev's score to one decimal raises accuracy at $N=64$;
-(H2) five Luna votes move the change from $N=8$ to 64 further in the direction one vote already
-goes.
-
-\begin{center}\small
-\begin{tabular}{lcccc}
+\caption{Descriptive comparison on the same 100 trivia questions. $A(1)=29.7\%$ for both
+verifiers. The change from one to 64 answers is in percentage points, with a 95\% interval.}
+\label{tab:trivia}
+\small
+\begin{tabular}{lrrr}
 \toprule
-Verifier & $A(1)$ & $A(8)$ & $A(64)$ & $A(64)-A(8)$ [95\% CI] \\
+Verifier & $A(8)$ & $A(64)$ & $A(64)-A(1)$ \\
 \midrule
-Jev, as returned & 0.297 & 0.260 & 0.239 & $-$0.021 [$-$0.065,$+$0.022] \\
-Jev, one decimal & 0.297 & 0.273 & 0.238 & $-$0.035 [$-$0.077,$+$0.005] \\
-Jev, two levels & 0.297 & 0.279 & 0.279 & $-$0.000 [$-$0.033,$+$0.034] \\
-Luna, one vote (avg.) & 0.297 & 0.280 & 0.247 & $-$0.033 [$-$0.057,$-$0.009] \\
-Luna, five votes & 0.297 & 0.281 & 0.233 & $-$0.049 [$-$0.092,$-$0.008] \\
+Jev, one call & 26.0\% & 23.9\% & $-5.8\ [-11.3,-0.4]$ \\
+GPT Luna, five calls & 28.2\% & 23.3\% & $-6.5\ [-12.1,-0.9]$ \\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 
-{\sloppy Neither prediction held. Rounding to one decimal changes $A(64)$ by $-$0.001
-([$-$0.026,$+$0.019]), so H1 is not supported. Five votes shift Luna's change from $N=8$ to 64 by
-$-$0.016 ([$-$0.048,$+$0.013]): the predicted direction, but not distinguishable from zero. What the task
-does show is the decline itself, more starkly than on multiplication. Both verifiers peak at
-$N=1$ or 2, and Best-of-64 is worse than a single sample, by 0.058 for Jev and 0.065 for
-five-vote Luna (95\% CIs $[-0.113,-0.004]$ and $[-0.121,-0.009]$). Within a question both verifiers rank a
-correct answer above a wrong one about half the time (AUROC 0.50 and 0.51), and the correct
-answer is in the top score level on only about 25 questions. With no signal to recover, a
-coarser or finer score changes little. As an exploratory observation, cutting Jev's score to two
-levels raises $A(64)$ by $+$0.040 ([$+$0.004,$+$0.075]). The score-resolution effect of Finding~5
-therefore requires a verifier with some signal, and remains specific to multiplication.\par}
+On trivia, selecting the top of 64 answers gives lower accuracy than drawing one answer
+with either verifier (Table~\ref{tab:trivia}). On questions with both classes, mean
+within-question AUROC is 0.50 for Jev and 0.51 for five-call Luna. These values summarize
+how often a correct answer outranks an incorrect one, with half credit for ties.
 
-\paragraph{Held-out check.} To test the formula on samples it has not seen, we split each
-problem's answers into even and odd sample indices, estimate $(p_j,m_j)$ on one half, predict the
-curve with Proposition~\ref{prop:formula} and compare with the curve measured on the other half,
-reporting the two directions separately. For Luna verifying Gemini's answers with five votes,
-the prediction at $N=32$ is 0.432 and 0.443 against 0.414 and 0.404 measured, and the
-per-problem change from $N=8$ to 32 correlates with its prediction at 0.56 in both directions.
-For Jev on Luna's answers the correlation is 0.56 and 0.60. Across all settings it ranges from
-0.32 to 0.98. So half of a problem's samples carry real but moderate information about how the
-other half will scale, and the predictions run slightly high. Answers that occur in both halves
-share a cached verifier score, so even this is a test of sampling variability, not of the
-verifier.
+\paragraph{Preregistered tests.} On multiplication, rounding Jev's scores to tenths had
+raised $A(64)$. H1 predicted a positive effect on trivia. The paired change was $-0.08$
+percentage points (95\% CI $[-2.60,+1.95]$). H2 predicted that five Luna calls would
+amplify the direction of the one-call change from $N=8$ to 64. The one-call decline of
+3.3 points grew to 4.9 points, a paired difference of $-1.59$ points ($[-4.82,+1.34]$).
+Both intervals include zero. An exploratory comparison that reduced Jev to two score
+levels raised $A(64)$ by 4.0 points ($[+0.4,+7.5]$).
 
-\paragraph{Pilot and per-problem prediction.} In a 24-problem pilot with 16 answers each and
-five votes, measured accuracy at $N=16$ was 0.836. The per-problem plug-in prediction was
-0.790 and the pooled one 0.941, consistent with \S\ref{sec:theory}.
+\section{Where the multiplication decline occurs}\label{sec:controls}
+
+\paragraph{A verifier with ranking signal.} On all 96 Gemini problems, single-call Jev
+peaks at 52.5\% at $N=6$ (searching every integer budget), then reaches 44.0\% at $N=64$.
+The fixed $8$-to-$64$ change is $-8.1$ points (95\% CI $[-12.3,-4.3]$).
+The endpoint comparison with a single draw is less certain ($-2.4$ points,
+$[-9.2,+4.8]$). On the 34 six-digit problems alone, Jev has mean within-problem AUROC
+0.705 among the 33 problems with both classes, yet accuracy falls from 48.6\% at $N=8$
+to 39.4\% at $N=64$ ($-9.2$ points, $[-17.0,-1.9]$). A verifier can therefore rank answers
+better than chance on average and still select a less reliable answer as $N$ grows. Five-call
+Luna also declines on the 96 problems, from 48.3\% to 38.2\% ($-10.1$ points,
+$[-15.1,-5.9]$).
+
+\paragraph{Score resolution.} With the answers and Jev's first pass fixed, rounding scores
+from hundredths to tenths on these 96 problems increases $A(64)$ from 44.0\% to 51.9\%
+($+7.9$ points, $[+2.7,+13.8]$). Tying nearby scores changes which candidates can win
+at high budgets. We chose this rule after inspecting the multiplication scores. Its
+preregistered test on trivia gave the smaller estimate above.
+
+\paragraph{Changing the generator.} GPT Luna generated 128 answers for each of 50 new
+multiplication problems. With Luna as verifier, five-call accuracy falls from 31.1\%
+at $N=8$ to 27.9\% at $N=128$ ($-3.2$ points, $[-6.8,-0.5]$).
+At $N=128$, accuracy is 27.86\% for the average single call and 27.90\% for five calls,
+a paired change of $+0.035$ points ($[-3.44,+3.74]$). Comparing five calls with the
+first pass alone would give an apparent gain of 1.6 points. Jev's one-call $8$-to-$128$
+change is $-1.5$ points ($[-7.5,+3.8]$). Only seven of the 25 five-digit problems have
+a correct answer among Luna's 128 draws. Appendix~\ref{app:more} gives the full curves.
+
+\section{What the highest score measures}\label{sec:theory}
+
+Fix a prompt with IID candidates, scores $s_1<\cdots<s_K$ and binary correctness $U$.
+Write $m_j=P(U=1\mid S=s_j)$, $F_j=P(S\le s_j)$, $F_0=0$, $p_j=F_j-F_{j-1}>0$, and
+$\Delta_j=m_{j+1}-m_j$. With uniform tie-breaking the maximum has score $s_j$ with
+probability $F_j^N-F_{j-1}^N$. This gives a discrete version of the ROC formula of
+\citet{dorner2025rocnreroll} and the quantile representation of \citet{gui2026whether}.
+
+\begin{proposition}[Accuracy for a finite set of scores]\label{prop:formula}
+\[
+ A(N)=\sum_{j=1}^K m_j(F_j^N-F_{j-1}^N)
+     =m_K-\sum_{j<K}\Delta_jF_j^N,\qquad
+ A(N+1)-A(N)=\sum_{j<K}\Delta_jF_j^N(1-F_j).
+\]
+\end{proposition}
+
+Thus $A(N)\to m_K$ for IID draws. Drawing an entire saved pool gives its empirical
+top-level correctness exactly. At intermediate budgets, lower score levels can also win.
+Both the order of answers and the frequency of ties enter the finite-budget comparison.
+
+\begin{proposition}[\citealp{dorner2025rocnreroll}]\label{prop:auroc}
+With $\pi=P(U=1)$, $A(2)=\pi^2+2\pi(1-\pi)\AUROC$.
+\end{proposition}
+
+\begin{theorem}[Finite-score case of \citealp{gui2026whether}, Theorem 3.2]\label{thm:shape}
+The number of sign changes in $A(N+1)-A(N)$, for integer $N\ge1$, is at most the number
+of sign changes in $(\Delta_1,\ldots,\Delta_{K-1})$, ignoring zeros.
+\end{theorem}
+
+In particular, if correctness is nondecreasing across score levels, $A(N)$ is nondecreasing.
+The identities apply within a prompt before averaging over prompts. A score that mainly
+recognizes easy problems can give a misleading pooled prediction. Appendix~\ref{app:proofs}
+gives proofs, an explicit best budget for three levels and a synthetic example with matched
+AUROC and calibration metrics but different accuracy curves.
 
 \section{Related work}
 
-Best-of-$N$ with a learned verifier goes back to verifier-guided math
-solving~\citep{cobbe2021training} and rejection sampling in WebGPT~\citep{nakano2021webgpt}.
-Process supervision and the MATH-500 split come from \citet{lightman2023lets}.
-\citet{brown2024monkeys} show that coverage grows log-linearly with samples, and
-\citet{snell2024scaling} study compute-optimal test-time scaling. \citet{stroebl2024flaws} argue
-that imperfect verifiers cap resampling gains, and \citet{gao2023scaling} find that optimizing
-against a proxy reward eventually lowers true reward as the KL budget grows.
-\citet{beirami2024theoretical} analyse the KL divergence of the Best-of-$N$ policy, and
-\citet{huang2025bestofn} study when Best-of-$N$ is optimal and propose alternatives that avoid
-reward hacking. Closest to us, \citet{dorner2025rocnreroll} derive Best-of-$N$ and rejection-sampling accuracy from
-the ROC curve, including the limit, the $N=2$ identity with AUROC and monotonicity for concave
-ROC curves, and note that overoptimization requires a non-concave ROC curve.
-\citet{yano2026tail} analyse the same limit through the tails of the score distributions of
-correct and incorrect answers. \citet{khalaf2025inference} prove that true reward rises and
-then falls for a class of mechanisms that includes Best-of-$N$ and choose the parameter by
-hedging. \citet{gui2026whether} prove the shape bound we restate as Theorem~\ref{thm:shape}, show that the error tail of the verifier sets the limit, and use a held-out tail-calibration statistic to cap the budget; on real candidate pools they find tail failures rare and concentrated in code generation. \citet{cobbe2021training} already reported verifier-selected accuracy falling at large candidate counts. What we add is empirical: interventions on vote count and score resolution with the answers held fixed, showing that the same change to a score helps a strong verifier and hurts a weak one, together with a closed form for the best budget in the three-level case and a quantitative comparison with calibration metrics.
+Verifier-guided sampling has shown both plateaus~\citep{stroebl2024flaws} and declines at
+large budgets~\citep{cobbe2021training}. Related accounts study proxy reward
+optimization~\citep{gao2023scaling,khalaf2025inference}, compute allocation~\citep{snell2024scaling},
+the induced selection policy~\citep{beirami2024theoretical,huang2025bestofn}, and competition
+between correct and incorrect score tails~\citep{yano2026tail}.
+
+Three studies overlap directly with our design. \citet{dorner2025rocnreroll} average five
+ratings per answer to increase resolution (\S6) and also report single-rating results
+(Appendix E). \citet{gui2026whether} treat finite pools with ties (Appendix A.2) and vary
+the verifier input on fixed MATH-500 and GSM8K candidates. They find a decline with
+answer-only scoring on MATH-500. In their separate external validation, negative upper-tail
+estimates concentrate on code generation. \citet{saadfalcon2025weaver} compare one score
+with five scores from five prompt variants for an LM judge. Their Table~19 reports losses
+on MATH-500 and GPQA and a gain on MMLU-Pro. Our comparison holds each judge's prompt
+fixed, crosses one through five calls with the candidate budget, and pairs the effects
+across three judges on identical answers.
 
 \section{Limitations and conclusion}
 
-Our real-data evidence uses two tasks, two generators and verifiers that rate an answer without working it out. The vote and score-resolution effects are established on multiplication only: on trivia, where the verifiers have no within-question signal, the pre-specified predictions about them were not confirmed. The two declining verifiers were added after the Gemini verifiers showed no
-decline. ``Strong'' and ``weak'' are read off the measured curves and AUROC, not fixed in
-advance, and the held-out check covers sampling variability only. The declines with GPT Luna as
-generator are small and rest on 50 problems. The basic curve, its limit and the role of AUROC are due to \citet{dorner2025rocnreroll}, and the shape bound to \citet{gui2026whether}; our contribution is empirical. The rounding rules in Finding~5 were chosen after seeing the data. A larger MATH-500 study is limited because
-the generator is 88\% correct and only 37 of 200 problems have disagreeing samples
-(Appendix~\ref{app:more}). The formula is exact for each problem's empirical distribution, so
-Finding~2 is a consistency check rather than an independent test. What the data adds is that
-plausible verifiers put a wrong answer strictly on top in about half of the problems. A second
-task is prepared but not scored: 1{,}733 number- and date-answer questions from SimpleQA, on
-which GPT Luna is 25--38\% correct (Appendix~\ref{app:more}).
+Both tasks have a single normalized correct answer, and repeated answers share a cached
+score. Once the entire pool is drawn, a low endpoint can follow directly from the rank of
+that one answer. The 85 fully scored Gemini problems include all five- and six-digit
+problems and fewer seven-digit problems. We added Luna and Jev after seeing the Gemini
+curves. Verifier strength is a description of performance on these tasks. The paired
+intervals describe variation across prompts conditional on the five saved passes and are
+pointwise across the reported comparisons. The experiments measure accuracy at specified
+budgets and do not estimate the most cost-effective allocation of calls.
 
-The practical message is simple. To know whether more samples will help, measure the verifier
-where Best-of-$N$ looks: the correctness of its top scores \emph{within} a prompt. AUROC, ECE and
-pooled calibration curves cannot tell a verifier that scales from one that hurts.
+On fixed multiplication answers, spending more on the verifier changed the return to
+sampling more candidates in opposite directions for Gemini and Luna. On trivia the decline
+replicated, while the two proposed ways of changing it had intervals spanning zero.
+For applications, the quantity to measure is the accuracy change at the intended pair of
+budgets, using the same prompts and candidates for each verifier policy.
 
 \paragraph{Use of LLMs.} The authors used AI coding and writing assistants to write experiment
 code, run analyses and draft text. All results were checked against the saved model outputs. An AI-assisted internal review of an earlier draft prompted the score-resolution experiment and the corrected held-out analysis.
@@ -465,14 +252,15 @@ code, run analyses and draft text. All results were checked against the saved mo
 \bibliographystyle{abbrvnat}
 \bibliography{references}
 
+\clearpage
 \appendix
-\section{Proofs}
+\section{Proofs and synthetic illustration}
 \label{app:proofs}
 
 \paragraph{Proposition~\ref{prop:formula}.} The maximum of $N$ IID scores is $\le s_j$ with
 probability $F_j^N$, so it equals $s_j$ with probability $F_j^N - F_{j-1}^N$. Conditioned on this,
-the returned response is uniform among the sampled responses at $s_j$. Each response's
-correctness depends only on its own score, so it is correct with probability $m_j$. For the
+the returned response is uniform among the sampled responses at $s_j$. Since the pairs
+$(S,U)$ are IID, the selected response has conditional mean correctness $m_j$. For the
 second form,
 $\sum_{j=1}^K m_j F_j^N - \sum_{j=1}^K m_j F_{j-1}^N = m_K + \sum_{j<K} (m_j - m_{j+1}) F_j^N$.
 Differencing in $N$ gives the increment. \hfill$\square$
@@ -491,8 +279,8 @@ and both wrong with $(1-\pi)^2$. With probability $2\pi(1-\pi)$ exactly one is c
 score is distributed as $S^+$ and the other's as $S^-$, and the correct one wins with
 probability $P(S^+>S^-) + \tfrac12 P(S^+=S^-)$. \hfill$\square$
 
-\begin{lemma}[Laguerre]
-If $f(t) = \sum_{j=1}^n a_j e^{\lambda_j t}$ with $\lambda_1<\dots<\lambda_n$ and not all $a_j=0$,
+\begin{lemma}[Laguerre's rule of signs, \citealp{polya1998problems,jameson2006counting}]
+Let $V$ count sign changes after zeros are removed. If $f(t) = \sum_{j=1}^n a_j e^{\lambda_j t}$ with $\lambda_1<\dots<\lambda_n$ and not all $a_j=0$,
 then the number $Z(f)$ of real zeros of $f$, counted with multiplicity, is at most $V(a)$.
 \end{lemma}
 \emph{Proof.} Induct on $V(a)$. If $V(a)=0$, all nonzero terms have one sign and $f$ has no
@@ -503,17 +291,31 @@ and keep it for $j \ge l$, which removes exactly the change between $k$ and $l$.
 $V = V(a)-1$ for $g'$, and its coefficients are not all zero. By Rolle's theorem with
 multiplicities, $Z(g) \le Z(g')+1 \le V(a)$. \hfill$\square$\vspace{2pt}
 
-\paragraph{Theorem~\ref{thm:shape}.} Apply the lemma to $D(t)$ in the sketch. Since $1-F_j>0$,
+\paragraph{Theorem~\ref{thm:shape}.} Write the increment as $D(t)=\sum_{j<K}c_j e^{t\ln F_j}$, with $c_j=\Delta_j(1-F_j)$. If all coefficients vanish the curve is constant. Otherwise apply the lemma. Since $1-F_j>0$,
 $V(c) = V(\Delta)$. If $D(N)$ and $D(N')$ have opposite signs, $D$ has a zero between them.
 \hfill$\square$
 
-\paragraph{Corollary~\ref{cor:shape}.} (i) Every term of the increment is nonnegative.
+\begin{corollary}\label{cor:shape}
+(i) If $m$ is nondecreasing, $\A(N)$ never decreases. (ii) If $m_1 \le \dots \le m_r \ge \dots \ge m_K$
+with $m_r > m_K$, there is a best budget $N^*$: $\A$ is nondecreasing up to $N^*$ and nonincreasing
+afterwards, with limit $m_K < \A(N^*)$. The maximizer is unique except that $\A(N^*)=\A(N^*+1)$
+is possible. (iii) For $K=3$ with $m_1<m_2>m_3$, $N^* = \max(1,\lceil t^*\rceil)$ with
+$t^* = \ln\!\big[\tfrac{(m_2-m_1)(1-F_1)}{(m_2-m_3)(1-F_2)}\big] \big/ \ln(F_2/F_1)$.
+\end{corollary}
+
+\emph{Proof.} (i) Every term of the increment is nonnegative.
 (ii) $V(\Delta)\le 1$. Let $q$ be the largest $j$ with $\Delta_j \ne 0$, so $\Delta_q < 0$. Then
 $D(N)/F_q^N \to c_q < 0$, so the increments are $\ge 0$ up to some $N^*$, $\le 0$ after it and
 eventually negative. Hence $\A(N^*) - m_K = -\sum_{N\ge N^*} D(N) > 0$. (iii) With $c_1>0>c_2$,
 $D(N)>0 \iff (F_2/F_1)^N < c_1/|c_2| \iff N < t^*$. \hfill$\square$
 
-\paragraph{Proposition~\ref{prop:horizon}.} $m_K$ enters $\A(N)$ with weight
+For scores on a probability scale $0\le s_j\le1$, the next bound compares the sampling horizon with expected calibration error (ECE)~\citep{guo2017calibration} and Brier score.
+
+\begin{proposition}\label{prop:horizon}
+Lowering $m_K$ by $\delta$ on a top level of mass $\varepsilon$ changes base accuracy, ECE and
+Brier score by at most $\varepsilon\delta$ each, and changes $\A(N)$ by exactly $-\delta\,(1-(1-\varepsilon)^N)$.
+\end{proposition}
+\emph{Proof.} $m_K$ enters $\A(N)$ with weight
 $F_K^N - F_{K-1}^N = 1-(1-\varepsilon)^N$ and enters base accuracy with weight $\varepsilon$.
 ECE is $\sum_j p_j|s_j-m_j|$, whose $K$-th term moves by at most $\varepsilon\delta$. Brier is
 linear in $m_K$ with slope $\varepsilon(1-2s_K)$, and $|1-2s_K| \le 1$. \hfill$\square$
@@ -521,37 +323,120 @@ linear in $m_K$ with slope $\varepsilon(1-2s_K)$, and $|1-2s_K| \le 1$. \hfill$\
 All statements are also checked numerically (random verifiers, Monte Carlo, brute force) in the
 accompanying code.
 
-\section{Additional results}
-\label{app:more}
+\subsection{Synthetic illustration}
+\label{sec:synth}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{fig_synthetic.pdf}
+\caption{(a) Two verifiers on one score grid, matched in base accuracy (0.495), AUROC (0.660),
+ECE, Brier score and threshold accuracy to $10^{-9}$. The tail-flawed one is correct 30\% of the time on its
+top 2\% of scores, peaks at $N^*=9$ and ends below its own $\A(1)$. (b) Accuracy lost to a top-$\varepsilon$
+flaw of size $\delta=0.6$ (Proposition~\ref{prop:horizon}). ECE moves by only $0.6\varepsilon$.}
+\label{fig:synth}
+\end{figure}
+
+Figure~\ref{fig:synth}a shows that matching these five metrics can give different scaling curves. The tail-flawed verifier is correct only 30\% of the time on its top 2\% of scores. The other was found numerically to have a nondecreasing $m$ and the same global metrics, and it differs from the first at lower score levels as well. One
+plateaus at $m_K = 0.675$. The other follows Corollary~\ref{cor:shape}(ii): it peaks at $N=9$
+(0.653) and falls to 0.444 at $N=64$, on its way to $m_K = 0.30$.
+
+\paragraph{Pooling across prompts.} Consider equally frequent easy and hard prompts with
+accuracies 0.9 and 0.1. Give every answer to an easy prompt the same high score and every
+answer to a hard prompt the same low score. Within a prompt every candidate ties, so mean
+accuracy stays at 0.5. Pooling first gives the spurious prediction $0.9-0.8\cdot2^{-N}$.
+
+\section{Additional empirical results}\label{app:more}
+
+\paragraph{Collection.} We used Gemini Flash (\texttt{gemini-3.8-flash-low}) with low
+reasoning effort and a fresh conversation per call. The generation prompt requested the
+product of two 5-, 6- or 7-digit integers without tools or code.
+Of 102 problems, 96 have all 64 answers (34, 34 and 28 by difficulty). Base accuracies
+by difficulty are 0.78, 0.40 and 0.15. The 85 shared problems comprise 34, 34 and 17.
+Jev (\texttt{jev-1.14.0}, TypeSafe System One) scored 1,171 distinct Gemini answers per
+pass. GPT Luna (\texttt{gpt-6-luna}, no reasoning) used the Codex client with tools disabled
+and the same rating prompt as Gemini. Luna's own 50 problems have 4- and 5-digit factors
+(25 each), with base accuracies 0.48 and 0.07. For these supplementary tables the $k$-call
+scores use the first $k$ passes. Their uncertainty intervals resample problems (2,000 draws).
+Figure~\ref{fig:votes} averages over all subsets and Table~\ref{tab:votes} uses 4,000 draws.
+
+\begin{table}[!htb]
+\centering
+\caption{Gemini's answers: Best-of-$N$ on the 85 problems scored by every verifier. AUROC averages over problems with both classes. ``Top wrong'' counts problems whose top score level is mostly wrong ($m_K<0.5$). Best $N$ is searched over powers of two.}
+\label{tab:real}
+\small
+\resizebox{\linewidth}{!}{\input{tab_real.tex}}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{fig_real.pdf}
+\caption{(a) Selected first-pass and first-$k$ rules on the 85 shared problems. Gemini
+traces in this panel use simulated subsets. Table~\ref{tab:real} gives exact values.
+(b) Exact Jev curves for all 96 problems, grouped by whether the top score level attains
+the highest correctness.}
+\label{fig:real}
+\end{figure}
+
+\paragraph{Ties and the full-pool endpoint.} On the 85 shared problems, first-pass Gemini
+and Jev both have mean within-problem AUROC 0.69, yet their $A(64)$ is 0.581 and 0.486.
+Gemini's top score ties 5.8 distinct answers per problem on average, covering 75\% of
+samples. The correct answer belongs to this tie on 93\% of problems. Jev's top level
+contains a single distinct answer on 71\% of problems and contains the correct answer on
+54\%. On all 96 problems, 48 have Jev's top level tied for or attaining the highest
+correctness. On the other 48, every top-scored answer is wrong and 47 lose accuracy from
+$N=8$ to 64 (Figure~\ref{fig:real}b). Each repeated copy of the correct integer shares a
+score, so at most one level can contain a correct answer. The split illustrates what
+the finite-pool estimator measures.
+
+\begin{table}[!htb]
+\centering
+\caption{GPT Luna's answers: 50 problems (25 each with 4- and 5-digit factors), 128 answers per
+problem. Best $N$ is searched over powers of two. ``Top all wrong'' counts problems whose top score level holds only wrong answers.}
+\label{tab:luna}
+\small
+\resizebox{\linewidth}{!}{\input{tab_luna.tex}}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{fig_luna.pdf}
+\caption{(a) GPT Luna verifying Gemini's answers on all 96 problems: more votes deepen the
+decline. (b) GPT Luna as generator, up to $N=128$, under Jev and under Luna itself.}
+\label{fig:luna}
+\end{figure}
+
+\paragraph{Held-out check.} We estimate $(p_j,m_j)$ on even-indexed answers and predict the
+curve on odd-indexed answers using Proposition~\ref{prop:formula}, then reverse the split.
+For five-call Luna judging Gemini, predicted $A(32)$ is 0.432 and 0.443 versus 0.414 and
+0.404 measured. The correlation of predicted and measured changes from $N=8$ to 32 is
+0.56 in each direction. Across multiplication settings the correlations range from 0.32
+to 0.98, or 0.23 to 0.98 including trivia. Identical answers share scores across halves.
+
+\paragraph{Pilot and per-problem prediction.} In a 24-problem pilot with 16 answers each and
+five votes, measured accuracy at $N=16$ was 0.836. The per-problem plug-in prediction was
+0.790 and the pooled one 0.941, consistent with \S\ref{sec:theory}.
 
 \paragraph{Gemini by difficulty.} With five votes, accuracy at $N=64$ is 0.928, 0.813 and 0.578
 for 5-, 6- and 7-digit problems. The largest gain is on 7-digit problems (0.151 at $N=1$).
 The five-vote curve dips slightly from $N=32$ to $64$ in all three groups ($-0.011$ overall,
 95\% CI $[-0.028, +0.002]$), which is not significant.
 
-\paragraph{MATH-500 probe.} On the 200 MATH-500 problems~\citep{hendrycks2021math,lightman2023lets}
-with three samples each, the generator is 88\% correct. 156 problems have all three samples
-correct, and only 37 have both correct and incorrect samples, mostly at levels 4--5. The
-one-call verifier gives exactly 100 to 89\% of answers. Best-of-$N$ can change the outcome only
-on the 37 contested problems, so this task needs a weaker generator or harder problems.
+\paragraph{MATH-500 probe.} With three samples on each of 200 MATH-500 problems~\citep{hendrycks2021math,lightman2023lets},
+Gemini is 88\% correct. Only 37 pools contain both classes, mostly at levels 4--5. The
+one-call verifier gives 89\% of answers its maximum score.
 
-\paragraph{A second generator.} In a separate run, Qwen~3.5 9B (thinking disabled) answered 240
-integer-answer questions in four families, 64 times each. Two rule-based checkers raised
-accuracy from 4.2\% at $N=1$ to 27.9\% at $N=64$, against a coverage of 32.5\%. The checkers
-use the true answer's residue, so a correct answer always receives the top residue score. This
-run measures coverage by a weak generator rather than verifier failure.
+\paragraph{Qwen with rule-based checkers.} Qwen~3.5 9B (thinking disabled) answered 240
+integer questions in four families, 64 times each. Two checkers using the true answer's
+residue raised accuracy from 4.2\% at $N=1$ to 27.9\% at $N=64$. Coverage was 32.5\%.
+Every correct answer received the top residue score by construction.
 
-\paragraph{Trivia task.} We built a second task from the number- and
-date-answer questions of SimpleQA~\citep{wei2024simpleqa}, keeping the 1{,}733 whose answer is a
-pure number, a year, a month and year or a full date, so that grading is an exact comparison. GPT
-Luna answered 100 of them 64 times each: base accuracy is 0.25 to 0.38 by answer kind, 52
-questions have both correct and incorrect answers, and a question draws 13.5 distinct answers on
-average. The Best-of-$N$ results for this task are in Finding~7.
+\paragraph{Trivia coverage.} Among the 1{,}733 eligible questions, the 100 selected in
+Section~\ref{sec:trivia} yield 13.5 distinct answers per question on average. Base accuracy
+ranges from 0.25 to 0.38 by answer kind.
 
-\paragraph{Cost.} The 24-problem pilot used 1{,}069 Gemini calls (7.5M tokens). Jev scoring of
-all 1{,}171 distinct Gemini answers used about 0.4M input tokens per pass, and we ran five
-passes (5{,}855 requests). The GPT Luna runs used 6{,}400
-generation calls and 20{,}325 verifier calls, about 14{,}000 input tokens each, nearly all of
-it the command-line client's own prompt.
+\paragraph{Call counts.} The pilot used 1{,}069 Gemini calls. Jev scored Gemini's
+multiplication answers in 5{,}855 requests. On multiplication Luna made 6{,}400 generation
+calls and 20{,}325 verifier calls across both generators. Trivia added 6{,}400 generation
+calls, 6{,}730 Luna ratings and 1{,}346 Jev requests.
 
 \end{document}
