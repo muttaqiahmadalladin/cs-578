@@ -1,0 +1,111 @@
+{
+  "questions": 100,
+  "coverage_any_correct": 0.68,
+  "jev_score_resolution": {
+    "questions": 100,
+    "as returned (two decimals)": {
+      "A1": 0.2973,
+      "A8": 0.2601,
+      "A64": 0.239,
+      "peak_N": 2,
+      "peak_accuracy": 0.2981,
+      "change_8_to_64": {
+        "change": -0.0211,
+        "ci95": [
+          -0.0647,
+          0.0221
+        ]
+      },
+      "distinct_levels": 63
+    },
+    "rounded to one decimal": {
+      "A1": 0.2973,
+      "A8": 0.2733,
+      "A64": 0.2382,
+      "peak_N": 1,
+      "peak_accuracy": 0.2973,
+      "change_8_to_64": {
+        "change": -0.0351,
+        "ci95": [
+          -0.0768,
+          0.0053
+        ]
+      },
+      "distinct_levels": 9,
+      "A64_minus_as_returned": {
+        "change": -0.0008,
+        "ci95": [
+          -0.026,
+          0.0195
+        ]
+      }
+    },
+    "two levels, cut at 0.5": {
+      "A1": 0.2973,
+      "A8": 0.2788,
+      "A64": 0.2788,
+      "peak_N": 1,
+      "peak_accuracy": 0.2973,
+      "change_8_to_64": {
+        "change": -0.0001,
+        "ci95": [
+          -0.0326,
+          0.0336
+        ]
+      },
+      "distinct_levels": 2,
+      "A64_minus_as_returned": {
+        "change": 0.0398,
+        "ci95": [
+          0.0039,
+          0.075
+        ]
+      }
+    }
+  },
+  "luna_votes": {
+    "questions": 100,
+    "five_votes": {
+      "A1": 0.2973,
+      "A8": 0.2815,
+      "A64": 0.2327,
+      "peak_N": 1,
+      "peak_accuracy": 0.2973,
+      "change_8_to_64": {
+        "change": -0.0488,
+        "ci95": [
+          -0.0922,
+          -0.008
+        ]
+      }
+    },
+    "one_vote_average": {
+      "A1": 0.2973,
+      "A8": 0.2796,
+      "A64": 0.2467,
+      "peak_N": 1,
+      "peak_accuracy": 0.2973,
+      "change_8_to_64": {
+        "change": -0.0328,
+        "ci95": [
+          -0.0572,
+          -0.0095
+        ]
+      }
+    },
+    "difference_in_change_8_to_64": {
+      "change": -0.0159,
+      "ci95": [
+        -0.0482,
+        0.0134
+      ]
+    },
+    "difference_in_A64": {
+      "change": -0.014,
+      "ci95": [
+        -0.0487,
+        0.0232
+      ]
+    }
+  }
+}
