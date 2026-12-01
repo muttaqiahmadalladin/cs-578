@@ -1,0 +1,13 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "none",
+  "answers": 6400,
+  "problems": 50,
+  "base_accuracy": {
+    "4 digits": 0.4794,
+    "5 digits": 0.0731
+  },
+  "distinct_answers": 2894,
+  "unparsed": 0,
+  "input_tokens": 90310400
+}
