@@ -96,6 +96,28 @@ one of its distinct answers has k votes, so the problem counts differ between ro
 - **Rate.** `score_priority` starts up to 120 calls a minute on 16 workers; `queue.sh` is set
   to 45 a minute on 6 workers. Change with `--rate` and `--workers`.
 
+## Extending the multiplication run to N=128
+
+The extension uses the same 102 problems, prompts, and `gemini-3.8-flash-low` model.
+For API-key access through Antigravity, set `AGY_MODEL_PROVIDER=gemini` and put your key
+in the process environment as `GEMINI_API_KEY`. The runner uses this provider for the new
+calls. Start one runner at a time after pulling the latest data.
+
+```bash
+python -m experiments.llm_run --tag full_mul --task mul --per-stratum 34 --responses 128 --generate-only --workers 6 --rate 45
+python -m experiments.score_priority --responses 128 --votes 5 --workers 6 --rate 45
+python -m experiments.score_priority --responses 128 --analyse --k 1 2 3 5
+python -m experiments.plot_full --responses 128 --k 5
+```
+
+The two collectors reuse the existing generation and vote IDs in `data/full_mul/`.
+Generation is complete at 13,056 successful calls. If Gemini returns HTTP 402, resume after
+the API project has credits again. Analysis includes a problem when its
+128 responses and all requested votes are saved, then computes exact accuracy over
+subsets drawn without replacement with uniform ties. The results go to
+`results/llm_full_mul_n128.json` and `figures/fig6_llm_full_mul_n128.png`.
+Use `change_64_to_128_ci95` to check the paired accuracy change on the same problems.
+
 ## Things that went wrong before
 
 - **Sign-in over SSH.** On macOS `agy` keeps its login in the keychain, which an SSH session

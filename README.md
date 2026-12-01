@@ -17,6 +17,19 @@ The [LM Studio Qwen experiments](lm_studio_qwen_experiments/README.md) contain a
 | MATH-500 second task | Probe only (`results/llm_math_probe.json`): Gemini Flash is 88% correct, only levels 4-5 are usable |
 | Final report, AI-use statement, presentation | Workshop paper draft in [paper/](paper/main.pdf) (`python paper/make_figures.py`, then `latexmk -pdf main.tex` in `paper/`); slides in `slides/` |
 
+### Gemini Flash extension to N=128
+
+The December 1, 2026 run added 840 single-turn generations using `gemini-3.8-flash-low`
+through Antigravity's Gemini API provider. The project exhausted its prepaid API credits
+at 7,042 of 13,056 generations. Thirteen five-digit problems have 128 answers and ten
+have all five verifier votes available from the earlier run.
+
+On those ten problems, five-vote Best-of-N accuracy was 90.85% at N=64 and 89.18% at
+N=128. The paired change was −1.67 percentage points, and the 95% interval includes
+zero (−5.02 to 0.00). The remaining five-, six-, and seven-digit pools are incomplete.
+See the [N=128 results](results/llm_full_mul_n128.json) and
+[figure](figures/fig6_llm_full_mul_n128.png). Resume steps are in [CONTINUE.md](CONTINUE.md).
+
 ### Full run: results so far (`results/llm_full_mul.json`, `figures/fig6_llm_full_mul.png`)
 
 Gemini 3.8 Flash (low) answers each multiplication 64 times; Gemini 3.8 Flash scores each

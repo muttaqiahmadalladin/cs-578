@@ -42,12 +42,18 @@ def forget(conversation_id: str | None) -> None:
             if path.is_dir():
                 shutil.rmtree(path, ignore_errors=True)
             else:
-                path.unlink(missing_ok=True)
+                try:
+                    path.unlink(missing_ok=True)
+                except PermissionError:
+                    continue  # Windows may still have the conversation database open.
 
 
 def quota_wait_seconds(message: str) -> int:
     """Seconds until the quota resets, read from e.g. 'Resets in 2h48m12s'; default 30 min."""
-    m = re.search(r"[Rr]esets in\s*((?:\d+\s*[hms]\s*)+)", message)
+    retry = re.search(r"retry in\s+(\d+(?:\.\d+)?)s\b", message, re.IGNORECASE)
+    if retry:
+        return int(float(retry[1])) + 1
+    m = re.search(r"(?:resets|retry) in\s*((?:\d+\s*[hms]\s*)+)", message, re.IGNORECASE)
     if not m:
         return 1800
     parts = dict((unit, int(n)) for n, unit in re.findall(r"(\d+)\s*([hms])", m.group(1)))
@@ -57,9 +63,11 @@ def quota_wait_seconds(message: str) -> int:
 def call_once(prompt: str, model: str, timeout: int = 180) -> dict:
     """One CLI call. Returns a result dict, or {'error': ..., 'quota': bool}."""
     t0 = time.time()
+    provider = os.environ.get("AGY_MODEL_PROVIDER")
+    settings = ["--settings", json.dumps({"modelProvider": provider})] if provider else []
     try:
         out = subprocess.run(
-            [AGY, "-p", prompt, "--model", model, "--output-format", "json",
+            [AGY, *settings, "-p", prompt, "--model", model, "--output-format", "json",
              "--print-timeout", f"{timeout}s"],
             capture_output=True, text=True, timeout=timeout + 30, cwd=_CWD,
         )
@@ -70,8 +78,15 @@ def call_once(prompt: str, model: str, timeout: int = 180) -> dict:
     if rec.get("status") == "SUCCESS":
         return {"response": rec.get("response", ""), "num_turns": rec.get("num_turns"),
                 "usage": rec.get("usage", {}), "seconds": time.time() - t0}
-    err = str(rec.get("error") or rec)[:400]
-    return {"error": err, "quota": "quota" in err.lower()}
+    err = str(rec.get("error") or rec)
+    key = os.environ.get("GEMINI_API_KEY")
+    if key:
+        err = err.replace(key, "[redacted]")
+    quota = bool(re.search(r"quota|resource_exhausted|rate limit|\b429\b", err, re.IGNORECASE))
+    daily = bool(re.search(r"per[ _-]?day|daily|\brpd\b", err, re.IGNORECASE))
+    payment_required = bool(re.search(r"\b402\b|prepayment credits are depleted", err, re.IGNORECASE))
+    return {"error": err, "quota": quota, "daily_quota": quota and daily,
+            "payment_required": payment_required}
 
 
 class _Gate:
@@ -83,15 +98,16 @@ class _Gate:
         self.next_start = 0.0
         self.resume_at = 0.0
 
-    def wait_turn(self):
-        while True:
+    def wait_turn(self, stop):
+        while not stop.is_set():
             with self.lock:
                 now = time.time()
                 if now >= self.resume_at and now >= self.next_start:
                     self.next_start = now + self.interval
-                    return
+                    return True
                 delay = max(self.resume_at, self.next_start) - now
-            time.sleep(min(delay, 30))
+            stop.wait(min(delay, 30))
+        return False
 
     def pause(self, seconds: float, reason: str):
         with self.lock:
@@ -103,7 +119,7 @@ class _Gate:
 
 
 def run_jobs(jobs: list[dict], model: str, out_path: Path, workers: int = 8,
-             rate_per_min: float = 60, max_attempts: int = 4) -> list[dict]:
+             rate_per_min: float = 60, max_attempts: int = 4, *, accept_response=None) -> list[dict]:
     """Run jobs (each needs 'id' and 'prompt'); results are appended to a JSONL file."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
     done = {}
@@ -113,7 +129,7 @@ def run_jobs(jobs: list[dict], model: str, out_path: Path, workers: int = 8,
                 r = json.loads(line)
             except json.JSONDecodeError:
                 continue  # a line cut short by a crash
-            if "error" not in r:
+            if "error" not in r and (accept_response is None or accept_response(r)):
                 done[r["id"]] = r
     todo = [j for j in jobs if j["id"] not in done]
     gate = _Gate(rate_per_min)
@@ -126,11 +142,24 @@ def run_jobs(jobs: list[dict], model: str, out_path: Path, workers: int = 8,
                 print("stopping: less than 2 GB of disk space free", flush=True)
                 stop.set()
                 break
-            gate.wait_turn()
+            if not gate.wait_turn(stop):
+                break
             r = call_once(job["prompt"], model)
             if "error" not in r:
-                return {**{k: v for k, v in job.items() if k != "prompt"}, **r}
+                if accept_response is None or accept_response(r):
+                    return {**{k: v for k, v in job.items() if k != "prompt"}, **r}
+                r = {"error": "response failed experiment validation", "quota": False}
+            if r.get("payment_required"):
+                if not stop.is_set():
+                    print("stopping: Gemini API billing requires attention (HTTP 402)", flush=True)
+                stop.set()
+                break
             if r["quota"]:  # not the job's fault: wait for the reset and try again
+                if r.get("daily_quota"):
+                    if not stop.is_set():
+                        print("stopping: the Gemini API daily quota is exhausted", flush=True)
+                    stop.set()
+                    break
                 gate.pause(quota_wait_seconds(r["error"]) + 60, r["error"])
                 continue
             if "authentication" in r["error"].lower():
@@ -139,7 +168,7 @@ def run_jobs(jobs: list[dict], model: str, out_path: Path, workers: int = 8,
                 break
             attempts += 1
             if attempts >= max_attempts:
-                return {**{k: v for k, v in job.items() if k != "prompt"}, "error": r["error"]}
+                return {**{k: v for k, v in job.items() if k != "prompt"}, "error": r["error"][:400]}
             time.sleep(10 * attempts)
         return None
 

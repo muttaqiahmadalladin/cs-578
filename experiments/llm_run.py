@@ -12,6 +12,7 @@ import argparse
 import hashlib
 import json
 from collections import defaultdict
+from math import comb
 from pathlib import Path
 
 import numpy as np
@@ -23,17 +24,28 @@ from llm.tasks import TASKS, parse_int
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def collect(args):
+def generate(args, problems, *, accept_response=None):
     data = ROOT / "data" / args.tag
-    task = TASKS[args.task](args.per_stratum)
-    problems = task.problems()
-    by_pid = {p["pid"]: p for p in problems}
     gen_jobs = [
         {"id": f"{p['pid']}_r{k}", "pid": p["pid"], "prompt": p["gen_prompt"]}
         for p in problems for k in range(args.responses)
     ]
     print(f"generation: {len(gen_jobs)} calls to {args.generator}", flush=True)
-    gens = run_jobs(gen_jobs, args.generator, data / "generations.jsonl", args.workers, args.rate)
+    gens = run_jobs(gen_jobs, args.generator, data / "generations.jsonl", args.workers, args.rate,
+                    accept_response=accept_response)
+    return gens, len(gen_jobs)
+
+
+def single_turn(row):
+    return row.get("num_turns") == 1
+
+
+def collect(args):
+    data = ROOT / "data" / args.tag
+    task = TASKS[args.task](args.per_stratum)
+    problems = task.problems()
+    by_pid = {p["pid"]: p for p in problems}
+    gens, gen_target = generate(args, problems)
     graded = task.grade([(by_pid[g["pid"]], g["response"]) for g in gens])
 
     distinct = sorted({(g["pid"], key) for g, (key, _) in zip(gens, graded) if key is not None})
@@ -64,7 +76,7 @@ def collect(args):
         })
     meta = {
         "task": args.task, "generator": args.generator, "verifier": args.verifier,
-        "calls": len(gens) + len(vers), "calls_expected": len(gen_jobs) + len(ver_jobs),
+        "calls": len(gens) + len(vers), "calls_expected": gen_target + len(ver_jobs),
         "calls_with_extra_turns": sum(r.get("num_turns") != 1 for r in gens + vers),
         "total_tokens": sum(r.get("usage", {}).get("total_tokens", 0) for r in gens + vers),
         "votes_per_answer": args.votes,
@@ -85,6 +97,18 @@ def bon_empirical(S, U, N, rng, draws=4000):
     key = S[idx] + rng.random((draws, N)) * 0.5
     pick = idx[np.arange(draws), np.argmax(key, axis=1)]
     return U[pick].mean()
+
+
+def finite_pool(S, U, N):
+    """Exact BoN accuracy when drawing N saved answers without replacement."""
+    levels = np.unique(S)
+    counts = np.array([(S == value).sum() for value in levels])
+    correctness = np.array([U[S == value].mean() for value in levels])
+    cumulative = np.cumsum(counts)
+    # Count draws whose top score is each level, then average over ties at that level.
+    total = sum(m * (comb(int(upper), N) - comb(int(upper - count), N))
+                for m, upper, count in zip(correctness, cumulative, counts))
+    return total / comb(len(S), N)
 
 
 def plugin(S, U, N):
@@ -148,7 +172,13 @@ if __name__ == "__main__":
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--generator", default="gemini-3.8-flash-low")
     ap.add_argument("--verifier", default="gemini-3.8-flash-low")
+    ap.add_argument("--generate-only", action="store_true", help="save generations without scoring or analysis")
     args = ap.parse_args()
+    if args.generate_only:
+        gens, target = generate(args, TASKS[args.task](args.per_stratum).problems(),
+                                accept_response=single_turn)
+        print(f"saved {len(gens)} of {target} generation calls", flush=True)
+        raise SystemExit(0 if len(gens) == target else 1)
     rows, meta = collect(args)
     out = {**meta, **analyse(rows, args)}
     res = ROOT / "results" / f"llm_{args.tag}.json"

@@ -10,12 +10,12 @@ Writes results/llm_full_mul_jev_theory.json.
 """
 import json
 from collections import defaultdict
-from math import comb
 from pathlib import Path
 
 import numpy as np
 
 from bon import FiniteVerifier
+from experiments.llm_run import finite_pool
 from experiments.score_priority import ORDER, PROBS, load_answers, parse_int
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,20 +30,6 @@ def jev_scores():
         for key, s in r["scores"].items():
             score[(r["pid"], key)] = 100 * float(s)
     return score
-
-
-def finite_pool(S, U, N):
-    """Exact BoN accuracy drawing N of the R saved answers without replacement (THEORY.md, 1').
-
-    The top level in the draw is s_j with probability [C(n_<=j, N) - C(n_<j, N)] / C(R, N), and
-    the pick within it is uniform, so it is correct with probability m_j. This is the quantity
-    the measured curves estimate by Monte Carlo.
-    """
-    levels = np.unique(S)
-    n = np.array([(S == v).sum() for v in levels])
-    m = np.array([U[S == v].mean() for v in levels])
-    upto = np.cumsum(n)
-    return sum(m[j] * (comb(int(upto[j]), N) - comb(int(upto[j] - n[j]), N)) for j in range(len(levels))) / comb(len(S), N)
 
 
 def gemini_five_vote_pids(answers):
