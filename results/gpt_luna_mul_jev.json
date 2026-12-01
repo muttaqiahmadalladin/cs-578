@@ -1,5 +1,5 @@
 {
-  "model": "jev-latest",
+  "verifier": "jev-latest",
   "generator_tag": "gpt_luna_mul",
   "4 digits": {
     "problems": 25,
