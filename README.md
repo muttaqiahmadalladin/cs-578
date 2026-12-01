@@ -81,6 +81,30 @@ problems as the Gemini rows.
 - Generation has saved 6,202 of 6,528 answers. 6 problems still need candidates.
 - 11 complete candidate pools still need five usable votes for every distinct answer.
 
+## Generator by verifier results (1 Dec 2026)
+
+Mental multiplication. Change is from N = 8 to the largest N, with a 95% interval over problems.
+Details, tables and figures are in the paper draft, [paper/main.pdf](paper/main.pdf).
+
+| Generator | Verifier | Problems | A(1) | Peak | A(largest N) | Change | Reading |
+|---|---|---|---|---|---|---|---|
+| Gemini Flash | Gemini, 5 votes | 85 | 0.503 | 0.823 at N=32 | 0.812 at 64 | +0.036 (+0.002, +0.070) | plateau |
+| Gemini Flash | Jev, one call | 96 | 0.463 | 0.522 at N=4 | 0.440 at 64 | -0.081 (-0.124, -0.043) | decline |
+| Gemini Flash | GPT Luna, 5 votes | 96 | 0.463 | 0.496 at N=4 | 0.382 at 64 | -0.101 (-0.151, -0.059) | decline |
+| GPT Luna | Jev, one call | 50 | 0.276 | 0.362 at N=16 | 0.341 at 128 | -0.015 (-0.075, +0.038) | not significant |
+| GPT Luna | GPT Luna, 5 votes | 50 | 0.276 | 0.312 at N=4 | 0.279 at 128 | -0.032 (-0.068, -0.005) | decline |
+
+- A strong verifier plateaus; weak verifiers peak early and fall, for both generators.
+- Averaging verifier votes raises the strong verifier's plateau and deepens the weak one's decline
+  (GPT Luna on Gemini's answers: -0.040, -0.091, -0.101 with 1, 3, 5 votes).
+- Splitting each problem's answers in half, the curve predicted from one half matches the curve
+  measured on the other (per-problem changes correlate at 0.94 or higher).
+- GPT Luna ran through the Codex CLI with tools disabled (`llm/codex.py`, `experiments/gpt_run.py`,
+  `experiments/gpt_verify.py`, `experiments/gpt_jev.py`). Its problems use 4- and 5-digit factors
+  and 128 answers each, because it is much weaker at this task than Gemini Flash.
+- A trivia task is prepared ([data/trivia/README.md](data/trivia/README.md)): GPT Luna has
+  answered 100 questions 64 times each, but no verifier has scored them yet.
+
 ## Run
 
 ```bash

@@ -24,7 +24,7 @@ full, jev, jth, syn = R("llm_full_mul.json"), R("llm_full_mul_jev_single.json"),
 N7 = [1, 2, 4, 8, 16, 32, 64]
 
 # Reference palette: categorical blue/orange for identity, the blue ramp for vote count (ordinal).
-BLUE, ORANGE, GREY = "#2a78d6", "#eb6834", "#8a8984"
+BLUE, ORANGE, GREY, GREEN = "#2a78d6", "#eb6834", "#8a8984", "#2e8b57"
 RAMP = {"1": "#86b6ef", "2": "#5598e7", "3": "#2a78d6", "5": "#184f95"}
 INK, INK2 = "#0b0b0b", "#52514e"
 plt.rcParams.update({
@@ -162,6 +162,33 @@ jci = np.percentile(boot[:, 6] - boot[:, 3], [2.5, 97.5])
 rows.append(("Jev (one call)", j85[0], j85[3], j85[6], max(j85), N7[int(np.argmax(j85))],
              j85[6] - j85[3], list(jci), float(np.mean(jev85_auroc)), top_wrong85))
 
+# GPT Luna as verifier of the same Gemini answers (k votes), same 85 problems.
+luna_votes = defaultdict(dict)
+for line in (ROOT / "data/full_mul/votes_gpt-6-luna.jsonl").read_text().splitlines():
+    r = json.loads(line)
+    s = None if "error" in r else parse_int(r["response"])
+    if s is not None:
+        luna_votes[(r["pid"], r["key"])][int(r["id"].rsplit("_k", 1)[1])] = float(np.clip(s, 0, 100))
+luna85 = {}
+for k in [1, 3, 5]:
+    Ck, tw, au = [], 0, []
+    for pid in sorted(shared85):
+        g = answers[pid]
+        S = np.array([-1.0 if key is None else np.mean([luna_votes[(pid, key)][j] for j in range(k)]) for key, _ in g])
+        U = np.array([c for _, c in g], float)
+        Ck.append([finite_pool(S, U, n) for n in N7])
+        tw += U[S == S.max()].mean() < 0.5
+        a_ = auroc(S, U)
+        if a_ is not None:
+            au.append(a_)
+    Ck = np.array(Ck)
+    A = Ck.mean(0)
+    rk = np.random.default_rng(0)
+    bk = np.array([Ck[rk.integers(0, len(Ck), len(Ck))].mean(0) for _ in range(2000)])
+    luna85[k] = A
+    rows.append((f"Luna, {k} vote{'s' if k != 1 else ''}", A[0], A[3], A[6], A.max(), N7[int(np.argmax(np.round(A, 3)))],
+                 A[6] - A[3], list(np.percentile(bk[:, 6] - bk[:, 3], [2.5, 97.5])), float(np.mean(au)), tw))
+
 lines = [r"\begin{tabular}{lcccccccc}", r"\toprule",
          r"Verifier & $A(1)$ & $A(8)$ & $A(64)$ & $\max_N A$ & best $N$ & $A(64)-A(8)$ [95\% CI] & AUROC & top wrong \\",
          r"\midrule"]
@@ -177,11 +204,13 @@ for k in ["1", "2", "3", "5"]:
     a.plot(N7, A, "-o", color=RAMP[k], linewidth=1.3)
     end_label(a, A[-1], f"Gemini, {k} vote{'s' if k != '1' else ''}", INK2, dy={"1": -1, "2": 1, "3": 0, "5": 0}[k])
 a.plot(N7, j85, "-o", color=ORANGE, linewidth=1.8)
-end_label(a, j85[-1], "Jev", INK, dy=-1)
+end_label(a, j85[-1], "Jev", INK, dy=1)
+a.plot(N7, luna85[5], "-s", color=GREEN, linewidth=1.8)
+end_label(a, luna85[5][-1], "Luna, 5 votes", INK, dy=-1)
 setup(a)
-a.set_ylim(0.45, 0.85)
+a.set_ylim(0.35, 0.85)
 a.set_xlim(0.85, 64 * 1.08)
-a.set_title("(a) Same 85 problems, five verifiers", loc="left")
+a.set_title("(a) Gemini's answers, same 85 problems", loc="left")
 mono_g, dip_g = jth["monotone_m"], jth["top_dip_m"]
 b.plot(N7, mono_g["exact_finite_pool"], "-o", color=BLUE)
 b.plot(N7, dip_g["exact_finite_pool"], "-o", color=ORANGE)
@@ -194,5 +223,45 @@ b.set_ylim(0, 1)
 b.set_xlim(0.85, 64 * 1.08)
 b.set_title("(b) Jev, split by Theorem 1", loc="left")
 fig.savefig(OUT / "fig_real.pdf", bbox_inches="tight")
+
+# ---------- GPT Luna as generator: table and figure ----------
+N8 = [1, 2, 4, 8, 16, 32, 64, 128]
+lg = {"Jev (one call)": R("gpt_luna_mul_jev.json")}
+for k in [1, 3, 5]:
+    lg[f"Luna, {k} vote{'s' if k != 1 else ''}"] = R(f"gpt_luna_mul_gpt-6-luna_{k}votes.json")
+lines = [r"\begin{tabular}{lcccccccc}", r"\toprule",
+         r"Verifier & $A(1)$ & $A(8)$ & $A(128)$ & $\max_N A$ & best $N$ & $A(128)-A(8)$ [95\% CI] & AUROC & top all wrong \\\\",
+         r"\midrule"]
+for name, res in lg.items():
+    r = res["all"]
+    A, ch = r["bon_accuracy"], r["change_8_to_128"]
+    assert r["N"] == N8
+    lines.append(f"{name} & {fmt(A[0])} & {fmt(A[3])} & {fmt(A[7])} & {fmt(max(A))} & {r['best_N']} & "
+                 f"{fmt(ch['change'], True)} {ci(*ch['ci95'])} & {r['within_problem_auroc_mean']:.2f} & {r['problems_top_level_all_wrong']} \\\\")
+lines += [r"\bottomrule", r"\end{tabular}"]
+(OUT / "tab_luna.tex").write_text("\n".join(lines) + "\n")
+
+fig, (a, b) = plt.subplots(1, 2, figsize=(5.5, 2.15), gridspec_kw={"wspace": 0.42})
+GRAMP = {1: "#9fd3b4", 3: "#4fae7b", 5: "#1f6b43"}
+for k in [1, 3, 5]:
+    r = R(f"full_mul_gpt-6-luna_{k}votes.json")["all"]
+    a.plot(r["N"], r["bon_accuracy"], "-s", color=GRAMP[k], linewidth=1.5, label=f"Luna, {k} vote{'s' if k != 1 else ''}")
+setup(a)
+a.legend(loc="lower left", handlelength=1.6)
+a.set_ylim(0.36, 0.52)
+a.set_xlim(0.85, 64 * 1.15)
+a.set_title("(a) Luna verifying Gemini's answers", loc="left")
+for name, res in lg.items():
+    r = res["all"]
+    col = ORANGE if name.startswith("Jev") else GRAMP[int(name.split()[1])]
+    b.plot(N8, r["bon_accuracy"], "-o" if name.startswith("Jev") else "-s", color=col, linewidth=1.5,
+           label=name.replace(" (one call)", ""))
+setup(b, ylabel=False)
+b.legend(loc="upper left", handlelength=1.6, ncol=2, columnspacing=1.0)
+b.set_ylim(0.25, 0.40)
+b.set_xlim(0.85, 128 * 1.15)
+b.set_xticks(N8, [str(n) for n in N8])
+b.set_title("(b) Luna's own answers, to $N=128$", loc="left")
+fig.savefig(OUT / "fig_luna.pdf", bbox_inches="tight")
 
 print("wrote figures and table;", "Jev 85 CI", jci.round(4), "Jev85 AUROC", round(float(np.mean(jev85_auroc)), 3), "top wrong", top_wrong85)

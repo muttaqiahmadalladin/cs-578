@@ -45,13 +45,15 @@ turns, so a verifier whose correctness rises with the score and then dips at the
 best budget, after which more sampling hurts. Global metrics
 (ECE, Brier score) weight a flaw on the top $\varepsilon$ of scores by $\varepsilon$, while
 Best-of-$N$ pays it in full once $N \gg 1/\varepsilon$. We test this on mental multiplication with
-a Gemini Flash generator and five verifiers. With a fine-grained single-call verifier, accuracy
-over 96 problems peaks at $N=4$ (0.522) and falls to 0.440 at $N=64$, below the single-sample
-accuracy of 0.463. The drop from $N=8$ to $64$ is $-0.081$ (95\% CI $[-0.124,-0.043]$). The
-theory accounts for it problem by problem: none of the 48 problems whose top score level is the
-most reliable declines, and 47 of the 48 whose top level holds only wrong answers do. A
-one-vote Gemini verifier with the same within-problem AUROC (0.69) does not decline, because
-its coarse scores keep the correct answer tied at the top.
+two generators (Gemini Flash and GPT Luna) and three verifier families. A strong verifier
+plateaus: Gemini judging its own answers with five averaged votes reaches 0.81. Two weak
+verifiers decline. On the same 96 Gemini problems, a fine-grained single-call verifier peaks at
+$N=4$ (0.522) and falls to 0.440 at $N=64$, below the single-sample accuracy of 0.463 (change
+from $N=8$ to $64$: $-0.081$, 95\% CI $[-0.124,-0.043]$), and GPT Luna as verifier falls from
+0.496 to 0.382 ($-0.101$, $[-0.151,-0.059]$). Averaging more verifier votes raises the plateau
+of the strong verifier and deepens the decline of the weak one. The decline also appears,
+smaller, when GPT Luna generates and verifies. Curves predicted from one half of each problem's
+samples match those measured on the other half.
 \end{abstract}
 
 \section{Introduction}
@@ -87,10 +89,11 @@ Descartes' rule of signs.
 \item \textbf{A sampling horizon} (Proposition~\ref{prop:horizon}). A flaw on the top
 $\varepsilon$ of scores moves ECE, Brier score and base accuracy by at most $\varepsilon\delta$,
 but costs Best-of-$N$ exactly $\delta(1-(1-\varepsilon)^N)$.
-\item \textbf{A measured decline on real LLM outputs} (\S\ref{sec:exp}). On 96 multiplication
-problems with 64 Gemini answers each, a fine-grained single-call verifier makes accuracy fall
-significantly with $N$. A coarser verifier with the same within-problem AUROC does not decline,
-and the difference is the purity of the top score level.
+\item \textbf{Measured declines on real LLM outputs} (\S\ref{sec:exp}). Across two generators and
+three verifier families, the strong verifier plateaus and the weak ones lose accuracy
+significantly as $N$ grows. Averaging verifier votes helps the strong verifier and hurts the
+weak one, and a coarser verifier with the same within-problem AUROC does not decline. In each
+case the difference is the purity of the top score level.
 \end{itemize}
 
 \section{Exact theory of \texorpdfstring{Best-of-$N$}{Best-of-N} with a finite-score verifier}
@@ -211,14 +214,20 @@ commercial model (TypeSafe's System One, \texttt{jev-1.14.0}) that returns, in o
 probability that a yes/no question about a JSON state is true. We ask whether
 \texttt{claimed\_product} equals $a\times b$, with one request per distinct answer (1{,}171
 requests), so scores are independent across a problem's answers. Jev reports probabilities to two
-decimals. $\A(N)$ is computed exactly for drawing $N$ of a problem's 64 answers without
+decimals. \textbf{Luna, $k$ votes}: GPT Luna (\texttt{gpt-6-luna}, no reasoning), called through
+the Codex command-line client with every tool feature disabled, given the same rating prompt as
+the Gemini verifier and averaged over $k$ calls. Luna is far weaker than Gemini at this task
+(below), so it is a weak verifier of Gemini's answers. \textbf{Second generator}: GPT Luna answers
+25 problems each with 4- and 5-digit factors, 128 times per problem (base accuracy 0.48 and
+0.07), scored by Jev and by Luna itself. $\A(N)$ is computed exactly for drawing $N$ of a problem's 64 answers without
 replacement (Proposition~\ref{prop:pool}), which is an unbiased estimate of the population
 curve at each $N \le 64$. Intervals resample problems (2{,}000 bootstrap draws).
 
 \begin{table}[t]
 \centering
-\caption{Best-of-$N$ on the 85 problems scored by every verifier. AUROC is within problem,
-averaged. ``Top wrong'' counts problems whose top score level is mostly wrong ($m_K<0.5$).}
+\caption{Gemini's answers: Best-of-$N$ on the 85 problems scored by every verifier. AUROC is
+within problem, averaged. ``Top wrong'' counts problems whose top score level is mostly wrong
+($m_K<0.5$).}
 \label{tab:real}
 \small
 \resizebox{\linewidth}{!}{\input{tab_real.tex}}
@@ -227,8 +236,8 @@ averaged. ``Top wrong'' counts problems whose top score level is mostly wrong ($
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig_real.pdf}
-\caption{(a) The same 85 problems and 64 answers per problem under five verifiers. More Gemini
-votes raise the plateau. Jev peaks at $N=8$ and falls. (b) Jev on all 96 problems, split by
+\caption{(a) The same 85 problems and 64 answers per problem under six verifiers. More Gemini
+votes raise the plateau. Jev and Luna peak early and fall. (b) Jev on all 96 problems, split by
 whether the top score level is the most reliable one. Curves are exact for drawing from each
 problem's 64 answers (Appendix~\ref{app:proofs}, Proposition~\ref{prop:pool}).}
 \label{fig:real}
@@ -241,7 +250,9 @@ hardest problems: on 7-digit problems accuracy falls from 0.205 at $N=8$ to 0.07
 below their single-sample accuracy of 0.152. On the 85 problems
 shared with Gemini (Table~\ref{tab:real}), Jev ends at 0.486, while the five-vote Gemini verifier
 reaches 0.812 on the same answers. None of the Gemini verifiers shows a decline whose
-interval excludes zero.
+interval excludes zero. Luna declines for every vote count. On all 96 problems with five votes
+it rises from 0.463 to 0.496 at $N=4$ and falls to 0.382 at $N=64$ (change from $N=8$: $-0.101$,
+95\% CI $[-0.151,-0.059]$); on 7-digit problems it falls from 0.152 to 0.020.
 
 \paragraph{Finding 2: the theory sorts the problems.} For each problem, the empirical
 $(p_j, m_j)$ of Jev's scores over its 64 answers determine its curve. On 48 problems the top
@@ -261,6 +272,50 @@ moderate average. Jev's graded score breaks those ties: its top level is a singl
 71\% of problems and contains the correct answer on only 54\%. In the terms of
 Proposition~\ref{prop:formula}, a finer score is better only if its top level becomes purer.
 Finer scores also make the top level rarer, so Proposition~\ref{prop:horizon} sets in.
+
+\paragraph{Finding 4: votes help a strong verifier and hurt a weak one.} Averaging $k$ calls
+makes a score finer in both cases. For Gemini it also makes the top level purer: within-problem
+AUROC goes from 0.69 to 0.90 and the plateau from 0.58 to 0.81. For Luna on the same answers it
+does not: AUROC stays near 0.6, and the change from $N=8$ to 64 on the 96 problems goes from
+$-0.040$ $[-0.069,-0.014]$ with one vote to $-0.091$ $[-0.134,-0.051]$ with three and $-0.101$
+with five (Figure~\ref{fig:luna}a). A finer score from a verifier that is wrong at the top
+only breaks more ties in favour of wrong answers.
+
+\begin{table}[t]
+\centering
+\caption{GPT Luna's answers: 50 problems (25 each with 4- and 5-digit factors), 128 answers per
+problem. ``Top all wrong'' counts problems whose top score level holds only wrong answers.}
+\label{tab:luna}
+\small
+\resizebox{\linewidth}{!}{\input{tab_luna.tex}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_luna.pdf}
+\caption{(a) GPT Luna verifying Gemini's answers on all 96 problems: more votes deepen the
+decline. (b) GPT Luna as generator, up to $N=128$, under Jev and under Luna itself.}
+\label{fig:luna}
+\end{figure}
+
+\paragraph{Finding 5: a second generator.} With GPT Luna as generator (Table~\ref{tab:luna},
+Figure~\ref{fig:luna}b), Luna as its own verifier peaks at $N=4$ for every vote count and loses
+most of the gain by $N=128$: with five votes, 0.276, 0.312 and 0.279 at $N=1$, 4 and 128
+(change from $N=8$ to 128: $-0.032$, 95\% CI $[-0.068,-0.005]$). Jev is a better verifier on
+these smaller numbers (AUROC 0.79). It peaks at $N=16$ and its overall change is not significant
+($-0.015$ $[-0.075,+0.038]$); on 5-digit problems it falls from 0.076 at $N=8$ to 0.040 at
+$N=128$ ($-0.036$, $[-0.104,-0.000]$). These declines are smaller than with Gemini's answers
+and partly limited by the task: only 7 of the 25 five-digit problems have any correct answer
+among Luna's 128.
+
+\paragraph{Held-out check.} To test the formula on samples it has not seen, we split each
+problem's answers in two by sample index, estimate $(p_j,m_j)$ on one half, predict the curve
+with Proposition~\ref{prop:formula} and compare with the curve measured on the other half. For
+Luna verifying Gemini's answers with five votes the prediction at $N=32$ is 0.438 against 0.409
+measured; for Jev on Luna's answers it is 0.351 against 0.341 at $N=64$. The per-problem change
+from $N=8$ to the largest $N$ correlates between prediction and measurement at 0.94 or higher
+in every setting. The two halves share verifier scores for answers that occur in both, so
+this tests sampling variability, not the verifier.
 
 \paragraph{Pilot and per-problem prediction.} In a 24-problem pilot with 16 answers each and
 five votes, measured accuracy at $N=16$ was 0.836. The per-problem plug-in prediction was
@@ -290,15 +345,18 @@ with the reason a coarser verifier of equal AUROC avoids it.
 
 \section{Limitations and conclusion}
 
-Our real-data evidence uses one task, one generator and verifiers that rate an answer without
-working it out. The decline appears for one of five verifiers, which we added after the Gemini
-verifiers showed none, and it is explained by its top level, not predicted in advance from
-held-out data. The basic curve, its limit and the role of AUROC are due to prior
+Our real-data evidence uses one task, two generators and verifiers that rate an answer without
+working it out. The two declining verifiers were added after the Gemini verifiers showed no
+decline. ``Strong'' and ``weak'' are read off the measured curves and AUROC, not fixed in
+advance, and the held-out check covers sampling variability only. The declines with GPT Luna as
+generator are small and rest on 50 problems. The basic curve, its limit and the role of AUROC are due to prior
 work~\citep{dorner2025rocnreroll}; our theory concerns the shape. A larger MATH-500 study is limited because
 the generator is 88\% correct and only 37 of 200 problems have disagreeing samples
 (Appendix~\ref{app:more}). The formula is exact for each problem's empirical distribution, so
-Finding~2 is a consistency check rather than an independent test. What the data adds is that a
-plausible verifier puts a wrong answer strictly on top in half of the problems.
+Finding~2 is a consistency check rather than an independent test. What the data adds is that
+plausible verifiers put a wrong answer strictly on top in about half of the problems. A second
+task is prepared but not scored: 1{,}733 number- and date-answer questions from SimpleQA, on
+which GPT Luna is 25--38\% correct (Appendix~\ref{app:more}).
 
 The practical message is simple. To know whether more samples will help, measure the verifier
 where Best-of-$N$ looks: the correctness of its top scores \emph{within} a prompt. AUROC, ECE and
@@ -386,7 +444,16 @@ accuracy from 4.2\% at $N=1$ to 27.9\% at $N=64$, against a coverage of 32.5\%. 
 use the true answer's residue, so a correct answer always receives the top residue score. This
 run measures coverage by a weak generator rather than verifier failure.
 
+\paragraph{Trivia task (answers only).} We built a second task from the number- and
+date-answer questions of SimpleQA~\citep{wei2024simpleqa}, keeping the 1{,}733 whose answer is a
+pure number, a year, a month and year or a full date, so that grading is an exact comparison. GPT
+Luna answered 100 of them 64 times each: base accuracy is 0.25 to 0.38 by answer kind, 52
+questions have both correct and incorrect answers, and a question draws 13.5 distinct answers on
+average. No verifier has scored these answers, so we report no Best-of-$N$ curve for them.
+
 \paragraph{Cost.} The 24-problem pilot used 1{,}069 Gemini calls (7.5M tokens). Jev scoring of
-all 1{,}171 distinct answers used about 0.4M input tokens.
+all 1{,}171 distinct Gemini answers used about 0.4M input tokens. The GPT Luna runs used 6{,}400
+generation calls and 20{,}325 verifier calls, about 14{,}000 input tokens each, nearly all of
+it the command-line client's own prompt.
 
 \end{document}
