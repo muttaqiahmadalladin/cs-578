@@ -104,4 +104,6 @@ class Math500:
                 for g in graded]
 
 
-TASKS = {"mul": Multiplication, "math500": Math500}
+from llm.trivia import Trivia  # noqa: E402  (no import cycle: trivia does not import this module)
+
+TASKS = {"mul": Multiplication, "math500": Math500, "trivia": Trivia}

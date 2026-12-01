@@ -13,7 +13,7 @@ import json
 from pathlib import Path
 
 from llm.codex import run_jobs
-from llm.tasks import Multiplication
+from llm.tasks import Multiplication, Trivia
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -22,13 +22,15 @@ if __name__ == "__main__":
     ap.add_argument("--model", default="gpt-6-luna")
     ap.add_argument("--effort", default="none")
     ap.add_argument("--tag", default="gpt_luna_mul")
+    ap.add_argument("--task", choices=["mul", "trivia"], default="mul")
     ap.add_argument("--digits", type=int, nargs="+", default=[4, 5])
     ap.add_argument("--per-stratum", type=int, default=25)
     ap.add_argument("--responses", type=int, default=128)
     ap.add_argument("--workers", type=int, default=32)
     args = ap.parse_args()
 
-    task = Multiplication(args.per_stratum, strata=tuple(args.digits))
+    task = (Trivia(args.per_stratum) if args.task == "trivia"
+            else Multiplication(args.per_stratum, strata=tuple(args.digits)))
     problems = task.problems()
     by_pid = {p["pid"]: p for p in problems}
     # Sample index outermost: an interrupted run leaves every problem with the same number of answers.
