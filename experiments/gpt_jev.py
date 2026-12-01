@@ -25,7 +25,7 @@ import numpy as np
 from experiments.jev_theory import finite_pool
 from experiments.jev_verify import MODEL, QUESTION, SETTING, call, secret_key
 from experiments.llm_run import plugin as _plugin
-from llm.tasks import Multiplication
+from llm.tasks import Multiplication, Trivia
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -35,9 +35,19 @@ def plugin(S, U, n):
     return float(np.atleast_1d(_plugin(S, U, n))[0])
 
 
+TRIVIA_SETTING = "A proposed answer to a factual question. The answer may be wrong."
+TRIVIA_QUESTION = "Is `proposed_answer` exactly the correct answer to `question`?"
+
+
+def make_task(args):
+    if getattr(args, "task", "mul") == "trivia":
+        return Trivia(args.per_stratum)
+    return Multiplication(args.per_stratum, strata=tuple(args.digits))
+
+
 def load(args):
     """pid -> list of (answer key, correct) in sample order, for problems with all R answers."""
-    task = Multiplication(args.per_stratum, strata=tuple(args.digits))
+    task = make_task(args)
     probs = {p["pid"]: p for p in task.problems()}
     gens = defaultdict(dict)
     for line in (ROOT / "data" / args.tag / "generations.jsonl").read_text().splitlines():
@@ -66,9 +76,14 @@ def collect(args):
 
     def work(item):
         pid, key = item
-        state = {"setting": SETTING, "a": probs[pid]["a"], "b": probs[pid]["b"], "claimed_product": int(key)}
+        if getattr(args, "task", "mul") == "trivia":
+            state = {"setting": TRIVIA_SETTING, "question": probs[pid]["question"], "proposed_answer": key}
+            question = TRIVIA_QUESTION
+        else:
+            state = {"setting": SETTING, "a": probs[pid]["a"], "b": probs[pid]["b"], "claimed_product": int(key)}
+            question = QUESTION
         resp = call({"model": MODEL, "state": state,
-                     "questions": {"correct": {"type": "noul", "instructions": QUESTION}}}, key_)
+                     "questions": {"correct": {"type": "noul", "instructions": question}}}, key_)
         return {"id": f"{pid}|{key}", "pid": pid, "model": resp.get("model"), "usage": resp.get("usage"),
                 "scores": {key: resp["answers"]["correct"]["noul"]}}
 
@@ -181,6 +196,7 @@ def analyse_scores(args, score, verifier, out_name):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", default="gpt_luna_mul")
+    ap.add_argument("--task", choices=["mul", "trivia"], default="mul")
     ap.add_argument("--digits", type=int, nargs="+", default=[4, 5])
     ap.add_argument("--per-stratum", type=int, default=25)
     ap.add_argument("--responses", type=int, default=128)

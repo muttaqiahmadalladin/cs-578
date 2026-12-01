@@ -17,9 +17,9 @@ from pathlib import Path
 
 import numpy as np
 
-from experiments.gpt_jev import analyse_scores, load
+from experiments.gpt_jev import analyse_scores, load, make_task
 from llm.codex import run_jobs
-from llm.tasks import Multiplication, parse_int
+from llm.tasks import parse_int
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -30,8 +30,8 @@ def vote_file(args):
 
 def collect(args):
     answers, probs = load(args)
-    task = Multiplication(args.per_stratum, strata=tuple(args.digits))
-    order = sorted(answers, key=lambda p: (-probs[p]["a"], p))  # hardest (largest numbers) first
+    task = make_task(args)
+    order = sorted(answers, key=lambda p: (-probs[p].get("a", 0), p))  # multiplication: largest numbers first
     jobs = []
     for k in range(args.votes):
         for pid in order:
@@ -64,6 +64,7 @@ def analyse(args):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", default="gpt_luna_mul")
+    ap.add_argument("--task", choices=["mul", "trivia"], default="mul")
     ap.add_argument("--digits", type=int, nargs="+", default=[4, 5])
     ap.add_argument("--per-stratum", type=int, default=25)
     ap.add_argument("--responses", type=int, default=128)
