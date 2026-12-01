@@ -53,8 +53,7 @@ Luna's own answers, where its votes do make the top level purer, they lift its c
 Averaging five calls of the fine-grained verifier changes neither its decline nor its accuracy at
 $N=64$: its errors at the top are systematic, not noise. Coarsening the weak
 single-call verifier's score from two decimals to one raises its accuracy at $N=64$ from 0.440 to
-0.519. A finer score helps only when it makes the top score level purer. The decline also
-appears, smaller, when GPT Luna generates and verifies.
+0.519. A finer score helps only when it makes the top score level purer. The decline also appears, smaller, when GPT Luna generates and verifies. On a second task (trivia questions from SimpleQA, with the analysis fixed in advance) both verifiers are at chance within a question and Best-of-64 is significantly worse than a single sample, but our two predictions about votes and rounding are not confirmed there.
 \end{abstract}
 
 \section{Introduction}
@@ -287,6 +286,21 @@ $-0.040$ $[-0.069,-0.014]$ with one vote to $-0.091$ $[-0.134,-0.051]$ with thre
 with five (Figure~\ref{fig:luna}a). A finer score from a verifier that is wrong at the top
 only breaks more ties in favour of wrong answers.
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_votes.pdf}
+\caption{Best-of-$N$ accuracy when the verifier's score is the mean of 1, 2, 3, 4 or 5 calls, on the
+same Gemini answers and the same 85 problems. Each added Gemini vote raises the curve. GPT Luna's
+decline deepens from three votes on. Jev's curve does not move.}
+\label{fig:votes}
+\end{figure}
+
+Figure~\ref{fig:votes} shows every vote count from one to five for the three verifiers on the same
+85 problems. For Gemini, accuracy at $N=64$ rises with each added vote (0.581, 0.660, 0.718, 0.768, 0.812).
+For Luna the change from $N=8$ to 64 is $-$0.043 and $-$0.044 with one and two votes and about
+$-$0.088 from three votes on. For Jev it stays between $-$0.085 and $-$0.096 for
+every count.
+
 The comparison does not depend on which single vote is used. On the 85 problems scored by every
 verifier, taking each of the five votes in turn as the one-vote verifier and averaging, five
 votes shift the change from $N=8$ to 64 by $+$0.035 ([$+$0.001,$+$0.068]) for Gemini and by
@@ -357,6 +371,42 @@ $N=128$ ($-0.036$, $[-0.104,-0.000]$). These declines are smaller than with Gemi
 and partly limited by the task: only 7 of the 25 five-digit problems have any correct answer
 among Luna's 128.
 
+\paragraph{Finding 7: a second task, with the analysis fixed in advance.} To test the two
+interventions outside arithmetic we built a trivia task from SimpleQA~\citep{wei2024simpleqa}:
+the questions whose answer is a number, a year, a month and year or a full date, so that grading
+is an exact comparison. GPT Luna answered 100 of them 64 times each (base accuracy
+0.297; 68 questions have a correct answer among the 64). Jev scored every distinct answer
+once and GPT Luna five times. Before any verifier saw these answers we committed the analysis
+code and two predictions: (H1) rounding Jev's score to one decimal raises accuracy at $N=64$;
+(H2) five Luna votes move the change from $N=8$ to 64 further in the direction one vote already
+goes.
+
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+Verifier & $A(1)$ & $A(8)$ & $A(64)$ & $A(64)-A(8)$ [95\% CI] \\
+\midrule
+Jev, as returned & 0.297 & 0.260 & 0.239 & $-$0.021 [$-$0.065,$+$0.022] \\
+Jev, one decimal & 0.297 & 0.273 & 0.238 & $-$0.035 [$-$0.077,$+$0.005] \\
+Jev, two levels & 0.297 & 0.279 & 0.279 & $-$0.000 [$-$0.033,$+$0.034] \\
+Luna, one vote (avg.) & 0.297 & 0.280 & 0.247 & $-$0.033 [$-$0.057,$-$0.009] \\
+Luna, five votes & 0.297 & 0.281 & 0.233 & $-$0.049 [$-$0.092,$-$0.008] \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+{\sloppy Neither prediction held. Rounding to one decimal changes $A(64)$ by $-$0.001
+([$-$0.026,$+$0.019]), so H1 is not supported. Five votes shift Luna's change from $N=8$ to 64 by
+$-$0.016 ([$-$0.048,$+$0.013]): the predicted direction, but not distinguishable from zero. What the task
+does show is the decline itself, more starkly than on multiplication. Both verifiers peak at
+$N=1$ or 2, and Best-of-64 is worse than a single sample, by 0.058 for Jev and 0.065 for
+five-vote Luna (95\% CIs $[-0.113,-0.004]$ and $[-0.121,-0.009]$). Within a question both verifiers rank a
+correct answer above a wrong one about half the time (AUROC 0.50 and 0.51), and the correct
+answer is in the top score level on only about 25 questions. With no signal to recover, a
+coarser or finer score changes little. As an exploratory observation, cutting Jev's score to two
+levels raises $A(64)$ by $+$0.040 ([$+$0.004,$+$0.075]). The score-resolution effect of Finding~5
+therefore requires a verifier with some signal, and remains specific to multiplication.\par}
+
 \paragraph{Held-out check.} To test the formula on samples it has not seen, we split each
 problem's answers into even and odd sample indices, estimate $(p_j,m_j)$ on one half, predict the
 curve with Proposition~\ref{prop:formula} and compare with the curve measured on the other half,
@@ -394,8 +444,7 @@ hedging. \citet{gui2026whether} prove the shape bound we restate as Theorem~\ref
 
 \section{Limitations and conclusion}
 
-Our real-data evidence uses one task, two generators and verifiers that rate an answer without
-working it out. The two declining verifiers were added after the Gemini verifiers showed no
+Our real-data evidence uses two tasks, two generators and verifiers that rate an answer without working it out. The vote and score-resolution effects are established on multiplication only: on trivia, where the verifiers have no within-question signal, the pre-specified predictions about them were not confirmed. The two declining verifiers were added after the Gemini verifiers showed no
 decline. ``Strong'' and ``weak'' are read off the measured curves and AUROC, not fixed in
 advance, and the held-out check covers sampling variability only. The declines with GPT Luna as
 generator are small and rest on 50 problems. The basic curve, its limit and the role of AUROC are due to \citet{dorner2025rocnreroll}, and the shape bound to \citet{gui2026whether}; our contribution is empirical. The rounding rules in Finding~5 were chosen after seeing the data. A larger MATH-500 study is limited because
@@ -492,12 +541,12 @@ accuracy from 4.2\% at $N=1$ to 27.9\% at $N=64$, against a coverage of 32.5\%. 
 use the true answer's residue, so a correct answer always receives the top residue score. This
 run measures coverage by a weak generator rather than verifier failure.
 
-\paragraph{Trivia task (answers only).} We built a second task from the number- and
+\paragraph{Trivia task.} We built a second task from the number- and
 date-answer questions of SimpleQA~\citep{wei2024simpleqa}, keeping the 1{,}733 whose answer is a
 pure number, a year, a month and year or a full date, so that grading is an exact comparison. GPT
 Luna answered 100 of them 64 times each: base accuracy is 0.25 to 0.38 by answer kind, 52
 questions have both correct and incorrect answers, and a question draws 13.5 distinct answers on
-average. No verifier has scored these answers, so we report no Best-of-$N$ curve for them.
+average. The Best-of-$N$ results for this task are in Finding~7.
 
 \paragraph{Cost.} The 24-problem pilot used 1{,}069 Gemini calls (7.5M tokens). Jev scoring of
 all 1{,}171 distinct Gemini answers used about 0.4M input tokens per pass, and we ran five

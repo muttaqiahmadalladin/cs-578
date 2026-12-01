@@ -115,6 +115,27 @@ Details, tables and figures are in the paper draft, [paper/main.pdf](paper/main.
 - A trivia task is prepared ([data/trivia/README.md](data/trivia/README.md)): GPT Luna has
   answered 100 questions 64 times each, but no verifier has scored them yet.
 
+## Second task: trivia (1 Dec 2026)
+
+GPT Luna's 64 answers to 100 SimpleQA number and date questions, scored by Jev and by five GPT Luna
+votes. The analysis and two predictions were committed before any scoring
+([data/trivia/PREREGISTRATION.md](data/trivia/PREREGISTRATION.md)); results are in
+`results/trivia_checks.json`.
+
+| Verifier | A(1) | A(8) | A(64) | Change 1 to 64 (95% CI) |
+|---|---|---|---|---|
+| Jev | 0.297 | 0.260 | 0.239 | -0.058 (-0.113, -0.004) |
+| GPT Luna, 5 votes | 0.297 | 0.282 | 0.233 | -0.065 (-0.121, -0.009) |
+
+- Best-of-64 is significantly worse than a single sample for both verifiers. Within a question
+  both are at chance (AUROC 0.50 and 0.51).
+- Neither prediction was confirmed: rounding Jev's score to one decimal changes A(64) by -0.001
+  (-0.026, +0.019), and five Luna votes shift the 8-to-64 change by -0.016 (-0.048, +0.013).
+- So the vote and score-resolution effects are established on multiplication only.
+
+`paper/fig_votes.pdf` shows Best-of-N for 1 to 5 averaged calls of each verifier on the same 85
+multiplication problems (`paper/make_votes_figure.py`).
+
 ## Run
 
 ```bash
