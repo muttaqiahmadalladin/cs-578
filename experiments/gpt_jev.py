@@ -24,10 +24,15 @@ import numpy as np
 
 from experiments.jev_theory import finite_pool
 from experiments.jev_verify import MODEL, QUESTION, SETTING, call, secret_key
-from experiments.llm_run import plugin
+from experiments.llm_run import plugin as _plugin
 from llm.tasks import Multiplication
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def plugin(S, U, n):
+    """Finite-score formula on the empirical (score, correct) pairs, as a float."""
+    return float(np.atleast_1d(_plugin(S, U, n))[0])
 
 
 def load(args):
