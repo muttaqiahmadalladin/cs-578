@@ -99,8 +99,16 @@ Details, tables and figures are in the paper draft, [paper/main.pdf](paper/main.
 - A strong verifier plateaus; weak verifiers peak early and fall, for both generators.
 - Averaging verifier votes raises the strong verifier's plateau and deepens the weak one's decline
   (GPT Luna on Gemini's answers: -0.040, -0.091, -0.101 with 1, 3, 5 votes).
-- Splitting each problem's answers in half, the curve predicted from one half matches the curve
-  measured on the other (per-problem changes correlate at 0.94 or higher).
+- Coarsening a weak verifier's score reduces its decline: rounding Jev's score from two decimals
+  to one raises accuracy at N = 64 from 0.440 to 0.519 on the same answers
+  (`experiments/revision_checks.py`).
+- Held-out check, corrected: fitting on one half of each problem's answers and measuring on the
+  other, per-problem changes correlate at 0.32 to 0.98 depending on the setting (0.56 for GPT Luna
+  on Gemini's answers). An earlier figure of 0.94 averaged the two directions before correlating
+  and was inflated.
+- The shape theorem is the finite-score case of Gui et al. (arXiv:2610.34375), not a new result.
+  Jev's peak over every budget is N = 6 (0.525); its accuracy at N = 64 is not significantly
+  below the single-sample accuracy.
 - GPT Luna ran through the Codex CLI with tools disabled (`llm/codex.py`, `experiments/gpt_run.py`,
   `experiments/gpt_verify.py`, `experiments/gpt_jev.py`). Its problems use 4- and 5-digit factors
   and 128 answers each, because it is much weaker at this task than Gemini Flash.

@@ -117,9 +117,11 @@ def analyse_scores(args, score, verifier, out_name):
             "pid": pid, "stratum": probs[pid]["stratum"], "S": S, "U": U,
             "curve": [finite_pool(S, U, n) for n in Ns], "auroc": auroc(S, U),
             "m_top": m[-1], "top_is_best": m[-1] == max(m) and m[-1] > 0,
-            # held-out: predict half b from half a, and half a from half b
-            "pred": [0.5 * (plugin(S[a], U[a], n) + plugin(S[b], U[b], n)) for n in half],
-            "meas": [0.5 * (finite_pool(S[b], U[b], n) + finite_pool(S[a], U[a], n)) for n in half],
+            # held-out, kept as two separate directions: fit on one half, measure on the other.
+            # (Averaging the two directions before correlating would put both halves on both
+            # sides of the comparison and inflate the agreement.)
+            "pred_ab": [plugin(S[a], U[a], n) for n in half], "meas_b": [finite_pool(S[b], U[b], n) for n in half],
+            "pred_ba": [plugin(S[b], U[b], n) for n in half], "meas_a": [finite_pool(S[a], U[a], n) for n in half],
         })
 
     def summary(sub):
@@ -133,7 +135,14 @@ def analyse_scores(args, score, verifier, out_name):
             return {"change": round(float(A[j] - A[i]), 4), "ci95": np.percentile(d, [2.5, 97.5]).round(4).tolist()}
 
         i8, last = Ns.index(8), len(Ns) - 1
-        P, M = np.array([x["pred"] for x in sub]), np.array([x["meas"] for x in sub])
+        i8h = half.index(8)
+
+        def direction(pk, mk):
+            P, M = np.array([x[pk] for x in sub]), np.array([x[mk] for x in sub])
+            dp, dm = P[:, -1] - P[:, i8h], M[:, -1] - M[:, i8h]
+            ok = np.std(dp) > 0 and np.std(dm) > 0
+            return {"predicted": P.mean(0).round(4).tolist(), "measured": M.mean(0).round(4).tolist(),
+                    "per_problem_correlation_of_change_8_to_max": round(float(np.corrcoef(dp, dm)[0, 1]), 4) if ok else None}
         aur = [x["auroc"] for x in sub if x["auroc"] is not None]
         S_all, U_all = np.concatenate([x["S"] for x in sub]), np.concatenate([x["U"] for x in sub])
         return {
@@ -147,10 +156,8 @@ def analyse_scores(args, score, verifier, out_name):
             "problems_top_level_all_wrong": int(sum(x["m_top"] == 0 for x in sub)),
             "coverage_any_correct": round(float(np.mean([x["U"].max() for x in sub])), 4),
             "predicted_pooled": [round(float(plugin(S_all, U_all, n)), 4) for n in Ns],
-            "held_out": {"N": half, "predicted_from_other_half": P.mean(0).round(4).tolist(),
-                         "measured": M.mean(0).round(4).tolist(),
-                         "per_problem_correlation_of_change_8_to_max": round(float(np.corrcoef(
-                             P[:, -1] - P[:, half.index(8)], M[:, -1] - M[:, half.index(8)])[0, 1]), 4)},
+            "held_out": {"N": half, "fit_even_measure_odd": direction("pred_ab", "meas_b"),
+                         "fit_odd_measure_even": direction("pred_ba", "meas_a")},
         }
 
     out = {"verifier": verifier, "generator_tag": args.tag}
@@ -163,8 +170,10 @@ def analyse_scores(args, score, verifier, out_name):
         print(f"{name:9s} n={r['problems']:3d} A(N)={r['bon_accuracy']} best N={r['best_N']} "
               f"8->{Ns[-1]} {r[last]['change']:+.3f} {r[last]['ci95']} AUROC={r['within_problem_auroc_mean']}")
     h = out["all"]["held_out"]
-    print("held-out, all problems: predicted", h["predicted_from_other_half"], "measured", h["measured"],
-          "corr of per-problem change", h["per_problem_correlation_of_change_8_to_max"])
+    for name in ("fit_even_measure_odd", "fit_odd_measure_even"):
+        d = h[name]
+        print(f"held-out {name}: predicted {d['predicted'][-1]} measured {d['measured'][-1]} at N={h['N'][-1]}, "
+              f"corr of per-problem change {d['per_problem_correlation_of_change_8_to_max']}")
     (ROOT / "results" / f"{out_name}.json").write_text(json.dumps(out, indent=2))
     return out
 

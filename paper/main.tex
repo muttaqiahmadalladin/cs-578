@@ -28,7 +28,7 @@
   \author{Anonymous authors\\Paper under double-blind review}
 \else
   \author{Muttaqi Ahmad Alladin \quad Sai Dhanush Bharata \quad Nalin Rajput\\
-  Department of Computer Science, Purdue University}
+  Departments of Statistics and Computer Science, Purdue University}
 \fi
 \date{}
 
@@ -37,23 +37,21 @@
 
 \begin{abstract}
 Best-of-$N$ sampling draws $N$ answers and returns the one a verifier scores highest. With an
-imperfect verifier, accuracy can fall as $N$ grows. Recent theory shows that the curve is
-fixed by the verifier's ROC curve and that its limit depends only on the top of the score
-range. We study the \emph{shape} of the curve for verifiers with finitely many score levels.
-The number of times accuracy turns is bounded by the number of times correctness-given-score
-turns, so a verifier whose correctness rises with the score and then dips at the top has one
-best budget, after which more sampling hurts. Global metrics
-(ECE, Brier score) weight a flaw on the top $\varepsilon$ of scores by $\varepsilon$, while
-Best-of-$N$ pays it in full once $N \gg 1/\varepsilon$. We test this on mental multiplication with
-two generators (Gemini Flash and GPT Luna) and three verifier families. A strong verifier
-plateaus: Gemini judging its own answers with five averaged votes reaches 0.81. Two weak
-verifiers decline. On the same 96 Gemini problems, a fine-grained single-call verifier peaks at
-$N=4$ (0.522) and falls to 0.440 at $N=64$, below the single-sample accuracy of 0.463 (change
-from $N=8$ to $64$: $-0.081$, 95\% CI $[-0.124,-0.043]$), and GPT Luna as verifier falls from
-0.496 to 0.382 ($-0.101$, $[-0.151,-0.059]$). Averaging more verifier votes raises the plateau
-of the strong verifier and deepens the decline of the weak one. The decline also appears,
-smaller, when GPT Luna generates and verifies. Curves predicted from one half of each problem's
-samples match those measured on the other half.
+imperfect verifier, accuracy can fall as $N$ grows, and recent theory shows that this is decided
+by how often the verifier's top-scored answers are correct. We restate that theory for verifiers
+with finitely many score levels and ask an empirical question: what makes a real verifier's top
+scores wrong, and what changes it? On mental multiplication with two generators (Gemini Flash
+and GPT Luna) and three verifier families, a strong verifier plateaus (Gemini judging its own
+answers with five averaged votes reaches 0.81) while two weak verifiers peak early and decline.
+On the same 96 Gemini problems, a fine-grained single-call verifier peaks at $N=6$ (0.525) and
+falls to 0.440 at $N=64$ (change from $N=8$: $-0.081$, 95\% CI $[-0.124,-0.043]$), and GPT Luna
+as verifier falls from 0.496 to 0.382 ($-0.101$, $[-0.151,-0.059]$). Two interventions on the
+score, with the answers held fixed, move the curve in opposite directions depending on the
+verifier. Averaging five votes instead of one improves the change from $N=8$ to 64 by
+0.035 for the strong verifier and worsens it by 0.045 for the weak one. Coarsening the weak
+single-call verifier's score from two decimals to one raises its accuracy at $N=64$ from 0.440 to
+0.519. A finer score helps only when it makes the top score level purer. The decline also
+appears, smaller, when GPT Luna generates and verifies.
 \end{abstract}
 
 \section{Introduction}
@@ -66,7 +64,7 @@ correct~\citep{brown2024monkeys}. Real verifiers are imperfect, and two kinds of
 been reported. Accuracy can plateau well below coverage~\citep{stroebl2024flaws}, and optimizing
 against a learned reward model can eventually lower true quality~\citep{gao2023scaling}.
 
-Three recent papers explain much of this. \citet{dorner2025rocnreroll} show that Best-of-$N$
+Recent papers explain much of this. \citet{dorner2025rocnreroll} show that Best-of-$N$
 accuracy is determined by base accuracy and the verifier's ROC curve, that its limit depends
 only on the slope of the ROC curve at the origin, that a concave ROC curve gives a
 nondecreasing curve, and that low-$N$ observations cannot predict high-$N$ accuracy.
@@ -75,25 +73,28 @@ and incorrect answers and classify its asymptotic regimes with extreme value the
 \citet{khalaf2025inference} show that a rise and then fall of true reward is typical of a
 broad class of inference-time mechanisms and tune the sampling parameter to avoid it.
 
-We build on these and ask a narrower question: \emph{when the curve is not monotone, what
-shape can it take, and does a decline show up on real model outputs?} We work with a verifier
-that has finitely many score levels, where the curve is an explicit sum of exponentials. Our
-contributions are:
+\citet{gui2026whether} write Best-of-$N$ value as a weighted integral of a calibration curve over score
+quantiles and prove that the curve in $N$ can turn no more often than that calibration curve
+does, so a decline needs the calibration curve to turn down in its upper tail. A decline with
+$N$ was already visible in \citet{cobbe2021training}, where verifier-selected accuracy fell
+beyond about 400 candidates.
+
+The theory is therefore largely in place. We restate it for verifiers with finitely many score
+levels, where it is elementary, and ask what the theory leaves open: \emph{which real verifiers
+have unreliable top scores, and what happens to the curve when the same verifier's score is
+made finer or coarser?} Our contributions are:
 \begin{itemize}\setlength\itemsep{1pt}
-\item \textbf{A shape theorem} (Theorem~\ref{thm:shape}). In the finite-score form of the
-known curve (\S\ref{sec:theory}), $\A(N)$ depends on the score distribution and on $m_j$, the
-probability that an answer at score level $j$ is correct, and tends to $m_K$. The increments $\A(N+1)-\A(N)$ change
-sign at most as often as $m_{j+1}-m_j$ does. A verifier whose $m$ rises and then dips at the top
-has one best budget $N^*$ and loses accuracy beyond it. The proof uses Laguerre's extension of
-Descartes' rule of signs.
-\item \textbf{A sampling horizon} (Proposition~\ref{prop:horizon}). A flaw on the top
-$\varepsilon$ of scores moves ECE, Brier score and base accuracy by at most $\varepsilon\delta$,
-but costs Best-of-$N$ exactly $\delta(1-(1-\varepsilon)^N)$.
-\item \textbf{Measured declines on real LLM outputs} (\S\ref{sec:exp}). Across two generators and
-three verifier families, the strong verifier plateaus and the weak ones lose accuracy
-significantly as $N$ grows. Averaging verifier votes helps the strong verifier and hurts the
-weak one, and a coarser verifier with the same within-problem AUROC does not decline. In each
-case the difference is the purity of the top score level.
+\item \textbf{Votes and score resolution} (\S\ref{sec:exp}). Holding the sampled answers fixed, we
+change only how finely a verifier scores them. Averaging more verifier votes raises the plateau
+of a strong verifier and deepens the decline of a weak one. Rounding a weak verifier's
+fine-grained score to fewer levels reduces its decline.
+\item \textbf{Measured declines on real LLM outputs.} Across two generators and three verifier
+families, the strong verifier plateaus and the weak ones lose accuracy significantly after an
+early peak.
+\item \textbf{A finite-score account of the known theory} (\S\ref{sec:theory}). Exact accuracy,
+its limit, the role of AUROC and the shape bound, with short proofs, plus a closed form for the
+best budget with three score levels and a comparison with calibration metrics
+(Proposition~\ref{prop:horizon}).
 \end{itemize}
 
 \section{Exact theory of \texorpdfstring{Best-of-$N$}{Best-of-N} with a finite-score verifier}
@@ -132,7 +133,7 @@ accuracy to $10^{-9}$, yet one rises to 0.675 and the other falls to 0.444.
 
 \paragraph{Shape.} Let $V(x)$ count the sign changes in a sequence, ignoring zeros.
 
-\begin{theorem}\label{thm:shape}
+\begin{theorem}[finite-score case of \citealp{gui2026whether}, Theorem 3.2]\label{thm:shape}
 Let $\Delta = (\Delta_1,\dots,\Delta_{K-1})$. The increments $\A(N+1)-\A(N)$, $N = 1, 2, \dots$, change sign at most $V(\Delta)$ times.
 \end{theorem}
 
@@ -153,8 +154,7 @@ $t^* = \ln\!\big[\tfrac{(m_2-m_1)(1-F_1)}{(m_2-m_3)(1-F_2)}\big] \big/ \ln(F_2/F
 \end{corollary}
 
 Part (i) is the finite-score case of the concave-ROC result of \citet{dorner2025rocnreroll},
-since $m$ is nondecreasing exactly when the ROC curve is concave. Parts (ii) and (iii) and
-Theorem~\ref{thm:shape} are new to our knowledge. More sampling can hurt only when a higher
+since $m$ is nondecreasing exactly when the ROC curve is concave. Theorem~\ref{thm:shape} and part (ii) are the finite-score case of the shape-transfer theorem of \citet{gui2026whether}, who prove it for continuous scores by the same Laguerre argument and also treat finite pools with tied scores: spreading each score level over its own rank interval turns our $m_{j+1}-m_j$ into the jumps of their calibration curve. Part (iii), the closed form for three levels, is the piece we have not found elsewhere. More sampling can hurt only when a higher
 score is less often correct than a lower one. The smaller the mass of the flawed top level, the
 later the peak.
 
@@ -194,7 +194,7 @@ flaw of size $\delta=0.6$ (Proposition~\ref{prop:horizon}). ECE moves by only $0
 \end{figure}
 
 Figure~\ref{fig:synth}a shows that matching every common verifier metric does not match the
-scaling curve. The two verifiers differ only in how $m$ behaves on the top 2\% of scores. One
+scaling curve. The tail-flawed verifier is correct only 30\% of the time on its top 2\% of scores. The other was found numerically to have a nondecreasing $m$ and the same global metrics, and it differs from the first at lower score levels as well. One
 plateaus at $m_K = 0.675$. The other follows Corollary~\ref{cor:shape}(ii): it peaks at $N=9$
 (0.653) and falls to 0.444 at $N=64$, on its way to $m_K = 0.30$.
 
@@ -226,8 +226,7 @@ curve at each $N \le 64$. Intervals resample problems (2{,}000 bootstrap draws).
 \begin{table}[t]
 \centering
 \caption{Gemini's answers: Best-of-$N$ on the 85 problems scored by every verifier. AUROC is
-within problem, averaged. ``Top wrong'' counts problems whose top score level is mostly wrong
-($m_K<0.5$).}
+within problem, averaged. ``Top wrong'' counts problems whose top score level is mostly wrong ($m_K<0.5$). Best $N$ is searched over powers of two.}
 \label{tab:real}
 \small
 \resizebox{\linewidth}{!}{\input{tab_real.tex}}
@@ -243,11 +242,7 @@ problem's 64 answers (Appendix~\ref{app:proofs}, Proposition~\ref{prop:pool}).}
 \label{fig:real}
 \end{figure}
 
-\paragraph{Finding 1: accuracy falls with $N$.} With Jev, accuracy on all 96 problems rises
-from 0.463 to 0.522 at $N=4$, then falls to 0.440 at $N=64$, below the single-sample accuracy.
-The change from $N=8$ to $64$ is $-0.081$ (95\% CI $[-0.124, -0.043]$). It is largest on the
-hardest problems: on 7-digit problems accuracy falls from 0.205 at $N=8$ to 0.070 at $N=64$,
-below their single-sample accuracy of 0.152. On the 85 problems
+\paragraph{Finding 1: accuracy falls with $N$.} With Jev, accuracy on all 96 problems rises from 0.463 to a peak of 0.525 at $N=6$ (searching every budget from 1 to 64), then falls to 0.440 at $N=64$. The change from $N=8$ to $64$ is $-0.081$ (95\% CI $[-0.124, -0.043]$), and from the peak it is $-$0.085 ([$-$0.131,$-$0.043]). The endpoint is 0.024 below the single-sample accuracy, but that comparison is not significant ([$-$0.092,$+$0.048]): the data support a decline after an early peak, not a fall below the baseline. The decline is largest on the hardest problems: on 7-digit problems accuracy falls from 0.205 at $N=8$ to 0.070 at $N=64$. On the 85 problems
 shared with Gemini (Table~\ref{tab:real}), Jev ends at 0.486, while the five-vote Gemini verifier
 reaches 0.812 on the same answers. None of the Gemini verifiers shows a decline whose
 interval excludes zero. Luna declines for every vote count. On all 96 problems with five votes
@@ -262,6 +257,11 @@ Jev's top score is wrong ($m_K = 0$), and 47 decline (mean $-0.192$). The 48th i
 zero by $N=8$. Figure~\ref{fig:real}b shows the two groups, and Corollary~\ref{cor:shape} gives
 the shape. The per-problem prediction from Proposition~\ref{prop:formula} gives 0.451 at $N=64$,
 against 0.440 measured. The pooled prediction gives 0.80.
+
+This split is partly mechanical. A problem has one correct integer and every copy of it gets the
+same score, so only one score level per problem can hold correct answers: either the correct
+answer sits in the top level or the top level is entirely wrong. The figure illustrates the
+mechanism; the interventions below are the stronger evidence.
 
 \paragraph{Finding 3: equal AUROC, opposite behaviour.} One-vote Gemini and Jev have the same
 within-problem AUROC (0.69) and the same number of problems with a mostly wrong top level (43
@@ -281,6 +281,33 @@ $-0.040$ $[-0.069,-0.014]$ with one vote to $-0.091$ $[-0.134,-0.051]$ with thre
 with five (Figure~\ref{fig:luna}a). A finer score from a verifier that is wrong at the top
 only breaks more ties in favour of wrong answers.
 
+The comparison does not depend on which single vote is used. On the 85 problems scored by every
+verifier, taking each of the five votes in turn as the one-vote verifier and averaging, five
+votes shift the change from $N=8$ to 64 by $+$0.035 ([$+$0.001,$+$0.068]) for Gemini and by
+$-$0.045 ([$-$0.088,$-$0.003]) for Luna.
+
+\paragraph{Finding 5: a coarser score from a weak verifier declines less.} Comparing Jev with
+one-vote Gemini changes the verifier as well as the resolution. To isolate resolution we keep
+Jev's scores and only round them (96 problems):
+
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+Jev score & levels & $A(8)$ & $A(64)$ & $A(64)-A(8)$ [95\% CI] \\
+\midrule
+as returned (two decimals) & 85 & 0.521 & 0.440 & $-$0.081 [$-$0.123,$-$0.043] \\
+rounded to one decimal & 11 & 0.544 & 0.519 & $-$0.025 [$-$0.056,$+$0.003] \\
+two levels, cut at 0.5 & 2 & 0.490 & 0.491 & $+$0.000 [$+$0.000,$+$0.001] \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Rounding to one decimal raises accuracy at $N=64$ by 0.079 ([$+$0.027,$+$0.138]) and removes most
+of the decline. Two levels remove it entirely but give up accuracy at small $N$. The extra
+precision in Jev's score mostly orders wrong answers above the correct one. The rounding rules
+were chosen after seeing the data, so this needs confirming on another task before it is
+treated as a recommendation.
+
 \begin{table}[t]
 \centering
 \caption{GPT Luna's answers: 50 problems (25 each with 4- and 5-digit factors), 128 answers per
@@ -298,7 +325,7 @@ decline. (b) GPT Luna as generator, up to $N=128$, under Jev and under Luna itse
 \label{fig:luna}
 \end{figure}
 
-\paragraph{Finding 5: a second generator.} With GPT Luna as generator (Table~\ref{tab:luna},
+\paragraph{Finding 6: a second generator.} With GPT Luna as generator (Table~\ref{tab:luna},
 Figure~\ref{fig:luna}b), Luna as its own verifier peaks at $N=4$ for every vote count and loses
 most of the gain by $N=128$: with five votes, 0.276, 0.312 and 0.279 at $N=1$, 4 and 128
 (change from $N=8$ to 128: $-0.032$, 95\% CI $[-0.068,-0.005]$). Jev is a better verifier on
@@ -309,13 +336,16 @@ and partly limited by the task: only 7 of the 25 five-digit problems have any co
 among Luna's 128.
 
 \paragraph{Held-out check.} To test the formula on samples it has not seen, we split each
-problem's answers in two by sample index, estimate $(p_j,m_j)$ on one half, predict the curve
-with Proposition~\ref{prop:formula} and compare with the curve measured on the other half. For
-Luna verifying Gemini's answers with five votes the prediction at $N=32$ is 0.438 against 0.409
-measured; for Jev on Luna's answers it is 0.351 against 0.341 at $N=64$. The per-problem change
-from $N=8$ to the largest $N$ correlates between prediction and measurement at 0.94 or higher
-in every setting. The two halves share verifier scores for answers that occur in both, so
-this tests sampling variability, not the verifier.
+problem's answers into even and odd sample indices, estimate $(p_j,m_j)$ on one half, predict the
+curve with Proposition~\ref{prop:formula} and compare with the curve measured on the other half,
+reporting the two directions separately. For Luna verifying Gemini's answers with five votes,
+the prediction at $N=32$ is 0.432 and 0.443 against 0.414 and 0.404 measured, and the
+per-problem change from $N=8$ to 32 correlates with its prediction at 0.56 in both directions.
+For Jev on Luna's answers the correlation is 0.56 and 0.60. Across all settings it ranges from
+0.32 to 0.98. So half of a problem's samples carry real but moderate information about how the
+other half will scale, and the predictions run slightly high. Answers that occur in both halves
+share a cached verifier score, so even this is a test of sampling variability, not of the
+verifier.
 
 \paragraph{Pilot and per-problem prediction.} In a 24-problem pilot with 16 answers each and
 five votes, measured accuracy at $N=16$ was 0.836. The per-problem plug-in prediction was
@@ -338,10 +368,7 @@ ROC curves, and note that overoptimization requires a non-concave ROC curve.
 \citet{yano2026tail} analyse the same limit through the tails of the score distributions of
 correct and incorrect answers. \citet{khalaf2025inference} prove that true reward rises and
 then falls for a class of mechanisms that includes Best-of-$N$ and choose the parameter by
-hedging. What we add is a bound on how many times the curve can turn in terms of the sign
-pattern of $m$, a closed form for the best budget in the three-level case, a quantitative
-comparison with calibration metrics, and a decline measured on real model outputs together
-with the reason a coarser verifier of equal AUROC avoids it.
+hedging. \citet{gui2026whether} prove the shape bound we restate as Theorem~\ref{thm:shape}, show that the error tail of the verifier sets the limit, and use a held-out tail-calibration statistic to cap the budget; on real candidate pools they find tail failures rare and concentrated in code generation. \citet{cobbe2021training} already reported verifier-selected accuracy falling at large candidate counts. What we add is empirical: interventions on vote count and score resolution with the answers held fixed, showing that the same change to a score helps a strong verifier and hurts a weak one, together with a closed form for the best budget in the three-level case and a quantitative comparison with calibration metrics.
 
 \section{Limitations and conclusion}
 
@@ -349,8 +376,7 @@ Our real-data evidence uses one task, two generators and verifiers that rate an 
 working it out. The two declining verifiers were added after the Gemini verifiers showed no
 decline. ``Strong'' and ``weak'' are read off the measured curves and AUROC, not fixed in
 advance, and the held-out check covers sampling variability only. The declines with GPT Luna as
-generator are small and rest on 50 problems. The basic curve, its limit and the role of AUROC are due to prior
-work~\citep{dorner2025rocnreroll}; our theory concerns the shape. A larger MATH-500 study is limited because
+generator are small and rest on 50 problems. The basic curve, its limit and the role of AUROC are due to \citet{dorner2025rocnreroll}, and the shape bound to \citet{gui2026whether}; our contribution is empirical. The rounding rules in Finding~5 were chosen after seeing the data. A larger MATH-500 study is limited because
 the generator is 88\% correct and only 37 of 200 problems have disagreeing samples
 (Appendix~\ref{app:more}). The formula is exact for each problem's empirical distribution, so
 Finding~2 is a consistency check rather than an independent test. What the data adds is that
@@ -363,7 +389,7 @@ where Best-of-$N$ looks: the correctness of its top scores \emph{within} a promp
 pooled calibration curves cannot tell a verifier that scales from one that hurts.
 
 \paragraph{Use of LLMs.} The authors used AI coding and writing assistants to write experiment
-code, run analyses and draft text. All results were checked against the saved model outputs.
+code, run analyses and draft text. All results were checked against the saved model outputs. An AI-assisted internal review of an earlier draft prompted the score-resolution experiment and the corrected held-out analysis.
 
 \bibliographystyle{abbrvnat}
 \bibliography{references}
