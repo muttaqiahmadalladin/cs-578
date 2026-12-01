@@ -2,7 +2,7 @@
 
 CS 578 final project (Nalin Rajput, Muttaqi Ahmad Alladin, Sai Dhanush Bharata).
 
-Archived snapshot (paper, code and data as of 1 Dec 2026): [doi:10.5281/zenodo.24727223](https://doi.org/10.5281/zenodo.24727223).
+Archived snapshot (paper, code and data as of 1 Dec 2026): [doi:10.5281/zenodo.24727509](https://doi.org/10.5281/zenodo.24727509) (v2; [all versions](https://doi.org/10.5281/zenodo.24727222)).
 
 **Continuing the Gemini run with your own quota? Read [CONTINUE.md](CONTINUE.md).**
 

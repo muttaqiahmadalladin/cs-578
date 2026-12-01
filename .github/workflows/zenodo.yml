@@ -1,0 +1,30 @@
+name: Publish to Zenodo
+
+# Every push to main becomes a new version of the Zenodo record. The concept DOI
+# 10.5281/zenodo.24727222 always resolves to the newest one, so the DOI to cite never changes.
+# Needs a repository secret ZENODO_TOKEN (scopes deposit:write and deposit:actions).
+# Put "[skip zenodo]" in a commit message to skip that push.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: zenodo
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    if: ${{ !contains(github.event.head_commit.message, '[skip zenodo]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish new Zenodo version
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+        run: |
+          if [ -z "$ZENODO_TOKEN" ]; then
+            echo "ZENODO_TOKEN secret is not set; skipping." && exit 0
+          fi
+          python3 scripts/zenodo_new_version.py
