@@ -89,12 +89,17 @@ def auroc(S, U):
 
 
 def analyse(args):
-    answers, probs = load(args)
     score = {}
     for line in (ROOT / "data" / args.tag / "jev_scores_single.jsonl").read_text().splitlines():
         r = json.loads(line)
         for key, s in r["scores"].items():
             score[(r["pid"], key)] = 100 * float(s)
+    return analyse_scores(args, score, MODEL, f"{args.tag}_jev")
+
+
+def analyse_scores(args, score, verifier, out_name):
+    """Best-of-N curves for any verifier given as {(pid, answer key): score}."""
+    answers, probs = load(args)
     R = args.responses
     Ns = [n for n in (1, 2, 4, 8, 16, 32, 64, 128, 256) if n <= R]
     half = [n for n in Ns if n <= R // 2]
@@ -148,7 +153,7 @@ def analyse(args):
                              P[:, -1] - P[:, half.index(8)], M[:, -1] - M[:, half.index(8)])[0, 1]), 4)},
         }
 
-    out = {"model": MODEL, "generator_tag": args.tag}
+    out = {"verifier": verifier, "generator_tag": args.tag}
     groups = defaultdict(list)
     for x in items:
         groups[x["stratum"]].append(x)
@@ -160,7 +165,8 @@ def analyse(args):
     h = out["all"]["held_out"]
     print("held-out, all problems: predicted", h["predicted_from_other_half"], "measured", h["measured"],
           "corr of per-problem change", h["per_problem_correlation_of_change_8_to_max"])
-    (ROOT / "results" / f"{args.tag}_jev.json").write_text(json.dumps(out, indent=2))
+    (ROOT / "results" / f"{out_name}.json").write_text(json.dumps(out, indent=2))
+    return out
 
 
 if __name__ == "__main__":
