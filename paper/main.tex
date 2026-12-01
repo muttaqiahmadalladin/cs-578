@@ -49,7 +49,9 @@ as verifier falls from 0.496 to 0.382 ($-0.101$, $[-0.151,-0.059]$). Two interve
 score, with the answers held fixed, move the curve in opposite directions depending on the
 verifier. On Gemini's answers, averaging five votes instead of one improves the change from
 $N=8$ to 64 by 0.035 for the strong verifier and worsens it by 0.045 for the weak one; on GPT
-Luna's own answers, where its votes do make the top level purer, they lift its curve slightly. Coarsening the weak
+Luna's own answers, where its votes do make the top level purer, they lift its curve slightly.
+Averaging five calls of the fine-grained verifier changes neither its decline nor its accuracy at
+$N=64$: its errors at the top are systematic, not noise. Coarsening the weak
 single-call verifier's score from two decimals to one raises its accuracy at $N=64$ from 0.440 to
 0.519. A finer score helps only when it makes the top score level purer. The decline also
 appears, smaller, when GPT Luna generates and verifies.
@@ -89,7 +91,7 @@ made finer or coarser?} Our contributions are:
 change only how finely a verifier scores them. On Gemini's answers, averaging more verifier votes
 raises the plateau of a strong verifier and deepens the decline of a weak one; where the votes
 make the weak verifier's top level purer (GPT Luna on its own answers), they lift its curve
-instead. Rounding a weak verifier's
+instead, and where they leave it unchanged (repeated Jev calls) they do nothing. Rounding a weak verifier's
 fine-grained score to fewer levels reduces its decline.
 \item \textbf{Measured declines on real LLM outputs.} Across two generators and three verifier
 families, the strong verifier plateaus and the weak ones lose accuracy significantly after an
@@ -217,7 +219,8 @@ commercial model (TypeSafe's System One, \texttt{jev-1.14.0}) that returns, in o
 probability that a yes/no question about a JSON state is true. We ask whether
 \texttt{claimed\_product} equals $a\times b$, with one request per distinct answer (1{,}171
 requests), so scores are independent across a problem's answers. Jev reports probabilities to two
-decimals. \textbf{Luna, $k$ votes}: GPT Luna (\texttt{gpt-6-luna}, no reasoning), called through
+decimals and is not deterministic, so we repeated the same 1{,}171 requests four more times and
+also report the mean of five calls. \textbf{Luna, $k$ votes}: GPT Luna (\texttt{gpt-6-luna}, no reasoning), called through
 the Codex command-line client with every tool feature disabled, given the same rating prompt as
 the Gemini verifier and averaged over $k$ calls. Luna is far weaker than Gemini at this task
 (below), so it is a weak verifier of Gemini's answers. \textbf{Second generator}: GPT Luna answers
@@ -294,6 +297,16 @@ The direction is set by the top level, not by the verifier's name. On GPT Luna's
 and $\A(128)$, which equals the mean top-level correctness $m_K$ because the whole pool is drawn,
 rises from 0.263 to 0.279. The whole curve lifts ($\A(8)$ from 0.289 to 0.311), while the change
 from $N=8$ to 128 stays about the same ($-0.026$ with one vote, $-0.032$ with five).
+
+Jev is the case where votes leave the top level as it is. Repeat calls return probabilities that
+differ from the first by 0.037 on average (17\% are identical). Averaging five calls makes the
+score finer (269 distinct levels on the 96 problems instead of 85) and raises AUROC only from
+0.68 to 0.70. $\A(64)$ moves from 0.440 to 0.429, and the change from $N=8$ to 64 from $-0.081$
+to $-0.091$ ($[-0.140,-0.048]$). Against the average of the five single-call verifiers, five
+calls shift that change by $-0.012$ ($[-0.038,+0.012]$) and $\A(64)$ by $-0.004$
+($[-0.035,+0.029]$), both indistinguishable from zero (Table~\ref{tab:real}, ``Jev, 5 calls''). Jev's
+wrong answers at the top are systematic rather than call-to-call noise, so averaging cannot
+remove them.
 
 \paragraph{Finding 5: a coarser score from a weak verifier declines less.} Comparing Jev with
 one-vote Gemini changes the verifier as well as the resolution. To isolate resolution we keep
@@ -487,7 +500,8 @@ questions have both correct and incorrect answers, and a question draws 13.5 dis
 average. No verifier has scored these answers, so we report no Best-of-$N$ curve for them.
 
 \paragraph{Cost.} The 24-problem pilot used 1{,}069 Gemini calls (7.5M tokens). Jev scoring of
-all 1{,}171 distinct Gemini answers used about 0.4M input tokens. The GPT Luna runs used 6{,}400
+all 1{,}171 distinct Gemini answers used about 0.4M input tokens per pass, and we ran five
+passes (5{,}855 requests). The GPT Luna runs used 6{,}400
 generation calls and 20{,}325 verifier calls, about 14{,}000 input tokens each, nearly all of
 it the command-line client's own prompt.
 

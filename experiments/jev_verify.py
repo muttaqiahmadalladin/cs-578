@@ -5,6 +5,7 @@
     python -m experiments.jev_verify --limit 3     # probe three problems
     python -m experiments.jev_verify               # score every complete problem
     python -m experiments.jev_verify --analyse     # Best-of-N curves with Jev as the verifier
+    python -m experiments.jev_verify --vote 2      # a repeat pass, saved to its own file (votes 1-4)
 
 Jev returns a probability for a yes/no question about a JSON state, so one call gives a
 graded score (Gemini needed several votes for that). It answers fast and does not work the
@@ -18,6 +19,7 @@ Two request layouts, saved to separate files:
 Needs no Gemini quota: it only reads data/full_mul/generations.jsonl.
 """
 import argparse
+import http.client
 import json
 import os
 import sys
@@ -74,7 +76,7 @@ def call(payload, key, tries=6):
                 time.sleep(min(60, 2 ** attempt * 2))
                 continue
             raise SystemExit(f"HTTP {e.code} from TypeSafe: {detail}")  # a failed call is never an answer
-        except (urllib.error.URLError, TimeoutError) as e:
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as e:
             if attempt < tries - 1:
                 time.sleep(min(60, 2 ** attempt * 2))
                 continue
@@ -92,8 +94,9 @@ def secret_key():
     return None
 
 
-def out_path(mode):
-    return DATA / f"jev_scores_{mode}.jsonl"
+def out_path(mode, vote=0):
+    """Vote 0 is the original pass; repeat passes (same requests, Jev is not deterministic) get their own files."""
+    return DATA / (f"jev_scores_{mode}.jsonl" if vote == 0 else f"jev_scores_{mode}_v{vote}.jsonl")
 
 
 def collect(args):
@@ -105,7 +108,7 @@ def collect(args):
         return
     key = os.environ.get("TYPESAFE_API_KEY") or secret_key() or sys.exit(
         "Set TYPESAFE_API_KEY or put typesafe_api_key in secrets.yaml (git-ignored).")
-    out = out_path(args.mode)
+    out = out_path(args.mode, args.vote)
     seen = {json.loads(l)["id"] for l in out.read_text().splitlines()} if out.exists() else set()
     with out.open("a") as f:
         for i, (rid, payload, names) in enumerate(todo, 1):
@@ -176,5 +179,6 @@ if __name__ == "__main__":
     ap.add_argument("--limit", type=int, help="only the first LIMIT problems (hardest first)")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--analyse", action="store_true")
+    ap.add_argument("--vote", type=int, default=0, help="repeat pass number; 0 is the original pass")
     args = ap.parse_args()
     analyse(args) if args.analyse else collect(args)

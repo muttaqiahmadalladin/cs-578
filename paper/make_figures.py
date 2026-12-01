@@ -162,6 +162,26 @@ jci = np.percentile(boot[:, 6] - boot[:, 3], [2.5, 97.5])
 rows.append(("Jev (one call)", j85[0], j85[3], j85[6], max(j85), N7[int(np.argmax(j85))],
              j85[6] - j85[3], list(jci), float(np.mean(jev85_auroc)), top_wrong85))
 
+# Jev with five averaged calls: the original pass plus four repeat passes (experiments/jev_votes.py).
+from experiments.jev_votes import load_pass  # noqa: E402
+jev_passes = [load_pass(v) for v in range(5)]
+Ck, tw, au = [], 0, []
+for pid in sorted(shared85):
+    g = answers[pid]
+    S = np.array([-1.0 if key is None else np.mean([p[(pid, key)] for p in jev_passes]) for key, _ in g])
+    U = np.array([c for _, c in g], float)
+    Ck.append([finite_pool(S, U, n) for n in N7])
+    tw += U[S == S.max()].mean() < 0.5
+    a_ = auroc(S, U)
+    if a_ is not None:
+        au.append(a_)
+Ck = np.array(Ck)
+A = Ck.mean(0)
+rk = np.random.default_rng(0)
+bk = np.array([Ck[rk.integers(0, len(Ck), len(Ck))].mean(0) for _ in range(2000)])
+rows.append(("Jev, 5 calls", A[0], A[3], A[6], A.max(), N7[int(np.argmax(np.round(A, 3)))],
+             A[6] - A[3], list(np.percentile(bk[:, 6] - bk[:, 3], [2.5, 97.5])), float(np.mean(au)), tw))
+
 # GPT Luna as verifier of the same Gemini answers (k votes), same 85 problems.
 luna_votes = defaultdict(dict)
 for line in (ROOT / "data/full_mul/votes_gpt-6-luna.jsonl").read_text().splitlines():
