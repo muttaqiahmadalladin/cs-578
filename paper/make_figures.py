@@ -230,7 +230,7 @@ lg = {"Jev (one call)": R("gpt_luna_mul_jev.json")}
 for k in [1, 3, 5]:
     lg[f"Luna, {k} vote{'s' if k != 1 else ''}"] = R(f"gpt_luna_mul_gpt-6-luna_{k}votes.json")
 lines = [r"\begin{tabular}{lcccccccc}", r"\toprule",
-         r"Verifier & $A(1)$ & $A(8)$ & $A(128)$ & $\max_N A$ & best $N$ & $A(128)-A(8)$ [95\% CI] & AUROC & top all wrong \\\\",
+         r"Verifier & $A(1)$ & $A(8)$ & $A(128)$ & $\max_N A$ & best $N$ & $A(128)-A(8)$ [95\% CI] & AUROC & top all wrong \\",
          r"\midrule"]
 for name, res in lg.items():
     r = res["all"]

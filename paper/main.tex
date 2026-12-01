@@ -47,8 +47,9 @@ On the same 96 Gemini problems, a fine-grained single-call verifier peaks at $N=
 falls to 0.440 at $N=64$ (change from $N=8$: $-0.081$, 95\% CI $[-0.124,-0.043]$), and GPT Luna
 as verifier falls from 0.496 to 0.382 ($-0.101$, $[-0.151,-0.059]$). Two interventions on the
 score, with the answers held fixed, move the curve in opposite directions depending on the
-verifier. Averaging five votes instead of one improves the change from $N=8$ to 64 by
-0.035 for the strong verifier and worsens it by 0.045 for the weak one. Coarsening the weak
+verifier. On Gemini's answers, averaging five votes instead of one improves the change from
+$N=8$ to 64 by 0.035 for the strong verifier and worsens it by 0.045 for the weak one; on GPT
+Luna's own answers, where its votes do make the top level purer, they lift its curve slightly. Coarsening the weak
 single-call verifier's score from two decimals to one raises its accuracy at $N=64$ from 0.440 to
 0.519. A finer score helps only when it makes the top score level purer. The decline also
 appears, smaller, when GPT Luna generates and verifies.
@@ -85,8 +86,10 @@ have unreliable top scores, and what happens to the curve when the same verifier
 made finer or coarser?} Our contributions are:
 \begin{itemize}\setlength\itemsep{1pt}
 \item \textbf{Votes and score resolution} (\S\ref{sec:exp}). Holding the sampled answers fixed, we
-change only how finely a verifier scores them. Averaging more verifier votes raises the plateau
-of a strong verifier and deepens the decline of a weak one. Rounding a weak verifier's
+change only how finely a verifier scores them. On Gemini's answers, averaging more verifier votes
+raises the plateau of a strong verifier and deepens the decline of a weak one; where the votes
+make the weak verifier's top level purer (GPT Luna on its own answers), they lift its curve
+instead. Rounding a weak verifier's
 fine-grained score to fewer levels reduces its decline.
 \item \textbf{Measured declines on real LLM outputs.} Across two generators and three verifier
 families, the strong verifier plateaus and the weak ones lose accuracy significantly after an
@@ -219,9 +222,9 @@ the Codex command-line client with every tool feature disabled, given the same r
 the Gemini verifier and averaged over $k$ calls. Luna is far weaker than Gemini at this task
 (below), so it is a weak verifier of Gemini's answers. \textbf{Second generator}: GPT Luna answers
 25 problems each with 4- and 5-digit factors, 128 times per problem (base accuracy 0.48 and
-0.07), scored by Jev and by Luna itself. $\A(N)$ is computed exactly for drawing $N$ of a problem's 64 answers without
-replacement (Proposition~\ref{prop:pool}), which is an unbiased estimate of the population
-curve at each $N \le 64$. Intervals resample problems (2{,}000 bootstrap draws).
+0.07), scored by Jev and by Luna itself. $\A(N)$ is computed exactly for drawing $N$ of a problem's saved answers (64 for Gemini, 128 for
+GPT Luna) without replacement (Proposition~\ref{prop:pool}), which is an unbiased estimate of the
+population curve at each $N$ up to the pool size. Intervals resample problems (2{,}000 bootstrap draws).
 
 \begin{table}[t]
 \centering
@@ -247,7 +250,7 @@ shared with Gemini (Table~\ref{tab:real}), Jev ends at 0.486, while the five-vot
 reaches 0.812 on the same answers. None of the Gemini verifiers shows a decline whose
 interval excludes zero. Luna declines for every vote count. On all 96 problems with five votes
 it rises from 0.463 to 0.496 at $N=4$ and falls to 0.382 at $N=64$ (change from $N=8$: $-0.101$,
-95\% CI $[-0.151,-0.059]$); on 7-digit problems it falls from 0.152 to 0.020.
+95\% CI $[-0.151,-0.059]$); on 7-digit problems it falls from 0.161 at $N=8$ to 0.020 at $N=64$.
 
 \paragraph{Finding 2: the theory sorts the problems.} For each problem, the empirical
 $(p_j, m_j)$ of Jev's scores over its 64 answers determine its curve. On 48 problems the top
@@ -273,10 +276,10 @@ moderate average. Jev's graded score breaks those ties: its top level is a singl
 Proposition~\ref{prop:formula}, a finer score is better only if its top level becomes purer.
 Finer scores also make the top level rarer, so Proposition~\ref{prop:horizon} sets in.
 
-\paragraph{Finding 4: votes help a strong verifier and hurt a weak one.} Averaging $k$ calls
+\paragraph{Finding 4: votes help only when they make the top level purer.} Averaging $k$ calls
 makes a score finer in both cases. For Gemini it also makes the top level purer: within-problem
 AUROC goes from 0.69 to 0.90 and the plateau from 0.58 to 0.81. For Luna on the same answers it
-does not: AUROC stays near 0.6, and the change from $N=8$ to 64 on the 96 problems goes from
+does not: AUROC rises only from 0.55 to 0.61 (Table~\ref{tab:real}), and the change from $N=8$ to 64 on the 96 problems goes from
 $-0.040$ $[-0.069,-0.014]$ with one vote to $-0.091$ $[-0.134,-0.051]$ with three and $-0.101$
 with five (Figure~\ref{fig:luna}a). A finer score from a verifier that is wrong at the top
 only breaks more ties in favour of wrong answers.
@@ -285,6 +288,12 @@ The comparison does not depend on which single vote is used. On the 85 problems 
 verifier, taking each of the five votes in turn as the one-vote verifier and averaging, five
 votes shift the change from $N=8$ to 64 by $+$0.035 ([$+$0.001,$+$0.068]) for Gemini and by
 $-$0.045 ([$-$0.088,$-$0.003]) for Luna.
+
+The direction is set by the top level, not by the verifier's name. On GPT Luna's own answers
+(Table~\ref{tab:luna}), Luna's votes do make its top level purer: AUROC rises from 0.61 to 0.67,
+and $\A(128)$, which equals the mean top-level correctness $m_K$ because the whole pool is drawn,
+rises from 0.263 to 0.279. The whole curve lifts ($\A(8)$ from 0.289 to 0.311), while the change
+from $N=8$ to 128 stays about the same ($-0.026$ with one vote, $-0.032$ with five).
 
 \paragraph{Finding 5: a coarser score from a weak verifier declines less.} Comparing Jev with
 one-vote Gemini changes the verifier as well as the resolution. To isolate resolution we keep
