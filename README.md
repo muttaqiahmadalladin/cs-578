@@ -143,6 +143,29 @@ the five saved passes. The [curve data and paired intervals](results/votes_1_to_
 be regenerated with `python paper/make_votes_figure.py`. The descriptive trivia comparisons
 and preregistered tests can be regenerated with `python -m experiments.trivia_checks`.
 
+## Third task: choosing the accepted answer on Math Stack Exchange (2 Dec 2026)
+
+No generator: the candidates are the 8 to 23 human answers to each of 200 questions, and
+Best-of-N draws N of them. Jev scores each answer on its own ("was this answer accepted?").
+Predictions and analysis were committed before scoring
+([data/mse/PREREGISTRATION.md](data/mse/PREREGISTRATION.md)); results are in `results/mse_checks.json`.
+
+| Chooser | N=1 | N=4 | N=8 | Whole pool |
+|---|---|---|---|---|
+| Random | 0.110 | 0.110 | 0.110 | 0.110 |
+| Longest answer | 0.110 | 0.126 | 0.142 | 0.140 |
+| Jev, timing hidden | 0.110 | 0.197 | 0.250 | 0.263 |
+| Earliest answer | 0.110 | 0.227 | 0.294 | 0.300 |
+| Jev, timing shown | 0.110 | 0.239 | 0.339 | 0.355 |
+| Most upvoted | 0.110 | 0.344 | 0.564 | 0.628 |
+
+- No decline: every curve rises to the whole pool. Jev has real signal here (P1 confirmed:
+  +0.140 over random at N = 8, CI +0.089 to +0.197).
+- Showing when each answer was posted raises Jev's accuracy by 0.090 (P2 confirmed, CI +0.043 to
+  +0.138). With timing hidden Jev is below the "pick the earliest answer" rule.
+- Old questions score higher than recent ones (0.302 against 0.198), the direction predicted if
+  the model had seen famous threads, but not significant (P3: CI -0.006 to +0.211).
+
 ## Run
 
 ```bash
