@@ -39,3 +39,40 @@ Written and committed on 2 Dec 2026, before any verifier scored these answers. A
 - Whether Jev beats the earliest-answer baseline.
 
 Everything above is reported whatever the outcome. Anything else is labelled exploratory.
+
+---
+
+# Addendum: growing the field with rewrites (2 Dec 2026)
+
+Written and committed before any rewrite was generated or scored. Code: `experiments/mse_paraphrase.py`.
+
+## Design
+
+One real target among a growing field of rivals. The target is always present, so N is the size
+of the field and the outcome is the chance that the target has the top Jev score (timing
+hidden). Two targets: the accepted answer, and the single most upvoted answer (questions with a
+tie for most votes are left out for that target). Rivals are the other human answers plus
+rewrites of them: GPT Luna and GPT Terra each rewrite every answer four times, keeping the
+content. N runs over 1, 2, 4, 8, 16, 32, 64, averaged exactly over every choice of rivals.
+
+Accuracy must fall as N grows for any verifier that is not perfect, so the fall alone is not a
+finding. It is read against two lines:
+
+- **Reference:** every rewrite is given its source's score. Rewrites add no new ideas, so a
+  verifier that ignored wording would sit on this line.
+- **Chance:** 1/N.
+
+Style check: the target is replaced by one rewrite of itself and only rewrites are rivals, so
+every candidate is model-written.
+
+## Predictions
+
+- **Q1.** At N = 64 the actual curve is below the reference (wording alone costs accuracy):
+  the paired difference has a 95% interval above zero. Same test at N = 8.
+- **Q2.** Accuracy is higher when the target is the most upvoted answer than when it is the
+  accepted answer, at N = 8 and N = 64.
+- **Descriptive:** whether Jev scores rewrites higher or lower than their sources on average,
+  and whether the all-rewritten curve differs from the mixed one.
+
+Also computed, as the balanced alternative: every answer and its rewrites pooled with labels
+inherited, drawing N without replacement (the `analyse` command).
