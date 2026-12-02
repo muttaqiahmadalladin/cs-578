@@ -76,3 +76,24 @@ every candidate is model-written.
 
 Also computed, as the balanced alternative: every answer and its rewrites pooled with labels
 inherited, drawing N without replacement (the `analyse` command).
+
+---
+
+# Addendum: a second question set with larger real pools (2 Dec 2026)
+
+Written and committed before any answer in this set was scored. Data: `mse_answers_large16.jsonl`,
+99 questions with 16 to 29 human answers and exactly one accepted (all eligible questions among
+the 1,715 fetched that are not in the first set; 86 from 2011-2016). Run with `MSE_SET=large16`.
+
+Same verifier, prompts, rewards and baselines as the first set. Best-of-N draws N of a question's
+answers for N in 1, 2, 4, 8, 12, 16, plus the whole pool. No rewrites are involved.
+
+We had planned to use questions with 30 or more answers, but only 21 exist with an accepted
+answer and they are list-style threads, so the threshold is 16.
+
+## Predictions
+
+- **R1.** As in the first set, Jev (timing hidden) is above random at the largest common N (16).
+- **R2.** The accepted-accuracy curve does not decline between N = 8 and N = 16: the change is
+  positive. This set exists to check whether the rise seen up to N = 8 continues.
+- **R3.** Showing timing raises accuracy at N = 16.

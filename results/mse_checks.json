@@ -51,7 +51,8 @@
           0.0,
           0.0
         ]
-      }
+      },
+      "largest_common_N": 8
     },
     "earliest answer": {
       "N": [
@@ -97,7 +98,8 @@
           -0.0102,
           0.0217
         ]
-      }
+      },
+      "largest_common_N": 8
     },
     "longest answer": {
       "N": [
@@ -143,7 +145,8 @@
           -0.0111,
           0.008
         ]
-      }
+      },
+      "largest_common_N": 8
     },
     "most upvoted (oracle for votes)": {
       "N": [
@@ -189,7 +192,8 @@
           0.0419,
           0.0845
         ]
-      }
+      },
+      "largest_common_N": 8
     },
     "Jev": {
       "N": [
@@ -235,7 +239,8 @@
           0.0001,
           0.0258
         ]
-      }
+      },
+      "largest_common_N": 8
     },
     "Jev, timing shown": {
       "N": [
@@ -281,7 +286,8 @@
           0.0019,
           0.0303
         ]
-      }
+      },
+      "largest_common_N": 8
     }
   },
   "vote_share": {
@@ -329,7 +335,8 @@
           -0.0,
           0.0
         ]
-      }
+      },
+      "largest_common_N": 8
     },
     "earliest answer": {
       "N": [
@@ -375,7 +382,8 @@
           -0.0052,
           0.0068
         ]
-      }
+      },
+      "largest_common_N": 8
     },
     "longest answer": {
       "N": [
@@ -421,7 +429,8 @@
           -0.0024,
           0.0049
         ]
-      }
+      },
+      "largest_common_N": 8
     },
     "most upvoted (oracle for votes)": {
       "N": [
@@ -467,7 +476,8 @@
           0.02,
           0.0335
         ]
-      }
+      },
+      "largest_common_N": 8
     },
     "Jev": {
       "N": [
@@ -513,7 +523,8 @@
           0.001,
           0.0135
         ]
-      }
+      },
+      "largest_common_N": 8
     },
     "Jev, timing shown": {
       "N": [
@@ -559,10 +570,12 @@
           0.0023,
           0.0142
         ]
-      }
+      },
+      "largest_common_N": 8
     }
   },
   "tests": {
+    "largest_common_N": 8,
     "P1_jev_above_random_at_8": {
       "difference": 0.1397,
       "ci95": [

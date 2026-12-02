@@ -31,12 +31,17 @@ DATA = ROOT / "data" / "mse"
 SETTING = ("A question from a mathematics question-and-answer site, and one of the answers posted to it. "
            "The asker can mark at most one answer as accepted.")
 QUESTION = "Was `answer` marked as the accepted answer by the asker?"
-NS = [1, 2, 3, 4, 5, 6, 7, 8]  # every question has at least 8 answers
+# MSE_SET=large16 switches to the second question set: 16 to 30 human answers each, N up to 16.
+SET = os.environ.get("MSE_SET", "main")
+SUFFIX = "" if SET == "main" else f"_{SET}"
+NS = [1, 2, 3, 4, 5, 6, 7, 8] if SET == "main" else [1, 2, 4, 8, 12, 16]  # every question has at least max(NS) answers
+TOP = NS[-1]
 Q_CHARS, A_CHARS = 2000, 4000
 
 
 def questions():
-    return [json.loads(l) for l in (DATA / "mse_answers.jsonl").read_text().splitlines()]
+    # split on "\n" only: answer text can contain other Unicode line separators
+    return [json.loads(l) for l in (DATA / f"mse_answers{SUFFIX}.jsonl").read_text().split("\n") if l]
 
 
 def state(q, a, condition):
@@ -49,7 +54,7 @@ def state(q, a, condition):
 
 
 def score(args):
-    out = DATA / f"jev_scores_{args.condition}.jsonl"
+    out = DATA / f"jev_scores_{args.condition}{SUFFIX}.jsonl"
     seen = {json.loads(l)["id"] for l in out.read_text().splitlines()} if out.exists() else set()
     todo = [(q, a) for q in questions()[: args.limit] for a in q["answers"] if f"{q['qid']}|{a['aid']}" not in seen]
     chars = sum(len(json.dumps(state(q, a, args.condition))) for q, a in todo)
@@ -76,7 +81,7 @@ def score(args):
 
 
 def load_scores(condition):
-    path = DATA / f"jev_scores_{condition}.jsonl"
+    path = DATA / f"jev_scores_{condition}{SUFFIX}.jsonl"
     if not path.exists():
         return None
     return {(r["qid"], r["aid"]): 100 * float(r["score"]) for r in map(json.loads, path.read_text().splitlines())}
@@ -99,11 +104,12 @@ def curves(Q, score_of, reward_of):
 
 def summarise(C):
     A = C.mean(0)
-    i4, i8 = NS.index(4), NS.index(8)
+    i4, i8 = NS.index(4), NS.index(TOP)  # i8 is the largest common N (8 in the main set)
     return {"N": NS + ["all"], "value": A.round(4).tolist(), "peak_N": (NS + ["all"])[int(A.argmax())],
             "change_1_to_8": {"change": round(float(A[i8] - A[0]), 4), "ci95": boot_ci(C[:, i8] - C[:, 0])},
             "change_4_to_8": {"change": round(float(A[i8] - A[i4]), 4), "ci95": boot_ci(C[:, i8] - C[:, i4])},
-            "change_8_to_all": {"change": round(float(A[-1] - A[i8]), 4), "ci95": boot_ci(C[:, -1] - C[:, i8])}}
+            "change_8_to_all": {"change": round(float(A[-1] - A[i8]), 4), "ci95": boot_ci(C[:, -1] - C[:, i8])},
+            "largest_common_N": TOP}
 
 
 def analyse(_args):
@@ -127,8 +133,8 @@ def analyse(_args):
     for name, f in verifiers.items():
         C[name] = (curves(Q, f, accepted), curves(Q, f, vote_share))
         out["accepted"][name], out["vote_share"][name] = summarise(C[name][0]), summarise(C[name][1])
-    i8 = NS.index(8)
-    tests = {}
+    i8 = NS.index(TOP)
+    tests = {"largest_common_N": TOP}
     if "Jev" in C:
         d = C["Jev"][0][:, i8] - C["random"][0][:, i8]
         tests["P1_jev_above_random_at_8"] = {"difference": round(float(d.mean()), 4), "ci95": boot_ci(d)}
@@ -145,7 +151,7 @@ def analyse(_args):
         d = C["Jev, timing shown"][0][:, i8] - C["Jev"][0][:, i8]
         tests["P2_timing_shown_minus_hidden_at_8"] = {"difference": round(float(d.mean()), 4), "ci95": boot_ci(d)}
     out["tests"] = tests
-    (ROOT / "results" / "mse_checks.json").write_text(json.dumps(out, indent=2))
+    (ROOT / "results" / f"mse_checks{SUFFIX}.json").write_text(json.dumps(out, indent=2))
     for reward in ("accepted", "vote_share"):
         print(reward)
         for name, r in out[reward].items():
