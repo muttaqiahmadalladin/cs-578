@@ -82,7 +82,9 @@ this becomes a short section or an appendix. Nothing further is planned here.
 
 ## Part 2. Pre-registered replication on a standard benchmark (the main experiment)
 
-**Owner: unclaimed.**
+**Owner: Muttaqi (with Claude), claimed 3 December 2026. Step A (pilot) is running on the Mac
+Mini: `experiments/math_pilot.py`, 60 problems from the local MATH-500 file (12 per level),
+Luna and Terra, 64 answers each, with and without shown working. No verifier call yet.**
 
 Question: on MATH, does averaging five verifier calls raise within-problem AUROC for every
 judge, cut tie losses for every judge, and still leave Best-of-64 no better (or worse) for the
