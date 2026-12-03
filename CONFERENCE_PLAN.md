@@ -108,6 +108,12 @@ judges whose ranking is weak?
     (multiples of 10) or drop it.
   - Luna beat plurality on mixed pilot pools at N = 64 (42.7% against 34.6%), the opposite of
     multiplication. Do not predict P6 for Luna without Gemini's pilot scores.
+- Step B started 3 December: `experiments/math_main.py`. The full MATH test set was fetched
+  (EleutherAI/hendrycks_math, 5,000 problems). 900 problems are frozen in
+  `data/math/main_problems.json`: levels 3 to 5, no MATH-500 problem, gold answer accepted by
+  the grader, stratified by level and subject, seed 578. Luna is generating 64 answers each
+  (57,600 calls) on the Mac Mini. **No verifier may score these pools until
+  `data/math/PREREGISTRATION.md` is committed.**
 - Still to do in Step A: Gemini's five calls on the same 381 candidates (quota resets around
   5 December).
 
