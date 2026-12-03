@@ -49,9 +49,9 @@ accuracy by 5.8 points with Jev and 6.5 points with Luna. Neither of our preregi
 predictions about averaging votes and rounding scores was confirmed on trivia.
 When Jev selects the accepted answer among human answers on Mathematics Stack Exchange,
 accuracy rises with $N$, but rewordings of rival answers lower it by 10.3 points at $N=64$.
-Holding each verifier's scores fixed and varying the generator's accuracy, sampling helps
-weak generators and hurts strong ones, with the crossover set by how often the verifier's
-top-scored answer is correct.
+In a simulation that holds each verifier's scores fixed and varies the generator's accuracy,
+sampling helps weak generators and hurts strong ones. Its predictions for two stronger real
+generators were confirmed on trivia and not on multiplication.
 \end{abstract}
 
 \section{Introduction}
@@ -332,12 +332,15 @@ and the scores of Luna's incorrect answers. We compare it with Proposition~\ref{
 on the target's own scored answers. The tests were committed before scoring in the
 \ifanonymous study protocol\else\href{https://github.com/muttaqiahmadalladin/cs-578/blob/main/data/transfer/PREREGISTRATION.md}{study protocol}\fi:
 the prediction should have lower mean absolute error than assuming no change from $N=1$, and
-predicted and actual per-problem changes should correlate.
+predicted and actual per-problem changes should correlate. Base accuracy and the true answer's
+score are the same on both sides by construction. Only the scores of incorrect answers are
+transferred, so the no-change baseline is a low bar.
 
 \begin{table}[!htb]
 \centering
 \caption{Predicting a target generator's Best-of-64 from Luna's scored answers. Changes are
-from $N=1$ to 64 in percentage points. The last column is the prediction's mean absolute
+from $N=1$ to 64 in percentage points. ``Actual'' is the formula on the target's own scores, with
+the exact finite-pool change in parentheses. The last column is the prediction's mean absolute
 error at $N=64$ minus that of the no-change baseline, with a 95\% interval over problems.}
 \label{tab:transfer}
 \small
@@ -345,23 +348,31 @@ error at $N=64$ minus that of the no-change baseline, with a 95\% interval over 
 \toprule
 Task & Target & Base accuracy & Actual change & Predicted change & Error difference \\
 \midrule
-Trivia & Terra & 49.7\% & $-5.3$ & $-6.5$ & $-5.1\ [-10.0,-0.3]$ \\
-Trivia & Sol & 69.7\% & $-10.5$ & $-11.6$ & $-12.1\ [-18.4,-6.3]$ \\
-Multiplication & Terra & 51.1\% & $+4.6$ & $+1.2$ & $-3.1\ [-9.2,+2.4]$ \\
+Trivia & Terra & 49.7\% & $-5.3$ ($-5.2$) & $-6.5$ & $-5.1\ [-10.0,-0.3]$ \\
+Trivia & Sol & 69.7\% & $-10.5$ ($-12.7$) & $-11.6$ & $-12.1\ [-18.4,-6.3]$ \\
+Multiplication & Terra & 51.1\% & $+4.6$ ($+3.7$) & $+1.2$ & $-3.1\ [-9.2,+2.4]$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 On trivia both predictions were confirmed for both targets (Table~\ref{tab:transfer}). The
 per-problem correlation of predicted and actual change is 0.69 for Terra ($[0.40,0.89]$) and
-0.82 for Sol ($[0.66,0.93]$). Luna's own change on these questions is $-5.7$ points, so the
-strongest generator loses the most, as the simulation predicts. About 44\% of the targets'
+0.82 for Sol ($[0.66,0.93]$). The sign of the predicted
+change matches the actual one in all four answer types for both targets. Luna's own change on
+these questions is $-5.7$ points. Sol loses 4.8 points more than Luna, with an interval that
+includes zero ($[-12.2,+2.1]$). About 44\% of the targets'
 incorrect answers were also given by Luna and share its cached score, which makes part of
 this agreement mechanical. On multiplication neither prediction was confirmed for Terra
 (correlation 0.42, $[-0.16,0.84]$). Only 5\% of Terra's incorrect products were also given
-by Luna, and the prediction understates Terra's gain. Sol answered 99.9\% of the
-multiplication problems correctly, which leaves nothing to predict. The simulation's
-assumption therefore held where generators share their errors and not where they do not.
+by Luna, and the prediction understates Terra's gain. Sol answered 99.9\% of the multiplication problems correctly, with one error on each of two
+problems, and Jev selected a correct answer from $N=2$ onward. That cell is uninformative: the
+error test was not confirmed ($-0.03$ points, $[-0.08,0.00]$) and the correlation rests on two
+problems. Among the other source and target pairs, the error test was confirmed on trivia
+between Terra and Sol in both directions and not when predicting Luna, and it was confirmed
+for no pair on multiplication. Predicting Terra from Sol's two errors was 27 points worse than
+no change. The simulation's assumption therefore held where generators share errors and not
+where they do not, and its high-accuracy end on multiplication describes the saved answers
+only.
 
 \paragraph{Multi-step tasks.} A step of an agentic task usually has high base accuracy,
 which is where a weak verifier costs the most in Figure~\ref{fig:sim}. As an illustration
@@ -372,7 +383,9 @@ gives 108 steps at $N=2$ and 5 at $N=64$. Selecting with five-call Gemini gives 
 at $N=2$ and 27 at $N=64$. Under this model, per-step selection cannot raise step accuracy
 above the verifier's limit $m_K$, so no sampling budget extends the horizon beyond
 $\ln(1/2)/\ln m_K$ steps. We did not run a multi-step experiment, and the assumption of
-independent steps with a constant success rate is disputed for current agents.
+independent steps with a constant success rate is disputed for current agents. These horizons
+come from the multiplication simulation, whose assumption about incorrect answers was not
+supported above. The one real generator near this accuracy, Sol, lost nothing to selection.
 
 \section{Related work}
 
@@ -408,8 +421,10 @@ budgets and do not estimate the most cost-effective allocation of calls.
 On fixed multiplication answers, spending more on the verifier changed the return to
 sampling more candidates in opposite directions for Gemini and Luna. On trivia the decline
 replicated, while the two proposed ways of changing it had intervals spanning zero.
-With the verifier held fixed, whether more samples help depends on whether the generator's
-accuracy is below or above the reliability of the verifier's top-scored answer.
+In simulation with the verifier held fixed, whether more samples help depends on whether the
+generator's accuracy is below or above the reliability of the verifier's top-scored answer.
+That prediction carried over to stronger real generators on trivia, where generators share
+many errors, and not on multiplication, where they do not.
 For applications, the quantity to measure is the accuracy change at the intended pair of
 budgets, using the same prompts and candidates for each verifier policy.
 

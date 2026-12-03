@@ -42,10 +42,11 @@ What a main-track reviewer will object to:
 
 ## Part 1. Test the break-even rule across real generators
 
-**Owner: Muttaqi (with Claude). Done 3 December 2026: `results/transfer.json`, paper Table "Predicting a target generator".**
+**Owner: Muttaqi (with Claude). Done 2 December 2026: `results/transfer.json`, paper Table "Predicting a target generator".**
 
-Result: on trivia both pre-specified tests were confirmed for Terra and Sol; on multiplication neither was for
-Terra, and Sol was 99.9% correct there, so that cell is uninformative. No figure was made; the paper has a table.
+Result, mixed: on trivia both pre-specified tests were confirmed for Terra and Sol; on multiplication neither was
+for Terra, and Sol was 99.9% correct there, so that cell is uninformative. This narrows the simulation claim: it
+holds where generators share errors. The paper's abstract, conclusion and multi-step paragraph say so. No figure was made; the paper has a table.
 Open follow-up for Part 3: a generator between Terra and Sol on multiplication (or 6- and 7-digit problems for Sol).
 
 Question: can one generator's scored answers predict what Best-of-N does for a different,
