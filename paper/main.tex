@@ -321,6 +321,47 @@ The 48 between 0.1 and 0.5 peak at 35.8\% at $N=8$ and end at 24.6\%. The 11 bet
 The simulation leaves out problems with no correct or no incorrect saved answer (19 of 96
 for Gemini's multiplication answers and 48 of 100 on trivia). At high $\pi$ it keeps the same incorrect
 answers and makes them rarer, whereas a stronger generator might make different errors.
+The next paragraph tests this.
+
+\paragraph{A real change of generator.} The simulation assumes that a different generator
+would draw its incorrect answers from the same scores. To test this we had GPT Terra and GPT
+Sol answer the 50 multiplication problems and 100 trivia questions that GPT Luna had
+answered, 64 times each, and scored the new answers with Jev. For a target generator we
+predict each problem's curve from the target's base accuracy, the score of the true answer
+and the scores of Luna's incorrect answers. We compare it with Proposition~\ref{prop:formula}
+on the target's own scored answers. The tests were committed before scoring in the
+\ifanonymous study protocol\else\href{https://github.com/muttaqiahmadalladin/cs-578/blob/main/data/transfer/PREREGISTRATION.md}{study protocol}\fi:
+the prediction should have lower mean absolute error than assuming no change from $N=1$, and
+predicted and actual per-problem changes should correlate.
+
+\begin{table}[!htb]
+\centering
+\caption{Predicting a target generator's Best-of-64 from Luna's scored answers. Changes are
+from $N=1$ to 64 in percentage points. The last column is the prediction's mean absolute
+error at $N=64$ minus that of the no-change baseline, with a 95\% interval over problems.}
+\label{tab:transfer}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Task & Target & Base accuracy & Actual change & Predicted change & Error difference \\
+\midrule
+Trivia & Terra & 49.7\% & $-5.3$ & $-6.5$ & $-5.1\ [-10.0,-0.3]$ \\
+Trivia & Sol & 69.7\% & $-10.5$ & $-11.6$ & $-12.1\ [-18.4,-6.3]$ \\
+Multiplication & Terra & 51.1\% & $+4.6$ & $+1.2$ & $-3.1\ [-9.2,+2.4]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On trivia both predictions were confirmed for both targets (Table~\ref{tab:transfer}). The
+per-problem correlation of predicted and actual change is 0.69 for Terra ($[0.40,0.89]$) and
+0.82 for Sol ($[0.66,0.93]$). Luna's own change on these questions is $-5.7$ points, so the
+strongest generator loses the most, as the simulation predicts. About 44\% of the targets'
+incorrect answers were also given by Luna and share its cached score, which makes part of
+this agreement mechanical. On multiplication neither prediction was confirmed for Terra
+(correlation 0.42, $[-0.16,0.84]$). Only 5\% of Terra's incorrect products were also given
+by Luna, and the prediction understates Terra's gain. Sol answered 99.9\% of the
+multiplication problems correctly, which leaves nothing to predict. The simulation's
+assumption therefore held where generators share their errors and not where they do not.
 
 \paragraph{Multi-step tasks.} A step of an agentic task usually has high base accuracy,
 which is where a weak verifier costs the most in Figure~\ref{fig:sim}. As an illustration

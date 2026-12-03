@@ -1,0 +1,1484 @@
+{
+ "N": [
+  1,
+  2,
+  4,
+  8,
+  16,
+  32,
+  64
+ ],
+ "primary_pairs": [
+  [
+   "Luna",
+   "Terra"
+  ],
+  [
+   "Luna",
+   "Sol"
+  ]
+ ],
+ "note": "errors are against the formula on the target's own answers; the finite-pool curve is shown alongside",
+ "mul": {
+  "problems": 50,
+  "generators": {
+   "Luna": {
+    "base_accuracy": 0.2747,
+    "by_stratum": {
+     "4 digits": 0.475,
+     "5 digits": 0.0744
+    },
+    "problems_all_correct": 5,
+    "problems_none_correct": 21,
+    "own_formula_curve": [
+     0.2747,
+     0.3192,
+     0.3459,
+     0.3591,
+     0.365,
+     0.3675,
+     0.3674
+    ],
+    "own_finite_pool_curve": [
+     0.2747,
+     0.3199,
+     0.3468,
+     0.3599,
+     0.3657,
+     0.3678,
+     0.3627
+    ]
+   },
+   "Terra": {
+    "base_accuracy": 0.5106,
+    "by_stratum": {
+     "4 digits": 0.7937,
+     "5 digits": 0.2275
+    },
+    "problems_all_correct": 16,
+    "problems_none_correct": 2,
+    "own_formula_curve": [
+     0.5106,
+     0.5547,
+     0.576,
+     0.5786,
+     0.5739,
+     0.5654,
+     0.5566
+    ],
+    "own_finite_pool_curve": [
+     0.5106,
+     0.5554,
+     0.5765,
+     0.5784,
+     0.5724,
+     0.5612,
+     0.5474
+    ]
+   },
+   "Sol": {
+    "base_accuracy": 0.9994,
+    "by_stratum": {
+     "4 digits": 1.0,
+     "5 digits": 0.9988
+    },
+    "problems_all_correct": 48,
+    "problems_none_correct": 0,
+    "own_formula_curve": [
+     0.9994,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "own_finite_pool_curve": [
+     0.9994,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "pairs": {
+   "Luna -> Terra": {
+    "primary": true,
+    "predicted_curve": [
+     0.5106,
+     0.5441,
+     0.5501,
+     0.5464,
+     0.5429,
+     0.536,
+     0.523
+    ],
+    "own_formula_curve": [
+     0.5106,
+     0.5547,
+     0.576,
+     0.5786,
+     0.5739,
+     0.5654,
+     0.5566
+    ],
+    "own_finite_pool_curve": [
+     0.5106,
+     0.5554,
+     0.5765,
+     0.5784,
+     0.5724,
+     0.5612,
+     0.5474
+    ],
+    "problems_using_stratum_fallback": 0,
+    "target_incorrect_answers_also_given_by_source": 0.0492,
+    "T1": {
+     "N=8": {
+      "mae_transfer": 0.0843,
+      "mae_no_change": 0.1057,
+      "difference": -0.0215,
+      "ci95": [
+       -0.061,
+       0.0141
+      ],
+      "sensitivity_problems_with_both_kinds": {
+       "problems": 32,
+       "mae_transfer": 0.1317,
+       "mae_no_change": 0.1652,
+       "ci95": [
+        -0.0955,
+        0.0241
+       ]
+      }
+     },
+     "N=64": {
+      "mae_transfer": 0.1107,
+      "mae_no_change": 0.1419,
+      "difference": -0.0313,
+      "ci95": [
+       -0.0923,
+       0.0241
+      ],
+      "sensitivity_problems_with_both_kinds": {
+       "problems": 32,
+       "mae_transfer": 0.1729,
+       "mae_no_change": 0.2218,
+       "ci95": [
+        -0.1436,
+        0.0385
+       ]
+      }
+     }
+    },
+    "by_stratum": {
+     "4 digits": {
+      "base": 0.7937,
+      "predicted_change_1_to_64": 0.0439,
+      "own_change_1_to_64": 0.1182
+     },
+     "5 digits": {
+      "base": 0.2275,
+      "predicted_change_1_to_64": -0.0192,
+      "own_change_1_to_64": -0.0263
+     }
+    },
+    "T2": {
+     "all_problems": {
+      "r": 0.4193,
+      "ci95": [
+       -0.1559,
+       0.8388
+      ],
+      "problems": 50,
+      "resamples_dropped": 0
+     },
+     "sensitivity_problems_with_both_kinds": {
+      "r": 0.4179,
+      "ci95": [
+       -0.1484,
+       0.8399
+      ],
+      "problems": 32,
+      "resamples_dropped": 0
+     }
+    }
+   },
+   "Luna -> Sol": {
+    "primary": true,
+    "predicted_curve": [
+     0.9994,
+     0.9999,
+     0.9999,
+     0.9999,
+     0.9999,
+     0.9998,
+     0.9996
+    ],
+    "own_formula_curve": [
+     0.9994,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "own_finite_pool_curve": [
+     0.9994,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "problems_using_stratum_fallback": 1,
+    "target_incorrect_answers_also_given_by_source": 0.0,
+    "T1": {
+     "N=8": {
+      "mae_transfer": 0.0001,
+      "mae_no_change": 0.0006,
+      "difference": -0.0005,
+      "ci95": [
+       -0.0013,
+       0.0
+      ],
+      "sensitivity_problems_with_both_kinds": {
+       "problems": 2,
+       "mae_transfer": 0.0022,
+       "mae_no_change": 0.0156,
+       "ci95": [
+        -0.0137,
+        -0.0131
+       ]
+      }
+     },
+     "N=64": {
+      "mae_transfer": 0.0004,
+      "mae_no_change": 0.0006,
+      "difference": -0.0003,
+      "ci95": [
+       -0.0008,
+       0.0
+      ],
+      "sensitivity_problems_with_both_kinds": {
+       "problems": 2,
+       "mae_transfer": 0.009,
+       "mae_no_change": 0.0156,
+       "ci95": [
+        -0.0131,
+        -0.0001
+       ]
+      }
+     }
+    },
+    "by_stratum": {
+     "4 digits": {
+      "base": 1.0,
+      "predicted_change_1_to_64": 0.0,
+      "own_change_1_to_64": 0.0
+     },
+     "5 digits": {
+      "base": 0.9988,
+      "predicted_change_1_to_64": 0.0005,
+      "own_change_1_to_64": 0.0013
+     }
+    },
+    "T2": {
+     "all_problems": {
+      "r": 0.7063,
+      "ci95": [
+       0.4979,
+       1.0
+      ],
+      "problems": 50,
+      "resamples_dropped": 451
+     },
+     "sensitivity_problems_with_both_kinds": {
+      "r": null,
+      "ci95": null,
+      "problems": 2,
+      "resamples_dropped": null
+     }
+    }
+   },
+   "Terra -> Luna": {
+    "primary": false,
+    "predicted_curve": [
+     0.2747,
+     0.3289,
+     0.368,
+     0.3907,
+     0.3988,
+     0.3931,
+     0.379
+    ],
+    "own_formula_curve": [
+     0.2747,
+     0.3192,
+     0.3459,
+     0.3591,
+     0.365,
+     0.3675,
+     0.3674
+    ],
+    "own_finite_pool_curve": [
+     0.2747,
+     0.3199,
+     0.3468,
+     0.3599,
+     0.3657,
+     0.3678,
+     0.3627
+    ],
+    "problems_using_stratum_fallback": 11,
+    "target_incorrect_answers_also_given_by_source": 0.0198,
+    "T1": {
+     "N=8": {
+      "mae_transfer": 0.0772,
+      "mae_no_change": 0.1064,
+      "difference": -0.0292,
+      "ci95": [
+       -0.0838,
+       0.0277
+      ],
+      "sensitivity_problems_with_both_kinds": {
+       "problems": 24,
+       "mae_transfer": 0.1608,
+       "mae_no_change": 0.2217,
+       "ci95": [
+        -0.1717,
+        0.0577
+       ]
+      }
+     },
+     "N=64": {
+      "mae_transfer": 0.1626,
+      "mae_no_change": 0.1281,
+      "difference": 0.0344,
+      "ci95": [
+       -0.0295,
+       0.1065
+      ],
+      "sensitivity_problems_with_both_kinds": {
+       "problems": 24,
+       "mae_transfer": 0.3387,
+       "mae_no_change": 0.2669,
+       "ci95": [
+        -0.0663,
+        0.216
+       ]
+      }
+     }
+    },
+    "by_stratum": {
+     "4 digits": {
+      "base": 0.475,
+      "predicted_change_1_to_64": 0.203,
+      "own_change_1_to_64": 0.2052
+     },
+     "5 digits": {
+      "base": 0.0744,
+      "predicted_change_1_to_64": 0.0056,
+      "own_change_1_to_64": -0.0198
+     }
+    },
+    "T2": {
+     "all_problems": {
+      "r": 0.1451,
+      "ci95": [
+       -0.3199,
+       0.5626
+      ],
+      "problems": 50,
+      "resamples_dropped": 0
+     },
+     "sensitivity_problems_with_both_kinds": {
+      "r": -0.0212,
+      "ci95": [
+       -0.4902,
+       0.4428
+      ],
+      "problems": 24,
+      "resamples_dropped": 0
+     }
+    }
+   },
+   "Terra -> Sol": {
+    "primary": false,
+    "predicted_curve": [
+     0.9994,
+     0.9999,
+     0.9999,
+     0.9999,
+     0.9999,
+     0.9999,
+     0.9999
+    ],
+    "own_formula_curve": [
+     0.9994,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "own_finite_pool_curve": [
+     0.9994,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "problems_using_stratum_fallback": 1,
+    "target_incorrect_answers_also_given_by_source": 0.0,
+    "T1": {
+     "N=8": {
+      "mae_transfer": 0.0001,
+      "mae_no_change": 0.0006,
+      "difference": -0.0005,
+      "ci95": [
+       -0.0013,
+       0.0
+      ],
+      "sensitivity_problems_with_both_kinds": {
+       "problems": 2,
+       "mae_transfer": 0.0025,
+       "mae_no_change": 0.0156,
+       "ci95": [
+        -0.0149,
+        -0.0114
+       ]
+      }
+     },
+     "N=64": {
+      "mae_transfer": 0.0001,
+      "mae_no_change": 0.0006,
+      "difference": -0.0005,
+      "ci95": [
+       -0.0013,
+       0.0
+      ],
+      "sensitivity_problems_with_both_kinds": {
+       "problems": 2,
+       "mae_transfer": 0.0025,
+       "mae_no_change": 0.0156,
+       "ci95": [
+        -0.0149,
+        -0.0114
+       ]
+      }
+     }
+    },
+    "by_stratum": {
+     "4 digits": {
+      "base": 1.0,
+      "predicted_change_1_to_64": 0.0,
+      "own_change_1_to_64": 0.0
+     },
+     "5 digits": {
+      "base": 0.9988,
+      "predicted_change_1_to_64": 0.001,
+      "own_change_1_to_64": 0.0013
+     }
+    },
+    "T2": {
+     "all_problems": {
+      "r": 0.9908,
+      "ci95": [
+       0.9904,
+       1.0
+      ],
+      "problems": 50,
+      "resamples_dropped": 451
+     },
+     "sensitivity_problems_with_both_kinds": {
+      "r": null,
+      "ci95": null,
+      "problems": 2,
+      "resamples_dropped": null
+     }
+    }
+   },
+   "Sol -> Luna": {
+    "primary": false,
+    "predicted_curve": [
+     0.2747,
+     0.2839,
+     0.2929,
+     0.3,
+     0.3053,
+     0.3103,
+     0.3149
+    ],
+    "own_formula_curve": [
+     0.2747,
+     0.3192,
+     0.3459,
+     0.3591,
+     0.365,
+     0.3675,
+     0.3674
+    ],
+    "own_finite_pool_curve": [
+     0.2747,
+     0.3199,
+     0.3468,
+     0.3599,
+     0.3657,
+     0.3678,
+     0.3627
+    ],
+    "problems_using_stratum_fallback": 23,
+    "target_incorrect_answers_also_given_by_source": 0.0,
+    "T1": {
+     "N=8": {
+      "mae_transfer": 0.1196,
+      "mae_no_change": 0.1064,
+      "difference": 0.0132,
+      "ci95": [
+       -0.0074,
+       0.0467
+      ],
+      "sensitivity_problems_with_both_kinds": {
+       "problems": 24,
+       "mae_transfer": 0.2492,
+       "mae_no_change": 0.2217,
+       "ci95": [
+        -0.0154,
+        0.0893
+       ]
+      }
+     },
+     "N=64": {
+      "mae_transfer": 0.1683,
+      "mae_no_change": 0.1281,
+      "difference": 0.0402,
+      "ci95": [
+       0.0,
+       0.0905
+      ],
+      "sensitivity_problems_with_both_kinds": {
+       "problems": 24,
+       "mae_transfer": 0.3507,
+       "mae_no_change": 0.2669,
+       "ci95": [
+        0.0,
+        0.1848
+       ]
+      }
+     }
+    },
+    "by_stratum": {
+     "4 digits": {
+      "base": 0.475,
+      "predicted_change_1_to_64": 0.0,
+      "own_change_1_to_64": 0.2052
+     },
+     "5 digits": {
+      "base": 0.0744,
+      "predicted_change_1_to_64": 0.0804,
+      "own_change_1_to_64": -0.0198
+     }
+    },
+    "T2": {
+     "all_problems": {
+      "r": -0.2519,
+      "ci95": [
+       -0.4313,
+       -0.0842
+      ],
+      "problems": 50,
+      "resamples_dropped": 179
+     },
+     "sensitivity_problems_with_both_kinds": {
+      "r": -0.403,
+      "ci95": [
+       -0.6065,
+       -0.1917
+      ],
+      "problems": 24,
+      "resamples_dropped": 166
+     }
+    }
+   },
+   "Sol -> Terra": {
+    "primary": false,
+    "predicted_curve": [
+     0.5106,
+     0.5486,
+     0.5992,
+     0.661,
+     0.7274,
+     0.7849,
+     0.825
+    ],
+    "own_formula_curve": [
+     0.5106,
+     0.5547,
+     0.576,
+     0.5786,
+     0.5739,
+     0.5654,
+     0.5566
+    ],
+    "own_finite_pool_curve": [
+     0.5106,
+     0.5554,
+     0.5765,
+     0.5784,
+     0.5724,
+     0.5612,
+     0.5474
+    ],
+    "problems_using_stratum_fallback": 22,
+    "target_incorrect_answers_also_given_by_source": 0.0,
+    "T1": {
+     "N=8": {
+      "mae_transfer": 0.2187,
+      "mae_no_change": 0.1057,
+      "difference": 0.113,
+      "ci95": [
+       0.0548,
+       0.1771
+      ],
+      "sensitivity_problems_with_both_kinds": {
+       "problems": 32,
+       "mae_transfer": 0.3418,
+       "mae_no_change": 0.1652,
+       "ci95": [
+        0.0893,
+        0.2644
+       ]
+      }
+     },
+     "N=64": {
+      "mae_transfer": 0.4148,
+      "mae_no_change": 0.1419,
+      "difference": 0.2729,
+      "ci95": [
+       0.1671,
+       0.3824
+      ],
+      "sensitivity_problems_with_both_kinds": {
+       "problems": 32,
+       "mae_transfer": 0.6481,
+       "mae_no_change": 0.2218,
+       "ci95": [
+        0.2821,
+        0.5727
+       ]
+      }
+     }
+    },
+    "by_stratum": {
+     "4 digits": {
+      "base": 0.7937,
+      "predicted_change_1_to_64": 0.0,
+      "own_change_1_to_64": 0.1182
+     },
+     "5 digits": {
+      "base": 0.2275,
+      "predicted_change_1_to_64": 0.6288,
+      "own_change_1_to_64": -0.0263
+     }
+    },
+    "T2": {
+     "all_problems": {
+      "r": -0.266,
+      "ci95": [
+       -0.4374,
+       -0.0643
+      ],
+      "problems": 50,
+      "resamples_dropped": 0
+     },
+     "sensitivity_problems_with_both_kinds": {
+      "r": -0.4407,
+      "ci95": [
+       -0.7199,
+       -0.1098
+      ],
+      "problems": 32,
+      "resamples_dropped": 0
+     }
+    }
+   }
+  },
+  "check_self_prediction_max_error": 0.0
+ },
+ "trivia": {
+  "problems": 100,
+  "generators": {
+   "Luna": {
+    "base_accuracy": 0.2973,
+    "by_stratum": {
+     "date": 0.2631,
+     "month-year": 0.3787,
+     "number": 0.2981,
+     "year": 0.2494
+    },
+    "problems_all_correct": 16,
+    "problems_none_correct": 32,
+    "own_formula_curve": [
+     0.2973,
+     0.298,
+     0.2822,
+     0.2617,
+     0.2489,
+     0.2433,
+     0.2407
+    ],
+    "own_finite_pool_curve": [
+     0.2973,
+     0.2981,
+     0.2814,
+     0.2601,
+     0.2473,
+     0.2419,
+     0.239
+    ]
+   },
+   "Terra": {
+    "base_accuracy": 0.4967,
+    "by_stratum": {
+     "date": 0.4462,
+     "month-year": 0.5863,
+     "number": 0.33,
+     "year": 0.6244
+    },
+    "problems_all_correct": 35,
+    "problems_none_correct": 32,
+    "own_formula_curve": [
+     0.4967,
+     0.4949,
+     0.4855,
+     0.4722,
+     0.4582,
+     0.4481,
+     0.4439
+    ],
+    "own_finite_pool_curve": [
+     0.4967,
+     0.4949,
+     0.4851,
+     0.4709,
+     0.4557,
+     0.4454,
+     0.4447
+    ]
+   },
+   "Sol": {
+    "base_accuracy": 0.6967,
+    "by_stratum": {
+     "date": 0.6881,
+     "month-year": 0.7069,
+     "number": 0.5231,
+     "year": 0.8688
+    },
+    "problems_all_correct": 43,
+    "problems_none_correct": 15,
+    "own_formula_curve": [
+     0.6967,
+     0.7009,
+     0.6846,
+     0.6595,
+     0.6349,
+     0.612,
+     0.5917
+    ],
+    "own_finite_pool_curve": [
+     0.6967,
+     0.701,
+     0.6838,
+     0.6572,
+     0.6303,
+     0.6021,
+     0.5693
+    ]
+   }
+  },
+  "pairs": {
+   "Luna -> Terra": {
+    "primary": true,
+    "predicted_curve": [
+     0.4967,
+     0.4993,
+     0.49,
+     0.4762,
+     0.4612,
+     0.4459,
+     0.4316
+    ],
+    "own_formula_curve": [
+     0.4967,
+     0.4949,
+     0.4855,
+     0.4722,
+     0.4582,
+     0.4481,
+     0.4439
+    ],
+    "own_finite_pool_curve": [
+     0.4967,
+     0.4949,
+     0.4851,
+     0.4709,
+     0.4557,
+     0.4454,
+     0.4447
+    ],
+    "problems_using_stratum_fallback": 4,
+    "target_incorrect_answers_also_given_by_source": 0.4433,
+    "T1": {
+     "N=8": {
+      "mae_transfer": 0.0363,
+      "mae_no_change": 0.0602,
+      "difference": -0.0239,
+      "ci95": [
+       -0.0428,
+       -0.0071
+      ],
+      "sensitivity_problems_with_both_kinds": {
+       "problems": 33,
+       "mae_transfer": 0.11,
+       "mae_no_change": 0.1824,
+       "ci95": [
+        -0.1245,
+        -0.0272
+       ]
+      }
+     },
+     "N=64": {
+      "mae_transfer": 0.0624,
+      "mae_no_change": 0.1136,
+      "difference": -0.0512,
+      "ci95": [
+       -0.1004,
+       -0.0029
+      ],
+      "sensitivity_problems_with_both_kinds": {
+       "problems": 33,
+       "mae_transfer": 0.189,
+       "mae_no_change": 0.3443,
+       "ci95": [
+        -0.2912,
+        -0.0153
+       ]
+      }
+     }
+    },
+    "by_stratum": {
+     "date": {
+      "base": 0.4462,
+      "predicted_change_1_to_64": 0.0201,
+      "own_change_1_to_64": 0.0392
+     },
+     "month-year": {
+      "base": 0.5863,
+      "predicted_change_1_to_64": -0.0886,
+      "own_change_1_to_64": -0.066
+     },
+     "number": {
+      "base": 0.33,
+      "predicted_change_1_to_64": -0.0357,
+      "own_change_1_to_64": -0.0494
+     },
+     "year": {
+      "base": 0.6244,
+      "predicted_change_1_to_64": -0.1563,
+      "own_change_1_to_64": -0.135
+     }
+    },
+    "T2": {
+     "all_problems": {
+      "r": 0.6884,
+      "ci95": [
+       0.4031,
+       0.8912
+      ],
+      "problems": 100,
+      "resamples_dropped": 0
+     },
+     "sensitivity_problems_with_both_kinds": {
+      "r": 0.6565,
+      "ci95": [
+       0.3355,
+       0.8707
+      ],
+      "problems": 33,
+      "resamples_dropped": 0
+     }
+    }
+   },
+   "Luna -> Sol": {
+    "primary": true,
+    "predicted_curve": [
+     0.6967,
+     0.6994,
+     0.6771,
+     0.6496,
+     0.6264,
+     0.6042,
+     0.5811
+    ],
+    "own_formula_curve": [
+     0.6967,
+     0.7009,
+     0.6846,
+     0.6595,
+     0.6349,
+     0.612,
+     0.5917
+    ],
+    "own_finite_pool_curve": [
+     0.6967,
+     0.701,
+     0.6838,
+     0.6572,
+     0.6303,
+     0.6021,
+     0.5693
+    ],
+    "problems_using_stratum_fallback": 3,
+    "target_incorrect_answers_also_given_by_source": 0.4462,
+    "T1": {
+     "N=8": {
+      "mae_transfer": 0.0432,
+      "mae_no_change": 0.1209,
+      "difference": -0.0776,
+      "ci95": [
+       -0.1176,
+       -0.0417
+      ],
+      "sensitivity_problems_with_both_kinds": {
+       "problems": 42,
+       "mae_transfer": 0.103,
+       "mae_no_change": 0.2878,
+       "ci95": [
+        -0.2712,
+        -0.1024
+       ]
+      }
+     },
+     "N=64": {
+      "mae_transfer": 0.0694,
+      "mae_no_change": 0.1907,
+      "difference": -0.1213,
+      "ci95": [
+       -0.1836,
+       -0.0634
+      ],
+      "sensitivity_problems_with_both_kinds": {
+       "problems": 42,
+       "mae_transfer": 0.1652,
+       "mae_no_change": 0.454,
+       "ci95": [
+        -0.4145,
+        -0.1622
+       ]
+      }
+     }
+    },
+    "by_stratum": {
+     "date": {
+      "base": 0.6881,
+      "predicted_change_1_to_64": -0.069,
+      "own_change_1_to_64": -0.073
+     },
+     "month-year": {
+      "base": 0.7069,
+      "predicted_change_1_to_64": -0.1046,
+      "own_change_1_to_64": -0.1062
+     },
+     "number": {
+      "base": 0.5231,
+      "predicted_change_1_to_64": -0.1752,
+      "own_change_1_to_64": -0.0885
+     },
+     "year": {
+      "base": 0.8688,
+      "predicted_change_1_to_64": -0.1135,
+      "own_change_1_to_64": -0.1525
+     }
+    },
+    "T2": {
+     "all_problems": {
+      "r": 0.8215,
+      "ci95": [
+       0.6641,
+       0.931
+      ],
+      "problems": 100,
+      "resamples_dropped": 0
+     },
+     "sensitivity_problems_with_both_kinds": {
+      "r": 0.7914,
+      "ci95": [
+       0.5698,
+       0.9231
+      ],
+      "problems": 42,
+      "resamples_dropped": 0
+     }
+    }
+   },
+   "Terra -> Luna": {
+    "primary": false,
+    "predicted_curve": [
+     0.2973,
+     0.2901,
+     0.2773,
+     0.2682,
+     0.2637,
+     0.262,
+     0.2612
+    ],
+    "own_formula_curve": [
+     0.2973,
+     0.298,
+     0.2822,
+     0.2617,
+     0.2489,
+     0.2433,
+     0.2407
+    ],
+    "own_finite_pool_curve": [
+     0.2973,
+     0.2981,
+     0.2814,
+     0.2601,
+     0.2473,
+     0.2419,
+     0.239
+    ],
+    "problems_using_stratum_fallback": 23,
+    "target_incorrect_answers_also_given_by_source": 0.2873,
+    "T1": {
+     "N=8": {
+      "mae_transfer": 0.0694,
+      "mae_no_change": 0.0783,
+      "difference": -0.0089,
+      "ci95": [
+       -0.0427,
+       0.026
+      ],
+      "sensitivity_problems_with_both_kinds": {
+       "problems": 52,
+       "mae_transfer": 0.1334,
+       "mae_no_change": 0.1506,
+       "ci95": [
+        -0.0811,
+        0.0556
+       ]
+      }
+     },
+     "N=64": {
+      "mae_transfer": 0.1011,
+      "mae_no_change": 0.1187,
+      "difference": -0.0176,
+      "ci95": [
+       -0.0718,
+       0.0371
+      ],
+      "sensitivity_problems_with_both_kinds": {
+       "problems": 52,
+       "mae_transfer": 0.1944,
+       "mae_no_change": 0.2283,
+       "ci95": [
+        -0.1321,
+        0.0752
+       ]
+      }
+     }
+    },
+    "by_stratum": {
+     "date": {
+      "base": 0.2631,
+      "predicted_change_1_to_64": -0.0116,
+      "own_change_1_to_64": 0.0052
+     },
+     "month-year": {
+      "base": 0.3787,
+      "predicted_change_1_to_64": -0.0403,
+      "own_change_1_to_64": -0.0841
+     },
+     "number": {
+      "base": 0.2981,
+      "predicted_change_1_to_64": -0.0007,
+      "own_change_1_to_64": -0.0368
+     },
+     "year": {
+      "base": 0.2494,
+      "predicted_change_1_to_64": -0.0918,
+      "own_change_1_to_64": -0.1107
+     }
+    },
+    "T2": {
+     "all_problems": {
+      "r": 0.4334,
+      "ci95": [
+       0.0871,
+       0.7102
+      ],
+      "problems": 100,
+      "resamples_dropped": 0
+     },
+     "sensitivity_problems_with_both_kinds": {
+      "r": 0.4189,
+      "ci95": [
+       0.0592,
+       0.6911
+      ],
+      "problems": 52,
+      "resamples_dropped": 0
+     }
+    }
+   },
+   "Terra -> Sol": {
+    "primary": false,
+    "predicted_curve": [
+     0.6967,
+     0.6853,
+     0.6574,
+     0.6288,
+     0.6062,
+     0.5855,
+     0.5648
+    ],
+    "own_formula_curve": [
+     0.6967,
+     0.7009,
+     0.6846,
+     0.6595,
+     0.6349,
+     0.612,
+     0.5917
+    ],
+    "own_finite_pool_curve": [
+     0.6967,
+     0.701,
+     0.6838,
+     0.6572,
+     0.6303,
+     0.6021,
+     0.5693
+    ],
+    "problems_using_stratum_fallback": 5,
+    "target_incorrect_answers_also_given_by_source": 0.5404,
+    "T1": {
+     "N=8": {
+      "mae_transfer": 0.0559,
+      "mae_no_change": 0.1209,
+      "difference": -0.065,
+      "ci95": [
+       -0.1094,
+       -0.0234
+      ],
+      "sensitivity_problems_with_both_kinds": {
+       "problems": 42,
+       "mae_transfer": 0.133,
+       "mae_no_change": 0.2878,
+       "ci95": [
+        -0.2514,
+        -0.0553
+       ]
+      }
+     },
+     "N=64": {
+      "mae_transfer": 0.0675,
+      "mae_no_change": 0.1907,
+      "difference": -0.1232,
+      "ci95": [
+       -0.1881,
+       -0.0619
+      ],
+      "sensitivity_problems_with_both_kinds": {
+       "problems": 42,
+       "mae_transfer": 0.1607,
+       "mae_no_change": 0.454,
+       "ci95": [
+        -0.4287,
+        -0.1533
+       ]
+      }
+     }
+    },
+    "by_stratum": {
+     "date": {
+      "base": 0.6881,
+      "predicted_change_1_to_64": -0.0701,
+      "own_change_1_to_64": -0.073
+     },
+     "month-year": {
+      "base": 0.7069,
+      "predicted_change_1_to_64": -0.1062,
+      "own_change_1_to_64": -0.1062
+     },
+     "number": {
+      "base": 0.5231,
+      "predicted_change_1_to_64": -0.2277,
+      "own_change_1_to_64": -0.0885
+     },
+     "year": {
+      "base": 0.8688,
+      "predicted_change_1_to_64": -0.1238,
+      "own_change_1_to_64": -0.1525
+     }
+    },
+    "T2": {
+     "all_problems": {
+      "r": 0.8352,
+      "ci95": [
+       0.6905,
+       0.9391
+      ],
+      "problems": 100,
+      "resamples_dropped": 0
+     },
+     "sensitivity_problems_with_both_kinds": {
+      "r": 0.8079,
+      "ci95": [
+       0.6184,
+       0.9296
+      ],
+      "problems": 42,
+      "resamples_dropped": 0
+     }
+    }
+   },
+   "Sol -> Luna": {
+    "primary": false,
+    "predicted_curve": [
+     0.2973,
+     0.2914,
+     0.2778,
+     0.265,
+     0.2559,
+     0.2482,
+     0.2404
+    ],
+    "own_formula_curve": [
+     0.2973,
+     0.298,
+     0.2822,
+     0.2617,
+     0.2489,
+     0.2433,
+     0.2407
+    ],
+    "own_finite_pool_curve": [
+     0.2973,
+     0.2981,
+     0.2814,
+     0.2601,
+     0.2473,
+     0.2419,
+     0.239
+    ],
+    "problems_using_stratum_fallback": 30,
+    "target_incorrect_answers_also_given_by_source": 0.2041,
+    "T1": {
+     "N=8": {
+      "mae_transfer": 0.0706,
+      "mae_no_change": 0.0783,
+      "difference": -0.0078,
+      "ci95": [
+       -0.0386,
+       0.0242
+      ],
+      "sensitivity_problems_with_both_kinds": {
+       "problems": 52,
+       "mae_transfer": 0.1357,
+       "mae_no_change": 0.1506,
+       "ci95": [
+        -0.0743,
+        0.051
+       ]
+      }
+     },
+     "N=64": {
+      "mae_transfer": 0.0925,
+      "mae_no_change": 0.1187,
+      "difference": -0.0262,
+      "ci95": [
+       -0.0804,
+       0.0278
+      ],
+      "sensitivity_problems_with_both_kinds": {
+       "problems": 52,
+       "mae_transfer": 0.1778,
+       "mae_no_change": 0.2283,
+       "ci95": [
+        -0.1533,
+        0.0589
+       ]
+      }
+     }
+    },
+    "by_stratum": {
+     "date": {
+      "base": 0.2631,
+      "predicted_change_1_to_64": -0.0086,
+      "own_change_1_to_64": 0.0052
+     },
+     "month-year": {
+      "base": 0.3787,
+      "predicted_change_1_to_64": -0.1124,
+      "own_change_1_to_64": -0.0841
+     },
+     "number": {
+      "base": 0.2981,
+      "predicted_change_1_to_64": 0.0201,
+      "own_change_1_to_64": -0.0368
+     },
+     "year": {
+      "base": 0.2494,
+      "predicted_change_1_to_64": -0.1268,
+      "own_change_1_to_64": -0.1107
+     }
+    },
+    "T2": {
+     "all_problems": {
+      "r": 0.4775,
+      "ci95": [
+       0.1413,
+       0.7525
+      ],
+      "problems": 100,
+      "resamples_dropped": 0
+     },
+     "sensitivity_problems_with_both_kinds": {
+      "r": 0.4525,
+      "ci95": [
+       0.1037,
+       0.7278
+      ],
+      "problems": 52,
+      "resamples_dropped": 0
+     }
+    }
+   },
+   "Sol -> Terra": {
+    "primary": false,
+    "predicted_curve": [
+     0.4967,
+     0.4985,
+     0.4927,
+     0.4806,
+     0.4643,
+     0.4491,
+     0.4377
+    ],
+    "own_formula_curve": [
+     0.4967,
+     0.4949,
+     0.4855,
+     0.4722,
+     0.4582,
+     0.4481,
+     0.4439
+    ],
+    "own_finite_pool_curve": [
+     0.4967,
+     0.4949,
+     0.4851,
+     0.4709,
+     0.4557,
+     0.4454,
+     0.4447
+    ],
+    "problems_using_stratum_fallback": 13,
+    "target_incorrect_answers_also_given_by_source": 0.3828,
+    "T1": {
+     "N=8": {
+      "mae_transfer": 0.0307,
+      "mae_no_change": 0.0602,
+      "difference": -0.0295,
+      "ci95": [
+       -0.0522,
+       -0.0077
+      ],
+      "sensitivity_problems_with_both_kinds": {
+       "problems": 33,
+       "mae_transfer": 0.0931,
+       "mae_no_change": 0.1824,
+       "ci95": [
+        -0.1535,
+        -0.0281
+       ]
+      }
+     },
+     "N=64": {
+      "mae_transfer": 0.0571,
+      "mae_no_change": 0.1136,
+      "difference": -0.0565,
+      "ci95": [
+       -0.1091,
+       -0.0075
+      ],
+      "sensitivity_problems_with_both_kinds": {
+       "problems": 33,
+       "mae_transfer": 0.173,
+       "mae_no_change": 0.3443,
+       "ci95": [
+        -0.3171,
+        -0.0258
+       ]
+      }
+     }
+    },
+    "by_stratum": {
+     "date": {
+      "base": 0.4462,
+      "predicted_change_1_to_64": 0.0446,
+      "own_change_1_to_64": 0.0392
+     },
+     "month-year": {
+      "base": 0.5863,
+      "predicted_change_1_to_64": -0.1421,
+      "own_change_1_to_64": -0.066
+     },
+     "number": {
+      "base": 0.33,
+      "predicted_change_1_to_64": 0.0049,
+      "own_change_1_to_64": -0.0494
+     },
+     "year": {
+      "base": 0.6244,
+      "predicted_change_1_to_64": -0.1433,
+      "own_change_1_to_64": -0.135
+     }
+    },
+    "T2": {
+     "all_problems": {
+      "r": 0.733,
+      "ci95": [
+       0.466,
+       0.9118
+      ],
+      "problems": 100,
+      "resamples_dropped": 0
+     },
+     "sensitivity_problems_with_both_kinds": {
+      "r": 0.7078,
+      "ci95": [
+       0.4166,
+       0.901
+      ],
+      "problems": 33,
+      "resamples_dropped": 0
+     }
+    }
+   }
+  },
+  "check_self_prediction_max_error": 0.0
+ }
+}
