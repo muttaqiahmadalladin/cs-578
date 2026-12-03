@@ -166,6 +166,38 @@ Predictions and analysis were committed before scoring
 - Old questions score higher than recent ones (0.302 against 0.198), the direction predicted if
   the model had seen famous threads, but not significant (P3: CI -0.006 to +0.211).
 
+## Baselines: majority vote and a no-signal selector (2 Dec 2026, exploratory)
+
+**Exploratory.** Added after every verifier result above was known, with no prediction
+committed. It uses the saved answers only (no new calls). `python -m experiments.baselines`
+writes `results/baselines.json`.
+
+- **Majority vote:** return the most frequent parsed answer among the N drawn, ties broken
+  uniformly.
+- **No-signal selector:** return a random distinct answer from the draw. Scores are cached per
+  distinct answer, so this is where Best-of-N ends up with a verifier whose scores carry no
+  information about correctness. Unlike majority vote, it ignores how often an answer was drawn.
+
+Both are Monte Carlo estimates (2,000 draws per problem and budget) below the full pool and
+exact at it. Verifier values are the paper's exact curves on the same problems. Brackets are
+paired 95% bootstrap intervals over problems for the verifier minus majority vote.
+
+| Task (problems), largest N | Majority vote | No signal | Verifiers (minus majority vote) |
+|---|---|---|---|
+| Gemini multiplication (85), N=64 | 0.571 | 0.359 | Gemini 5 calls 0.812 (+0.241 [+0.150, +0.341]); Gemini 1 call 0.585 (+0.014 [−0.060, +0.085]); Jev 0.486 (−0.085 [−0.198, +0.028]); Luna 5 calls 0.432 (−0.139 [−0.257, −0.025]) |
+| Gemini multiplication (96), N=64 | 0.547 | 0.322 | Jev 0.440 (−0.107 [−0.214, −0.002]); Luna 5 calls 0.382 (−0.165 [−0.275, −0.056]) |
+| Luna trivia (100), N=64 | 0.355 | 0.246 | Jev 0.239 (−0.116 [−0.195, −0.041]); Luna 5 calls 0.233 (−0.122 [−0.203, −0.046]) |
+| Luna multiplication (50), N=128 | 0.350 | 0.152 | Jev 0.341 (−0.009 [−0.111, +0.095]); Luna 5 calls 0.279 (−0.071 [−0.149, −0.012]) |
+
+- Majority vote rises with N on every task, while the no-signal selector falls below single-draw
+  accuracy (0.297 on trivia, 0.463 on the 96 multiplication problems).
+- On trivia, Jev and five-call Luna end at or below the no-signal selector. Their decline below
+  one draw is what a verifier without ranking signal does when it selects among distinct answers.
+- On multiplication, Jev and Luna are well above the no-signal selector, so they carry signal. Most
+  are still below majority vote at the largest N. Jev on Luna's answers is level with it, and Jev
+  peaks at 0.362 at N=16, above majority vote at the same N (0.341).
+- Five-call Gemini is the only verifier clearly above majority vote, by 24 points at N=64.
+
 ## Run
 
 ```bash
