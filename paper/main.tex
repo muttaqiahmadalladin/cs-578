@@ -47,6 +47,11 @@ For Jev the estimated effect is $-1.1$ points ($[-3.5,1.4]$).
 On 100 number and date questions from SimpleQA, Best-of-64 falls below single-sample
 accuracy by 5.8 points with Jev and 6.5 points with Luna. Neither of our preregistered
 predictions about averaging votes and rounding scores was confirmed on trivia.
+When Jev selects the accepted answer among human answers on Mathematics Stack Exchange,
+accuracy rises with $N$, but rewordings of rival answers lower it by 10.3 points at $N=64$.
+Holding each verifier's scores fixed and varying the generator's accuracy, sampling helps
+weak generators and hurts strong ones, with the crossover set by how often the verifier's
+top-scored answer is correct.
 \end{abstract}
 
 \section{Introduction}
@@ -210,6 +215,124 @@ recognizes easy problems can give a misleading pooled prediction. Appendix~\ref{
 gives proofs, an explicit best budget for three levels and a synthetic example with matched
 AUROC and calibration metrics but different accuracy curves.
 
+\section{Selecting among human answers}\label{sec:mse}
+
+The first two tasks have one normalized correct answer. For a task without one, we took
+questions from Mathematics Stack Exchange in which the asker accepted exactly one answer.
+There is no generator. The candidates are the human answers, and the verifier is asked,
+for one answer at a time, whether it was the accepted one. The first set has 200 closed
+questions with 8 to 23 answers (1,907 answers). The second has 99 further questions with
+16 to 29 answers (1,927 answers). For each set we committed the analysis and directional
+predictions before scoring, in the
+\ifanonymous study protocol\else\href{https://github.com/muttaqiahmadalladin/cs-578/blob/main/data/mse/PREREGISTRATION.md}{study protocol}\fi.
+Acceptance is one asker's choice, so the label is itself noisy. The answer with the most
+votes is the accepted one on 62.8\% of the first set.
+
+\begin{table}[!htb]
+\centering
+\caption{Probability that the selected answer is the accepted one when $N$ of a question's
+answers are drawn without replacement. Jev scores each answer alone. ``Timing shown'' adds
+when each answer was posted relative to the question.}
+\label{tab:mse}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{200 questions} & \multicolumn{3}{c}{99 questions} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Selector & $N=1$ & $N=4$ & $N=8$ & $N=4$ & $N=8$ & $N=16$ \\
+\midrule
+Jev, timing hidden & 11.0\% & 19.7\% & 25.0\% & 11.8\% & 16.4\% & 21.7\% \\
+Jev, timing shown & 11.0\% & 23.9\% & 33.9\% & 13.5\% & 20.6\% & 30.8\% \\
+Earliest answer & 11.0\% & 22.7\% & 29.4\% & 13.9\% & 19.2\% & 23.8\% \\
+Most votes & 11.0\% & 34.4\% & 56.4\% & 19.7\% & 36.2\% & 63.1\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Accuracy rises with $N$ for every selector (Table~\ref{tab:mse}). On the first set Jev is
+14.0 points above a random pick at $N=8$ (95\% CI $[8.9,19.7]$), and showing timing adds
+9.0 points ($[4.3,13.8]$). On the second set accuracy still rises from $N=8$ to 16, by
+5.2 points ($[1.1,9.5]$), and showing timing adds 9.1 points at $N=16$ ($[3.7,14.9]$). These
+four predictions were confirmed, as was Jev's margin over a random pick on the second set
+(16.4 points at $N=16$, $[9.3,23.6]$). The prediction that Jev does better on older
+questions was not (10.4 points, $[-0.6,21.1]$). Without timing, Jev does no better than choosing the earliest answer.
+
+\paragraph{A fixed target among reworded rivals.} These pools are small. To reach $N=64$ we
+had GPT Luna and GPT Terra each rewrite every answer in the first set four times, keeping
+the content and any mistakes (15,256 rewrites), and Jev scored each rewrite. We then
+measured how often one target answer has the top score in a field of $N$ candidates made
+of the target, the other human answers and their rewrites. The target is always present,
+so accuracy can only fall as the field grows. This is the multiplication setting with the
+correct value held in the sample: there, too, repeated correct answers share one score
+while distinct wrong answers accumulate. The informative comparison is with a reference in
+which each rewrite receives the score of its source, as it would from a verifier that
+ignored wording. We committed the prediction that the measured curve lies below this reference.
+
+With the accepted answer as target, the target wins 29.3\% of fields of 8 against 34.4\%
+under the reference (5.1 points, $[3.3,7.1]$), and 15.5\% of fields of 64 against 25.8\%
+(10.3 points, $[6.5,14.3]$). The reference is flat from $N=32$ to 64 while the measured
+curve keeps falling. With the most-voted answer as target the gaps are 5.9 and 11.3 points.
+Rewriting the target as well gives 14.9\% at $N=64$ on the 103 questions where enough
+rewrites exist, so the loss does not come from a preference for human over model text.
+Jev's score varies with a standard deviation of 1.8 points across rewrites of one answer
+and 10.1 points across the different answers to one question. Rewording alone therefore
+produces rivals that outscore the target. When every answer is rewritten equally often and
+$N$ candidates are drawn at random, the target's rewrites multiply too, and accuracy rises
+from 22.0\% at $N=8$ to 27.6\% at $N=64$ ($+5.6$ points, $[2.5,8.7]$).
+
+\section{Varying the generator's accuracy}\label{sec:sim}
+
+Each experiment above fixes the generator, so each problem has one base accuracy, and
+these are spread widely. On Gemini's 96 multiplication problems the quartiles of
+per-problem accuracy are 0.16, 0.28 and 0.91. To see how the return to sampling depends on
+base accuracy, we keep each verifier's measured scores and set the accuracy $\pi$ by hand.
+For a problem with both correct and incorrect saved answers, a simulated answer is correct
+with probability $\pi$. It takes its score from the problem's saved correct answers if
+correct and from its saved incorrect answers otherwise, in proportion to how often each
+occurred. Proposition~\ref{prop:formula} then gives $A(N)$ exactly, so no sampling is
+involved. Curves are averaged over problems.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{fig_sim.pdf}
+\caption{Measured verifier scores with the generator's accuracy set by hand. Left three
+panels: exact $A(N)$ for one verifier each. Right: gain of Best-of-64 over one answer for
+six verifier and task pairs.}
+\label{fig:sim}
+\end{figure}
+
+At $\pi=0$ and $\pi=1$ the curves are flat. Between them the curves approach a common
+level as $N$ grows (Figure~\ref{fig:sim}). With enough draws every saved answer appears,
+and the selection is the verifier's top-scored answer whatever $\pi$ is. That level is the
+share of problems whose top-scored answer is correct. It depends on $\pi$ only through
+ties at the top score. For Jev it is about 0.27 on Stack Exchange and between 0.23 and 0.37
+on multiplication. A generator below this level gains from sampling and one above it
+eventually loses. With Jev on multiplication, Best-of-64 changes accuracy by $+15.8$ points
+at $\pi=0.1$ ($[7.4,25.3]$), $+0.5$ at $\pi=0.3$ ($[-8.3,10.1]$) and $-37.9$ at $\pi=0.9$
+($[-47.0,-28.8]$). With five-call Gemini the gain is positive up to about $\pi=0.9$. The
+best budget shrinks as $\pi$ grows: for Jev on multiplication it is 32 at $\pi=0.1$,
+8 at $\pi=0.2$ and 2 at $\pi=0.9$.
+
+The saved pools show the same ordering without simulation. With Jev on Gemini's answers,
+the 12 problems with base accuracy below 0.1 rise from 7.2\% at $N=1$ to 11.1\% at $N=64$.
+The 48 between 0.1 and 0.5 peak at 35.8\% at $N=8$ and end at 24.6\%. The 11 between 0.5 and
+0.9 fall from 71.0\% to 37.3\%.
+
+The simulation leaves out problems with no correct or no incorrect saved answer (19 of 96
+for Gemini's multiplication answers and 48 of 100 on trivia). At high $\pi$ it keeps the same incorrect
+answers and makes them rarer, whereas a stronger generator might make different errors.
+
+\paragraph{Multi-step tasks.} A step of an agentic task usually has high base accuracy,
+which is where a weak verifier costs the most in Figure~\ref{fig:sim}. As an illustration
+only, suppose a task needs $T$ steps that succeed independently with probability $a$, so
+that the task succeeds with probability $a^T$~\citep{ord2025halflife,sinha2025illusion}.
+At $\pi=0.99$ a single draw gives a 50\% success horizon of 69 steps. Selecting with Jev
+gives 108 steps at $N=2$ and 5 at $N=64$. Selecting with five-call Gemini gives 346 steps
+at $N=2$ and 27 at $N=64$. Under this model, per-step selection cannot raise step accuracy
+above the verifier's limit $m_K$, so no sampling budget extends the horizon beyond
+$\ln(1/2)/\ln m_K$ steps. We did not run a multi-step experiment, and the assumption of
+independent steps with a constant success rate is disputed for current agents.
+
 \section{Related work}
 
 Verifier-guided sampling has shown both plateaus~\citep{stroebl2024flaws} and declines at
@@ -231,8 +354,9 @@ across three judges on identical answers.
 
 \section{Limitations and conclusion}
 
-Both tasks have a single normalized correct answer, and repeated answers share a cached
-score. Once the entire pool is drawn, a low endpoint can follow directly from the rank of
+Multiplication and trivia have a single normalized correct answer, and repeated answers
+share a cached score. The Stack Exchange task uses one verifier, and its rewrites are rewordings
+of existing answers, not new ones. Once the entire pool is drawn, a low endpoint can follow directly from the rank of
 that one answer. The 85 fully scored Gemini problems include all five- and six-digit
 problems and fewer seven-digit problems. We added Luna and Jev after seeing the Gemini
 curves. Verifier strength is a description of performance on these tasks. The paired
@@ -243,6 +367,8 @@ budgets and do not estimate the most cost-effective allocation of calls.
 On fixed multiplication answers, spending more on the verifier changed the return to
 sampling more candidates in opposite directions for Gemini and Luna. On trivia the decline
 replicated, while the two proposed ways of changing it had intervals spanning zero.
+With the verifier held fixed, whether more samples help depends on whether the generator's
+accuracy is below or above the reliability of the verifier's top-scored answer.
 For applications, the quantity to measure is the accuracy change at the intended pair of
 budgets, using the same prompts and candidates for each verifier policy.
 
