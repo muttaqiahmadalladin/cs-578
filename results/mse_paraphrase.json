@@ -1,0 +1,109 @@
+{
+  "questions_with_rewrites": 200,
+  "questions_with_pool_64": 199,
+  "rewrites_per_answer_used": {
+    "min": 4,
+    "median": 8.0,
+    "max": 8
+  },
+  "rewrite_minus_original_score": {
+    "mean": 1.097,
+    "ci95": [
+      0.972,
+      1.2204
+    ]
+  },
+  "score_sd_within_answer": 1.759,
+  "score_sd_between_answers_in_question": 10.085,
+  "accepted": {
+    "N": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "value": [
+      0.1099,
+      0.1454,
+      0.1827,
+      0.2196,
+      0.2513,
+      0.2686,
+      0.2757
+    ],
+    "peak_N": 64,
+    "change_8_to_64": {
+      "change": 0.056,
+      "ci95": [
+        0.0246,
+        0.0874
+      ]
+    },
+    "change_1_to_64": {
+      "change": 0.1657,
+      "ci95": [
+        0.1047,
+        0.2245
+      ]
+    },
+    "change_peak_to_64": {
+      "change": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "vote_share": {
+    "N": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "value": [
+      0.1099,
+      0.1326,
+      0.155,
+      0.1751,
+      0.1899,
+      0.1962,
+      0.1984
+    ],
+    "peak_N": 64,
+    "change_8_to_64": {
+      "change": 0.0234,
+      "ci95": [
+        0.011,
+        0.0357
+      ]
+    },
+    "change_1_to_64": {
+      "change": 0.0885,
+      "ci95": [
+        0.0659,
+        0.1123
+      ]
+    },
+    "change_peak_to_64": {
+      "change": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "originals_only_accepted": {
+    "1": 0.1099,
+    "2": 0.15,
+    "4": 0.1963,
+    "8": 0.2503
+  },
+  "top_scored_candidate_comes_from_accepted_answer": 0.2762
+}

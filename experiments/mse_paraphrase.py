@@ -49,6 +49,8 @@ def generate(args):
             for a in q["answers"]:
                 jobs.append({"id": f"{q['qid']}|{a['aid']}|{j}", "qid": q["qid"], "aid": a["aid"], "j": j,
                              "prompt": PROMPT.format(title=q["title"], body=q["body"][:Q_CHARS], answer=a["text"][:A_CHARS])})
+    if args.reverse:  # a second machine works from the other end of the same list
+        jobs.reverse()
     print(f"{len(jobs)} rewrites wanted from {args.model}", flush=True)
     run_jobs(jobs, args.model, DATA / f"paraphrases_{args.model}.jsonl", workers=args.workers, effort="none")
 
@@ -236,5 +238,6 @@ if __name__ == "__main__":
     ap.add_argument("--limit", type=int)
     ap.add_argument("--workers", type=int, default=36)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--reverse", action="store_true", help="work through the job list from the end")
     args = ap.parse_args()
     {"generate": generate, "score": score, "analyse": analyse, "field": field}[args.command](args)
