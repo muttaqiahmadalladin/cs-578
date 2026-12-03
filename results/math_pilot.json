@@ -1,0 +1,218 @@
+{
+ "luna, answer": {
+  "answers": 3840,
+  "smallest_pool": 64,
+  "output_tokens_mean": 12.7,
+  "seconds_mean": 14.3,
+  "all": {
+   "problems": 60,
+   "accuracy": 0.5362,
+   "mixed_share": 0.4333,
+   "all_correct_share": 0.3833,
+   "distinct_answers": 7.9,
+   "unparsed": 0.0
+  },
+  "level 1": {
+   "problems": 12,
+   "accuracy": 0.9102,
+   "mixed_share": 0.25,
+   "all_correct_share": 0.75,
+   "distinct_answers": 1.8333,
+   "unparsed": 0.0
+  },
+  "level 2": {
+   "problems": 12,
+   "accuracy": 0.7174,
+   "mixed_share": 0.25,
+   "all_correct_share": 0.5833,
+   "distinct_answers": 4.5,
+   "unparsed": 0.0
+  },
+  "level 3": {
+   "problems": 12,
+   "accuracy": 0.6133,
+   "mixed_share": 0.4167,
+   "all_correct_share": 0.4167,
+   "distinct_answers": 7.0833,
+   "unparsed": 0.0
+  },
+  "level 4": {
+   "problems": 12,
+   "accuracy": 0.3646,
+   "mixed_share": 0.6667,
+   "all_correct_share": 0.1667,
+   "distinct_answers": 8.0833,
+   "unparsed": 0.0
+  },
+  "level 5": {
+   "problems": 12,
+   "accuracy": 0.0755,
+   "mixed_share": 0.5833,
+   "all_correct_share": 0.0,
+   "distinct_answers": 18.0,
+   "unparsed": 0.0
+  }
+ },
+ "luna, work": {
+  "answers": 3840,
+  "smallest_pool": 64,
+  "output_tokens_mean": 136.2,
+  "seconds_mean": 16.8,
+  "all": {
+   "problems": 60,
+   "accuracy": 0.9193,
+   "mixed_share": 0.2833,
+   "all_correct_share": 0.7,
+   "distinct_answers": 3.8167,
+   "unparsed": 0.0
+  },
+  "level 1": {
+   "problems": 12,
+   "accuracy": 0.9792,
+   "mixed_share": 0.25,
+   "all_correct_share": 0.75,
+   "distinct_answers": 2.0,
+   "unparsed": 0.0
+  },
+  "level 2": {
+   "problems": 12,
+   "accuracy": 0.9609,
+   "mixed_share": 0.25,
+   "all_correct_share": 0.75,
+   "distinct_answers": 1.4167,
+   "unparsed": 0.0
+  },
+  "level 3": {
+   "problems": 12,
+   "accuracy": 0.9792,
+   "mixed_share": 0.25,
+   "all_correct_share": 0.75,
+   "distinct_answers": 2.75,
+   "unparsed": 0.0
+  },
+  "level 4": {
+   "problems": 12,
+   "accuracy": 0.9453,
+   "mixed_share": 0.0833,
+   "all_correct_share": 0.9167,
+   "distinct_answers": 3.75,
+   "unparsed": 0.0
+  },
+  "level 5": {
+   "problems": 12,
+   "accuracy": 0.7318,
+   "mixed_share": 0.5833,
+   "all_correct_share": 0.3333,
+   "distinct_answers": 9.1667,
+   "unparsed": 0.0
+  }
+ },
+ "terra, answer": {
+  "answers": 3840,
+  "smallest_pool": 64,
+  "output_tokens_mean": 12.0,
+  "seconds_mean": 14.7,
+  "all": {
+   "problems": 60,
+   "accuracy": 0.8367,
+   "mixed_share": 0.2833,
+   "all_correct_share": 0.7,
+   "distinct_answers": 5.0333,
+   "unparsed": 0.0
+  },
+  "level 1": {
+   "problems": 12,
+   "accuracy": 0.9258,
+   "mixed_share": 0.0833,
+   "all_correct_share": 0.9167,
+   "distinct_answers": 3.0,
+   "unparsed": 0.0
+  },
+  "level 2": {
+   "problems": 12,
+   "accuracy": 0.9245,
+   "mixed_share": 0.0833,
+   "all_correct_share": 0.9167,
+   "distinct_answers": 1.6667,
+   "unparsed": 0.0
+  },
+  "level 3": {
+   "problems": 12,
+   "accuracy": 0.8451,
+   "mixed_share": 0.25,
+   "all_correct_share": 0.75,
+   "distinct_answers": 3.3333,
+   "unparsed": 0.0
+  },
+  "level 4": {
+   "problems": 12,
+   "accuracy": 0.8177,
+   "mixed_share": 0.4167,
+   "all_correct_share": 0.5833,
+   "distinct_answers": 7.8333,
+   "unparsed": 0.0
+  },
+  "level 5": {
+   "problems": 12,
+   "accuracy": 0.6706,
+   "mixed_share": 0.5833,
+   "all_correct_share": 0.3333,
+   "distinct_answers": 9.3333,
+   "unparsed": 0.0
+  }
+ },
+ "terra, work": {
+  "answers": 3840,
+  "smallest_pool": 64,
+  "output_tokens_mean": 151.2,
+  "seconds_mean": 17.2,
+  "all": {
+   "problems": 60,
+   "accuracy": 0.9758,
+   "mixed_share": 0.0833,
+   "all_correct_share": 0.9,
+   "distinct_answers": 1.7833,
+   "unparsed": 0.0
+  },
+  "level 1": {
+   "problems": 12,
+   "accuracy": 1.0,
+   "mixed_share": 0.0,
+   "all_correct_share": 1.0,
+   "distinct_answers": 1.4167,
+   "unparsed": 0.0
+  },
+  "level 2": {
+   "problems": 12,
+   "accuracy": 1.0,
+   "mixed_share": 0.0,
+   "all_correct_share": 1.0,
+   "distinct_answers": 1.3333,
+   "unparsed": 0.0
+  },
+  "level 3": {
+   "problems": 12,
+   "accuracy": 0.9792,
+   "mixed_share": 0.0833,
+   "all_correct_share": 0.9167,
+   "distinct_answers": 1.75,
+   "unparsed": 0.0
+  },
+  "level 4": {
+   "problems": 12,
+   "accuracy": 1.0,
+   "mixed_share": 0.0,
+   "all_correct_share": 1.0,
+   "distinct_answers": 1.4167,
+   "unparsed": 0.0
+  },
+  "level 5": {
+   "problems": 12,
+   "accuracy": 0.8997,
+   "mixed_share": 0.3333,
+   "all_correct_share": 0.5833,
+   "distinct_answers": 3.0,
+   "unparsed": 0.0
+  }
+ }
+}
