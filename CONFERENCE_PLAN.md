@@ -82,13 +82,34 @@ this becomes a short section or an appendix. Nothing further is planned here.
 
 ## Part 2. Pre-registered replication on a standard benchmark (the main experiment)
 
-**Owner: Muttaqi (with Claude), claimed 3 December 2026. Step A (pilot) is running on the Mac
-Mini: `experiments/math_pilot.py`, 60 problems from the local MATH-500 file (12 per level),
-Luna and Terra, 64 answers each, with and without shown working. No verifier call yet.**
+**Owner: Muttaqi (with Claude), claimed 3 December 2026. Step A (pilot) is done for Luna as judge and waits on Gemini's quota: `experiments/math_pilot.py`, 60 problems from the local MATH-500 file (12 per level),
+Luna and Terra, 64 answers each, with and without shown working.**
 
 Question: on MATH, does averaging five verifier calls raise within-problem AUROC for every
 judge, cut tie losses for every judge, and still leave Best-of-64 no better (or worse) for the
 judges whose ranking is weak?
+
+**Pilot results, 3 December (`results/math_pilot.json`, `results/math_pilot_scores_gpt-6-luna.json`).**
+- Generator: only Luna answering without working gives enough mixed pools (43% of 60; 20 of
+  36 at levels 3 to 5). With working shown Luna is 92% correct and Terra 98%. Main run: Luna,
+  answer only, levels 3 to 5. A full-solution condition would have to use level 5 only.
+- Spellings: 474 answer strings merged to 381 candidates with the grader's equivalence test
+  (`math_pilot merge`). The main run must use the same rule.
+- Luna as judge on the 26 mixed pilot pools, five calls against one at N = 64: tie losses
+  −27.9 points [−38.3, −17.4], outright losses +23.9 [6.9, 40.8], accuracy +4.1 [−9.5, +17.0];
+  AUROC 0.58 → 0.65 (+6.9 [−3.2, 16.4]). Same shape as multiplication, far too few problems to
+  say more. Breaking one-call ties over distinct answers costs 8.9 points [1.8, 17.1].
+- Things the pre-registration must change because of the pilot:
+  - Power. The pilot interval implies a per-problem SD near 0.34 for the five-against-one
+    effect at N = 64 on mixed pools, so 330 mixed pools detects about 5 points, not 4. Plan for
+    500 or state 5 points.
+  - P4 (rounding) is empty on MATH: Luna's single calls already use 32 score values, dense
+    near 100, and rounding to them changes nothing. Replace it with a fixed coarse grid
+    (multiples of 10) or drop it.
+  - Luna beat plurality on mixed pilot pools at N = 64 (42.7% against 34.6%), the opposite of
+    multiplication. Do not predict P6 for Luna without Gemini's pilot scores.
+- Still to do in Step A: Gemini's five calls on the same 381 candidates (quota resets around
+  5 December).
 
 Steps, in order. Steps A and B use no verifier and can start at once.
 

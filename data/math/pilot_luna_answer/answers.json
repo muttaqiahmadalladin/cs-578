@@ -1,0 +1,3503 @@
+{
+ "math500_test_algebra_1082": {
+  "stratum": "level 4",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "7",
+    "correct": false,
+    "count": 15,
+    "spellings": {
+     "7": 15
+    }
+   },
+   {
+    "key": "6",
+    "correct": false,
+    "count": 14,
+    "spellings": {
+     "6": 14
+    }
+   },
+   {
+    "key": "9",
+    "correct": false,
+    "count": 9,
+    "spellings": {
+     "9": 9
+    }
+   },
+   {
+    "key": "11",
+    "correct": false,
+    "count": 7,
+    "spellings": {
+     "11": 7
+    }
+   },
+   {
+    "key": "12",
+    "correct": false,
+    "count": 6,
+    "spellings": {
+     "12": 6
+    }
+   },
+   {
+    "key": "13",
+    "correct": false,
+    "count": 5,
+    "spellings": {
+     "13": 5
+    }
+   },
+   {
+    "key": "8",
+    "correct": false,
+    "count": 5,
+    "spellings": {
+     "8": 5
+    }
+   },
+   {
+    "key": "5",
+    "correct": false,
+    "count": 3,
+    "spellings": {
+     "5": 3
+    }
+   }
+  ]
+ },
+ "math500_test_algebra_114": {
+  "stratum": "level 1",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "4",
+    "correct": true,
+    "count": 64,
+    "spellings": {
+     "4": 64
+    }
+   }
+  ]
+ },
+ "math500_test_algebra_1214": {
+  "stratum": "level 1",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "1",
+    "correct": true,
+    "count": 64,
+    "spellings": {
+     "1": 63,
+     "k=1": 1
+    }
+   }
+  ]
+ },
+ "math500_test_algebra_1338": {
+  "stratum": "level 4",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "8",
+    "correct": false,
+    "count": 39,
+    "spellings": {
+     "8": 39
+    }
+   },
+   {
+    "key": "6",
+    "correct": false,
+    "count": 25,
+    "spellings": {
+     "6": 25
+    }
+   }
+  ]
+ },
+ "math500_test_algebra_1519": {
+  "stratum": "level 3",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "\\frac{1}{\\sqrt{3}}",
+    "correct": true,
+    "count": 64,
+    "spellings": {
+     "\\frac{\\sqrt{3}}{3}": 31,
+     "\\frac{1}{\\sqrt{3}}": 33
+    }
+   }
+  ]
+ },
+ "math500_test_algebra_1547": {
+  "stratum": "level 3",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "6r^2-4r-24",
+    "correct": true,
+    "count": 60,
+    "spellings": {
+     "6r^2-4r-24": 60
+    }
+   },
+   {
+    "key": "6r^2+8r-24",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "6r^2+8r-24": 1
+    }
+   },
+   {
+    "key": "-10r^2-4r-24",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "-10r^2-4r-24": 1
+    }
+   },
+   {
+    "key": "-6r^2-4r-24",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "-6r^2-4r-24": 1
+    }
+   },
+   {
+    "key": "6r^2+44",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "6r^2+44": 1
+    }
+   }
+  ]
+ },
+ "math500_test_algebra_1934": {
+  "stratum": "level 4",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "13",
+    "correct": true,
+    "count": 10,
+    "spellings": {
+     "13": 10
+    }
+   },
+   {
+    "key": "15",
+    "correct": false,
+    "count": 28,
+    "spellings": {
+     "15": 28
+    }
+   },
+   {
+    "key": "9",
+    "correct": false,
+    "count": 10,
+    "spellings": {
+     "9": 10
+    }
+   },
+   {
+    "key": "11",
+    "correct": false,
+    "count": 9,
+    "spellings": {
+     "11": 9
+    }
+   },
+   {
+    "key": "14",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "14": 2
+    }
+   },
+   {
+    "key": "19",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "19": 1
+    }
+   },
+   {
+    "key": "17",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "17": 1
+    }
+   },
+   {
+    "key": "1",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "1": 1
+    }
+   },
+   {
+    "key": "21",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "21": 1
+    }
+   },
+   {
+    "key": "12",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "12": 1
+    }
+   }
+  ]
+ },
+ "math500_test_algebra_1960": {
+  "stratum": "level 4",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "9",
+    "correct": true,
+    "count": 64,
+    "spellings": {
+     "9": 64
+    }
+   }
+  ]
+ },
+ "math500_test_algebra_2102": {
+  "stratum": "level 3",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "56",
+    "correct": true,
+    "count": 29,
+    "spellings": {
+     "56": 29
+    }
+   },
+   {
+    "key": "48",
+    "correct": false,
+    "count": 34,
+    "spellings": {
+     "48": 34
+    }
+   },
+   {
+    "key": "64",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "64": 1
+    }
+   }
+  ]
+ },
+ "math500_test_algebra_2176": {
+  "stratum": "level 5",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "2",
+    "correct": false,
+    "count": 23,
+    "spellings": {
+     "2": 23
+    }
+   },
+   {
+    "key": "1",
+    "correct": false,
+    "count": 21,
+    "spellings": {
+     "1": 21
+    }
+   },
+   {
+    "key": "\\text{infinitely many}",
+    "correct": false,
+    "count": 14,
+    "spellings": {
+     "\\text{infinitely many}": 14
+    }
+   },
+   {
+    "key": "\\text{uncountably many}",
+    "correct": false,
+    "count": 5,
+    "spellings": {
+     "\\text{uncountably many}": 4,
+     "\\text{Uncountably many}": 1
+    }
+   },
+   {
+    "key": "\\text{unboundedly many}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\text{unboundedly many}": 1
+    }
+   }
+  ]
+ },
+ "math500_test_algebra_2232": {
+  "stratum": "level 4",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "-3",
+    "correct": true,
+    "count": 47,
+    "spellings": {
+     "-3": 47
+    }
+   },
+   {
+    "key": "0",
+    "correct": false,
+    "count": 6,
+    "spellings": {
+     "0": 6
+    }
+   },
+   {
+    "key": "-1",
+    "correct": false,
+    "count": 3,
+    "spellings": {
+     "-1": 3
+    }
+   },
+   {
+    "key": "-4",
+    "correct": false,
+    "count": 3,
+    "spellings": {
+     "-4": 3
+    }
+   },
+   {
+    "key": "-2",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "-2": 2
+    }
+   },
+   {
+    "key": "3",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "3": 1
+    }
+   },
+   {
+    "key": "-7",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "-7": 1
+    }
+   },
+   {
+    "key": "-12",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "-12": 1
+    }
+   }
+  ]
+ },
+ "math500_test_algebra_2257": {
+  "stratum": "level 4",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "\\frac{9}{19}",
+    "correct": true,
+    "count": 9,
+    "spellings": {
+     "\\frac{9}{19}": 9
+    }
+   },
+   {
+    "key": "\\frac{9}{5}",
+    "correct": false,
+    "count": 18,
+    "spellings": {
+     "\\frac{9}{5}": 18
+    }
+   },
+   {
+    "key": "\\frac{9}{14}",
+    "correct": false,
+    "count": 15,
+    "spellings": {
+     "\\frac{9}{14}": 15
+    }
+   },
+   {
+    "key": "\\frac{9}{10}",
+    "correct": false,
+    "count": 12,
+    "spellings": {
+     "\\frac{9}{10}": 12
+    }
+   },
+   {
+    "key": "\\frac{9}{11}",
+    "correct": false,
+    "count": 5,
+    "spellings": {
+     "\\frac{9}{11}": 5
+    }
+   },
+   {
+    "key": "\\frac{9}{4}",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "\\frac{9}{4}": 2
+    }
+   },
+   {
+    "key": "\\frac{9}{2}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{9}{2}": 1
+    }
+   },
+   {
+    "key": "\\frac{9}{8}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{9}{8}": 1
+    }
+   },
+   {
+    "key": "\\frac{9}{22}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{9}{22}": 1
+    }
+   }
+  ]
+ },
+ "math500_test_algebra_2277": {
+  "stratum": "level 5",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "0",
+    "correct": true,
+    "count": 5,
+    "spellings": {
+     "0": 5
+    }
+   },
+   {
+    "key": "6",
+    "correct": false,
+    "count": 13,
+    "spellings": {
+     "6": 13
+    }
+   },
+   {
+    "key": "3",
+    "correct": false,
+    "count": 12,
+    "spellings": {
+     "3": 12
+    }
+   },
+   {
+    "key": "2",
+    "correct": false,
+    "count": 9,
+    "spellings": {
+     "2": 9
+    }
+   },
+   {
+    "key": "1",
+    "correct": false,
+    "count": 6,
+    "spellings": {
+     "1": 6
+    }
+   },
+   {
+    "key": "5",
+    "correct": false,
+    "count": 6,
+    "spellings": {
+     "5": 6
+    }
+   },
+   {
+    "key": "\\text{undefined}",
+    "correct": false,
+    "count": 3,
+    "spellings": {
+     "\\text{undefined}": 3
+    }
+   },
+   {
+    "key": "4",
+    "correct": false,
+    "count": 3,
+    "spellings": {
+     "4": 3
+    }
+   },
+   {
+    "key": "9",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "9": 2
+    }
+   },
+   {
+    "key": "-3",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "-3": 2
+    }
+   },
+   {
+    "key": "8",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "8": 1
+    }
+   },
+   {
+    "key": "-1",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "-1": 1
+    }
+   },
+   {
+    "key": "3+\\sqrt[3]{6}-1+\\sqrt[3]{6}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "3+\\sqrt[3]{6}-1+\\sqrt[3]{6}": 1
+    }
+   }
+  ]
+ },
+ "math500_test_algebra_2430": {
+  "stratum": "level 4",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "8",
+    "correct": true,
+    "count": 63,
+    "spellings": {
+     "8": 63
+    }
+   },
+   {
+    "key": "7",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "7": 1
+    }
+   }
+  ]
+ },
+ "math500_test_algebra_2470": {
+  "stratum": "level 1",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "137\\frac{1}{2}\\text{ miles}",
+    "correct": true,
+    "count": 64,
+    "spellings": {
+     "137\\frac{1}{2}\\text{ miles}": 64
+    }
+   }
+  ]
+ },
+ "math500_test_algebra_2584": {
+  "stratum": "level 3",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "\\frac{13}{4}",
+    "correct": false,
+    "count": 9,
+    "spellings": {
+     "\\frac{13}{4}": 9
+    }
+   },
+   {
+    "key": "\\frac{15}{4}",
+    "correct": false,
+    "count": 7,
+    "spellings": {
+     "\\frac{15}{4}": 7
+    }
+   },
+   {
+    "key": "\\frac{19}{4}",
+    "correct": false,
+    "count": 5,
+    "spellings": {
+     "\\frac{19}{4}": 5
+    }
+   },
+   {
+    "key": "\\frac{25}{6}",
+    "correct": false,
+    "count": 3,
+    "spellings": {
+     "\\frac{25}{6}": 3
+    }
+   },
+   {
+    "key": "\\frac{16}{3}",
+    "correct": false,
+    "count": 3,
+    "spellings": {
+     "\\frac{16}{3}": 3
+    }
+   },
+   {
+    "key": "\\frac{29}{12}",
+    "correct": false,
+    "count": 3,
+    "spellings": {
+     "\\frac{29}{12}": 3
+    }
+   },
+   {
+    "key": "\\frac{23}{4}",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "\\frac{23}{4}": 2
+    }
+   },
+   {
+    "key": "\\frac{13}{6}",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "\\frac{13}{6}": 2
+    }
+   },
+   {
+    "key": "\\frac{11}{2}",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "\\frac{11}{2}": 2
+    }
+   },
+   {
+    "key": "\\frac{27}{4}",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "\\frac{27}{4}": 2
+    }
+   },
+   {
+    "key": "\\frac{11}{4}",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "\\frac{11}{4}": 2
+    }
+   },
+   {
+    "key": "\\frac{21}{4}",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "\\frac{21}{4}": 2
+    }
+   },
+   {
+    "key": "-\\frac{31}{6}",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "-\\frac{31}{6}": 2
+    }
+   },
+   {
+    "key": "\\frac{17}{4}",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "\\frac{17}{4}": 2
+    }
+   },
+   {
+    "key": "\\frac{7}{2}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{7}{2}": 1
+    }
+   },
+   {
+    "key": "\\frac{5}{2}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{5}{2}": 1
+    }
+   },
+   {
+    "key": "\\frac{20}{3}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{20}{3}": 1
+    }
+   },
+   {
+    "key": "-\\frac{19}{4}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "-\\frac{19}{4}": 1
+    }
+   },
+   {
+    "key": "-\\frac{11}{6}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "-\\frac{11}{6}": 1
+    }
+   },
+   {
+    "key": "-\\frac{9}{4}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "-\\frac{9}{4}": 1
+    }
+   },
+   {
+    "key": "\\frac{17}{6}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{17}{6}": 1
+    }
+   },
+   {
+    "key": "-\\frac{17}{2}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "-\\frac{17}{2}": 1
+    }
+   },
+   {
+    "key": "-\\frac{13}{4}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "-\\frac{13}{4}": 1
+    }
+   },
+   {
+    "key": "\\frac{23}{12}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{23}{12}": 1
+    }
+   },
+   {
+    "key": "\\frac{11}{6}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{11}{6}": 1
+    }
+   },
+   {
+    "key": "\\frac{23}{6}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{23}{6}": 1
+    }
+   },
+   {
+    "key": "\\frac{29}{6}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{29}{6}": 1
+    }
+   },
+   {
+    "key": "\\frac{31}{12}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{31}{12}": 1
+    }
+   },
+   {
+    "key": "\\frac{25}{4}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{25}{4}": 1
+    }
+   },
+   {
+    "key": "-\\frac{11}{4}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "-\\frac{11}{4}": 1
+    }
+   },
+   {
+    "key": "\\frac{19}{6}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{19}{6}": 1
+    }
+   },
+   {
+    "key": "-\\frac{3}{2}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "-\\frac{3}{2}": 1
+    }
+   }
+  ]
+ },
+ "math500_test_algebra_2626": {
+  "stratum": "level 5",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "32,\\!186",
+    "correct": false,
+    "count": 3,
+    "spellings": {
+     "32,\\!186": 3
+    }
+   },
+   {
+    "key": "32,\\!194",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "32,\\!194": 2
+    }
+   },
+   {
+    "key": "32210",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "32210": 2
+    }
+   },
+   {
+    "key": "\\$32,\\!171",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "\\$32,\\!171": 2
+    }
+   },
+   {
+    "key": "\\$32,\\!195",
+    "correct": false,
+    "count": 3,
+    "spellings": {
+     "\\$32,\\!195": 2,
+     "32,\\!195": 1
+    }
+   },
+   {
+    "key": "\\$32,\\!187",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "\\$32,\\!187": 2
+    }
+   },
+   {
+    "key": "32,\\!160",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "32,\\!160": 2
+    }
+   },
+   {
+    "key": "\\$32,\\!168",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "\\$32,\\!168": 1,
+     "32,\\!168": 1
+    }
+   },
+   {
+    "key": "32261",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32261": 1
+    }
+   },
+   {
+    "key": "32205",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32205": 1
+    }
+   },
+   {
+    "key": "32099",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32099": 1
+    }
+   },
+   {
+    "key": "32201",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32201": 1
+    }
+   },
+   {
+    "key": "32,\\!178",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "32,\\!178": 1,
+     "\\$32,\\!178": 1
+    }
+   },
+   {
+    "key": "32235",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32235": 1
+    }
+   },
+   {
+    "key": "32092",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32092": 1
+    }
+   },
+   {
+    "key": "32214",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32214": 1
+    }
+   },
+   {
+    "key": "32344",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32344": 1
+    }
+   },
+   {
+    "key": "32,\\!244",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32,\\!244": 1
+    }
+   },
+   {
+    "key": "32237",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32237": 1
+    }
+   },
+   {
+    "key": "\\$32,\\!155",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\$32,\\!155": 1
+    }
+   },
+   {
+    "key": "32264",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32264": 1
+    }
+   },
+   {
+    "key": "32073",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32073": 1
+    }
+   },
+   {
+    "key": "32258",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32258": 1
+    }
+   },
+   {
+    "key": "32232",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32232": 1
+    }
+   },
+   {
+    "key": "\\$32,\\!172",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\$32,\\!172": 1
+    }
+   },
+   {
+    "key": "24000(1.01)^{30}\\approx \\$32,\\!353",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "24000(1.01)^{30}\\approx \\$32,\\!353": 1
+    }
+   },
+   {
+    "key": "32,\\!145",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32,\\!145": 1
+    }
+   },
+   {
+    "key": "32193",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32193": 1
+    }
+   },
+   {
+    "key": "32272",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32272": 1
+    }
+   },
+   {
+    "key": "32179",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "32179": 1,
+     "32,\\!179": 1
+    }
+   },
+   {
+    "key": "32189",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "32189": 1,
+     "32,\\!189": 1
+    }
+   },
+   {
+    "key": "32238",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32238": 1
+    }
+   },
+   {
+    "key": "\\$32,\\!202",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\$32,\\!202": 1
+    }
+   },
+   {
+    "key": "32148",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32148": 1
+    }
+   },
+   {
+    "key": "32,\\!175",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32,\\!175": 1
+    }
+   },
+   {
+    "key": "32,\\!190",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32,\\!190": 1
+    }
+   },
+   {
+    "key": "32097",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32097": 1
+    }
+   },
+   {
+    "key": "32,\\!184",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "32,\\!184": 1,
+     "\\$32,\\!184": 1
+    }
+   },
+   {
+    "key": "32,\\!161",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32,\\!161": 1
+    }
+   },
+   {
+    "key": "32192",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32192": 1
+    }
+   },
+   {
+    "key": "32089",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32089": 1
+    }
+   },
+   {
+    "key": "32203",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32203": 1
+    }
+   },
+   {
+    "key": "32091",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32091": 1
+    }
+   },
+   {
+    "key": "32030",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32030": 1
+    }
+   },
+   {
+    "key": "32,\\!163",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32,\\!163": 1
+    }
+   },
+   {
+    "key": "32199",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32199": 1
+    }
+   },
+   {
+    "key": "32223",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32223": 1
+    }
+   },
+   {
+    "key": "24000(1.01)^{30}\\approx \\$32351",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "24000(1.01)^{30}\\approx \\$32351": 1
+    }
+   },
+   {
+    "key": "32271",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32271": 1
+    }
+   },
+   {
+    "key": "32062",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32062": 1
+    }
+   }
+  ]
+ },
+ "math500_test_algebra_2743": {
+  "stratum": "level 2",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "29",
+    "correct": true,
+    "count": 64,
+    "spellings": {
+     "29": 43,
+     "29\\text{ cents}": 21
+    }
+   }
+  ]
+ },
+ "math500_test_algebra_2779": {
+  "stratum": "level 5",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "20",
+    "correct": true,
+    "count": 15,
+    "spellings": {
+     "20": 15
+    }
+   },
+   {
+    "key": "23",
+    "correct": false,
+    "count": 13,
+    "spellings": {
+     "23": 13
+    }
+   },
+   {
+    "key": "25",
+    "correct": false,
+    "count": 7,
+    "spellings": {
+     "25": 7
+    }
+   },
+   {
+    "key": "35",
+    "correct": false,
+    "count": 7,
+    "spellings": {
+     "35": 7
+    }
+   },
+   {
+    "key": "15",
+    "correct": false,
+    "count": 5,
+    "spellings": {
+     "15": 5
+    }
+   },
+   {
+    "key": "30",
+    "correct": false,
+    "count": 4,
+    "spellings": {
+     "30": 4
+    }
+   },
+   {
+    "key": "11",
+    "correct": false,
+    "count": 4,
+    "spellings": {
+     "11": 4
+    }
+   },
+   {
+    "key": "17",
+    "correct": false,
+    "count": 3,
+    "spellings": {
+     "17": 3
+    }
+   },
+   {
+    "key": "29",
+    "correct": false,
+    "count": 3,
+    "spellings": {
+     "29": 3
+    }
+   },
+   {
+    "key": "26",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "26": 1
+    }
+   },
+   {
+    "key": "18",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "18": 1
+    }
+   },
+   {
+    "key": "10",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "10": 1
+    }
+   }
+  ]
+ },
+ "math500_test_algebra_769": {
+  "stratum": "level 3",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "11",
+    "correct": true,
+    "count": 64,
+    "spellings": {
+     "11": 64
+    }
+   }
+  ]
+ },
+ "math500_test_algebra_849": {
+  "stratum": "level 1",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "18",
+    "correct": true,
+    "count": 64,
+    "spellings": {
+     "18": 64
+    }
+   }
+  ]
+ },
+ "math500_test_algebra_858": {
+  "stratum": "level 4",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "-2",
+    "correct": true,
+    "count": 1,
+    "spellings": {
+     "-2": 1
+    }
+   },
+   {
+    "key": "\\frac{1-\\sqrt{17}}{4}",
+    "correct": false,
+    "count": 26,
+    "spellings": {
+     "\\frac{1-\\sqrt{17}}{4}": 25,
+     "\\dfrac{1-\\sqrt{17}}{4}": 1
+    }
+   },
+   {
+    "key": "\\frac{1-\\sqrt{3}}{2}",
+    "correct": false,
+    "count": 6,
+    "spellings": {
+     "\\frac{1-\\sqrt{3}}{2}": 6
+    }
+   },
+   {
+    "key": "-1",
+    "correct": false,
+    "count": 4,
+    "spellings": {
+     "-1": 4
+    }
+   },
+   {
+    "key": "-1+\\sqrt{5}",
+    "correct": false,
+    "count": 4,
+    "spellings": {
+     "-1+\\sqrt{5}": 4
+    }
+   },
+   {
+    "key": "-1+\\sqrt{3}",
+    "correct": false,
+    "count": 3,
+    "spellings": {
+     "-1+\\sqrt{3}": 3
+    }
+   },
+   {
+    "key": "1",
+    "correct": false,
+    "count": 3,
+    "spellings": {
+     "1": 3
+    }
+   },
+   {
+    "key": "\\frac{-1-\\sqrt{3}}{2}",
+    "correct": false,
+    "count": 3,
+    "spellings": {
+     "\\frac{-1-\\sqrt{3}}{2}": 3
+    }
+   },
+   {
+    "key": "-1+\\sqrt{2}",
+    "correct": false,
+    "count": 4,
+    "spellings": {
+     "-1+\\sqrt{2}": 3,
+     "\\sqrt{2}-1": 1
+    }
+   },
+   {
+    "key": "\\frac{1-\\sqrt{33}}{4}",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "\\frac{1-\\sqrt{33}}{4}": 2
+    }
+   },
+   {
+    "key": "1-\\sqrt{3}",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "1-\\sqrt{3}": 2
+    }
+   },
+   {
+    "key": "-\\frac{1}{2}",
+    "correct": false,
+    "count": 3,
+    "spellings": {
+     "-\\frac{1}{2}": 2,
+     "-\\frac12": 1
+    }
+   },
+   {
+    "key": "\\tfrac12",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\tfrac12": 1
+    }
+   },
+   {
+    "key": "\\frac{1+\\sqrt{17}}{4}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{1+\\sqrt{17}}{4}": 1
+    }
+   },
+   {
+    "key": "\\frac{\\sqrt{3}-1}{2}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{\\sqrt{3}-1}{2}": 1
+    }
+   }
+  ]
+ },
+ "math500_test_algebra_864": {
+  "stratum": "level 2",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "(-1,6)",
+    "correct": true,
+    "count": 64,
+    "spellings": {
+     "(-1,6)": 64
+    }
+   }
+  ]
+ },
+ "math500_test_algebra_873": {
+  "stratum": "level 4",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "33",
+    "correct": true,
+    "count": 12,
+    "spellings": {
+     "c=33": 5,
+     "33": 7
+    }
+   },
+   {
+    "key": "34",
+    "correct": false,
+    "count": 45,
+    "spellings": {
+     "34": 41,
+     "c=34": 4
+    }
+   },
+   {
+    "key": "35",
+    "correct": false,
+    "count": 5,
+    "spellings": {
+     "35": 4,
+     "c=35": 1
+    }
+   },
+   {
+    "key": "24",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "24": 1
+    }
+   },
+   {
+    "key": "32",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "32": 1
+    }
+   }
+  ]
+ },
+ "math500_test_algebra_975": {
+  "stratum": "level 5",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "-4",
+    "correct": true,
+    "count": 16,
+    "spellings": {
+     "-4": 11,
+     "x=-4": 4,
+     "\\{-4\\}": 1
+    }
+   },
+   {
+    "key": "-4,\\,-1",
+    "correct": false,
+    "count": 23,
+    "spellings": {
+     "-4,\\,-1": 15,
+     "-4,-1": 3,
+     "x=-4,\\,-1": 2,
+     "x\\in\\{-4,-1\\}": 1,
+     "\\{-4,-1\\}": 1,
+     "\\left\\{-4,-1\\right\\}": 1
+    }
+   },
+   {
+    "key": "-4,\\,-5",
+    "correct": false,
+    "count": 13,
+    "spellings": {
+     "-4,\\,-5": 7,
+     "\\{-4,-5\\}": 5,
+     "-4,-5": 1
+    }
+   },
+   {
+    "key": "-5,\\,-4,\\,-1,\\,1",
+    "correct": false,
+    "count": 8,
+    "spellings": {
+     "-5,\\,-4,\\,-1,\\,1": 5,
+     "-4,\\,-5,\\,-1,\\,1": 2,
+     "x=-5,\\,-4,\\,-1,\\,1": 1
+    }
+   },
+   {
+    "key": "x\\in\\{-5,-4,1\\}",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "x\\in\\{-5,-4,1\\}": 1,
+     "-5,-4,1": 1
+    }
+   },
+   {
+    "key": "-4,\\,-5,\\ \\frac{-6+\\sqrt{52}}{2},\\ \\frac{-6-\\sqrt{52}}{2}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "-4,\\,-5,\\ \\frac{-6+\\sqrt{52}}{2},\\ \\frac{-6-\\sqrt{52}}{2}": 1
+    }
+   },
+   {
+    "key": "-4,\\,-1,\\;1,\\;5",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "-4,\\,-1,\\;1,\\;5": 1
+    }
+   }
+  ]
+ },
+ "math500_test_algebra_988": {
+  "stratum": "level 1",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "11",
+    "correct": true,
+    "count": 53,
+    "spellings": {
+     "x=11": 12,
+     "11": 41
+    }
+   },
+   {
+    "key": "8",
+    "correct": false,
+    "count": 10,
+    "spellings": {
+     "8": 10
+    }
+   },
+   {
+    "key": "\\frac{11}{2}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{11}{2}": 1
+    }
+   }
+  ]
+ },
+ "math500_test_counting_and_probability_116": {
+  "stratum": "level 2",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "4495",
+    "correct": true,
+    "count": 64,
+    "spellings": {
+     "4495": 64
+    }
+   }
+  ]
+ },
+ "math500_test_counting_and_probability_737": {
+  "stratum": "level 2",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "26\\cdot25\\cdot10\\cdot9=58{,}500",
+    "correct": false,
+    "count": 63,
+    "spellings": {
+     "26\\cdot25\\cdot10\\cdot9=58{,}500": 37,
+     "26 \\cdot 25 \\cdot 10 \\cdot 9 = 58{,}500": 15,
+     "26\\cdot25\\cdot10\\cdot9=58,\\!500": 4,
+     "26 \\times 25 \\times 10 \\times 9 = 58{,}500": 4,
+     "26 \\cdot 25 \\cdot 10 \\cdot 9 = 58,\\!500": 2,
+     "26 \\times 25 \\times 10 \\times 9 = 58,\\!500": 1
+    }
+   },
+   {
+    "key": "650{,}250",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "650{,}250": 1
+    }
+   }
+  ]
+ },
+ "math500_test_geometry_172": {
+  "stratum": "level 5",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "8",
+    "correct": true,
+    "count": 4,
+    "spellings": {
+     "8": 4
+    }
+   },
+   {
+    "key": "16",
+    "correct": false,
+    "count": 47,
+    "spellings": {
+     "16": 47
+    }
+   },
+   {
+    "key": "12",
+    "correct": false,
+    "count": 7,
+    "spellings": {
+     "12": 7
+    }
+   },
+   {
+    "key": "4",
+    "correct": false,
+    "count": 6,
+    "spellings": {
+     "4": 6
+    }
+   }
+  ]
+ },
+ "math500_test_geometry_473": {
+  "stratum": "level 4",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "864",
+    "correct": true,
+    "count": 64,
+    "spellings": {
+     "864": 61,
+     "864\\text{ square inches}": 3
+    }
+   }
+  ]
+ },
+ "math500_test_geometry_477": {
+  "stratum": "level 3",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "216",
+    "correct": true,
+    "count": 50,
+    "spellings": {
+     "216": 50
+    }
+   },
+   {
+    "key": "216\\sqrt{3}",
+    "correct": false,
+    "count": 14,
+    "spellings": {
+     "216\\sqrt{3}": 14
+    }
+   }
+  ]
+ },
+ "math500_test_geometry_795": {
+  "stratum": "level 3",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "\\frac{\\sqrt{21}}{5}",
+    "correct": true,
+    "count": 10,
+    "spellings": {
+     "\\frac{\\sqrt{21}}{5}": 10
+    }
+   },
+   {
+    "key": "\\frac{2}{5}",
+    "correct": false,
+    "count": 29,
+    "spellings": {
+     "\\frac{2}{5}": 29
+    }
+   },
+   {
+    "key": "\\frac{2\\sqrt{21}}{25}",
+    "correct": false,
+    "count": 24,
+    "spellings": {
+     "\\frac{2\\sqrt{21}}{25}": 24
+    }
+   },
+   {
+    "key": "\\frac{4}{5}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{4}{5}": 1
+    }
+   }
+  ]
+ },
+ "math500_test_geometry_802": {
+  "stratum": "level 2",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "12",
+    "correct": true,
+    "count": 64,
+    "spellings": {
+     "12": 64
+    }
+   }
+  ]
+ },
+ "math500_test_geometry_880": {
+  "stratum": "level 5",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "2\\sqrt{170}",
+    "correct": false,
+    "count": 10,
+    "spellings": {
+     "2\\sqrt{170}": 6,
+     "2\\sqrt{170}\\text{ feet}": 3,
+     "2\\sqrt{170}\\text{ ft}": 1
+    }
+   },
+   {
+    "key": "2\\sqrt{101}",
+    "correct": false,
+    "count": 5,
+    "spellings": {
+     "2\\sqrt{101}": 5
+    }
+   },
+   {
+    "key": "2\\sqrt{145}",
+    "correct": false,
+    "count": 4,
+    "spellings": {
+     "2\\sqrt{145}": 4
+    }
+   },
+   {
+    "key": "2\\sqrt{146}",
+    "correct": false,
+    "count": 4,
+    "spellings": {
+     "2\\sqrt{146}": 4
+    }
+   },
+   {
+    "key": "10\\sqrt{10}",
+    "correct": false,
+    "count": 3,
+    "spellings": {
+     "10\\sqrt{10}": 3
+    }
+   },
+   {
+    "key": "\\sqrt{290}",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "\\sqrt{290}": 2
+    }
+   },
+   {
+    "key": "2\\sqrt{122}",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "2\\sqrt{122}": 2
+    }
+   },
+   {
+    "key": "3\\sqrt{41}",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "3\\sqrt{41}": 2
+    }
+   },
+   {
+    "key": "2\\sqrt{89}",
+    "correct": false,
+    "count": 4,
+    "spellings": {
+     "2\\sqrt{89}": 2,
+     "2\\sqrt{89}\\text{ ft}": 1,
+     "\\sqrt{356}": 1
+    }
+   },
+   {
+    "key": "4\\sqrt{29}",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "4\\sqrt{29}": 2
+    }
+   },
+   {
+    "key": "\\sqrt{425}",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "\\sqrt{425}": 2
+    }
+   },
+   {
+    "key": "2\\sqrt{106}",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "2\\sqrt{106}": 2
+    }
+   },
+   {
+    "key": "2\\sqrt{85}",
+    "correct": false,
+    "count": 3,
+    "spellings": {
+     "2\\sqrt{85}": 2,
+     "2\\sqrt{85}\\text{ feet}": 1
+    }
+   },
+   {
+    "key": "4\\sqrt{26}",
+    "correct": false,
+    "count": 4,
+    "spellings": {
+     "4\\sqrt{26}": 2,
+     "4\\sqrt{26}\\text{ feet}": 1,
+     "\\sqrt{416}": 1
+    }
+   },
+   {
+    "key": "\\sqrt{221}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\sqrt{221}": 1
+    }
+   },
+   {
+    "key": "\\sqrt{26^2+8^2}=10\\sqrt{7}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\sqrt{26^2+8^2}=10\\sqrt{7}": 1
+    }
+   },
+   {
+    "key": "6\\sqrt{17}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "6\\sqrt{17}": 1
+    }
+   },
+   {
+    "key": "2\\sqrt{73}",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "2\\sqrt{73}": 1,
+     "\\sqrt{292}": 1
+    }
+   },
+   {
+    "key": "\\sqrt{410}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\sqrt{410}": 1
+    }
+   },
+   {
+    "key": "2\\sqrt{41}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "2\\sqrt{41}": 1
+    }
+   },
+   {
+    "key": "4\\sqrt{34}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "4\\sqrt{34}": 1
+    }
+   },
+   {
+    "key": "6\\sqrt{13}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "6\\sqrt{13}": 1
+    }
+   },
+   {
+    "key": "2\\sqrt{65}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "2\\sqrt{65}": 1
+    }
+   },
+   {
+    "key": "2\\sqrt{61}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "2\\sqrt{61}": 1
+    }
+   },
+   {
+    "key": "\\sqrt{305}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\sqrt{305}": 1
+    }
+   },
+   {
+    "key": "\\sqrt{408}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\sqrt{408}": 1
+    }
+   },
+   {
+    "key": "\\sqrt{458}\\text{ feet}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\sqrt{458}\\text{ feet}": 1
+    }
+   },
+   {
+    "key": "\\sqrt{596}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\sqrt{596}": 1
+    }
+   }
+  ]
+ },
+ "math500_test_intermediate_algebra_1111": {
+  "stratum": "level 5",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "\\frac{20000}{\\pi}",
+    "correct": true,
+    "count": 3,
+    "spellings": {
+     "\\dfrac{20000}{\\pi}": 1,
+     "\\frac{20000}{\\pi}": 2
+    }
+   },
+   {
+    "key": "\\frac{10000}{\\pi}",
+    "correct": false,
+    "count": 28,
+    "spellings": {
+     "\\frac{10000}{\\pi}": 24,
+     "\\dfrac{10000}{\\pi}": 4
+    }
+   },
+   {
+    "key": "\\frac{10000}{\\pi^2}",
+    "correct": false,
+    "count": 14,
+    "spellings": {
+     "\\frac{10000}{\\pi^2}": 11,
+     "\\dfrac{10000}{\\pi^2}": 2,
+     "\\dfrac{10000}{\\pi^2}\\text{ square meters}": 1
+    }
+   },
+   {
+    "key": "\\frac{40000}{\\pi^2}",
+    "correct": false,
+    "count": 7,
+    "spellings": {
+     "\\frac{40000}{\\pi^2}": 6,
+     "\\dfrac{40000}{\\pi^2}": 1
+    }
+   },
+   {
+    "key": "\\frac{400^2}{4(\\pi+2)^2}",
+    "correct": false,
+    "count": 4,
+    "spellings": {
+     "\\frac{400^2}{4(\\pi+2)^2}": 3,
+     "\\left(\\frac{200}{\\pi+2}\\right)^2": 1
+    }
+   },
+   {
+    "key": "\\frac{(400-2\\pi)^2}{16\\pi}",
+    "correct": false,
+    "count": 3,
+    "spellings": {
+     "\\frac{(400-2\\pi)^2}{16\\pi}": 2,
+     "\\dfrac{(400-2\\pi)^2}{16\\pi}": 1
+    }
+   },
+   {
+    "key": "\\frac{(200-100\\pi)^2}{4\\pi}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{(200-100\\pi)^2}{4\\pi}": 1
+    }
+   },
+   {
+    "key": "\\frac{400^2}{(2+\\pi)^2}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{400^2}{(2+\\pi)^2}": 1
+    }
+   },
+   {
+    "key": "\\frac{40000}{\\pi+4}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{40000}{\\pi+4}": 1
+    }
+   },
+   {
+    "key": "\\frac{40000}{\\pi^2+4}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{40000}{\\pi^2+4}": 1
+    }
+   },
+   {
+    "key": "\\frac{(400-2\\pi)^2}{16}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{(400-2\\pi)^2}{16}": 1
+    }
+   }
+  ]
+ },
+ "math500_test_intermediate_algebra_1123": {
+  "stratum": "level 3",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "\\frac{1}{2}",
+    "correct": false,
+    "count": 15,
+    "spellings": {
+     "\\frac{1}{2}": 15
+    }
+   },
+   {
+    "key": "\\frac{2}{11}",
+    "correct": false,
+    "count": 10,
+    "spellings": {
+     "\\frac{2}{11}": 10
+    }
+   },
+   {
+    "key": "\\frac{2}{1}",
+    "correct": false,
+    "count": 7,
+    "spellings": {
+     "\\frac{2}{1}": 7
+    }
+   },
+   {
+    "key": "\\frac{2}{5}",
+    "correct": false,
+    "count": 5,
+    "spellings": {
+     "\\frac{2}{5}": 5
+    }
+   },
+   {
+    "key": "\\frac{2}{7}",
+    "correct": false,
+    "count": 5,
+    "spellings": {
+     "\\frac{2}{7}": 5
+    }
+   },
+   {
+    "key": "\\text{Not uniquely determined}",
+    "correct": false,
+    "count": 5,
+    "spellings": {
+     "\\text{Not uniquely determined}": 4,
+     "\\text{not uniquely determined}": 1
+    }
+   },
+   {
+    "key": "-\\frac{1}{2}",
+    "correct": false,
+    "count": 3,
+    "spellings": {
+     "-\\frac{1}{2}": 3
+    }
+   },
+   {
+    "key": "\\frac{2}{3}",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "\\frac{2}{3}": 2
+    }
+   },
+   {
+    "key": "-\\frac{2}{3}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "-\\frac{2}{3}": 1
+    }
+   },
+   {
+    "key": "-2",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "-2": 1
+    }
+   },
+   {
+    "key": "-7",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "-7": 1
+    }
+   },
+   {
+    "key": "\\frac{1}{7}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{1}{7}": 1
+    }
+   },
+   {
+    "key": "\\frac{-2-\\sqrt{11}}{-\\sqrt{11}}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{-2-\\sqrt{11}}{-\\sqrt{11}}": 1
+    }
+   },
+   {
+    "key": "\\frac{4-\\sqrt{11}}{1-\\sqrt{11}}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{4-\\sqrt{11}}{1-\\sqrt{11}}": 1
+    }
+   },
+   {
+    "key": "\\frac{3-\\sqrt{11}}{4-\\sqrt{11}}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{3-\\sqrt{11}}{4-\\sqrt{11}}": 1
+    }
+   },
+   {
+    "key": "\\text{Cannot be determined uniquely}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\text{Cannot be determined uniquely}": 1
+    }
+   },
+   {
+    "key": "\\frac{5}{2}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{5}{2}": 1
+    }
+   },
+   {
+    "key": "\\dfrac{11}{3}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\dfrac{11}{3}": 1
+    }
+   },
+   {
+    "key": "-\\frac{2}{7}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "-\\frac{2}{7}": 1
+    }
+   },
+   {
+    "key": "\\frac{11}{2}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{11}{2}": 1
+    }
+   }
+  ]
+ },
+ "math500_test_intermediate_algebra_1217": {
+  "stratum": "level 2",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "x^5-x^4+x^3-x^2+x-1",
+    "correct": true,
+    "count": 64,
+    "spellings": {
+     "x^5-x^4+x^3-x^2+x-1": 63,
+     "x^5 - x^4 + x^3 - x^2 + x - 1": 1
+    }
+   }
+  ]
+ },
+ "math500_test_intermediate_algebra_134": {
+  "stratum": "level 1",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "-50",
+    "correct": true,
+    "count": 64,
+    "spellings": {
+     "-50": 64
+    }
+   }
+  ]
+ },
+ "math500_test_intermediate_algebra_149": {
+  "stratum": "level 1",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "22",
+    "correct": true,
+    "count": 64,
+    "spellings": {
+     "22": 64
+    }
+   }
+  ]
+ },
+ "math500_test_intermediate_algebra_1508": {
+  "stratum": "level 5",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "-1",
+    "correct": true,
+    "count": 4,
+    "spellings": {
+     "-1": 4
+    }
+   },
+   {
+    "key": "1",
+    "correct": false,
+    "count": 58,
+    "spellings": {
+     "1": 58
+    }
+   },
+   {
+    "key": "0",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "0": 1
+    }
+   },
+   {
+    "key": "\\left(\\frac{1}{1-a_1}\\right)^9",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\left(\\frac{1}{1-a_1}\\right)^9": 1
+    }
+   }
+  ]
+ },
+ "math500_test_intermediate_algebra_1994": {
+  "stratum": "level 5",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "q",
+    "correct": false,
+    "count": 64,
+    "spellings": {
+     "q": 64
+    }
+   }
+  ]
+ },
+ "math500_test_intermediate_algebra_337": {
+  "stratum": "level 1",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "22",
+    "correct": true,
+    "count": 8,
+    "spellings": {
+     "22": 8
+    }
+   },
+   {
+    "key": "14",
+    "correct": false,
+    "count": 53,
+    "spellings": {
+     "14": 53
+    }
+   },
+   {
+    "key": "17",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "17": 1
+    }
+   },
+   {
+    "key": "11\\sqrt{6}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "11\\sqrt{6}": 1
+    }
+   },
+   {
+    "key": "24",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "24": 1
+    }
+   }
+  ]
+ },
+ "math500_test_intermediate_algebra_752": {
+  "stratum": "level 1",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "3",
+    "correct": true,
+    "count": 64,
+    "spellings": {
+     "3": 64
+    }
+   }
+  ]
+ },
+ "math500_test_intermediate_algebra_860": {
+  "stratum": "level 2",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "\\text{ellipse}",
+    "correct": true,
+    "count": 64,
+    "spellings": {
+     "\\text{ellipse}": 64
+    }
+   }
+  ]
+ },
+ "math500_test_intermediate_algebra_991": {
+  "stratum": "level 2",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "1",
+    "correct": false,
+    "count": 64,
+    "spellings": {
+     "1": 64
+    }
+   }
+  ]
+ },
+ "math500_test_number_theory_109": {
+  "stratum": "level 4",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "4",
+    "correct": true,
+    "count": 7,
+    "spellings": {
+     "4": 7
+    }
+   },
+   {
+    "key": "2",
+    "correct": false,
+    "count": 56,
+    "spellings": {
+     "2": 56
+    }
+   },
+   {
+    "key": "1",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "1": 1
+    }
+   }
+  ]
+ },
+ "math500_test_number_theory_255": {
+  "stratum": "level 2",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "4",
+    "correct": true,
+    "count": 64,
+    "spellings": {
+     "4": 64
+    }
+   }
+  ]
+ },
+ "math500_test_number_theory_45": {
+  "stratum": "level 3",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "23",
+    "correct": true,
+    "count": 64,
+    "spellings": {
+     "23": 64
+    }
+   }
+  ]
+ },
+ "math500_test_prealgebra_1128": {
+  "stratum": "level 5",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "2 \\times 1 \\times 2 \\times 2 \\times 2 \\times 4 = 64",
+    "correct": true,
+    "count": 11,
+    "spellings": {
+     "2 \\times 1 \\times 2 \\times 2 \\times 2 \\times 4 = 64": 8,
+     "2 \\times 1 \\times 1 \\times 2 \\times 2 \\times 2 \\times 4 = 64": 1,
+     "2\\cdot1\\cdot2\\cdot2\\cdot2\\cdot(3+1)=64": 2
+    }
+   },
+   {
+    "key": "96",
+    "correct": false,
+    "count": 27,
+    "spellings": {
+     "96": 20,
+     "3 \\times 2 \\times 1 \\times 2 \\times 2 \\times 2 \\times 2 = 96": 4,
+     "3 \\times 2 \\times 1 \\times 2 \\times 2 \\times 2 \\times 2=96": 1,
+     "3\\times2\\times1\\times2\\times2\\times2\\times2=96": 1,
+     "2\\times 1\\times 2\\times 2\\times 2\\times 3\\times 2=96": 1
+    }
+   },
+   {
+    "key": "48",
+    "correct": false,
+    "count": 7,
+    "spellings": {
+     "48": 6,
+     "3 \\times 2 \\times 1 \\times 2 \\times 2 \\times 2 = 48": 1
+    }
+   },
+   {
+    "key": "72",
+    "correct": false,
+    "count": 4,
+    "spellings": {
+     "72": 4
+    }
+   },
+   {
+    "key": "144",
+    "correct": false,
+    "count": 4,
+    "spellings": {
+     "144": 4
+    }
+   },
+   {
+    "key": "288",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "288": 2
+    }
+   },
+   {
+    "key": "120",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "120": 2
+    }
+   },
+   {
+    "key": "192",
+    "correct": false,
+    "count": 4,
+    "spellings": {
+     "192": 2,
+     "3 \\times 2 \\times 1 \\times 2 \\times 2 \\times 2 \\times (3+1)=192": 1,
+     "3 \\times 2 \\times 1 \\times 2 \\times 2 \\times 2 \\times 4 = 192": 1
+    }
+   },
+   {
+    "key": "480",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "480": 1
+    }
+   },
+   {
+    "key": "60",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "60": 1
+    }
+   },
+   {
+    "key": "2 \\times 2 \\times 1 \\times 2 \\times 2 \\times 2 \\times 4 = 128",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "2 \\times 2 \\times 1 \\times 2 \\times 2 \\times 2 \\times 4 = 128": 1
+    }
+   }
+  ]
+ },
+ "math500_test_prealgebra_1252": {
+  "stratum": "level 2",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "200\\text{ feet}",
+    "correct": true,
+    "count": 17,
+    "spellings": {
+     "200": 6,
+     "200\\text{ feet}": 11
+    }
+   },
+   {
+    "key": "100\\text{ feet}",
+    "correct": false,
+    "count": 47,
+    "spellings": {
+     "100\\text{ feet}": 38,
+     "100": 9
+    }
+   }
+  ]
+ },
+ "math500_test_prealgebra_1747": {
+  "stratum": "level 1",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "1",
+    "correct": true,
+    "count": 64,
+    "spellings": {
+     "1": 64
+    }
+   }
+  ]
+ },
+ "math500_test_prealgebra_1787": {
+  "stratum": "level 3",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "1",
+    "correct": true,
+    "count": 64,
+    "spellings": {
+     "1": 64
+    }
+   }
+  ]
+ },
+ "math500_test_prealgebra_192": {
+  "stratum": "level 1",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "2",
+    "correct": true,
+    "count": 62,
+    "spellings": {
+     "2": 62
+    }
+   },
+   {
+    "key": "1",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "1": 2
+    }
+   }
+  ]
+ },
+ "math500_test_precalculus_1202": {
+  "stratum": "level 5",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "13",
+    "correct": false,
+    "count": 19,
+    "spellings": {
+     "13": 19
+    }
+   },
+   {
+    "key": "19",
+    "correct": false,
+    "count": 5,
+    "spellings": {
+     "19": 5
+    }
+   },
+   {
+    "key": "11",
+    "correct": false,
+    "count": 5,
+    "spellings": {
+     "11": 5
+    }
+   },
+   {
+    "key": "7",
+    "correct": false,
+    "count": 3,
+    "spellings": {
+     "7": 3
+    }
+   },
+   {
+    "key": "12",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "12": 2
+    }
+   },
+   {
+    "key": "6",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "6": 2
+    }
+   },
+   {
+    "key": "25",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "25": 2
+    }
+   },
+   {
+    "key": "14",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "14": 2
+    }
+   },
+   {
+    "key": "4",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "4": 2
+    }
+   },
+   {
+    "key": "15",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "15": 2
+    }
+   },
+   {
+    "key": "8",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "8": 2
+    }
+   },
+   {
+    "key": "17",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "17": 2
+    }
+   },
+   {
+    "key": "18",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "18": 2
+    }
+   },
+   {
+    "key": "23",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "23": 1
+    }
+   },
+   {
+    "key": "26",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "26": 1
+    }
+   },
+   {
+    "key": "30",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "30": 1
+    }
+   },
+   {
+    "key": "10",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "10": 1
+    }
+   },
+   {
+    "key": "2+\\sqrt{3}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "2+\\sqrt{3}": 1
+    }
+   },
+   {
+    "key": "35",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "35": 1
+    }
+   },
+   {
+    "key": "5",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "5": 1
+    }
+   },
+   {
+    "key": "3",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "3": 1
+    }
+   },
+   {
+    "key": "40",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "40": 1
+    }
+   },
+   {
+    "key": "24",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "24": 1
+    }
+   },
+   {
+    "key": "42",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "42": 1
+    }
+   },
+   {
+    "key": "37",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "37": 1
+    }
+   },
+   {
+    "key": "16",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "16": 1
+    }
+   },
+   {
+    "key": "48",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "48": 1
+    }
+   }
+  ]
+ },
+ "math500_test_precalculus_1281": {
+  "stratum": "level 4",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "11+11\\sqrt{5}",
+    "correct": true,
+    "count": 3,
+    "spellings": {
+     "11+11\\sqrt{5}": 2,
+     "11+\\frac{11\\sqrt{5}}{2}+\\frac{11\\sqrt{5}}{2}": 1
+    }
+   },
+   {
+    "key": "44",
+    "correct": false,
+    "count": 14,
+    "spellings": {
+     "44": 14
+    }
+   },
+   {
+    "key": "22+2\\sqrt{170}",
+    "correct": false,
+    "count": 10,
+    "spellings": {
+     "22+2\\sqrt{170}": 9,
+     "2\\sqrt{170}+22": 1
+    }
+   },
+   {
+    "key": "22+11\\sqrt{5}",
+    "correct": false,
+    "count": 7,
+    "spellings": {
+     "22+11\\sqrt{5}": 6,
+     "11\\sqrt{5}+22": 1
+    }
+   },
+   {
+    "key": "22+11\\sqrt{3}",
+    "correct": false,
+    "count": 6,
+    "spellings": {
+     "22+11\\sqrt{3}": 6
+    }
+   },
+   {
+    "key": "44+11\\sqrt{5}",
+    "correct": false,
+    "count": 3,
+    "spellings": {
+     "44+11\\sqrt{5}": 3
+    }
+   },
+   {
+    "key": "11+2\\sqrt{146}",
+    "correct": false,
+    "count": 3,
+    "spellings": {
+     "11+2\\sqrt{146}": 3
+    }
+   },
+   {
+    "key": "11+2\\sqrt{181}",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "11+2\\sqrt{181}": 2
+    }
+   },
+   {
+    "key": "44+4\\sqrt{110}",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "44+4\\sqrt{110}": 2
+    }
+   },
+   {
+    "key": "22+4\\sqrt{110}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "22+4\\sqrt{110}": 1
+    }
+   },
+   {
+    "key": "33",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "33": 1
+    }
+   },
+   {
+    "key": "22+2\\sqrt{165}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "22+2\\sqrt{165}": 1
+    }
+   },
+   {
+    "key": "22+11\\sqrt{2}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "22+11\\sqrt{2}": 1
+    }
+   },
+   {
+    "key": "11+22\\sqrt{3}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "11+22\\sqrt{3}": 1
+    }
+   },
+   {
+    "key": "22+2\\sqrt{146}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "22+2\\sqrt{146}": 1
+    }
+   },
+   {
+    "key": "11+11\\sqrt{3}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "11+11\\sqrt{3}": 1
+    }
+   },
+   {
+    "key": "22+22\\sqrt{2}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "22+22\\sqrt{2}": 1
+    }
+   },
+   {
+    "key": "36+2\\sqrt{157}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "36+2\\sqrt{157}": 1
+    }
+   },
+   {
+    "key": "11+\\frac{11\\sqrt{3}}{3}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "11+\\frac{11\\sqrt{3}}{3}": 1
+    }
+   },
+   {
+    "key": "11+\\frac{121\\sqrt{3}}{3}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "11+\\frac{121\\sqrt{3}}{3}": 1
+    }
+   },
+   {
+    "key": "11+2\\sqrt{221}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "11+2\\sqrt{221}": 1
+    }
+   },
+   {
+    "key": "44+2\\sqrt{170}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "44+2\\sqrt{170}": 1
+    }
+   },
+   {
+    "key": "22+\\frac{11\\sqrt{3}}{3}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "22+\\frac{11\\sqrt{3}}{3}": 1
+    }
+   }
+  ]
+ },
+ "math500_test_precalculus_356": {
+  "stratum": "level 3",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "y=-2x",
+    "correct": true,
+    "count": 64,
+    "spellings": {
+     "y=-2x+0": 4,
+     "y=-2x": 59,
+     "y = -2x": 1
+    }
+   }
+  ]
+ },
+ "math500_test_precalculus_43": {
+  "stratum": "level 1",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "(15,-29)",
+    "correct": true,
+    "count": 64,
+    "spellings": {
+     "(15,-29)": 63,
+     "(15,\\,-29)": 1
+    }
+   }
+  ]
+ },
+ "math500_test_precalculus_441": {
+  "stratum": "level 2",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "\\sin^{-1}\\!\\left(\\frac{7}{14}\\right)=30^\\circ",
+    "correct": true,
+    "count": 41,
+    "spellings": {
+     "\\sin^{-1}\\!\\left(\\frac{7}{14}\\right)=30^\\circ": 18,
+     "30^\\circ": 15,
+     "\\arcsin\\left(\\frac{7}{14}\\right)\\frac{180}{\\pi} = 30^\\circ": 1,
+     "\\sin^{-1}\\!\\left(\\frac{7}{14}\\right)\\text{ degrees} = 30^\\circ": 1,
+     "\\arcsin\\left(\\frac{7}{14}\\right)\\frac{180^\\circ}{\\pi}=30^\\circ": 1,
+     "\\arcsin\\left(\\frac{7}{14}\\right)\\text{\u00b0} = 30^\\circ": 1,
+     "\\arcsin\\left(\\frac{7}{14}\\right)^\\circ = 30^\\circ": 1,
+     "\\arcsin\\left(\\frac{7}{14}\\right)\\text{ degrees} = 30^\\circ": 1,
+     "\\sin^{-1}\\left(\\frac{7}{14}\\right)^\\circ=30^\\circ": 1,
+     "\\arcsin\\!\\left(\\frac{7}{14}\\right)=30^\\circ": 1
+    }
+   },
+   {
+    "key": "\\sin^{-1}\\!\\left(\\frac{7}{14}\\right)\\text{ degrees}",
+    "correct": false,
+    "count": 15,
+    "spellings": {
+     "\\sin^{-1}\\!\\left(\\frac{7}{14}\\right)\\text{ degrees}": 3,
+     "\\sin^{-1}\\!\\left(\\frac{7}{14}\\right) \\approx 30^\\circ": 2,
+     "\\arcsin\\left(\\frac{7}{14}\\right)^\\circ": 2,
+     "\\arcsin\\left(\\frac{7}{14}\\right) \\approx 30^\\circ": 1,
+     "\\arcsin\\!\\left(\\frac{7}{14}\\right)\\text{ degrees}": 1,
+     "\\arcsin\\!\\left(\\frac{7}{14}\\right)^\\circ \\text{ is not correct; no such vectors exist}": 1,
+     "\\sin^{-1}\\!\\left(\\frac{7}{14}\\right)\\approx 30^\\circ": 1,
+     "\\sin^{-1}\\!\\left(\\frac{7}{14}\\right)\\text{ degrees?}": 1,
+     "\\sin^{-1}\\left(\\frac{7}{14}\\right)\\approx 30^\\circ": 1,
+     "\\arcsin\\!\\left(\\frac{7}{14}\\right)^\\circ \\text{ is incorrect; no such vectors exist}": 1,
+     "\\arcsin\\!\\left(\\frac{7}{14}\\right) \\approx 30^\\circ": 1
+    }
+   },
+   {
+    "key": "60^\\circ",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "60^\\circ": 1
+    }
+   },
+   {
+    "key": "\\arcsin\\left(\\frac{7}{2\\sqrt{13}}\\right)^\\circ",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "\\arcsin\\left(\\frac{7}{2\\sqrt{13}}\\right)^\\circ": 1,
+     "\\sin^{-1}\\!\\left(\\frac{7}{2\\sqrt{13}}\\right)^\\circ": 1
+    }
+   },
+   {
+    "key": "\\sin^{-1}\\!\\left(\\frac{7}{2\\sqrt{7}}\\right)\\text{ is impossible; no such vectors exist}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\sin^{-1}\\!\\left(\\frac{7}{2\\sqrt{7}}\\right)\\text{ is impossible; no such vectors exist}": 1
+    }
+   },
+   {
+    "key": "\\sin^{-1}\\!\\left(\\frac{7}{2\\sqrt{3}}\\right)^\\circ",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\sin^{-1}\\!\\left(\\frac{7}{2\\sqrt{3}}\\right)^\\circ": 1
+    }
+   },
+   {
+    "key": "\\sin^{-1}\\!\\left(\\frac{7}{2}\\right)\\text{ is undefined, so no such vectors exist}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\sin^{-1}\\!\\left(\\frac{7}{2}\\right)\\text{ is undefined, so no such vectors exist}": 1
+    }
+   },
+   {
+    "key": "\\arcsin\\!\\left(\\frac{7}{\\sqrt{53}}\\right)^\\circ",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\arcsin\\!\\left(\\frac{7}{\\sqrt{53}}\\right)^\\circ": 1
+    }
+   },
+   {
+    "key": "\\arcsin\\left(\\frac{7}{\\sqrt{29}}\\right)^\\circ",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\arcsin\\left(\\frac{7}{\\sqrt{29}}\\right)^\\circ": 1
+    }
+   }
+  ]
+ },
+ "math500_test_precalculus_681": {
+  "stratum": "level 3",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "\\frac{1}{8}",
+    "correct": true,
+    "count": 2,
+    "spellings": {
+     "\\frac{1}{8}": 2
+    }
+   },
+   {
+    "key": "\\frac{5-\\sqrt5}{8}",
+    "correct": false,
+    "count": 46,
+    "spellings": {
+     "\\frac{5-\\sqrt5}{8}": 43,
+     "\\dfrac{5-\\sqrt5}{8}": 3
+    }
+   },
+   {
+    "key": "\\frac{3-\\sqrt5}{8}",
+    "correct": false,
+    "count": 5,
+    "spellings": {
+     "\\frac{3-\\sqrt5}{8}": 5
+    }
+   },
+   {
+    "key": "\\frac{5\\sqrt5-9}{8}",
+    "correct": false,
+    "count": 5,
+    "spellings": {
+     "\\frac{5\\sqrt5-9}{8}": 3,
+     "\\frac{5\\sqrt{5}-9}{8}": 2
+    }
+   },
+   {
+    "key": "\\frac{5\\sqrt{5}-7}{16}",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "\\frac{5\\sqrt{5}-7}{16}": 2
+    }
+   },
+   {
+    "key": "\\frac{5-\\sqrt5}{16}",
+    "correct": false,
+    "count": 2,
+    "spellings": {
+     "\\frac{5-\\sqrt5}{16}": 2
+    }
+   },
+   {
+    "key": "\\frac{1}{4}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{1}{4}": 1
+    }
+   },
+   {
+    "key": "\\frac{5\\sqrt5-9}{16}",
+    "correct": false,
+    "count": 1,
+    "spellings": {
+     "\\frac{5\\sqrt5-9}{16}": 1
+    }
+   }
+  ]
+ },
+ "math500_test_precalculus_695": {
+  "stratum": "level 2",
+  "unparsed": 0,
+  "candidates": [
+   {
+    "key": "(-\\infty,\\,0]",
+    "correct": true,
+    "count": 45,
+    "spellings": {
+     "(-\\infty,\\,0]": 45
+    }
+   },
+   {
+    "key": "(-\\infty,\\,-\\tfrac12]",
+    "correct": false,
+    "count": 19,
+    "spellings": {
+     "(-\\infty,\\,-\\tfrac12]": 15,
+     "(-\\infty,\\, -\\tfrac12]": 2,
+     "(-\\infty,-\\tfrac12]": 2
+    }
+   }
+  ]
+ }
+}

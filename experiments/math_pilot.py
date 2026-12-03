@@ -3,10 +3,13 @@
     python -m experiments.math_pilot generate --model gpt-6-luna --mode answer
     python -m experiments.math_pilot generate --model gpt-6.1-terra --mode work
     python -m experiments.math_pilot analyse          # needs the CS 577 HW2 grader; run on the laptop
+    python -m experiments.math_pilot merge            # laptop too: merge spellings, write answers.json
+    python -m experiments.math_pilot votes            # verifier calls on the pilot pools (allowed
+                                                      # before pre-registration: pilot problems only)
 
 The 60 pilot problems (12 per MATH level, seed 578, from the 200 MATH-500 problems in
 data/cs577_hw2) are listed in data/math/pilot_pids.json and are excluded from every
-confirmatory number of Part 2. No verifier is called here.
+confirmatory number of Part 2. `generate`, `analyse` and `merge` call no verifier.
 
 Two prompts, 64 answers per problem each:
   answer: reply with the boxed answer only, no working (the paper's setting);
@@ -89,6 +92,89 @@ def analyse(args):
     (ROOT / "results" / "math_pilot.json").write_text(json.dumps(out, indent=1))
 
 
+def merge(args):
+    """Merge spellings of the same value and write answers.json: the candidates a verifier scores.
+
+    Scores are kept per distinct answer, so `11` and `x=11` must be one candidate. All answers
+    graded correct form one candidate. Wrong answers are grouped by llm/merge_math500.py. Each
+    candidate is shown to the verifier as its most frequent spelling.
+    """
+    import subprocess
+    from llm.tasks import HW2
+    task = Math500(PER_LEVEL)
+    by_pid = {p["pid"]: p for p in problems("answer")}
+    pool = DATA / f"pilot_{args.pool}"
+    rows = [r for r in map(json.loads, (pool / "generations.jsonl").read_text().splitlines()) if "error" not in r]
+    graded = task.grade([(by_pid[r["pid"]], r["response"]) for r in rows])
+    right, wrong, unparsed = (collections.defaultdict(collections.Counter) for _ in range(3))
+    for r, (key, ok) in zip(rows, graded):
+        (unparsed if key is None else right if ok else wrong)[r["pid"]][str(key)] += 1
+    pids = sorted(by_pid)
+    groups = [[k for k, _ in wrong[p].most_common()] for p in pids]
+    run = subprocess.run([str(HW2 / ".venv/bin/python"), str(ROOT / "llm/merge_math500.py"), str(HW2 / "code")],
+                         input=json.dumps(groups), capture_output=True, text=True, check=True)
+    clusters = json.loads(run.stdout[run.stdout.rindex("[["):])
+    out, before, after, merged = {}, 0, 0, []
+    for pid, strings, idx in zip(pids, groups, clusters):
+        cands = []
+        if right[pid]:
+            cands.append({"key": right[pid].most_common(1)[0][0], "correct": True,
+                          "count": sum(right[pid].values()), "spellings": dict(right[pid])})
+        for c in sorted(set(idx)):
+            members = [s for s, i in zip(strings, idx) if i == c]
+            cands.append({"key": members[0], "correct": False, "count": sum(wrong[pid][m] for m in members),
+                          "spellings": {m: wrong[pid][m] for m in members}})
+        out[pid] = {"stratum": by_pid[pid]["stratum"], "unparsed": sum(unparsed[pid].values()), "candidates": cands}
+        before += len(right[pid]) + len(wrong[pid])
+        after += len(cands)
+        merged += [list(c["spellings"]) for c in cands if len(c["spellings"]) > 1]
+    (pool / "answers.json").write_text(json.dumps(out, indent=1))
+    print(f"{args.pool}: {before} distinct spellings -> {after} candidates over {len(pids)} problems")
+    for m in merged:
+        print("  merged:", m)
+
+
+def votes(args):
+    """Collect verifier calls, one round at a time, for every candidate in answers.json."""
+    import hashlib
+    from llm.codex import run_jobs
+    task = Math500(PER_LEVEL)
+    by_pid = {p["pid"]: p for p in problems("answer")}
+    pool = DATA / f"pilot_{args.pool}"
+    answers = json.loads((pool / "answers.json").read_text())
+    jobs = [{"id": f"{pid}_v{hashlib.sha1(c['key'].encode()).hexdigest()[:12]}_k{k}", "pid": pid, "key": c["key"],
+             "prompt": task.verify_prompt(by_pid[pid], c["key"])}
+            for k in range(args.votes) for pid in sorted(answers) for c in answers[pid]["candidates"]]
+    print(f"{len(jobs)} votes wanted from {args.model} on {args.pool}", flush=True)
+    run_jobs(jobs, args.model, pool / f"votes_{args.model}.jsonl", workers=args.workers, effort=args.effort)
+
+
+def scores(args):
+    """The loss split of experiments/decompose.py on the scored pilot pools. Pilot only: exploratory."""
+    from experiments.baselines import baseline_curves
+    from experiments.decompose import CALLS, study
+    from experiments.revision_checks import load_votes
+    pool = DATA / f"pilot_{args.pool}"
+    saved = json.loads((pool / "answers.json").read_text())
+    votes = load_votes(pool / f"votes_{args.model}.jsonl")
+    answers = {pid: [(c["key"], float(c["correct"])) for c in a["candidates"] for _ in range(c["count"])]
+               + [(None, 0.0)] * a["unparsed"] for pid, a in saved.items()}
+    done = [p for p in sorted(answers)
+            if all(all(j in votes[(p, k)] for j in range(CALLS)) for k, _ in answers[p] if k is not None)]
+    ns = [2, 4, 8, 16, 32, 64]
+    out = {"note": "Pilot problems only; excluded from every confirmatory number.", "model": args.model}
+    sets = {"all levels": done, "levels 3 to 5": [p for p in done if saved[p]["stratum"] in
+                                                   ("level 3", "level 4", "level 5")]}
+    sets["mixed pools"] = [p for p in done if 0 < sum(c for _, c in answers[p]) < len(answers[p])]
+    for label, pids in sets.items():
+        out[label] = study(f"{args.pool} | {args.model} | {label}", answers, pids, votes, ns)
+        mv, nosig = baseline_curves(answers, pids, ns)
+        out[label]["majority_vote"] = mv.mean(0).round(4).tolist()
+        out[label]["no_signal"] = nosig.mean(0).round(4).tolist()
+        print("  majority vote", out[label]["majority_vote"], "\n  no signal    ", out[label]["no_signal"])
+    (ROOT / "results" / f"math_pilot_scores_{args.model}.json").write_text(json.dumps(out, indent=1))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -98,5 +184,16 @@ if __name__ == "__main__":
     g.add_argument("--effort", default="none")
     g.add_argument("--workers", type=int, default=12)
     sub.add_parser("analyse")
+    m = sub.add_parser("merge")
+    m.add_argument("--pool", default="luna_answer")
+    v = sub.add_parser("votes")
+    v.add_argument("--pool", default="luna_answer")
+    v.add_argument("--model", default="gpt-6-luna")
+    v.add_argument("--effort", default="none")
+    v.add_argument("--votes", type=int, default=5)
+    v.add_argument("--workers", type=int, default=24)
+    sc = sub.add_parser("scores")
+    sc.add_argument("--pool", default="luna_answer")
+    sc.add_argument("--model", default="gpt-6-luna")
     args = ap.parse_args()
-    {"generate": generate, "analyse": analyse}[args.cmd](args)
+    {"generate": generate, "analyse": analyse, "merge": merge, "votes": votes, "scores": scores}[args.cmd](args)
