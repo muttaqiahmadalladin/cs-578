@@ -30,16 +30,25 @@ Three things follow, and they set the design of the new Part 2.
 1. **The pattern repeats on a second pool.** On Luna's own multiplication answers, averaging
    raised AUROC by 7.7 points [2.0, 13.4] and changed accuracy by 0.0 [−3.4, +3.7]: outright
    losses rose 12.8 points and tie losses fell 12.8.
-2. **For Luna the harm is mostly a tie effect, not a ranking effect.** Rounding the same
-   five-call mean back to the scores a single call produces removes the harm (47.6% against
-   46.7% for one call). A tie is broken uniformly over the *drawn* answers, so a tie works as a
-   vote weighted by how often each answer was sampled. Averaging breaks the ties and discards
-   that vote. For Gemini the ranking that replaces the vote is better than the vote; for Luna
-   it is worse. This is the hypothesis Part 2 tests.
-3. **Wrong winners are not stable across calls.** A wrong answer that outscored the correct one
-   in one Luna call does so in another call 21% of the time, against 17% overall. So "use fresh
-   calls to find the errors that persist", which the review suggested, is unlikely to work for
-   this judge, and we should not predict that it will.
+2. **For Luna the data is consistent with a tie effect, not a ranking effect.** A tie is
+   broken uniformly over the *drawn* answers, so a tie works as a vote weighted by how often
+   each answer was sampled. Averaging breaks the ties and discards that vote. Two checks:
+   - Rounding the same five-call mean back to the scores a single call produces beats the
+     unrounded mean by 4.4 points [1.1, 8.4] on Gemini's pools and 3.2 [−0.4, 8.2] on Luna's
+     own. For Gemini as judge rounding changes nothing (0.0 [−2.5, 2.5]).
+   - Breaking one-call ties over *distinct* answers, which removes the frequency weight and
+     nothing else, costs 14.2 points [10.5, 18.1] for Gemini, 8.1 [5.7, 10.6] for Luna on
+     Gemini's pools and 9.7 [4.9, 15.2] on Luna's own. For Luna that lands at or below the
+     five-call accuracy.
+   So for Gemini the ranking that replaces the vote is better than the vote; for Luna it is
+   not. This is the hypothesis Part 2 tests. Note the harm itself (Luna, five calls against
+   one at N = 64) is −3.5 [−8.8, +2.2]; the supported statement is "better ranking, no better
+   selection", and the paired result on A(64) − A(8) is the confirmed one.
+3. **Wrong winners are only weakly stable across single calls.** A wrong answer that strictly
+   outscored the correct one in one Luna call does so in another call 21% of the time, against
+   17% overall. Single calls tie often, so this understates stability; the second batch in
+   Part 2 measures it properly on five-call means. We should not predict that fresh calls
+   identify persistent errors.
 
 What this evidence does not have: a standard benchmark, more than 85 problems, a judge that
 reads the solution, or any open model. On trivia the judge has no signal and nothing happens.
@@ -81,15 +90,20 @@ judges whose ranking is weak?
 
 Steps, in order. Steps A and B use no verifier and can start at once.
 
-**A. Generator pilot (grading only).** The earlier probe had Gemini Flash at 88% on MATH-500
-with 1.29 distinct answers per problem, which is useless: almost every pool is all-correct. On
-60 problems that will *not* be in the main set, sample 16 answers each from Luna and Terra at
-effort none and keep the generator whose single-answer accuracy is nearest 40 to 60% with at
-least 4 distinct answers per problem. Use MATH levels 4 and 5 if the whole set is too easy.
+**A. Pilot, on 60 problems that will never be in the main set.** The earlier probe had Gemini
+Flash at 88% on MATH-500 with 1.29 distinct answers per problem, which is useless: almost every
+pool is all-correct. First check that the full MATH test set can still be downloaded. Then
+sample 64 answers per pilot problem from Luna and Terra at effort none and keep the generator
+with the **largest share of mixed pools** (pools holding both a correct and a wrong answer),
+not the one with the nicest mean accuracy. That share also says how many problems Step B must
+sample to reach 330. Use levels 4 and 5 only if the share is too low otherwise. The pilot
+pools are then scored by every judge, five calls, so that the pre-registration can state each
+judge's predicted direction and the power estimate. Pilot scores are allowed before the
+pre-registration commit because pilot problems are excluded from every confirmatory number.
 
 **B. Frozen pools.** At least 330 problems that have both a correct and a wrong answer among 64
-samples. MATH-500 will not supply 330 mixed pools, so draw from the full MATH test set (5,000
-problems), stratified by level and subject, sample until 330 qualify, and report how many were
+samples. MATH-500 probably cannot supply 330 mixed pools; draw from the full MATH test set (5,000
+problems) if the pilot's mixed share says so, stratified by level and subject, sample until 330 qualify, and report how many were
 discarded and why. Grading needs an answer-equivalence checker (fractions, radicals, units,
 intervals) and a hand audit of 200 graded answers, with the error rate reported. A grading
 error looks exactly like a wrong answer winning.
@@ -101,11 +115,13 @@ power for a 4-point paired interaction). Re-estimate it from the pilot before fr
 can fail:
 - P1: five-call mean has higher within-problem AUROC than one call, for each judge.
 - P2: tie losses at N = 64 fall for each judge.
-- P3: for a judge whose one-call AUROC is below a threshold fixed from the pilot, outright
-  losses rise by at least as much as tie losses fall, so accuracy at N = 64 does not improve.
-- P4: rounding the five-call mean to the one-call grid does at least as well as the unrounded
-  mean for those judges.
-- P5: plurality vote beats those judges at N = 64 and loses to the strong judge.
+- P3: named judge by judge from its pilot scores (two or three judges cannot support a fitted
+  threshold): for each judge, whether five calls improve accuracy at N = 64 or not. Expected
+  from the saved data: Gemini improves, Luna does not.
+- P4: for the judges predicted not to improve, the rounded five-call mean does at least as
+  well as the unrounded mean.
+- P5: for every judge, breaking one-call ties over distinct answers lowers accuracy.
+- P6: plurality vote beats the judges predicted not to improve at N = 64, and loses to the others.
 Primary contrast, as in the paper: the effect of five calls on A(64) − A(8), by judge.
 
 **D. Scoring.** Judges: Gemini Flash and GPT Luna (the pair that diverged), plus the open judge
@@ -176,6 +192,9 @@ without this; with it the paper has something a practitioner can use.
 
 ## Dropped or deferred
 
+- GSM8K and a code task with hidden tests (in the old Part 2): the follow-on if Part 2
+  confirms, as a second benchmark. One benchmark done properly comes first; a main-track
+  reviewer will still ask for the second.
 - More generators of different strength (old Part 3): adds data points to a claim we are no
   longer leading with.
 - The multi-step experiment (old Part 4), and the multi-step paragraph in the paper: cut.

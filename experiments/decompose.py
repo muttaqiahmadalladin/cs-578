@@ -20,6 +20,8 @@ Also reported, on the whole pools:
     averaged over problems that have both kinds;
   - the five-call mean rounded back to the nearest score a single call actually produced
     (same five calls, original score resolution);
+  - one call with top ties broken uniformly over distinct answers instead of drawn answers,
+    which removes the weight a tie gives to answers that were sampled often;
   - persistence: given that a distinct wrong answer outscored the correct answer in one call,
     how often it does so again in a different call, against the unconditional rate.
 
@@ -41,8 +43,11 @@ ROOT = Path(__file__).resolve().parent.parent
 DRAWS, CALLS = 2000, 5
 
 
-def split(S, U, n, rng):
-    """Mean (coverage, outright, tie) loss over draws of n answers."""
+def split(S, U, n, rng, K=None):
+    """Mean (coverage, outright, tie) loss over draws of n answers.
+
+    With K (an id per distinct answer) a top tie is broken uniformly over the distinct answers
+    in it, not over the drawn answers, so how often an answer was drawn no longer counts."""
     R = len(S)
     if n >= R:
         idx = np.arange(R)[None, :]
@@ -51,7 +56,11 @@ def split(S, U, n, rng):
     s, u = S[idx], U[idx]
     top = s == s.max(1, keepdims=True)
     has = u.any(1)
-    share = (u * top).sum(1) / top.sum(1)          # correct share of the top-scored draws
+    if K is None:
+        share = (u * top).sum(1) / top.sum(1)      # correct share of the top-scored draws
+    else:
+        k = K[idx]
+        share = np.array([len(set(r[t & (c == 1)])) / len(set(r[t])) for r, t, c in zip(k, top, u)])
     cov = ~has
     out = has & (share == 0)
     tie = np.where(has & (share > 0), 1 - share, 0.0)
@@ -77,10 +86,17 @@ def study(name, answers, pids, votes, ns):
         g = answers[p]
         return (np.array([-1.0 if k is None else f(p, k) for k, _ in g]), np.array([c for _, c in g], float))
 
-    def table(fs):          # (problems, len(ns), 3), averaged over the score functions in fs
-        return np.mean([[[split(*arrays(f, p), n, rng) for n in ns] for p in pids] for f in fs], 0)
+    def ids(p):
+        index = {}
+        return np.array([index.setdefault(k, len(index)) for k, _ in answers[p]])
 
-    T = {"one call": table(one), "five calls": table([five]), "five calls, rounded to the single-call grid": table([snap])}
+    def table(fs, distinct=False):   # (problems, len(ns), 3), averaged over the score functions in fs
+        return np.mean([[[split(*arrays(f, p), n, rng, ids(p) if distinct else None) for n in ns]
+                         for p in pids] for f in fs], 0)
+
+    T = {"one call": table(one), "five calls": table([five]),
+         "five calls, rounded to the single-call grid": table([snap]),
+         "one call, ties broken over distinct answers": table(one, distinct=True)}
     out = {"problems": len(pids), "N": ns, "distinct_single_call_scores": len(grid),
            "pools_with_a_correct_answer": int(sum(any(c for _, c in answers[p]) for p in pids))}
     for label, t in T.items():
@@ -89,6 +105,14 @@ def study(name, answers, pids, votes, ns):
                       "tie_loss": m[:, 2].round(4).tolist(), "accuracy": (1 - m.sum(1)).round(4).tolist()}
     d = T["five calls"] - T["one call"]
     r = T["five calls, rounded to the single-call grid"] - T["one call"]
+    acc = {k: 1 - t.sum(2) for k, t in T.items()}
+    pair = lambda a, b, i: {"difference": round(float((acc[a] - acc[b])[:, i].mean()), 4),
+                            "ci95": boot_ci((acc[a] - acc[b])[:, i])}
+    out["accuracy_contrasts"] = {
+        str(n): {"rounded_minus_unrounded_five_calls": pair("five calls, rounded to the single-call grid", "five calls", i),
+                 "one_call_distinct_ties_minus_one_call": pair("one call, ties broken over distinct answers", "one call", i),
+                 "one_call_distinct_ties_minus_five_calls": pair("one call, ties broken over distinct answers", "five calls", i)}
+        for i, n in enumerate(ns)}
     out["five_minus_one"] = {
         str(n): {"outright_loss": {"difference": round(float(d[:, i, 1].mean()), 4), "ci95": boot_ci(d[:, i, 1])},
                  "tie_loss": {"difference": round(float(d[:, i, 2].mean()), 4), "ci95": boot_ci(d[:, i, 2])},
@@ -133,6 +157,7 @@ def study(name, answers, pids, votes, ns):
         print(f"  {label:45s} coverage {o['coverage_loss'][i]:.3f} outright {o['outright_loss'][i]:.3f} "
               f"tie {o['tie_loss'][i]:.3f} accuracy {o['accuracy'][i]:.3f}")
     print("  five minus one:", json.dumps(out["five_minus_one"][str(ns[i])]))
+    print("  contrasts:", json.dumps(out["accuracy_contrasts"][str(ns[i])]))
     print("  AUROC:", out["within_problem_auroc"], "\n  persistence:", out["persistence"])
     return out
 
