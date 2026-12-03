@@ -1,0 +1,15 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "none",
+  "answers": 6400,
+  "problems": 100,
+  "base_accuracy": {
+    "date": 0.4462,
+    "month-year": 0.5863,
+    "number": 0.33,
+    "year": 0.6244
+  },
+  "distinct_answers": 1052,
+  "unparsed": 12,
+  "input_tokens": 80521408
+}

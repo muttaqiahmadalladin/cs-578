@@ -1,0 +1,13 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "answers": 3200,
+  "problems": 50,
+  "base_accuracy": {
+    "4 digits": 1.0,
+    "5 digits": 0.9988
+  },
+  "distinct_answers": 52,
+  "unparsed": 0,
+  "input_tokens": 44896000
+}
