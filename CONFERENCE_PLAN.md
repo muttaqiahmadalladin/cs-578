@@ -1,41 +1,65 @@
 # Plan: from workshop paper to conference paper
 
-Written 2 December 2026. The current draft (`paper/main.pdf`) is a workshop paper. This file
-lists what is missing for a main-track submission, split into parts that different people (or
-their agents) can run without stepping on each other.
+Written 2 December 2026. **Revised 3 December 2026** after an outside review of the draft and a
+set of checks on the saved data (`experiments/decompose.py`, `results/decompose.json`). The
+revision changes what the paper is about and replaces Parts 2 to 4. Part 1 is unchanged and done.
 
 **Before you start a part, put your name and the date in its "Owner" line and push that edit.
 One owner per part.**
 
-## Where we stand
+## What changed on 3 December, and why
 
-What the paper has: the finite-score formula applied to saved pools; three tasks
-(multiplication, SimpleQA numbers and dates, Math Stack Exchange accepted answers); three
-verifiers; one to five verifier calls crossed with the sampling budget; a simulation that
-holds each verifier's scores fixed and varies the generator's accuracy.
+The old plan tried to strengthen "the top of the score distribution decides Best-of-N" and the
+break-even rule. The first is prior work (Dorner et al.; Gui et al.) and the second was only
+half confirmed in Part 1. The review proposed a different headline, and the saved data supports it:
 
-What a main-track reviewer will object to:
+> **Spending more verifier calls can improve the verifier's pairwise ranking and still not
+> improve, or even worsen, the answer that Best-of-N selects.**
 
-1. The theory is prior work (Dorner et al.; Gui et al.). The experiments have to carry the paper.
-2. The break-even claim ("sampling helps a generator whose accuracy is below the verifier's
-   top-score reliability, and hurts one above it") is shown only by simulation.
-3. Small, non-standard tasks (85 to 100 problems; mental multiplication) and verifiers that
-   reviewers do not know (Jev, GPT Luna). Gui et al. already use MATH-500 and GSM8K.
-4. One generator per problem set, so base accuracy varies only across problems.
-5. Close concurrent work nobody on the team has read in full (see Part 5).
+What the saved data shows (all exploratory, no new calls; whole pool drawn, five calls against one):
+
+| Pool, verifier | Within-problem AUROC | Lost outright | Lost in a top tie | Accuracy | Five-call mean rounded to the one-call score grid |
+|---|---|---|---|---|---|
+| Gemini mult. (85), Gemini | 0.68 → 0.90 | 5.9 → 9.4% | 35.6 → 9.4% | 58.5 → 81.2% | 81.2% |
+| Gemini mult. (85), Luna | 0.55 → 0.61 | 36.0 → 52.9% | 17.3 → 3.9% | 46.7 → 43.2% | 47.6% |
+| Luna mult. (50, N = 128), Luna | 0.60 → 0.67 | 21.2 → 34.0% | 14.9 → 2.1% | 27.9 → 27.9% | 31.0% |
+| Luna trivia (100), Luna | 0.50 → 0.51 | 38.8 → 43.0% | 4.5 → 1.7% | 24.7 → 23.3% | 23.7% |
+
+Three things follow, and they set the design of the new Part 2.
+
+1. **The pattern repeats on a second pool.** On Luna's own multiplication answers, averaging
+   raised AUROC by 7.7 points [2.0, 13.4] and changed accuracy by 0.0 [−3.4, +3.7]: outright
+   losses rose 12.8 points and tie losses fell 12.8.
+2. **For Luna the harm is mostly a tie effect, not a ranking effect.** Rounding the same
+   five-call mean back to the scores a single call produces removes the harm (47.6% against
+   46.7% for one call). A tie is broken uniformly over the *drawn* answers, so a tie works as a
+   vote weighted by how often each answer was sampled. Averaging breaks the ties and discards
+   that vote. For Gemini the ranking that replaces the vote is better than the vote; for Luna
+   it is worse. This is the hypothesis Part 2 tests.
+3. **Wrong winners are not stable across calls.** A wrong answer that outscored the correct one
+   in one Luna call does so in another call 21% of the time, against 17% overall. So "use fresh
+   calls to find the errors that persist", which the review suggested, is unlikely to work for
+   this judge, and we should not predict that it will.
+
+What this evidence does not have: a standard benchmark, more than 85 problems, a judge that
+reads the solution, or any open model. On trivia the judge has no signal and nothing happens.
+That is the gap the plan closes.
 
 ## Venue and dates
 
-- ICLR 2027 main track: the paper deadline was 25 September 2026. It has passed.
-- Realistic targets, in order of time: an ICLR 2027 workshop, ICML 2027, TMLR (rolling),
-  NeurIPS 2027. **None of these dates has been checked. Whoever owns Part 5 should confirm them.**
+- ICML 2027: abstract 14 January 2027, full paper 22 January 2027, 11:59 PM AoE, 8 pages plus
+  appendices, no extensions. Read from icml.cc/Conferences/2027/CallForPapers on 3 December 2026;
+  the page says the submission process may be updated by 15 December.
+- The experiments in Part 2 are days of compute, not weeks. The time risk is writing the paper
+  in the new framing with three authors, and Part 6.
+- ICLR 2027 main track has passed. Workshop, TMLR and NeurIPS 2027 dates are still unchecked.
 
 ## Rules for every part
 
 - Commit the analysis and the directional predictions to the pre-registration file **before**
   any verifier score for that part exists. Git history is the evidence.
 - Never change a saved prompt, seed or problem set. New conditions go in new files.
-- Scores are cached per distinct answer. Do not re-score an answer that already has a score.
+- Do not re-score an answer under a condition that already has its score.
 - Report failed predictions.
 - `git pull` before you commit; commit data and results together; push.
 - Keys stay in the environment or in the git-ignored `secrets.yaml`.
@@ -44,75 +68,127 @@ What a main-track reviewer will object to:
 
 **Owner: Muttaqi (with Claude). Done 2 December 2026: `results/transfer.json`, paper Table "Predicting a target generator".**
 
-Result, mixed: on trivia both pre-specified tests were confirmed for Terra and Sol; on multiplication neither was
-for Terra, and Sol was 99.9% correct there, so that cell is uninformative. This narrows the simulation claim: it
-holds where generators share errors. The paper's abstract, conclusion and multi-step paragraph say so. No figure was made; the paper has a table.
-Open follow-up for Part 3: a generator between Terra and Sol on multiplication (or 6- and 7-digit problems for Sol).
+Mixed: confirmed on trivia for Terra and Sol, not confirmed on multiplication. In the rewrite
+this becomes a short section or an appendix. Nothing further is planned here.
 
-Question: can one generator's scored answers predict what Best-of-N does for a different,
-stronger or weaker generator on the same problems?
-
-- Problems: the 50 multiplication problems and 100 trivia questions GPT Luna already answered.
-- New generators on those same problems: GPT Terra (effort none) and GPT Sol (effort low; it
-  rejects effort none), 64 answers each. Generation is running on the Mac Mini in `~/cs-578-mse`.
-- Verifier: Jev, one call per distinct new answer, plus one call for each problem's true answer
-  so that problems a generator never got right can still be used.
-- Prediction: for a target generator, take its per-problem base accuracy (needs grading only,
-  no verifier) and the *source* generator's correct and incorrect score distributions, and
-  compute the curve with the formula, as in `experiments/simulate_base.py`.
-- Measured: the target generator's own exact finite-pool curve.
-- Tests, fixed in `data/transfer/PREREGISTRATION.md` before scoring: sign of the change from
-  one to 64 answers in each generator-by-difficulty cell; error of the prediction at N = 64
-  against a no-change baseline; agreement of the simple rule "base accuracy below the source's
-  top-score reliability".
-- Output: `experiments/transfer.py`, `results/transfer.json`, one figure, one paper section.
-
-Cost: about 19,000 generation calls and a few thousand Jev calls. Under a day on the Mac Mini.
-
-## Part 2. Standard benchmarks and an open verifier
+## Part 2. Pre-registered replication on a standard benchmark (the main experiment)
 
 **Owner: unclaimed.**
 
-Goal: the main effects on tasks reviewers recognise, with a verifier anyone can run.
+Question: on MATH, does averaging five verifier calls raise within-problem AUROC for every
+judge, cut tie losses for every judge, and still leave Best-of-64 no better (or worse) for the
+judges whose ranking is weak?
 
-- Tasks: MATH-500 and GSM8K (exact answers), and one code task with hidden tests (for example
-  HumanEval+ or MBPP+). At least 300 problems per task.
-- Generators: two of different strength, 32 to 64 answers per problem.
-- Verifiers: one open-weights model served locally (Ollama on the Mac Mini works) and one API
-  model, each with one and five calls.
-- Analysis: the paired calls-by-budget table (`paper/tab_votes_paired.tex`) and the
-  base-accuracy simulation, rerun unchanged on the new data.
-- Note: an earlier probe found Gemini Flash 88% correct on MATH-500, so use the hard levels or a
-  weaker generator, otherwise almost every pool is all-correct and carries no information.
+Steps, in order. Steps A and B use no verifier and can start at once.
 
-Cost: the largest part. Roughly 60,000 to 100,000 generation calls plus verifier calls.
+**A. Generator pilot (grading only).** The earlier probe had Gemini Flash at 88% on MATH-500
+with 1.29 distinct answers per problem, which is useless: almost every pool is all-correct. On
+60 problems that will *not* be in the main set, sample 16 answers each from Luna and Terra at
+effort none and keep the generator whose single-answer accuracy is nearest 40 to 60% with at
+least 4 distinct answers per problem. Use MATH levels 4 and 5 if the whole set is too easy.
 
-## Part 3. Generators of naturally different strength
+**B. Frozen pools.** At least 330 problems that have both a correct and a wrong answer among 64
+samples. MATH-500 will not supply 330 mixed pools, so draw from the full MATH test set (5,000
+problems), stratified by level and subject, sample until 330 qualify, and report how many were
+discarded and why. Grading needs an answer-equivalence checker (fractions, radicals, units,
+intervals) and a hand audit of 200 graded answers, with the error rate reported. A grading
+error looks exactly like a wrong answer winning.
 
-**Owner: unclaimed. Partly covered by Part 1; do after it.**
+The 330 comes from the paired interval we already have (per-problem SD near 25 points, 80%
+power for a 4-point paired interaction). Re-estimate it from the pilot before freezing.
 
-Extend Part 1 beyond one model family: add an open model and Gemini Flash (its quota resets
-around 5 December) on the same problems, so the base-accuracy story does not rest on the
-simulated high end.
+**C. Pre-registration** in `data/math/PREREGISTRATION.md`, before any score. Predictions that
+can fail:
+- P1: five-call mean has higher within-problem AUROC than one call, for each judge.
+- P2: tie losses at N = 64 fall for each judge.
+- P3: for a judge whose one-call AUROC is below a threshold fixed from the pilot, outright
+  losses rise by at least as much as tie losses fall, so accuracy at N = 64 does not improve.
+- P4: rounding the five-call mean to the one-call grid does at least as well as the unrounded
+  mean for those judges.
+- P5: plurality vote beats those judges at N = 64 and loses to the strong judge.
+Primary contrast, as in the paper: the effect of five calls on A(64) − A(8), by judge.
 
-## Part 4. A small multi-step experiment (optional)
+**D. Scoring.** Judges: Gemini Flash and GPT Luna (the pair that diverged), plus the open judge
+from Part 3 if it exists. Two conditions, and the pre-registration must say which is primary:
+- *Answer only, one score per distinct answer* (primary: this is the paper's design, and the
+  tie-as-vote mechanism lives here). About 330 × ~8 distinct × 5 calls ≈ 13,000 calls per judge.
+- *Full solution shown, judge may reason, one score per sample* (secondary: answers the
+  objection "your judges never saw the work"). 330 × 64 × 5 ≈ 105,000 calls per judge. At the
+  roughly 200 calls a minute one machine manages through Codex that is about 9 hours per judge
+  for Luna; for Gemini it depends on the quota. If the quota does not allow it, run this
+  condition on a pre-specified 110-problem subset and say so in advance.
+- A second, independent batch of five calls on a pre-specified 100-problem subset, to measure
+  how repeatable outright losses are (item 3 above predicts: weakly).
+
+**E. Analysis.** `experiments/decompose.py` and the paired table, rerun unchanged: coverage,
+outright and tie losses at each N; AUROC; rounded mean; plurality, random-distinct and
+score-weighted vote as baselines; all with paired bootstrap intervals over problems.
+
+Done means: `results/math_*.json`, one table and one figure, every prediction reported as
+confirmed or not.
+
+## Part 3. An open judge with token probabilities
+
+**Owner: unclaimed. Blocked on hardware; does not block Part 2.**
+
+Reviewers cannot rerun Jev or Luna, and Kwok et al. change how scores are read from logits, so
+one open judge matters. Neither of Muttaqi's machines has a model server (Mac Mini 8 GB, laptop
+16 GB), so this needs either a small model (4B parameters or less, quantised) downloaded with
+Muttaqi's approval, or a collaborator with a GPU. Whoever takes it must first check that the
+server returns log-probabilities for the score token. Then, on the Part 2 pools: one sampled
+score, five sampled scores, and the expected score from the logits of one call. The last
+comparison separates "more calls" from "finer scores" directly.
+
+## Part 4. Repair the rewording result
+
+**Owner: unclaimed.** Small.
+
+The 10.3-point gap compares rewrites, each scored with a fresh Jev call, against a reference
+that reuses the source's single cached score. Fresh calls to a noisy judge alone could produce
+part of the gap. Control: re-score the *unchanged* human answers with fresh Jev calls, as many
+times as each has rewrites, and rebuild the field from those. About 15,000 Jev calls. Also audit
+100 rewrites by hand for changed meaning. Until this is done the rewording result belongs in
+the appendix with a narrower claim.
+
+## Part 5. A held-out consequence (only if Part 2 confirms)
 
 **Owner: unclaimed.**
 
-The paper's paragraph on multi-step tasks is an illustration under an independence assumption.
-To claim more: chained arithmetic with T steps, each step chosen by Best-of-N with a verifier,
-measuring task success against T and N. Only worth doing if Parts 1 and 2 land.
+Split the Part 2 problems in two. On one half, fit the rule "average the judge's calls if its
+one-call AUROC is above t, otherwise use plurality (or the rounded mean)". Test it on the other
+half at matched total cost against plurality, score-weighted voting, plain Best-of-N and
+Majority of the Bests. A clean replication with a mechanism can stand as an evaluation paper
+without this; with it the paper has something a practitioner can use.
 
-## Part 5. Reading and positioning (needs a human)
+## Part 6. Reading and positioning (needs a human)
 
-**Owner: unclaimed.**
+**Owner: unclaimed. Can start today.**
 
-- Read in full: Dorner et al. (ROC-n-reroll), Gui et al. (arXiv 2610.34375), and "Sample, Mix,
-  or Verify? Allocating Test-Time Compute under Imperfect Verifiers" (arXiv 2610.23255, found by
-  search, not yet read or cited).
+- Read in full: Dorner et al. (ROC-n-reroll, arXiv 2507.12399), Gui et al. (arXiv 2610.34375),
+  "Sample, Mix, or Verify?" (arXiv 2610.23255).
+- Named by the outside review and **not checked by anyone on the team**: Kwok et al.,
+  "LLM-as-a-Verifier" (arXiv 2607.05391); Singhi et al. (arXiv 2504.01005); Yano; Landesberg;
+  Iyengar; Wu et al., reWordBench (EMNLP 2025); Majority of the Bests (NeurIPS 2025). Confirm
+  each exists and says what the review says before it is cited. The closest threat is anything
+  that already reports "averaging improves ranking but not selection".
 - Verify the two citations added from memory: Ord 2025 and Sinha et al. 2025.
-- Confirm venue deadlines and move the paper into the venue's template.
+- Move the paper into the ICML template.
+
+## Dropped or deferred
+
+- More generators of different strength (old Part 3): adds data points to a claim we are no
+  longer leading with.
+- The multi-step experiment (old Part 4), and the multi-step paragraph in the paper: cut.
+- Larger N on arithmetic.
+
+## Paper changes waiting for the rewrite (not now)
+
+Lead with the ranking-versus-selection result and the loss split; promote plurality and
+random-distinct baselines to the main text (on trivia plurality gets 35.5% against 23 to 25% for
+every judge); shorten the transfer section; move rewording to the appendix until Part 4; cut the
+multi-step paragraph.
 
 ## Order
 
-Part 1 first. When it is done and pushed, claim Part 2 or 3. Part 5 can start any time.
+Part 2 steps A and B now. Part 6 in parallel, by a human. Part 4 any time. Part 3 when hardware
+is settled. Part 5 last.
