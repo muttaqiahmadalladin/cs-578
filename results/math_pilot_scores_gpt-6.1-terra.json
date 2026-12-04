@@ -1,0 +1,1510 @@
+{
+ "note": "Pilot problems only; excluded from every confirmatory number.",
+ "model": "gpt-6.1-terra",
+ "all levels": {
+  "problems": 60,
+  "N": [
+   2,
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "distinct_single_call_scores": 9,
+  "pools_with_a_correct_answer": 49,
+  "one call": {
+   "coverage_loss": [
+    0.4116,
+    0.3564,
+    0.2952,
+    0.24,
+    0.2021,
+    0.1833
+   ],
+   "outright_loss": [
+    0.004,
+    0.0114,
+    0.023,
+    0.0363,
+    0.0471,
+    0.0533
+   ],
+   "tie_loss": [
+    0.0131,
+    0.0311,
+    0.0548,
+    0.081,
+    0.1007,
+    0.1067
+   ],
+   "accuracy": [
+    0.5713,
+    0.6011,
+    0.627,
+    0.6428,
+    0.65,
+    0.6567
+   ]
+  },
+  "five calls": {
+   "coverage_loss": [
+    0.4133,
+    0.3557,
+    0.2947,
+    0.2404,
+    0.2022,
+    0.1833
+   ],
+   "outright_loss": [
+    0.0067,
+    0.0184,
+    0.0371,
+    0.0552,
+    0.0651,
+    0.0667
+   ],
+   "tie_loss": [
+    0.0054,
+    0.0119,
+    0.0199,
+    0.0302,
+    0.0424,
+    0.0498
+   ],
+   "accuracy": [
+    0.5746,
+    0.614,
+    0.6483,
+    0.6741,
+    0.6903,
+    0.7002
+   ]
+  },
+  "five calls, rounded to the single-call grid": {
+   "coverage_loss": [
+    0.4111,
+    0.356,
+    0.2939,
+    0.2399,
+    0.2024,
+    0.1833
+   ],
+   "outright_loss": [
+    0.0024,
+    0.0099,
+    0.0254,
+    0.0447,
+    0.0609,
+    0.0667
+   ],
+   "tie_loss": [
+    0.0099,
+    0.0241,
+    0.0403,
+    0.0542,
+    0.0645,
+    0.0692
+   ],
+   "accuracy": [
+    0.5766,
+    0.61,
+    0.6404,
+    0.6612,
+    0.6721,
+    0.6808
+   ]
+  },
+  "one call, ties broken over distinct answers": {
+   "coverage_loss": [
+    0.4121,
+    0.3561,
+    0.2953,
+    0.24,
+    0.2023,
+    0.1833
+   ],
+   "outright_loss": [
+    0.0042,
+    0.0113,
+    0.0232,
+    0.0361,
+    0.0471,
+    0.0533
+   ],
+   "tie_loss": [
+    0.013,
+    0.0303,
+    0.0537,
+    0.0824,
+    0.1094,
+    0.1291
+   ],
+   "accuracy": [
+    0.5708,
+    0.6023,
+    0.6278,
+    0.6415,
+    0.6413,
+    0.6342
+   ]
+  },
+  "accuracy_contrasts": {
+   "2": {
+    "rounded_minus_unrounded_five_calls": {
+     "difference": 0.002,
+     "ci95": [
+      -0.0016,
+      0.0069
+     ]
+    },
+    "one_call_distinct_ties_minus_one_call": {
+     "difference": -0.0005,
+     "ci95": [
+      -0.0013,
+      0.0002
+     ]
+    },
+    "one_call_distinct_ties_minus_five_calls": {
+     "difference": -0.0038,
+     "ci95": [
+      -0.0089,
+      0.0014
+     ]
+    }
+   },
+   "4": {
+    "rounded_minus_unrounded_five_calls": {
+     "difference": -0.0039,
+     "ci95": [
+      -0.0108,
+      0.0031
+     ]
+    },
+    "one_call_distinct_ties_minus_one_call": {
+     "difference": 0.0012,
+     "ci95": [
+      -0.0027,
+      0.0049
+     ]
+    },
+    "one_call_distinct_ties_minus_five_calls": {
+     "difference": -0.0117,
+     "ci95": [
+      -0.0249,
+      0.0002
+     ]
+    }
+   },
+   "8": {
+    "rounded_minus_unrounded_five_calls": {
+     "difference": -0.0079,
+     "ci95": [
+      -0.0219,
+      0.003
+     ]
+    },
+    "one_call_distinct_ties_minus_one_call": {
+     "difference": 0.0008,
+     "ci95": [
+      -0.0088,
+      0.0101
+     ]
+    },
+    "one_call_distinct_ties_minus_five_calls": {
+     "difference": -0.0205,
+     "ci95": [
+      -0.0454,
+      0.002
+     ]
+    }
+   },
+   "16": {
+    "rounded_minus_unrounded_five_calls": {
+     "difference": -0.0129,
+     "ci95": [
+      -0.0334,
+      0.0019
+     ]
+    },
+    "one_call_distinct_ties_minus_one_call": {
+     "difference": -0.0013,
+     "ci95": [
+      -0.0166,
+      0.014
+     ]
+    },
+    "one_call_distinct_ties_minus_five_calls": {
+     "difference": -0.0326,
+     "ci95": [
+      -0.0704,
+      -0.0
+     ]
+    }
+   },
+   "32": {
+    "rounded_minus_unrounded_five_calls": {
+     "difference": -0.0182,
+     "ci95": [
+      -0.0458,
+      0.0005
+     ]
+    },
+    "one_call_distinct_ties_minus_one_call": {
+     "difference": -0.0087,
+     "ci95": [
+      -0.0311,
+      0.0122
+     ]
+    },
+    "one_call_distinct_ties_minus_five_calls": {
+     "difference": -0.049,
+     "ci95": [
+      -0.0976,
+      -0.0072
+     ]
+    }
+   },
+   "64": {
+    "rounded_minus_unrounded_five_calls": {
+     "difference": -0.0194,
+     "ci95": [
+      -0.0477,
+      0.0
+     ]
+    },
+    "one_call_distinct_ties_minus_one_call": {
+     "difference": -0.0224,
+     "ci95": [
+      -0.0518,
+      0.0028
+     ]
+    },
+    "one_call_distinct_ties_minus_five_calls": {
+     "difference": -0.0659,
+     "ci95": [
+      -0.1209,
+      -0.0179
+     ]
+    }
+   }
+  },
+  "five_minus_one": {
+   "2": {
+    "outright_loss": {
+     "difference": 0.0027,
+     "ci95": [
+      -0.0011,
+      0.0083
+     ]
+    },
+    "tie_loss": {
+     "difference": -0.0077,
+     "ci95": [
+      -0.0123,
+      -0.0037
+     ]
+    },
+    "accuracy": {
+     "difference": 0.0033,
+     "ci95": [
+      -0.0018,
+      0.0083
+     ]
+    },
+    "accuracy_rounded": {
+     "difference": 0.0053,
+     "ci95": [
+      0.0015,
+      0.0096
+     ]
+    }
+   },
+   "4": {
+    "outright_loss": {
+     "difference": 0.0069,
+     "ci95": [
+      -0.0029,
+      0.0191
+     ]
+    },
+    "tie_loss": {
+     "difference": -0.0192,
+     "ci95": [
+      -0.0309,
+      -0.009
+     ]
+    },
+    "accuracy": {
+     "difference": 0.0129,
+     "ci95": [
+      0.0011,
+      0.0267
+     ]
+    },
+    "accuracy_rounded": {
+     "difference": 0.009,
+     "ci95": [
+      0.0006,
+      0.0191
+     ]
+    }
+   },
+   "8": {
+    "outright_loss": {
+     "difference": 0.0141,
+     "ci95": [
+      -0.0038,
+      0.0363
+     ]
+    },
+    "tie_loss": {
+     "difference": -0.0349,
+     "ci95": [
+      -0.0581,
+      -0.0154
+     ]
+    },
+    "accuracy": {
+     "difference": 0.0213,
+     "ci95": [
+      0.0005,
+      0.0462
+     ]
+    },
+    "accuracy_rounded": {
+     "difference": 0.0134,
+     "ci95": [
+      -0.0028,
+      0.0338
+     ]
+    }
+   },
+   "16": {
+    "outright_loss": {
+     "difference": 0.0189,
+     "ci95": [
+      -0.0052,
+      0.0481
+     ]
+    },
+    "tie_loss": {
+     "difference": -0.0507,
+     "ci95": [
+      -0.0874,
+      -0.0209
+     ]
+    },
+    "accuracy": {
+     "difference": 0.0313,
+     "ci95": [
+      0.0011,
+      0.0688
+     ]
+    },
+    "accuracy_rounded": {
+     "difference": 0.0184,
+     "ci95": [
+      -0.0046,
+      0.0483
+     ]
+    }
+   },
+   "32": {
+    "outright_loss": {
+     "difference": 0.0179,
+     "ci95": [
+      -0.0093,
+      0.0504
+     ]
+    },
+    "tie_loss": {
+     "difference": -0.0583,
+     "ci95": [
+      -0.1047,
+      -0.0211
+     ]
+    },
+    "accuracy": {
+     "difference": 0.0403,
+     "ci95": [
+      0.0038,
+      0.0874
+     ]
+    },
+    "accuracy_rounded": {
+     "difference": 0.0222,
+     "ci95": [
+      -0.0052,
+      0.0587
+     ]
+    }
+   },
+   "64": {
+    "outright_loss": {
+     "difference": 0.0133,
+     "ci95": [
+      -0.0167,
+      0.0467
+     ]
+    },
+    "tie_loss": {
+     "difference": -0.0568,
+     "ci95": [
+      -0.1059,
+      -0.0177
+     ]
+    },
+    "accuracy": {
+     "difference": 0.0435,
+     "ci95": [
+      0.0054,
+      0.0924
+     ]
+    },
+    "accuracy_rounded": {
+     "difference": 0.0241,
+     "ci95": [
+      -0.0052,
+      0.0629
+     ]
+    }
+   }
+  },
+  "within_problem_auroc": {
+   "problems": 26,
+   "one call": 0.8191,
+   "five calls": 0.8794,
+   "difference": 0.0603,
+   "ci95": [
+    0.0044,
+    0.1124
+   ]
+  },
+  "persistence": {
+   "wrong_answer_beats_correct_rate": 0.0564,
+   "rate_given_it_did_in_another_call": 0.25,
+   "ordered_call_pairs": 3120
+  },
+  "majority_vote": [
+   0.5365,
+   0.5398,
+   0.5398,
+   0.5373,
+   0.5336,
+   0.5333
+  ],
+  "no_signal": [
+   0.5365,
+   0.5345,
+   0.5293,
+   0.5216,
+   0.5065,
+   0.4836
+  ]
+ },
+ "levels 3 to 5": {
+  "problems": 36,
+  "N": [
+   2,
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "distinct_single_call_scores": 9,
+  "pools_with_a_correct_answer": 27,
+  "one call": {
+   "coverage_loss": [
+    0.5876,
+    0.514,
+    0.4249,
+    0.342,
+    0.2808,
+    0.25
+   ],
+   "outright_loss": [
+    0.0041,
+    0.0142,
+    0.0294,
+    0.046,
+    0.0591,
+    0.0667
+   ],
+   "tie_loss": [
+    0.0163,
+    0.041,
+    0.0788,
+    0.1214,
+    0.1571,
+    0.1692
+   ],
+   "accuracy": [
+    0.392,
+    0.4308,
+    0.4669,
+    0.4905,
+    0.503,
+    0.5141
+   ]
+  },
+  "five calls": {
+   "coverage_loss": [
+    0.5862,
+    0.5124,
+    0.424,
+    0.3431,
+    0.2815,
+    0.25
+   ],
+   "outright_loss": [
+    0.005,
+    0.0194,
+    0.0432,
+    0.0661,
+    0.081,
+    0.0833
+   ],
+   "tie_loss": [
+    0.0045,
+    0.0128,
+    0.026,
+    0.0435,
+    0.0631,
+    0.0756
+   ],
+   "accuracy": [
+    0.4044,
+    0.4554,
+    0.5068,
+    0.5473,
+    0.5744,
+    0.5911
+   ]
+  },
+  "five calls, rounded to the single-call grid": {
+   "coverage_loss": [
+    0.588,
+    0.5131,
+    0.426,
+    0.342,
+    0.2815,
+    0.25
+   ],
+   "outright_loss": [
+    0.0038,
+    0.0157,
+    0.0363,
+    0.0639,
+    0.081,
+    0.0833
+   ],
+   "tie_loss": [
+    0.0091,
+    0.0255,
+    0.0464,
+    0.0708,
+    0.0943,
+    0.108
+   ],
+   "accuracy": [
+    0.3992,
+    0.4457,
+    0.4913,
+    0.5233,
+    0.5432,
+    0.5587
+   ]
+  },
+  "one call, ties broken over distinct answers": {
+   "coverage_loss": [
+    0.5885,
+    0.5134,
+    0.4241,
+    0.3416,
+    0.2814,
+    0.25
+   ],
+   "outright_loss": [
+    0.0038,
+    0.0137,
+    0.0295,
+    0.0461,
+    0.0593,
+    0.0667
+   ],
+   "tie_loss": [
+    0.016,
+    0.0387,
+    0.0741,
+    0.1192,
+    0.1644,
+    0.1976
+   ],
+   "accuracy": [
+    0.3916,
+    0.4342,
+    0.4723,
+    0.493,
+    0.4949,
+    0.4858
+   ]
+  },
+  "accuracy_contrasts": {
+   "2": {
+    "rounded_minus_unrounded_five_calls": {
+     "difference": -0.0052,
+     "ci95": [
+      -0.0091,
+      -0.0016
+     ]
+    },
+    "one_call_distinct_ties_minus_one_call": {
+     "difference": -0.0004,
+     "ci95": [
+      -0.0016,
+      0.0008
+     ]
+    },
+    "one_call_distinct_ties_minus_five_calls": {
+     "difference": -0.0128,
+     "ci95": [
+      -0.0203,
+      -0.0062
+     ]
+    }
+   },
+   "4": {
+    "rounded_minus_unrounded_five_calls": {
+     "difference": -0.0096,
+     "ci95": [
+      -0.0199,
+      -0.0019
+     ]
+    },
+    "one_call_distinct_ties_minus_one_call": {
+     "difference": 0.0034,
+     "ci95": [
+      -0.0011,
+      0.0082
+     ]
+    },
+    "one_call_distinct_ties_minus_five_calls": {
+     "difference": -0.0211,
+     "ci95": [
+      -0.0414,
+      -0.0042
+     ]
+    }
+   },
+   "8": {
+    "rounded_minus_unrounded_five_calls": {
+     "difference": -0.0156,
+     "ci95": [
+      -0.0376,
+      0.0004
+     ]
+    },
+    "one_call_distinct_ties_minus_one_call": {
+     "difference": 0.0054,
+     "ci95": [
+      -0.0064,
+      0.0172
+     ]
+    },
+    "one_call_distinct_ties_minus_five_calls": {
+     "difference": -0.0345,
+     "ci95": [
+      -0.0727,
+      -0.0014
+     ]
+    }
+   },
+   "16": {
+    "rounded_minus_unrounded_five_calls": {
+     "difference": -0.024,
+     "ci95": [
+      -0.0576,
+      0.0005
+     ]
+    },
+    "one_call_distinct_ties_minus_one_call": {
+     "difference": 0.0025,
+     "ci95": [
+      -0.0208,
+      0.0248
+     ]
+    },
+    "one_call_distinct_ties_minus_five_calls": {
+     "difference": -0.0543,
+     "ci95": [
+      -0.1107,
+      -0.004
+     ]
+    }
+   },
+   "32": {
+    "rounded_minus_unrounded_five_calls": {
+     "difference": -0.0312,
+     "ci95": [
+      -0.0756,
+      -0.0008
+     ]
+    },
+    "one_call_distinct_ties_minus_one_call": {
+     "difference": -0.0081,
+     "ci95": [
+      -0.0441,
+      0.0244
+     ]
+    },
+    "one_call_distinct_ties_minus_five_calls": {
+     "difference": -0.0795,
+     "ci95": [
+      -0.1513,
+      -0.0123
+     ]
+    }
+   },
+   "64": {
+    "rounded_minus_unrounded_five_calls": {
+     "difference": -0.0323,
+     "ci95": [
+      -0.0796,
+      0.0
+     ]
+    },
+    "one_call_distinct_ties_minus_one_call": {
+     "difference": -0.0283,
+     "ci95": [
+      -0.0758,
+      0.0122
+     ]
+    },
+    "one_call_distinct_ties_minus_five_calls": {
+     "difference": -0.1053,
+     "ci95": [
+      -0.1898,
+      -0.0279
+     ]
+    }
+   }
+  },
+  "five_minus_one": {
+   "2": {
+    "outright_loss": {
+     "difference": 0.0009,
+     "ci95": [
+      -0.0022,
+      0.0043
+     ]
+    },
+    "tie_loss": {
+     "difference": -0.0118,
+     "ci95": [
+      -0.0183,
+      -0.0057
+     ]
+    },
+    "accuracy": {
+     "difference": 0.0123,
+     "ci95": [
+      0.006,
+      0.0195
+     ]
+    },
+    "accuracy_rounded": {
+     "difference": 0.0072,
+     "ci95": [
+      0.0014,
+      0.0139
+     ]
+    }
+   },
+   "4": {
+    "outright_loss": {
+     "difference": 0.0052,
+     "ci95": [
+      -0.0061,
+      0.0189
+     ]
+    },
+    "tie_loss": {
+     "difference": -0.0282,
+     "ci95": [
+      -0.0446,
+      -0.0129
+     ]
+    },
+    "accuracy": {
+     "difference": 0.0246,
+     "ci95": [
+      0.0066,
+      0.0454
+     ]
+    },
+    "accuracy_rounded": {
+     "difference": 0.0149,
+     "ci95": [
+      0.001,
+      0.031
+     ]
+    }
+   },
+   "8": {
+    "outright_loss": {
+     "difference": 0.0138,
+     "ci95": [
+      -0.0099,
+      0.0447
+     ]
+    },
+    "tie_loss": {
+     "difference": -0.0528,
+     "ci95": [
+      -0.0863,
+      -0.0224
+     ]
+    },
+    "accuracy": {
+     "difference": 0.0399,
+     "ci95": [
+      0.0062,
+      0.0779
+     ]
+    },
+    "accuracy_rounded": {
+     "difference": 0.0244,
+     "ci95": [
+      -0.0026,
+      0.0562
+     ]
+    }
+   },
+   "16": {
+    "outright_loss": {
+     "difference": 0.0201,
+     "ci95": [
+      -0.0136,
+      0.0628
+     ]
+    },
+    "tie_loss": {
+     "difference": -0.078,
+     "ci95": [
+      -0.1302,
+      -0.0309
+     ]
+    },
+    "accuracy": {
+     "difference": 0.0568,
+     "ci95": [
+      0.0083,
+      0.1112
+     ]
+    },
+    "accuracy_rounded": {
+     "difference": 0.0328,
+     "ci95": [
+      -0.0051,
+      0.08
+     ]
+    }
+   },
+   "32": {
+    "outright_loss": {
+     "difference": 0.022,
+     "ci95": [
+      -0.0207,
+      0.0747
+     ]
+    },
+    "tie_loss": {
+     "difference": -0.094,
+     "ci95": [
+      -0.1605,
+      -0.0337
+     ]
+    },
+    "accuracy": {
+     "difference": 0.0714,
+     "ci95": [
+      0.0129,
+      0.1398
+     ]
+    },
+    "accuracy_rounded": {
+     "difference": 0.0402,
+     "ci95": [
+      -0.0061,
+      0.0984
+     ]
+    }
+   },
+   "64": {
+    "outright_loss": {
+     "difference": 0.0167,
+     "ci95": [
+      -0.0333,
+      0.0722
+     ]
+    },
+    "tie_loss": {
+     "difference": -0.0936,
+     "ci95": [
+      -0.1656,
+      -0.0302
+     ]
+    },
+    "accuracy": {
+     "difference": 0.077,
+     "ci95": [
+      0.0156,
+      0.1486
+     ]
+    },
+    "accuracy_rounded": {
+     "difference": 0.0446,
+     "ci95": [
+      -0.0043,
+      0.1041
+     ]
+    }
+   }
+  },
+  "within_problem_auroc": {
+   "problems": 20,
+   "one call": 0.8113,
+   "five calls": 0.9087,
+   "difference": 0.0974,
+   "ci95": [
+    0.051,
+    0.1515
+   ]
+  },
+  "persistence": {
+   "wrong_answer_beats_correct_rate": 0.0504,
+   "rate_given_it_did_in_another_call": 0.2,
+   "ordered_call_pairs": 2780
+  },
+  "majority_vote": [
+   0.3508,
+   0.3503,
+   0.3463,
+   0.342,
+   0.3338,
+   0.3333
+  ],
+  "no_signal": [
+   0.3508,
+   0.3518,
+   0.3513,
+   0.3446,
+   0.3292,
+   0.302
+  ]
+ },
+ "mixed pools": {
+  "problems": 26,
+  "N": [
+   2,
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "distinct_single_call_scores": 9,
+  "pools_with_a_correct_answer": 26,
+  "one call": {
+   "coverage_loss": [
+    0.5252,
+    0.3977,
+    0.2584,
+    0.1305,
+    0.0433,
+    0.0
+   ],
+   "outright_loss": [
+    0.0092,
+    0.027,
+    0.0526,
+    0.0841,
+    0.1088,
+    0.1231
+   ],
+   "tie_loss": [
+    0.0299,
+    0.0716,
+    0.1264,
+    0.1865,
+    0.2325,
+    0.2462
+   ],
+   "accuracy": [
+    0.4357,
+    0.5037,
+    0.5626,
+    0.5989,
+    0.6153,
+    0.6308
+   ]
+  },
+  "five calls": {
+   "coverage_loss": [
+    0.5268,
+    0.3967,
+    0.2564,
+    0.1287,
+    0.0423,
+    0.0
+   ],
+   "outright_loss": [
+    0.0152,
+    0.0427,
+    0.0858,
+    0.1274,
+    0.1502,
+    0.1538
+   ],
+   "tie_loss": [
+    0.0121,
+    0.0279,
+    0.0466,
+    0.0707,
+    0.0987,
+    0.115
+   ],
+   "accuracy": [
+    0.4459,
+    0.5328,
+    0.6111,
+    0.6731,
+    0.7088,
+    0.7312
+   ]
+  },
+  "five calls, rounded to the single-call grid": {
+   "coverage_loss": [
+    0.5247,
+    0.4002,
+    0.2585,
+    0.131,
+    0.0437,
+    0.0
+   ],
+   "outright_loss": [
+    0.0054,
+    0.023,
+    0.0564,
+    0.1043,
+    0.1416,
+    0.1538
+   ],
+   "tie_loss": [
+    0.023,
+    0.0539,
+    0.0917,
+    0.1236,
+    0.1487,
+    0.1598
+   ],
+   "accuracy": [
+    0.4468,
+    0.5229,
+    0.5933,
+    0.6412,
+    0.666,
+    0.6864
+   ]
+  },
+  "one call, ties broken over distinct answers": {
+   "coverage_loss": [
+    0.527,
+    0.3979,
+    0.2571,
+    0.1307,
+    0.0431,
+    0.0
+   ],
+   "outright_loss": [
+    0.0091,
+    0.0269,
+    0.0534,
+    0.0837,
+    0.1092,
+    0.1231
+   ],
+   "tie_loss": [
+    0.0299,
+    0.0693,
+    0.1244,
+    0.1902,
+    0.2521,
+    0.2979
+   ],
+   "accuracy": [
+    0.434,
+    0.5059,
+    0.5651,
+    0.5954,
+    0.5957,
+    0.579
+   ]
+  },
+  "accuracy_contrasts": {
+   "2": {
+    "rounded_minus_unrounded_five_calls": {
+     "difference": 0.0009,
+     "ci95": [
+      -0.0074,
+      0.0113
+     ]
+    },
+    "one_call_distinct_ties_minus_one_call": {
+     "difference": -0.0018,
+     "ci95": [
+      -0.0036,
+      -0.0
+     ]
+    },
+    "one_call_distinct_ties_minus_five_calls": {
+     "difference": -0.0119,
+     "ci95": [
+      -0.0218,
+      -0.0007
+     ]
+    }
+   },
+   "4": {
+    "rounded_minus_unrounded_five_calls": {
+     "difference": -0.0099,
+     "ci95": [
+      -0.026,
+      0.0057
+     ]
+    },
+    "one_call_distinct_ties_minus_one_call": {
+     "difference": 0.0022,
+     "ci95": [
+      -0.007,
+      0.0104
+     ]
+    },
+    "one_call_distinct_ties_minus_five_calls": {
+     "difference": -0.0269,
+     "ci95": [
+      -0.0563,
+      0.0014
+     ]
+    }
+   },
+   "8": {
+    "rounded_minus_unrounded_five_calls": {
+     "difference": -0.0178,
+     "ci95": [
+      -0.0498,
+      0.0061
+     ]
+    },
+    "one_call_distinct_ties_minus_one_call": {
+     "difference": 0.0025,
+     "ci95": [
+      -0.0204,
+      0.0231
+     ]
+    },
+    "one_call_distinct_ties_minus_five_calls": {
+     "difference": -0.046,
+     "ci95": [
+      -0.1029,
+      0.0075
+     ]
+    }
+   },
+   "16": {
+    "rounded_minus_unrounded_five_calls": {
+     "difference": -0.032,
+     "ci95": [
+      -0.0788,
+      0.0025
+     ]
+    },
+    "one_call_distinct_ties_minus_one_call": {
+     "difference": -0.0035,
+     "ci95": [
+      -0.0408,
+      0.0321
+     ]
+    },
+    "one_call_distinct_ties_minus_five_calls": {
+     "difference": -0.0777,
+     "ci95": [
+      -0.1598,
+      -0.0007
+     ]
+    }
+   },
+   "32": {
+    "rounded_minus_unrounded_five_calls": {
+     "difference": -0.0428,
+     "ci95": [
+      -0.1015,
+      -0.0006
+     ]
+    },
+    "one_call_distinct_ties_minus_one_call": {
+     "difference": -0.0197,
+     "ci95": [
+      -0.0704,
+      0.0291
+     ]
+    },
+    "one_call_distinct_ties_minus_five_calls": {
+     "difference": -0.1131,
+     "ci95": [
+      -0.2142,
+      -0.0168
+     ]
+    }
+   },
+   "64": {
+    "rounded_minus_unrounded_five_calls": {
+     "difference": -0.0448,
+     "ci95": [
+      -0.1058,
+      0.0
+     ]
+    },
+    "one_call_distinct_ties_minus_one_call": {
+     "difference": -0.0518,
+     "ci95": [
+      -0.119,
+      0.0069
+     ]
+    },
+    "one_call_distinct_ties_minus_five_calls": {
+     "difference": -0.1522,
+     "ci95": [
+      -0.2654,
+      -0.0445
+     ]
+    }
+   }
+  },
+  "five_minus_one": {
+   "2": {
+    "outright_loss": {
+     "difference": 0.006,
+     "ci95": [
+      -0.0018,
+      0.0175
+     ]
+    },
+    "tie_loss": {
+     "difference": -0.0178,
+     "ci95": [
+      -0.0263,
+      -0.0097
+     ]
+    },
+    "accuracy": {
+     "difference": 0.0102,
+     "ci95": [
+      -0.0015,
+      0.021
+     ]
+    },
+    "accuracy_rounded": {
+     "difference": 0.011,
+     "ci95": [
+      0.0026,
+      0.0202
+     ]
+    }
+   },
+   "4": {
+    "outright_loss": {
+     "difference": 0.0156,
+     "ci95": [
+      -0.0065,
+      0.043
+     ]
+    },
+    "tie_loss": {
+     "difference": -0.0437,
+     "ci95": [
+      -0.0654,
+      -0.0222
+     ]
+    },
+    "accuracy": {
+     "difference": 0.0291,
+     "ci95": [
+      0.0022,
+      0.0571
+     ]
+    },
+    "accuracy_rounded": {
+     "difference": 0.0192,
+     "ci95": [
+      0.0001,
+      0.0401
+     ]
+    }
+   },
+   "8": {
+    "outright_loss": {
+     "difference": 0.0333,
+     "ci95": [
+      -0.0092,
+      0.0861
+     ]
+    },
+    "tie_loss": {
+     "difference": -0.0797,
+     "ci95": [
+      -0.1239,
+      -0.0364
+     ]
+    },
+    "accuracy": {
+     "difference": 0.0485,
+     "ci95": [
+      -0.0013,
+      0.1019
+     ]
+    },
+    "accuracy_rounded": {
+     "difference": 0.0307,
+     "ci95": [
+      -0.0076,
+      0.0727
+     ]
+    }
+   },
+   "16": {
+    "outright_loss": {
+     "difference": 0.0433,
+     "ci95": [
+      -0.014,
+      0.1117
+     ]
+    },
+    "tie_loss": {
+     "difference": -0.1158,
+     "ci95": [
+      -0.1843,
+      -0.0494
+     ]
+    },
+    "accuracy": {
+     "difference": 0.0743,
+     "ci95": [
+      0.002,
+      0.1529
+     ]
+    },
+    "accuracy_rounded": {
+     "difference": 0.0423,
+     "ci95": [
+      -0.0138,
+      0.1055
+     ]
+    }
+   },
+   "32": {
+    "outright_loss": {
+     "difference": 0.0413,
+     "ci95": [
+      -0.0222,
+      0.1186
+     ]
+    },
+    "tie_loss": {
+     "difference": -0.1338,
+     "ci95": [
+      -0.2231,
+      -0.0514
+     ]
+    },
+    "accuracy": {
+     "difference": 0.0935,
+     "ci95": [
+      0.0073,
+      0.1878
+     ]
+    },
+    "accuracy_rounded": {
+     "difference": 0.0507,
+     "ci95": [
+      -0.0157,
+      0.128
+     ]
+    }
+   },
+   "64": {
+    "outright_loss": {
+     "difference": 0.0308,
+     "ci95": [
+      -0.0385,
+      0.1154
+     ]
+    },
+    "tie_loss": {
+     "difference": -0.1312,
+     "ci95": [
+      -0.2282,
+      -0.0438
+     ]
+    },
+    "accuracy": {
+     "difference": 0.1004,
+     "ci95": [
+      0.0097,
+      0.1985
+     ]
+    },
+    "accuracy_rounded": {
+     "difference": 0.0556,
+     "ci95": [
+      -0.0148,
+      0.136
+     ]
+    }
+   }
+  },
+  "within_problem_auroc": {
+   "problems": 26,
+   "one call": 0.8191,
+   "five calls": 0.8794,
+   "difference": 0.0603,
+   "ci95": [
+    0.0044,
+    0.1124
+   ]
+  },
+  "persistence": {
+   "wrong_answer_beats_correct_rate": 0.0564,
+   "rate_given_it_did_in_another_call": 0.25,
+   "ordered_call_pairs": 3120
+  },
+  "majority_vote": [
+   0.3543,
+   0.3624,
+   0.3606,
+   0.3551,
+   0.3479,
+   0.3462
+  ],
+  "no_signal": [
+   0.3543,
+   0.3487,
+   0.3379,
+   0.3196,
+   0.2833,
+   0.2314
+  ]
+ }
+}
