@@ -15,7 +15,16 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-HW2 = Path.home() / "cs-577" / "HW2"  # CS 577 homework: source of the MATH-500 grader
+
+
+def math_grader() -> list[str]:
+    """Command prefix that runs a llm/*_math500.py script under the MATH grader (llm/math500_grader.py)."""
+    return [str(ROOT / ".grader/bin/python"), "{script}", str(ROOT / "llm")]
+
+
+def run_grader(script: str, payload: str) -> str:
+    cmd = [str(ROOT / "llm" / script) if c == "{script}" else c for c in math_grader()]
+    return subprocess.run(cmd, input=payload, capture_output=True, text=True, check=True).stdout
 
 
 def parse_int(text: str) -> int | None:
@@ -65,7 +74,7 @@ class Multiplication:
 
 
 class Math500:
-    """The 200 MATH-500 problems from CS 577 HW2, graded by that homework's grader."""
+    """The 200 MATH-500 problems (data/cs577_hw2), graded by llm/math500_grader.py."""
 
     name = "math500"
 
@@ -95,11 +104,8 @@ class Math500:
 
     def grade(self, items: list[tuple[dict, str]]) -> list[tuple[str | None, bool]]:
         payload = json.dumps([{"gold": p["gold"], "completion": r or ""} for p, r in items])
-        run = subprocess.run(
-            [str(HW2 / ".venv/bin/python"), str(ROOT / "llm/grade_math500.py"), str(HW2 / "code")],
-            input=payload, capture_output=True, text=True, check=True,
-        )
-        graded = json.loads(run.stdout[run.stdout.index("[{"):] if items else "[]")
+        out = run_grader("grade_math500.py", payload)
+        graded = json.loads(out[out.index("[{"):] if items else "[]")
         return [(None if g["prediction"] is None else " ".join(g["prediction"].split()), g["correct"])
                 for g in graded]
 

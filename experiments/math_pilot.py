@@ -2,8 +2,8 @@
 
     python -m experiments.math_pilot generate --model gpt-6-luna --mode answer
     python -m experiments.math_pilot generate --model gpt-6.1-terra --mode work
-    python -m experiments.math_pilot analyse          # needs the CS 577 HW2 grader; run on the laptop
-    python -m experiments.math_pilot merge            # laptop too: merge spellings, write answers.json
+    python -m experiments.math_pilot analyse          # needs the grader in .grader/
+    python -m experiments.math_pilot merge            # merge spellings, write answers.json
     python -m experiments.math_pilot votes            # verifier calls on the pilot pools (allowed
                                                       # before pre-registration: pilot problems only)
 
@@ -99,8 +99,7 @@ def merge(args):
     graded correct form one candidate. Wrong answers are grouped by llm/merge_math500.py. Each
     candidate is shown to the verifier as its most frequent spelling.
     """
-    import subprocess
-    from llm.tasks import HW2
+    from llm.tasks import run_grader
     task = Math500(PER_LEVEL)
     by_pid = {p["pid"]: p for p in problems("answer")}
     pool = DATA / f"pilot_{args.pool}"
@@ -111,9 +110,8 @@ def merge(args):
         (unparsed if key is None else right if ok else wrong)[r["pid"]][str(key)] += 1
     pids = sorted(by_pid)
     groups = [[k for k, _ in wrong[p].most_common()] for p in pids]
-    run = subprocess.run([str(HW2 / ".venv/bin/python"), str(ROOT / "llm/merge_math500.py"), str(HW2 / "code")],
-                         input=json.dumps(groups), capture_output=True, text=True, check=True)
-    clusters = json.loads(run.stdout[run.stdout.rindex("[["):])
+    stdout = run_grader("merge_math500.py", json.dumps(groups))
+    clusters = json.loads(stdout[stdout.rindex("[["):])
     out, before, after, merged = {}, 0, 0, []
     for pid, strings, idx in zip(pids, groups, clusters):
         cands = []

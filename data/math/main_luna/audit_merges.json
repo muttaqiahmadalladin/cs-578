@@ -1,0 +1,1143 @@
+{
+ "seed": 578,
+ "groups_with_several_spellings": 548,
+ "sample": [
+  {
+   "pid": "math_algebra_10",
+   "gold": "\\frac{x+2}{7}",
+   "graded_correct": true,
+   "spellings": {
+    "h^{-1}(x)=\\frac{x+2}{7}": 28,
+    "\\frac{x+2}{7}": 36
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_algebra_1062",
+   "gold": "\\frac19",
+   "graded_correct": false,
+   "spellings": {
+    "3-2\\sqrt{2}": 5,
+    "\\frac{3-2\\sqrt{2}}{1}": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_algebra_1062",
+   "gold": "\\frac19",
+   "graded_correct": false,
+   "spellings": {
+    "\\frac{3-2\\sqrt{2}}{9}": 2,
+    "\\frac{3-\\sqrt{8}}{9}": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_algebra_1125",
+   "gold": "-\\sqrt{x-2}+2",
+   "graded_correct": false,
+   "spellings": {
+    "k(x)=2+\\sqrt{x-2}\\text{ for }x>2": 4,
+    "k(x)=2+\\sqrt{x-2}\\quad\\text{for }x>2": 2
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_algebra_1170",
+   "gold": "-\\frac{11}{9}",
+   "graded_correct": false,
+   "spellings": {
+    "\\text{Cannot be determined uniquely}": 19,
+    "\\text{cannot be determined uniquely}": 11
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_algebra_1170",
+   "gold": "-\\frac{11}{9}",
+   "graded_correct": false,
+   "spellings": {
+    "\\text{not uniquely determined}": 15,
+    "\\text{Not uniquely determined}": 2
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_algebra_1170",
+   "gold": "-\\frac{11}{9}",
+   "graded_correct": false,
+   "spellings": {
+    "\\text{cannot be determined}": 1,
+    "\\text{Cannot be determined}": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_algebra_169",
+   "gold": "(-\\infty,0)",
+   "graded_correct": false,
+   "spellings": {
+    "(-\\infty,\\,-\\tfrac{20}{17})": 6,
+    "(-\\infty,\\,-\\frac{20}{17})": 3
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_algebra_169",
+   "gold": "(-\\infty,0)",
+   "graded_correct": false,
+   "spellings": {
+    "(-\\infty,\\,-\\tfrac{30}{17})": 4,
+    "(-\\infty,\\,-\\frac{30}{17})": 3
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_algebra_184",
+   "gold": "-\\sqrt{x-3}+3",
+   "graded_correct": false,
+   "spellings": {
+    "k(x)=3+\\sqrt{x-3}\\text{ for }x>3": 5,
+    "k(x)=3+\\sqrt{x-3}\\quad\\text{for }x>3": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_algebra_21",
+   "gold": "\\$40",
+   "graded_correct": true,
+   "spellings": {
+    "40": 29,
+    "\\$40": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_algebra_268",
+   "gold": "\\frac{68}{3}\\text{ pounds}",
+   "graded_correct": false,
+   "spellings": {
+    "12\\text{ pounds}": 19,
+    "12": 2
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_algebra_273",
+   "gold": "16",
+   "graded_correct": false,
+   "spellings": {
+    "-\\sqrt[3]{8}": 9,
+    "-2": 8
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_algebra_273",
+   "gold": "16",
+   "graded_correct": false,
+   "spellings": {
+    "-4": 1,
+    "-\\sqrt[3]{64}": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_algebra_39",
+   "gold": "2x^9 - 8x^7 + 9x^6 - 16x^5 - 12x^4 + 9x^3 - 24x^2",
+   "graded_correct": false,
+   "spellings": {
+    "2x^9-5x^7+6x^6-16x^5+3x^6-12x^4+9x^3-24x^2": 9,
+    "2x^9-5x^7+6x^6-16x^5+3x^6-12x^4+9x^3-24x^2=2x^9-5x^7+9x^6-16x^5-12x^4+9x^3-24x^2": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_algebra_470",
+   "gold": "-5",
+   "graded_correct": true,
+   "spellings": {
+    "-5": 54,
+    "a=-5": 2
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_algebra_590",
+   "gold": "-1",
+   "graded_correct": false,
+   "spellings": {
+    "-\\frac{2004}{2003}": 45,
+    "-2004/2003": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_algebra_721",
+   "gold": "54",
+   "graded_correct": false,
+   "spellings": {
+    "44\\text{ miles}": 1,
+    "44": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_algebra_752",
+   "gold": "900",
+   "graded_correct": false,
+   "spellings": {
+    "1800": 9,
+    "99^2-8001=1800": 2
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_algebra_846",
+   "gold": "(2,3)",
+   "graded_correct": false,
+   "spellings": {
+    "\\left(\\frac{2}{3},\\,1\\right)": 9,
+    "(a,b)=\\left(\\frac{2}{3},1\\right)": 5,
+    "(a,b)=\\left(\\frac23,\\,1\\right)": 4,
+    "(a,b)=\\left(\\frac{2}{3},\\,1\\right)": 3,
+    "(a,b)=\\left(\\frac23,1\\right)": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_algebra_860",
+   "gold": "\\frac{14}{3}",
+   "graded_correct": false,
+   "spellings": {
+    "3": 20,
+    "c=3\\text{ is excluded, so no solution exists}": 1,
+    "c=3": 1
+   },
+   "auditor_same_value": false,
+   "note": "borderline: 'c=3 is excluded, so no solution exists' merged with 3"
+  },
+  {
+   "pid": "math_algebra_899",
+   "gold": "(-7, -2)",
+   "graded_correct": true,
+   "spellings": {
+    "(-7,-2)": 59,
+    "(-7,\\,-2)": 3,
+    "(-7, -2)": 1,
+    "(-7,\\, -2)": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_algebra_958",
+   "gold": "-6",
+   "graded_correct": false,
+   "spellings": {
+    "-3": 8,
+    "-6\\sin\\!\\left(\\frac{\\pi}{3}\\sin\\!\\left(\\frac{\\pi}{6}\\right)\\right)": 5,
+    "-6\\sin\\!\\left(\\frac{\\pi}{3}\\sin\\frac{\\pi}{6}\\right)": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_algebra_958",
+   "gold": "-6",
+   "graded_correct": false,
+   "spellings": {
+    "0": 1,
+    "-6\\sin\\!\\left(\\frac{\\pi}{6}\\cdot\\left[-6\\sin\\!\\left(-\\frac{\\pi}{6}\\right)\\right]\\right)=-6\\sin(\\pi)=0": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_algebra_99",
+   "gold": "\\dfrac{1}{5}",
+   "graded_correct": false,
+   "spellings": {
+    "\\frac{1}{7}": 18,
+    "\\dfrac{1}{7}": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_counting_and_probability_238",
+   "gold": "\\frac{1}{2}",
+   "graded_correct": false,
+   "spellings": {
+    "\\frac{3}{7}": 5,
+    "\\tfrac{3}{7}": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_counting_and_probability_253",
+   "gold": "14",
+   "graded_correct": false,
+   "spellings": {
+    "66": 18,
+    "\\binom{12}{2}=66": 11
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_counting_and_probability_397",
+   "gold": "\\frac{13}{90}",
+   "graded_correct": true,
+   "spellings": {
+    "\\frac{26}{180}=\\frac{13}{90}": 20,
+    "\\frac{26}{180}": 9
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_counting_and_probability_417",
+   "gold": "210\\text{ ways}",
+   "graded_correct": true,
+   "spellings": {
+    "\\binom{10}{4}=210": 59,
+    "210": 5
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_counting_and_probability_73",
+   "gold": "\\dfrac{5}{162}",
+   "graded_correct": false,
+   "spellings": {
+    "\\frac{5}{324}": 6,
+    "\\dfrac{5}{324}": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_counting_and_probability_80",
+   "gold": "39",
+   "graded_correct": false,
+   "spellings": {
+    "x=18": 3,
+    "18": 2
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_geometry_107",
+   "gold": "41",
+   "graded_correct": false,
+   "spellings": {
+    "\\frac{41}{2}": 5,
+    "20.5": 2
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_geometry_132",
+   "gold": "640",
+   "graded_correct": false,
+   "spellings": {
+    "448": 1,
+    "\\frac{1344}{3}": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_geometry_166",
+   "gold": "\\frac{1}{4}",
+   "graded_correct": false,
+   "spellings": {
+    "\\frac{1}{3}": 39,
+    "\\tfrac{1}{3}": 17,
+    "\\frac13": 2
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_geometry_166",
+   "gold": "\\frac{1}{4}",
+   "graded_correct": false,
+   "spellings": {
+    "1:2": 1,
+    "\\frac{1}{2}": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_geometry_243",
+   "gold": "3\\sqrt{3}",
+   "graded_correct": false,
+   "spellings": {
+    "9\\sqrt{3}": 35,
+    "9\\sqrt3": 2
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_geometry_245",
+   "gold": "216",
+   "graded_correct": false,
+   "spellings": {
+    "6": 20,
+    "6\\text{ units}": 8
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_geometry_252",
+   "gold": "45^\\circ",
+   "graded_correct": false,
+   "spellings": {
+    "60^\\circ": 62,
+    "60": 2
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_geometry_296",
+   "gold": "18^\\circ",
+   "graded_correct": false,
+   "spellings": {
+    "54^\\circ": 6,
+    "54": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_geometry_399",
+   "gold": "(2,5)",
+   "graded_correct": false,
+   "spellings": {
+    "(-3,\\,5)": 3,
+    "(-3,5)": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_geometry_83",
+   "gold": "\\frac{14\\sqrt{3}}{3}",
+   "graded_correct": true,
+   "spellings": {
+    "\\frac{14}{\\sqrt{3}}": 9,
+    "\\frac{14\\sqrt{3}}{3}": 16
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_intermediate_algebra_132",
+   "gold": "\\frac{1}{9}",
+   "graded_correct": false,
+   "spellings": {
+    "\\frac{1}{3}": 40,
+    "\\frac13": 20
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_intermediate_algebra_223",
+   "gold": "\\left( \\frac{1}{2}, \\frac{\\sqrt{7}}{2} \\right)",
+   "graded_correct": false,
+   "spellings": {
+    "\\left(\\frac{\\sqrt{3}}{2},\\frac12\\right)": 5,
+    "\\left(\\frac{\\sqrt{3}}{2},\\frac{1}{2}\\right)": 4,
+    "(a,b)=\\left(\\frac{\\sqrt{3}}{2},\\frac{1}{2}\\right)": 1,
+    "(a,b)=\\left(\\frac{\\sqrt{3}}{2},\\frac12\\right)": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_intermediate_algebra_253",
+   "gold": "\\frac{1}{4}",
+   "graded_correct": false,
+   "spellings": {
+    "k=-\\frac18": 3,
+    "-\\frac18": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_intermediate_algebra_253",
+   "gold": "\\frac{1}{4}",
+   "graded_correct": false,
+   "spellings": {
+    "-\\frac14,\\ 0": 1,
+    "k=0\\text{ or }k=-\\frac14": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_intermediate_algebra_263",
+   "gold": "13",
+   "graded_correct": true,
+   "spellings": {
+    "\\,|12-5i|=\\sqrt{169}=13\\,": 1,
+    "\\sqrt{(12)^2+(-5)^2} = 13": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_intermediate_algebra_334",
+   "gold": "\\sqrt2",
+   "graded_correct": false,
+   "spellings": {
+    "2^{4/3}": 5,
+    "x=2^{4/3}": 2
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_intermediate_algebra_334",
+   "gold": "\\sqrt2",
+   "graded_correct": false,
+   "spellings": {
+    "2^{32/11}": 2,
+    "x=2^{32/11}": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_intermediate_algebra_338",
+   "gold": "1,-1,-3i",
+   "graded_correct": false,
+   "spellings": {
+    "i,\\,-1+\\sqrt{2},\\,-1-\\sqrt{2}": 2,
+    "i,\\,-1+\\sqrt2,\\,-1-\\sqrt2": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_intermediate_algebra_356",
+   "gold": "(-\\infty,4)",
+   "graded_correct": false,
+   "spellings": {
+    "[-\\sqrt{5},\\,5)": 1,
+    "[-\\sqrt5,\\,5)": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_intermediate_algebra_413",
+   "gold": "62",
+   "graded_correct": false,
+   "spellings": {
+    "1007.5": 60,
+    "\\frac{2015}{2}": 2,
+    "\\dfrac{2015}{2}": 2
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_intermediate_algebra_420",
+   "gold": "1112",
+   "graded_correct": false,
+   "spellings": {
+    "\\text{Not uniquely determined}": 20,
+    "\\text{not uniquely determined}": 9
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_intermediate_algebra_478",
+   "gold": "\\frac{2x-7}{(x+1)(x-2)}",
+   "graded_correct": false,
+   "spellings": {
+    "\\frac{3}{x+1}-\\frac{7}{x-2}": 3,
+    "\\dfrac{3}{x+1}-\\dfrac{7}{x-2}": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_intermediate_algebra_486",
+   "gold": "-\\frac{1}{2}",
+   "graded_correct": true,
+   "spellings": {
+    "-\\frac12": 52,
+    "-\\frac{1}{2}": 12
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_intermediate_algebra_513",
+   "gold": "-5+4i",
+   "graded_correct": false,
+   "spellings": {
+    "1-2i": 30,
+    "z=1-2i": 7
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_intermediate_algebra_513",
+   "gold": "-5+4i",
+   "graded_correct": false,
+   "spellings": {
+    "z=3-2i": 3,
+    "3-2i": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_intermediate_algebra_517",
+   "gold": "-2,\\frac{3}{2}",
+   "graded_correct": false,
+   "spellings": {
+    "-\\frac{1}{2},\\,-1": 2,
+    "-1,\\,-\\frac{1}{2}": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_intermediate_algebra_55",
+   "gold": "-2x^2 + x - 3",
+   "graded_correct": false,
+   "spellings": {
+    "-5x^2-11x+9": 2,
+    "R(x)=-5x^2-11x+9": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_intermediate_algebra_594",
+   "gold": "1,2",
+   "graded_correct": false,
+   "spellings": {
+    "-2,1": 2,
+    "1,-2": 1,
+    "-2,\\,1": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_intermediate_algebra_61",
+   "gold": "(7,49)",
+   "graded_correct": false,
+   "spellings": {
+    "(a,b)=(-14,49)": 5,
+    "(-14,\\,49)": 3,
+    "\\left(-14,\\,49\\right)": 2,
+    "\\left(-14,49\\right)": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_intermediate_algebra_629",
+   "gold": "3",
+   "graded_correct": false,
+   "spellings": {
+    "\\frac{3}{2^{1/3}}": 4,
+    "\\frac{3}{\\sqrt[3]{2}}": 1,
+    "3\\sqrt[3]{\\tfrac12}": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_intermediate_algebra_658",
+   "gold": "\\frac{9}{4}, -\\frac{9}{4}",
+   "graded_correct": false,
+   "spellings": {
+    "-2\\sqrt{2},\\ 2\\sqrt{2}": 2,
+    "-2\\sqrt{2},\\,2\\sqrt{2}": 2
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_intermediate_algebra_658",
+   "gold": "\\frac{9}{4}, -\\frac{9}{4}",
+   "graded_correct": false,
+   "spellings": {
+    "-\\frac{17}{4},\\ \\frac{17}{4}": 1,
+    "-\\frac{17}{4},\\frac{17}{4}": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_intermediate_algebra_73",
+   "gold": "-1,2",
+   "graded_correct": false,
+   "spellings": {
+    "-2,0": 1,
+    "-2,\\,0": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_intermediate_algebra_799",
+   "gold": "272",
+   "graded_correct": false,
+   "spellings": {
+    "\\infty": 5,
+    "\\text{The series diverges to }+\\infty": 1,
+    "+\\infty": 1,
+    "\\text{diverges to }+\\infty": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_intermediate_algebra_864",
+   "gold": "(-\\infty, \\tfrac37] \\cup [\\tfrac35, \\infty) ",
+   "graded_correct": false,
+   "spellings": {
+    "\\left(-\\infty,-\\frac12\\right]\\cup\\left[\\frac14,\\frac12\\right)\\cup\\left[\\frac12,\\infty\\right)": 17,
+    "(-\\infty,-\\tfrac12]\\cup[\\tfrac14,\\tfrac12)\\cup[\\tfrac12,\\infty)": 4,
+    "\\left(-\\infty,-\\frac12\\right]\\cup\\left[\\frac14,\\infty\\right)": 2,
+    "(-\\infty,-\\tfrac12]\\cup[\\tfrac14,\\infty)": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_intermediate_algebra_891",
+   "gold": "3, -\\frac{1}{3}",
+   "graded_correct": false,
+   "spellings": {
+    "\\frac{4-\\sqrt{13}}{3},\\ \\frac{4+\\sqrt{13}}{3}": 10,
+    "\\frac{4-\\sqrt{13}}{3},\\frac{4+\\sqrt{13}}{3}": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_intermediate_algebra_891",
+   "gold": "3, -\\frac{1}{3}",
+   "graded_correct": false,
+   "spellings": {
+    "\\frac{4-\\sqrt{7}}{3},\\frac{4+\\sqrt{7}}{3}": 2,
+    "\\frac{4-\\sqrt{7}}{3},\\ \\frac{4+\\sqrt{7}}{3}": 2
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_number_theory_14",
+   "gold": "9",
+   "graded_correct": false,
+   "spellings": {
+    "b=\\frac{7+\\sqrt{89}}{2}": 1,
+    "\\frac{7+\\sqrt{89}}{2}": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_number_theory_227",
+   "gold": "0",
+   "graded_correct": false,
+   "spellings": {
+    "4_8": 55,
+    "4": 9
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_number_theory_247",
+   "gold": "144",
+   "graded_correct": false,
+   "spellings": {
+    "102": 3,
+    "102_ {62}": 1
+   },
+   "auditor_same_value": false,
+   "note": "borderline: 102 in base 62 merged with 102"
+  },
+  {
+   "pid": "math_number_theory_257",
+   "gold": "90{,}900{,}909",
+   "graded_correct": false,
+   "spellings": {
+    "99999999": 43,
+    "99{,}999{,}999": 11
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_number_theory_257",
+   "gold": "90{,}900{,}909",
+   "graded_correct": false,
+   "spellings": {
+    "909009099": 1,
+    "909{,}009{,}099": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_number_theory_387",
+   "gold": "12",
+   "graded_correct": true,
+   "spellings": {
+    "12": 48,
+    "n\\equiv 12\\pmod{13}": 3,
+    "n \\equiv 12 \\pmod{13}": 9,
+    "n=12": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_number_theory_389",
+   "gold": "987,\\!436",
+   "graded_correct": true,
+   "spellings": {
+    "987436": 17,
+    "987{,}436": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_number_theory_497",
+   "gold": "1,\\!000,\\!000,\\!000",
+   "graded_correct": false,
+   "spellings": {
+    "100^4": 1,
+    "100000000": 1,
+    "10^8": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_prealgebra_138",
+   "gold": "156^\\circ",
+   "graded_correct": false,
+   "spellings": {
+    "144^\\circ": 5,
+    "144": 2
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_prealgebra_227",
+   "gold": "52",
+   "graded_correct": false,
+   "spellings": {
+    "30.4\\text{ feet}": 21,
+    "30.4": 15,
+    "\\frac{885-733}{5}=30.4\\text{ feet}": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_prealgebra_363",
+   "gold": "9",
+   "graded_correct": true,
+   "spellings": {
+    "9": 61,
+    "\\left\\lfloor \\frac{30}{\\pi}\\right\\rfloor = 9": 2,
+    "\\left\\lfloor \\frac{30}{\\pi} \\right\\rfloor\\text{ meters}": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_prealgebra_41",
+   "gold": "6",
+   "graded_correct": true,
+   "spellings": {
+    "6\\text{ miles per hour}": 53,
+    "6": 11
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_prealgebra_466",
+   "gold": "3380",
+   "graded_correct": true,
+   "spellings": {
+    "5\\cdot 26^2=3380": 11,
+    "5 \\times 26 \\times 26 = 3380": 15,
+    "5 \\cdot 26^2 = 3380": 7,
+    "5\\cdot 26\\cdot 26=3380": 2,
+    "3380": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_prealgebra_497",
+   "gold": "15",
+   "graded_correct": false,
+   "spellings": {
+    "0+3+6+9=18": 23,
+    "18": 5
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_prealgebra_50",
+   "gold": "\\dfrac{3}{50}",
+   "graded_correct": true,
+   "spellings": {
+    "\\frac{3}{50}": 47,
+    "\\frac{6}{100}=\\frac{3}{50}": 2
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_prealgebra_531",
+   "gold": "147",
+   "graded_correct": false,
+   "spellings": {
+    "77": 5,
+    "77\\text{ minutes}": 2
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_prealgebra_568",
+   "gold": "33\\sqrt{30}",
+   "graded_correct": true,
+   "spellings": {
+    "3\\sqrt{3630}": 32,
+    "33\\sqrt{30}": 31
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_prealgebra_60",
+   "gold": "127",
+   "graded_correct": true,
+   "spellings": {
+    "127": 48,
+    "127\\text{ feet}": 16
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_prealgebra_629",
+   "gold": "140",
+   "graded_correct": false,
+   "spellings": {
+    "90\\text{ in}^2": 6,
+    "90\\text{ square inches}": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_prealgebra_653",
+   "gold": "900",
+   "graded_correct": false,
+   "spellings": {
+    "210^2=44100": 1,
+    "210^2": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_prealgebra_80",
+   "gold": "336",
+   "graded_correct": true,
+   "spellings": {
+    "336": 40,
+    "8 \\times 7 \\times 6 = 336": 17,
+    "8\\cdot 7\\cdot 6=336": 2,
+    "8\\cdot7\\cdot6=336": 4,
+    "8 \\cdot 7 \\cdot 6 = 336": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_precalculus_107",
+   "gold": "3, 11, 33",
+   "graded_correct": false,
+   "spellings": {
+    "5,10,20": 2,
+    "5, 10, 20": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_precalculus_117",
+   "gold": "\\frac{7}{8}",
+   "graded_correct": false,
+   "spellings": {
+    "\\frac{1}{2}": 47,
+    "\\frac12": 9,
+    "\\tfrac12": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_precalculus_164",
+   "gold": "(8,14)",
+   "graded_correct": false,
+   "spellings": {
+    "(1+7\\sqrt{3},\\;7+4\\sqrt{3})": 1,
+    "(1+7\\sqrt{3},\\,7+4\\sqrt{3})": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_precalculus_249",
+   "gold": "\\frac{\\sqrt{10}}{5}",
+   "graded_correct": false,
+   "spellings": {
+    "\\sin\\theta=\\frac{\\sqrt{3}}{2\\sqrt{\\,2-\\sqrt{3}\\,}}": 1,
+    "\\dfrac{1}{\\sqrt{\\,1+\\cos^2 30^\\circ\\,}}=\\dfrac{2}{\\sqrt7}": 1
+   },
+   "auditor_same_value": false,
+   "note": "sqrt(3)/(2 sqrt(2-sqrt(3))) is about 1.67, 2/sqrt(7) about 0.76: different values merged"
+  },
+  {
+   "pid": "math_precalculus_381",
+   "gold": "\\left( \\frac{1}{\\sqrt{2}}, \\frac{1}{\\sqrt{2}} \\right)",
+   "graded_correct": true,
+   "spellings": {
+    "\\left(\\frac{1}{\\sqrt{2}},\\frac{1}{\\sqrt{2}}\\right)": 57,
+    "(x,y)=\\left(\\frac{1}{\\sqrt{2}},\\frac{1}{\\sqrt{2}}\\right)": 3,
+    "(1/\\sqrt{2},\\,1/\\sqrt{2})": 1,
+    "\\left(\\frac{1}{\\sqrt{2}},\\,\\frac{1}{\\sqrt{2}}\\right)": 2
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_precalculus_389",
+   "gold": "-\\frac{3}{2}",
+   "graded_correct": false,
+   "spellings": {
+    "a=-2": 16,
+    "-2": 7
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_precalculus_416",
+   "gold": "\\sqrt{2} + \\sqrt{6}",
+   "graded_correct": false,
+   "spellings": {
+    "2\\sqrt{2}+\\frac{1}{2}": 3,
+    "2\\sqrt{2}+\\frac12": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_precalculus_449",
+   "gold": "[-2,0]",
+   "graded_correct": false,
+   "spellings": {
+    "[-1,1]": 59,
+    "[-1,\\,1]": 4
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_precalculus_468",
+   "gold": "-2 + \\sqrt{3}",
+   "graded_correct": false,
+   "spellings": {
+    "\\frac{3}{8}": 9,
+    "a=\\frac{3}{8}": 7
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_precalculus_468",
+   "gold": "-2 + \\sqrt{3}",
+   "graded_correct": false,
+   "spellings": {
+    "a=\\frac12\\text{ or }a=-\\frac32": 1,
+    "a=\\frac{1}{2}\\ \\text{or}\\ a=-\\frac{3}{2}": 1,
+    "\\frac{1}{2}\\text{ or }-\\frac{3}{2}": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  },
+  {
+   "pid": "math_precalculus_541",
+   "gold": "-\\frac{4}{3}",
+   "graded_correct": false,
+   "spellings": {
+    "-\\frac{12}{13}\\text{ or }-\\frac{13}{12}": 9,
+    "-\\frac{12}{13}\\ \\text{or}\\ -\\frac{13}{12}": 1
+   },
+   "auditor_same_value": true,
+   "note": ""
+  }
+ ],
+ "auditor": "Claude (Opus 5.5), first pass on 4 December 2026; to be confirmed by a person",
+ "wrong_merges": 1,
+ "borderline_merges": 2
+}

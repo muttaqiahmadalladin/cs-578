@@ -108,13 +108,17 @@ judges whose ranking is weak?
     (multiples of 10) or drop it.
   - Luna beat plurality on mixed pilot pools at N = 64 (42.7% against 34.6%), the opposite of
     multiplication. Do not predict P6 for Luna without Gemini's pilot scores.
-- Step B started 3 December: `experiments/math_main.py`. The full MATH test set was fetched
-  (EleutherAI/hendrycks_math, 5,000 problems). 900 problems are frozen in
-  `data/math/main_problems.json`: levels 3 to 5, no MATH-500 problem, gold answer accepted by
-  the grader, stratified by level and subject, seed 578. Generation finished 4 December, 01:17:
-  `data/math/main_luna/generations.jsonl` has all 64 answers for all 900 problems (57,600,
-  every one single-turn; 166 timeouts were retried and succeeded, their error rows kept). Not
-  yet graded: the CS 577 HW2 grader is on neither machine. **No verifier may score these pools until
+- Step B done 4 December: `experiments/math_main.py`. 900 problems from the full MATH test set
+  (EleutherAI/hendrycks_math, 5,000 problems) in `data/math/main_problems.json`: levels 3 to 5,
+  no MATH-500 problem, stratified by level and subject, seed 578. GPT Luna gave 64 boxed
+  answers to each (57,600, `data/math/main_luna/generations.jsonl`). Graded and merged by
+  `math_main analyse` (`results/math_main_pools.json`, candidates in
+  `data/math/main_luna/answers.json`): accuracy 39.4% (level 3: 55.8%, 4: 40.2%, 5: 24.6%);
+  **417 mixed pools** (46%), above the 330 minimum and below the pilot's 500 estimate;
+  3,545 candidates in the mixed pools, so five calls per judge is about 17,700 calls.
+  Grading audit in `results/math_main_audit.md`: two math-verify errors found and fixed
+  (matrices with `\\[2pt]` row spacing; numbers like 1/2004!), 0 of 200 random labels wrong,
+  1 of 100 merged groups wrong. **No verifier may score these pools until
   `data/math/PREREGISTRATION.md` is committed.**
 - Still to do in Step A: Gemini's five calls on the same 381 candidates (quota resets around
   5 December).

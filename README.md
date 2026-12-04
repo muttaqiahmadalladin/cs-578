@@ -198,6 +198,24 @@ paired 95% bootstrap intervals over problems for the verifier minus majority vot
   peaks at 0.362 at N=16, above majority vote at the same N (0.341).
 - Five-call Gemini is the only verifier clearly above majority vote, by 24 points at N=64.
 
+## MATH: answer pools for the pre-registered study (4 Dec 2026)
+
+900 problems from the MATH test set (levels 3 to 5, no MATH-500 problem, stratified by level and
+subject), 64 boxed answers each from GPT Luna (effort none, no working shown).
+`python -m experiments.math_main analyse` grades and merges them: `results/math_main_pools.json`.
+No verifier has scored these pools yet.
+
+| | Problems | Accuracy | Mixed pools | All correct | All wrong | Candidates per pool |
+|---|---|---|---|---|---|---|
+| All | 900 | 39.4% | 417 | 22.1% | 31.6% | 9.5 |
+| Level 3 | 279 | 55.8% | 134 | 34.1% | 17.9% | 6.2 |
+| Level 4 | 296 | 40.2% | 137 | 23.3% | 30.4% | 9.4 |
+| Level 5 | 325 | 24.6% | 146 | 10.8% | 44.3% | 12.4 |
+
+A mixed pool holds at least one correct and one wrong answer; only those can show a difference
+between selectors. Grading audit (`results/math_main_audit.md`): 0 of 200 random labels wrong,
+1 of 100 merged groups wrong, two math-verify errors found and fixed.
+
 ## Run
 
 ```bash
@@ -210,8 +228,12 @@ python -m experiments.synthetic
 
 Needs numpy, scipy, matplotlib. The second command rewrites `figures/` and `results/synthetic.json`.
 
-The LLM experiments need the Antigravity CLI (`agy`) signed in. The MATH-500 task also needs the
-CS 577 HW2 folder at `~/cs-577/HW2` for its grader; the multiplication task does not.
+The LLM experiments need the Antigravity CLI (`agy`) signed in. The MATH tasks also need the
+grader's environment (`llm/math500_grader.py`, math-verify 0.9.0); the multiplication task does not.
+
+```bash
+python3 -m venv .grader && .grader/bin/pip install math-verify==0.9.0
+```
 
 ```bash
 python -m experiments.llm_run --tag pilot --task mul --per-stratum 8 --responses 16 --votes 5

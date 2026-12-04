@@ -1,7 +1,7 @@
-"""Grade MATH-500 completions with the CS 577 HW2 grader (math-verify 0.9.0).
+"""Grade MATH-500 completions with llm/math500_grader.py (math-verify 0.9.0).
 
-Runs under the HW2 virtual environment, which has the grader's dependencies:
-    <HW2>/.venv/bin/python llm/grade_math500.py <HW2>/code  < items.json  > graded.json
+Runs in the grader's environment:
+    .grader/bin/python llm/grade_math500.py llm  < items.json  > graded.json
 stdin: JSON list of {"gold": str, "completion": str}; stdout: list of
 {"prediction": str | None, "correct": bool}.
 """

@@ -1,7 +1,8 @@
 """Main run of Part 2 of CONFERENCE_PLAN.md: frozen MATH pools.
 
-    python -m experiments.math_main select       # laptop (needs the CS 577 HW2 grader): freeze the problems
+    python -m experiments.math_main select       # choose the 900 problems
     python -m experiments.math_main generate     # anywhere with Codex: 64 answers per problem
+    python -m experiments.math_main analyse      # grade, merge spellings, describe the pools
 
 Source: the full MATH test set (5,000 problems; EleutherAI/hendrycks_math on Hugging Face,
 fetched 3 December 2026 into data/math/source/math_test_full.jsonl).
@@ -10,9 +11,15 @@ fetched 3 December 2026 into data/math/source/math_test_full.jsonl).
 some of them), takes the gold answer as the last \\boxed{} of the reference solution, drops
 problems whose gold answer the grader cannot parse or does not accept as equal to itself, and
 draws N_PROBLEMS stratified by level and subject (seed 578). The list is written to
-data/math/main_problems.json and is never changed afterwards.
+data/math/main_problems.json.
 
 `generate` asks GPT Luna (effort none) for the boxed answer only, the prompt the pilot chose.
+`analyse` grades every answer with llm/math500_grader.py, merges spellings of the same value exactly as `math_pilot merge` does, writes
+the candidates to data/math/main_luna/answers.json and describes the pools in
+results/math_main_pools.json: accuracy, mixed pools (at least one correct and one wrong answer
+among the 64), distinct answers, by level and subject. A reply with no \\boxed{} is unparsed.
+It computes no selector (no plurality vote, no verifier).
+
 No verifier is called in this file. Verifier calls come only after data/math/PREREGISTRATION.md
 is committed.
 """
@@ -46,8 +53,7 @@ def last_boxed(text):
 
 
 def select(args):
-    import subprocess
-    from llm.tasks import HW2
+    from llm.tasks import run_grader
     rows = [json.loads(l) for l in (DATA / "source" / "math_test_full.jsonl").read_text().splitlines()]
     m500 = {json.loads(l)["problem"].strip() for l in (DATA / "source" / "math_test.jsonl").read_text().splitlines()}
     drop = collections.Counter()
@@ -65,9 +71,8 @@ def select(args):
             cands.append({"pid": f"math_{r['config']}_{r['row_idx']}", "level": level, "subject": r["type"],
                           "stratum": f"level {level}", "problem": r["problem"], "gold": gold})
     payload = json.dumps([{"gold": c["gold"], "completion": "\\boxed{" + c["gold"] + "}"} for c in cands])
-    run = subprocess.run([str(HW2 / ".venv/bin/python"), str(ROOT / "llm/grade_math500.py"), str(HW2 / "code")],
-                         input=payload, capture_output=True, text=True, check=True)
-    ok = [g["correct"] for g in json.loads(run.stdout[run.stdout.index("[{"):])]
+    stdout = run_grader("grade_math500.py", payload)
+    ok = [g["correct"] for g in json.loads(stdout[stdout.index("[{"):])]
     drop["gold answer not accepted by the grader"] = ok.count(False)
     cands = [c for c, o in zip(cands, ok) if o]
     rng = np.random.default_rng(SEED)
@@ -107,10 +112,72 @@ def generate(args):
     print(f"saved {len(res)} answers to {out}", flush=True)
 
 
+def analyse(args):
+    from llm.tasks import Math500, run_grader
+    probs = {p["pid"]: p for p in problems()}
+    ok = {}
+    for line in (DATA / "main_luna" / "generations.jsonl").read_text().splitlines():
+        r = json.loads(line)
+        if "error" not in r:
+            ok[r["id"]] = r                                # one successful row per id
+    rows = sorted(ok.values(), key=lambda r: r["id"])
+    graded = Math500().grade([(probs[r["pid"]], r["response"]) for r in rows])
+    right, wrong, unparsed = (collections.defaultdict(collections.Counter) for _ in range(3))
+    for r, (key, good) in zip(rows, graded):
+        (unparsed if key is None else right if good else wrong)[r["pid"]][str(key)] += 1
+    pids = [p["pid"] for p in problems()]
+    groups = [[k for k, _ in wrong[p].most_common()] for p in pids]
+    from concurrent.futures import ThreadPoolExecutor
+    chunks = [groups[i::8] for i in range(8)]              # problems merge independently: run 8 at once
+    with ThreadPoolExecutor(8) as ex:
+        outs = list(ex.map(lambda c: run_grader("merge_math500.py", json.dumps(c)), chunks))
+    parts = [json.loads(o[o.rindex("[["):]) if c else [] for o, c in zip(outs, chunks)]
+    clusters = [parts[i % 8][i // 8] for i in range(len(groups))]
+    answers, pools = {}, []
+    for pid, strings, idx in zip(pids, groups, clusters):
+        cands = []
+        if right[pid]:
+            cands.append({"key": right[pid].most_common(1)[0][0], "correct": True,
+                          "count": sum(right[pid].values()), "spellings": dict(right[pid])})
+        for c in sorted(set(idx)):
+            members = [s for s, i in zip(strings, idx) if i == c]
+            cands.append({"key": members[0], "correct": False, "count": sum(wrong[pid][m] for m in members),
+                          "spellings": {m: wrong[pid][m] for m in members}})
+        p = probs[pid]
+        answers[pid] = {"level": p["level"], "subject": p["subject"], "unparsed": sum(unparsed[pid].values()),
+                        "candidates": cands}
+        n = sum(c["count"] for c in cands) + answers[pid]["unparsed"]
+        c = sum(right[pid].values())
+        pools.append({"level": p["level"], "subject": p["subject"], "answers": n, "accuracy": c / n,
+                      "mixed": 0 < c < n, "all_correct": c == n, "all_wrong": c == 0,
+                      "spellings": len(right[pid]) + len(wrong[pid]), "candidates": len(cands),
+                      "unparsed": answers[pid]["unparsed"]})
+    (DATA / "main_luna" / "answers.json").write_text(json.dumps(answers, indent=1))
+
+    def summ(v):
+        m = lambda k: round(float(np.mean([x[k] for x in v])), 4)
+        return {"problems": len(v), "mixed_pools": sum(x["mixed"] for x in v), "mixed_share": m("mixed"),
+                "accuracy": m("accuracy"), "all_correct_share": m("all_correct"), "all_wrong_share": m("all_wrong"),
+                "spellings": m("spellings"), "candidates": m("candidates"),
+                "unparsed_answers": sum(x["unparsed"] for x in v)}
+    out = {"answers": len(rows), "smallest_pool": min(x["answers"] for x in pools),
+           "target_mixed_pools": 330, "all": summ(pools),
+           "by_level": {f"level {lv}": summ([x for x in pools if x["level"] == lv]) for lv in (3, 4, 5)},
+           "by_subject": {s: summ([x for x in pools if x["subject"] == s])
+                          for s in sorted({x["subject"] for x in pools})},
+           "mixed_pools_candidates_histogram": dict(sorted(collections.Counter(
+               x["candidates"] for x in pools if x["mixed"]).items()))}
+    (ROOT / "results" / "math_main_pools.json").write_text(json.dumps(out, indent=1))
+    print(f"{out['answers']} answers, smallest pool {out['smallest_pool']}")
+    for k, v in [("all", out["all"]), *out["by_level"].items(), *out["by_subject"].items()]:
+        print(f"  {k:24s} {json.dumps(v)}")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("select")
+    sub.add_parser("analyse")
     g = sub.add_parser("generate")
     g.add_argument("--model", default="gpt-6-luna")
     g.add_argument("--effort", default="none")
@@ -118,4 +185,4 @@ if __name__ == "__main__":
     g.add_argument("--reverse", action="store_true", help="work through the job list from the end")
     g.add_argument("--file", help="output file name inside data/math/main_luna (default generations.jsonl)")
     args = ap.parse_args()
-    {"select": select, "generate": generate}[args.cmd](args)
+    {"select": select, "generate": generate, "analyse": analyse}[args.cmd](args)

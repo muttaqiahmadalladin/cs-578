@@ -64,7 +64,7 @@
    "mixed_share": 0.2833,
    "all_correct_share": 0.7,
    "distinct_answers": 3.8167,
-   "unparsed": 0.0
+   "unparsed": 0.0005
   },
   "level 1": {
    "problems": 12,
@@ -96,7 +96,7 @@
    "mixed_share": 0.0833,
    "all_correct_share": 0.9167,
    "distinct_answers": 3.75,
-   "unparsed": 0.0
+   "unparsed": 0.0013
   },
   "level 5": {
    "problems": 12,
@@ -104,7 +104,7 @@
    "mixed_share": 0.5833,
    "all_correct_share": 0.3333,
    "distinct_answers": 9.1667,
-   "unparsed": 0.0
+   "unparsed": 0.0013
   }
  },
  "terra, answer": {

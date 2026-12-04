@@ -4,3 +4,4 @@ __pycache__/
 *.pid
 secrets.yaml
 zenodo_upload/
+.grader/

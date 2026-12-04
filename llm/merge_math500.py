@@ -1,7 +1,7 @@
-"""Group answer strings that the CS 577 HW2 grader (math-verify 0.9.0) treats as the same value.
+"""Group answer strings that llm/math500_grader.py (math-verify 0.9.0) treats as the same value.
 
-Runs under the HW2 virtual environment, like llm/grade_math500.py:
-    <HW2>/.venv/bin/python llm/merge_math500.py <HW2>/code  < groups.json  > clusters.json
+Runs in the grader's environment, like llm/grade_math500.py:
+    .grader/bin/python llm/merge_math500.py llm  < groups.json  > clusters.json
 stdin: JSON list of lists of strings (one list per problem, most frequent string first).
 stdout: for each list, a list of cluster indices, one per string. A string joins the first
 earlier cluster whose representative (its first member) it is equivalent to in either
