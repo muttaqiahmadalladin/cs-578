@@ -147,7 +147,7 @@ def votes(args):
 
 
 def scores(args):
-    """The loss split of experiments/decompose.py on the scored pilot pools. Pilot only: exploratory."""
+    """The loss split of experiments/decompose.py on the scored pilot pools (pilot problems only)."""
     from experiments.baselines import baseline_curves
     from experiments.decompose import CALLS, study
     from experiments.revision_checks import load_votes

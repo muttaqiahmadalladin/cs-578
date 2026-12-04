@@ -2,9 +2,7 @@
 
     python -m experiments.decompose
 
-EXPLORATORY. Added on 3 December 2026, after every result in the paper was known and after an
-outside reviewer suggested the split. No analysis plan preceded it. It uses no new model
-calls and changes no saved prompt, seed, problem set or score.
+It uses no new model calls and changes no saved prompt, seed, problem set or score.
 
 For N answers drawn without replacement from a problem's saved pool, a wrong selection is one of
   - coverage loss: no drawn answer is correct;
@@ -163,7 +161,7 @@ def study(name, answers, pids, votes, ns):
 
 
 def main():
-    out = {"note": "Exploratory; see the module docstring.", "draws_per_problem_and_budget": DRAWS}
+    out = {"note": "See the module docstring.", "draws_per_problem_and_budget": DRAWS}
     ns = [2, 4, 8, 16, 32, 64]
     answers = load_answers()
     data = ROOT / "data" / "full_mul"

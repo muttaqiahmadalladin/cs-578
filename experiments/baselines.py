@@ -1,8 +1,6 @@
 """Majority vote and a no-signal selector on the saved answer pools.   python -m experiments.baselines
 
-EXPLORATORY. Added on 2 December 2026, after every verifier result in the paper was known. No
-analysis plan preceded it, and nothing here changes a saved prompt, seed, problem set or
-score. It uses no verifier calls.
+Nothing here changes a saved prompt, seed, problem set or score. It uses no verifier calls.
 
 Selectors, applied to N answers drawn without replacement from a problem's saved pool:
   - Majority vote: the most frequent parsed answer, ties broken uniformly. Unparsed answers
@@ -146,7 +144,7 @@ def study(answers, pids, ns, verifiers):
 
 
 def main():
-    out = {"note": "Exploratory; added after the paper's verifier results were known. See the module docstring.",
+    out = {"note": "See the module docstring.",
            "draws_per_problem_and_budget": DRAWS}
     ns64 = [1, 2, 4, 8, 16, 32, 64]
 

@@ -2,8 +2,7 @@
 
     python -m experiments.trivia_checks
 
-The rules below were written before any verifier scored these answers
-(data/trivia/ANALYSIS_PLAN.md). Inputs: GPT Luna's 64 answers to 100 SimpleQA number and date
+The rules below are those of data/trivia/ANALYSIS_PLAN.md. Inputs: GPT Luna's 64 answers to 100 SimpleQA number and date
 questions, Jev's score for each distinct answer, and five GPT Luna votes for each distinct
 answer. Curves are exact for drawing N of a question's 64 answers; intervals are a seeded
 bootstrap over questions. Writes results/trivia_checks.json.
@@ -24,7 +23,7 @@ from llm.tasks import parse_int
 ROOT = Path(__file__).resolve().parent.parent
 TAG = "gpt_luna_trivia"
 ALL_N = list(range(1, 65))
-# From the analysis plan: the same three rules as on multiplication (scores on a 0-100 scale).
+# The same three rules as on multiplication (scores on a 0-100 scale).
 RULES = {
     "as returned (two decimals)": lambda s: s,
     "rounded to one decimal": lambda s: math.floor(s / 10 + 0.5) * 10,

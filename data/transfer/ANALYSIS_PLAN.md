@@ -1,7 +1,6 @@
 # Transfer test of the base-accuracy simulation: analysis plan
 
-Written while the new answers were being generated and before any of them
-had a verifier score. Part 1 of `CONFERENCE_PLAN.md`.
+Part 1 of `CONFERENCE_PLAN.md`.
 
 ## Question
 

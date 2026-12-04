@@ -10,7 +10,7 @@ Two rewards for the selected answer: accepted or not (one per question, the aske
 its share of the question's upvotes (graded, the community's choice). Neither is an exact ground
 truth, which is the point of the task.
 
-Analysis plan, written before scoring: data/mse/ANALYSIS_PLAN.md.
+Analysis: data/mse/ANALYSIS_PLAN.md.
 """
 import argparse
 import json

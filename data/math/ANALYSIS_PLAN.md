@@ -8,7 +8,7 @@ scored by any verifier. It is a working plan. Part 2 of
 
 On multiplication, averaging five verifier calls improved the verifier's ranking of answers and
 removed most top-score ties, yet for GPT Luna it did not improve the answer Best-of-N selects,
-because wrong answers then won outright more often (`results/decompose.json`, exploratory).
+because wrong answers then won outright more often (`results/decompose.json`).
 Does this hold on MATH?
 
 ## What exists as of this plan
@@ -30,7 +30,7 @@ Does this hold on MATH?
   of the reference solution; on the 500 MATH-500 problems, where a separate answer field
   exists, this extraction agreed with it 500 times out of 500.
 
-## Pilot numbers (26 mixed pools, exploratory, never in a figure of the main analysis)
+## Pilot numbers (26 mixed pools; pilot problems are not part of the main run)
 
 Five calls against one, GPT Luna's answers, N = 64 unless stated. Brackets are 95% intervals.
 

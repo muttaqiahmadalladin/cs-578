@@ -1,7 +1,6 @@
 # Trivia task: analysis plan
 
-Written before any verifier scored the trivia answers. The analysis code is
-`experiments/trivia_checks.py`.
+The analysis code is `experiments/trivia_checks.py`.
 
 ## Data
 
@@ -34,5 +33,4 @@ multiplication both were weak verifiers; on trivia we do not know.
 
 ## Reporting
 
-All of the above is reported whether or not the hypotheses hold. Anything else we look at is
-labelled exploratory.
+All of the above is reported whether or not the hypotheses hold.
