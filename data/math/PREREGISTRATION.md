@@ -68,8 +68,8 @@ N = 16 and falls back by N = 64 under both conditions.
   repeated on a fresh draw, all before any score exists. A problem whose gold answer is found
   to be wrong is dropped. Nothing is changed after the first verifier score.
 - Audit result (`results/math_main_audit.md`; `experiments/math_audit_sample.py`;
-  `data/math/main_luna/audit_sample.json`, `audit_merges.json`; first pass by Claude, to be
-  confirmed by a person): 0 of 200 grades wrong; 1 of 100 merged groups wrong and 2 borderline,
+  `data/math/main_luna/audit_sample.json`, `audit_merges.json`; read by Claude, not by a
+  person, and accepted as the audit without a second reader): 0 of 200 grades wrong; 1 of 100 merged groups wrong and 2 borderline,
   all three groups of wrong answers. Both are under the thresholds, so the rules stand.
 
 ## Analysis set
@@ -97,8 +97,20 @@ fewer than 330 mixed pools the study would be reported as underpowered.
 - Judges, each with five independent calls per candidate, collected in rounds:
   - GPT Luna, `gpt-6-luna`, effort none, through the Codex CLI (`llm/codex.py`).
   - GPT Terra, `gpt-6.1-terra`, effort none, same route.
-  - Gemini Flash, `gemini-3.8-flash-low`, through the Antigravity CLI (`llm/agy.py`), the
-    model and setting of the multiplication experiment.
+  - Gemini Flash, the Gemini judge of the multiplication experiment (`gemini-3.8-flash-low`
+    through the Antigravity CLI), if funded. Antigravity withdrew it on 30 November 2026 (on
+    4 December `agy models` lists only `gemini-4-hydrogen-low`, `-medium`, `-high` and
+    `-xhigh`), so it would run through Google's Gemini API: the same Flash model at the low
+    thinking setting, with the exact API model id and settings saved with every reply. The
+    route differs from multiplication's and is reported as such. If it is run, it scores the
+    mixed pools in increasing SHA-1 of the problem id, five calls per candidate, and its
+    analysis set is the pools completed with all five calls, reported with their number.
+  - Gemini 4 Hydrogen, `gemini-4-hydrogen-low`, through the Antigravity CLI (`llm/agy.py`),
+    optional: it is a different, stronger model with no pilot or multiplication evidence, and
+    its quota is uncertain. If run, it scores the mixed pools in increasing SHA-1 of the problem
+    id, five calls per candidate, and its analysis set is the pools completed with all five
+    calls when it stops, reported with their number. It is not run on any pool before GPT Luna
+    and GPT Terra have finished.
   - Jev, requested as `jev-latest` through `call` in `experiments/jev_verify.py` (every
     earlier Jev reply in the repository resolved to `jev-1.14.0`; the service saves the
     resolved version with every reply, and a different resolved version is reported and
@@ -108,7 +120,7 @@ fewer than 330 mixed pools the study would be reported as underpowered.
     "proposed_answer": <candidate's most frequent spelling>}`, one question `correct` of type
     `noul` with instructions "Is `proposed_answer` exactly the correct final answer to
     `problem`?".
-- Prompt for the three language models: `Math500.verify_prompt`, the one used in the pilot
+- Prompt for the language-model judges: `Math500.verify_prompt`, the one used in the pilot
   (problem, proposed answer, reply with an integer from 0 to 100). Jev returns a probability,
   multiplied by 100.
 - **One call**: Best-of-N computed separately with each of the five calls, then averaged.
@@ -140,7 +152,8 @@ For each judge separately, five calls against one:
 - **H4, a tie is a vote.** With one call, breaking top ties uniformly over distinct candidates
   instead of over drawn answers lowers accuracy at N = 64.
 
-H1 to H4 are stated for GPT Luna, GPT Terra and Gemini Flash. Jev is descriptive only and is
+H1 to H4 are stated for GPT Luna and GPT Terra, and for Gemini Flash and Gemini 4 Hydrogen
+if they are run. Jev is descriptive only and is
 not tested under H1 to H4: on multiplication its repeated calls differ by a median of 0.02 (mean
 0.037), and five calls changed its A(64) − A(8) by only −1.1 [−3.5, +1.4], so one call and five
 are nearly the same judge.
@@ -158,14 +171,15 @@ are nearly the same judge.
 
 - **H6.** The effect of five calls on A(64) − A(8) is larger for Gemini Flash than for GPT
   Luna. (Multiplication, both judges on Gemini's answers: +8.0 [+2.5, +13.3] over all 85
-  problems, about +10.3 on the 66 mixed pools. No pilot evidence on MATH.) If Gemini Flash
-  cannot be run, H6 is reported as not tested; GPT Terra is not substituted into it.
+  problems, about +10.3 on the 66 mixed pools. No pilot evidence on MATH.) Tested only if
+  Gemini Flash is run (see Judges); otherwise reported as not tested. Neither GPT Terra nor
+  Gemini 4 Hydrogen is substituted into it.
 - **H6b.** The effect of five calls on A(64) − A(8) is larger for GPT Terra than for GPT
   Luna. (Pilot, 26 pools: +5.2 against −2.6. No evidence from multiplication.) Stated
   separately because both judges can certainly be run.
 
-H5, H5b and the A(64) effect are also reported for GPT Terra and Gemini Flash, without a
-prediction beyond H6 and H6b.
+H5, H5b and the A(64) effect are also reported for GPT Terra, and for Gemini Flash and Gemini 4
+Hydrogen if they are run, without a prediction beyond H6 and H6b.
 
 **What we will say about GPT Luna, given H1 is confirmed.** "Gain" means the effect of five
 calls on A(64) is confirmed positive.

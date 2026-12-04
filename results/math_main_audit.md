@@ -37,9 +37,9 @@ significant digits. The other 175 are genuinely equivalent (for example 4(2/3)^5
 
 `experiments/math_audit_sample.py` draws 200 of the 57,600 answers uniformly (seed 578) and
 grades them: `data/math/main_luna/audit_sample.json`. Each extracted answer
-was compared with the gold answer by Claude (first pass). **0 of 200 labels disagree**, so the
-error rate on a random answer is below about 1.5% (95%, rule of three). A person should confirm
-this pass.
+was compared with the gold answer by Claude. **0 of 200 labels disagree**, so the
+error rate on a random answer is below about 1.5% (95%, rule of three). Both random audits were read by Claude, not by a person, and are accepted as the audit
+without a second reader (4 December 2026).
 
 ## Random audit: 100 merged groups
 

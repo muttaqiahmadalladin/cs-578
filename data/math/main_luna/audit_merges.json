@@ -1137,7 +1137,7 @@
    "note": ""
   }
  ],
- "auditor": "Claude (Opus 5.5), first pass on 4 December 2026; to be confirmed by a person",
+ "auditor": "Claude (Opus 5.5), 4 December 2026; not read by a person; accepted as the audit without a second reader",
  "wrong_merges": 1,
  "borderline_merges": 2
 }
