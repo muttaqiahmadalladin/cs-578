@@ -111,8 +111,10 @@ judges whose ranking is weak?
 - Step B started 3 December: `experiments/math_main.py`. The full MATH test set was fetched
   (EleutherAI/hendrycks_math, 5,000 problems). 900 problems are frozen in
   `data/math/main_problems.json`: levels 3 to 5, no MATH-500 problem, gold answer accepted by
-  the grader, stratified by level and subject, seed 578. Luna is generating 64 answers each
-  (57,600 calls) on the Mac Mini. **No verifier may score these pools until
+  the grader, stratified by level and subject, seed 578. Generation finished 4 December, 01:17:
+  `data/math/main_luna/generations.jsonl` has all 64 answers for all 900 problems (57,600,
+  every one single-turn; 166 timeouts were retried and succeeded, their error rows kept). Not
+  yet graded: the CS 577 HW2 grader is on neither machine. **No verifier may score these pools until
   `data/math/PREREGISTRATION.md` is committed.**
 - Still to do in Step A: Gemini's five calls on the same 381 candidates (quota resets around
   5 December).
