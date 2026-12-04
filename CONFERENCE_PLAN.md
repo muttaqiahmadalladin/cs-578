@@ -1,5 +1,59 @@
 # Plan: from workshop paper to conference paper
 
+## Where we stand on 4 December 2026, and the road to ICML 2027
+
+**The claim.** Spending more verifier calls can make an LLM judge rank answers better and still
+not make Best-of-N pick better answers. The reason is ties. With a single coarse score, many
+answers tie at the top, and a tie broken uniformly over the *drawn* answers acts as a vote
+weighted by how often each answer was sampled. Averaging calls breaks the ties and throws that
+vote away. Whether that helps depends on whether the finer ranking beats the vote.
+
+**What is in hand.**
+- Theory: exact Best-of-N accuracy for a finite score set and a finite pool without replacement;
+  A(2) from AUROC (prior: Dorner et al.); the shape and sign-change result (prior: Gui et al.,
+  via Laguerre's rule of signs); our split of losses into "lost outright" and "lost in a top tie".
+- Experiments, all saved and reproducible: mental multiplication (Gemini's pools scored by
+  Gemini, GPT Luna and Jev; Luna's own pools), trivia (a judge with no signal: no gain, nothing
+  to explain), Math Stack Exchange (human answers; the judge has signal and timing matters),
+  transfer across generators, majority-vote and no-signal baselines.
+- The pattern on two pools: averaging five calls raises AUROC (e.g. 0.68 → 0.90 for Gemini,
+  0.60 → 0.67 for Luna) but only Gemini's accuracy rises (58.5 → 81.2%); Luna's does not.
+- MATH, the standard benchmark the current paper lacks: 900 problems × 64 Luna answers graded
+  and audited; **417 mixed pools**, above the 330 the power analysis needs. Pilot on 26 pools
+  shows the same shape. No verifier has scored the main pools yet: that is the confirmatory test.
+
+**Steps, in order.**
+
+| When | What | Who |
+|---|---|---|
+| 5–6 Dec | Gemini's pilot scores (quota resets ~5 Dec); finish and commit `data/math/PREREGISTRATION.md` (it must name `llm/math500_grader.py` as the grader) | Muttaqi, Claude |
+| 6–12 Dec | Score the 417 mixed pools: GPT Luna, GPT Terra, Gemini Flash, five calls each on 3,545 candidates (~17,700 calls per judge); second batch on 100 pools for repeatability | Claude runs, Muttaqi watches quota |
+| 12–16 Dec | Analysis exactly as pre-registered: loss split, AUROC, A(64) − A(8), plurality / no-signal / score-weighted baselines, paired bootstrap; one table, one figure; every prediction reported as confirmed or not | Claude |
+| 8–20 Dec | Theory (asking the professor): state and prove the tie-as-vote result (below) | Professor, Muttaqi |
+| by 20 Dec | Part 6: read and check the related work; confirm no one already reports "better ranking, no better selection" | a person |
+| 20 Dec – 10 Jan | Rewrite in the ICML template around the claim; rewording result to the appendix | all |
+| 14 Jan / 22 Jan | ICML abstract / full paper | |
+| if time | Open judge with log-probabilities (Part 3); rewording control (Part 4); GSM8K or code as a second benchmark | |
+
+**Theory we would like to add (where the professor can help most).**
+1. *Ties as a vote.* With scores cached per distinct answer and ties broken uniformly over the
+   drawn answers, write Best-of-N as a mixture: the top score tier decides which answers compete,
+   and inside the tier the sample frequencies decide. Give A(N) in that form and its limit as
+   N grows (plurality within the top tier).
+2. *When averaging helps.* Averaging k calls refines the score partition. Give a condition
+   comparing the ranking gained inside the old top tier with the vote lost, under which A(N)
+   rises or falls; check it against the loss split we already measure.
+3. *A noise model.* Score = per-answer signal + per-call noise on a coarse grid. Averaging lowers
+   the noise and the ties together; derive the break-even signal strength and test it on the
+   judges we have (Gemini above it, Luna below).
+
+**What would make it a main-conference paper.** The MATH result confirmed (or cleanly refuted)
+under pre-registration, the tie-as-vote mechanism stated as a result rather than an observation,
+and a related-work check. The experiments for the first are days of compute; the second needs
+the theory work above.
+
+---
+
 Written 2 December 2026. **Revised 3 December 2026** after an outside review of the draft and a
 set of checks on the saved data (`experiments/decompose.py`, `results/decompose.json`). The
 revision changes what the paper is about and replaces Parts 2 to 4. Part 1 is unchanged and done.
