@@ -88,8 +88,8 @@ def gpt_answers(task, tag, responses):
     return load_gpt(argparse.Namespace(task=task, tag=tag, per_stratum=25, responses=responses, digits=[4, 5]))[0]
 
 
-def math_pilot_answers():
-    saved = json.loads((ROOT / "data" / "math" / "pilot_luna_answer" / "answers.json").read_text())
+def math_answers(folder="pilot_luna_answer"):
+    saved = json.loads((ROOT / "data" / "math" / folder / "answers.json").read_text())
     return {pid: [(c["key"], float(c["correct"])) for c in a["candidates"] for _ in range(c["count"])]
             + [(None, 0.0)] * a["unparsed"] for pid, a in saved.items()}
 
@@ -302,9 +302,16 @@ def main():
             out[f"{'Multiplication' if task == 'mul' else 'Trivia'}, {gen}'s answers"] = study(tag, a, {"Jev": (jev, 1)})
 
     pilot = ROOT / "data" / "math" / "pilot_luna_answer"
-    out["MATH pilot, GPT Luna's answers"] = study("MATH pilot (60 MATH-500 problems)", math_pilot_answers(), {
+    out["MATH pilot, GPT Luna's answers"] = study("MATH pilot (60 MATH-500 problems)", math_answers(), {
         "GPT Luna": (load_votes(pilot / "votes_gpt-6-luna.jsonl"), CALLS),
         "GPT Terra": (load_votes(pilot / "votes_gpt-6.1-terra.jsonl"), CALLS)})
+
+    main = ROOT / "data" / "math" / "main_luna"
+    judges = {name: main / f"votes_{model}.jsonl" for name, model in (("GPT Luna", "gpt-6-luna"), ("GPT Terra", "gpt-6.1-terra"))}
+    if all(f.exists() for f in judges.values()):
+        # Only mixed pools were scored, so only they are complete; "all" and "mixed" coincide.
+        out["MATH main, GPT Luna's answers"] = study("MATH main (417 mixed pools, levels 3 to 5)", math_answers("main_luna"),
+                                                     {n: (load_votes(f), CALLS) for n, f in judges.items()})
 
     out["Stack Exchange, human answers, Jev"] = stack_exchange()
 

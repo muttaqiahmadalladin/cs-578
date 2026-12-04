@@ -3,6 +3,7 @@
     python -m experiments.math_main select       # choose the 900 problems
     python -m experiments.math_main generate     # anywhere with Codex: 64 answers per problem
     python -m experiments.math_main analyse      # grade, merge spellings, describe the pools
+    python -m experiments.math_main votes --model gpt-6-luna     # judge calls on the mixed pools
 
 Source: the full MATH test set (5,000 problems; EleutherAI/hendrycks_math on Hugging Face,
 fetched 3 December 2026 into data/math/source/math_test_full.jsonl).
@@ -20,8 +21,13 @@ results/math_main_pools.json: accuracy, mixed pools (at least one correct and on
 among the 64), distinct answers, by level and subject. A reply with no \\boxed{} is unparsed.
 It computes no selector (no plurality vote, no verifier).
 
-No verifier is called in this file. The analysis plan for the verifier scores is
-data/math/ANALYSIS_PLAN.md.
+`votes` asks a judge (the pilot's prompt, Math500.verify_prompt: problem, proposed answer, an
+integer from 0 to 100) to score every candidate of every mixed pool, five independent calls per
+candidate, collected in rounds: call 0 for every candidate, then call 1, and so on; within a round
+pools go in increasing SHA-1 of the problem id. Stopping early therefore leaves whole rounds and a
+fixed set of pools. Calls are appended to data/math/main_luna/votes_<model>.jsonl and a rerun
+resumes. `--batch 2 --pools 100` is the repeatability batch: five more calls on the 100 mixed pools
+with the smallest SHA-1, in votes_<model>_batch2.jsonl. The analysis is data/math/ANALYSIS_PLAN.md.
 """
 import argparse
 import collections
@@ -112,6 +118,52 @@ def generate(args):
     print(f"saved {len(res)} answers to {out}", flush=True)
 
 
+def mixed_candidates(pools=None):
+    """(pid, candidate key) for every candidate of the mixed pools, pools in increasing SHA-1 of the id."""
+    import hashlib
+    saved = json.loads((DATA / "main_luna" / "answers.json").read_text())
+    mixed = [p for p, a in saved.items()
+             if any(c["correct"] for c in a["candidates"])
+             and (any(not c["correct"] for c in a["candidates"]) or a["unparsed"] > 0)]
+    mixed.sort(key=lambda p: hashlib.sha1(p.encode()).hexdigest())
+    if pools:
+        mixed = mixed[:pools]
+    return [(p, c["key"]) for p in mixed for c in saved[p]["candidates"]], len(mixed)
+
+
+def votes(args):
+    import hashlib
+    from llm.codex import run_jobs
+    from llm.tasks import Math500
+    task, by_pid = Math500(), {p["pid"]: p for p in problems()}
+    cands, n_pools = mixed_candidates(args.pools)
+    jobs = [{"id": f"{pid}_v{hashlib.sha1(key.encode()).hexdigest()[:12]}_k{k}", "pid": pid, "key": key,
+             "prompt": task.verify_prompt(by_pid[pid], key)}
+            for k in range(args.calls) for pid, key in cands]
+    name = f"votes_{args.model}" + ("" if args.batch == 1 else f"_batch{args.batch}") + ".jsonl"
+    out = DATA / "main_luna" / name
+    print(f"{n_pools} mixed pools, {len(cands)} candidates, {len(jobs)} calls to {args.model} "
+          f"(effort {args.effort}), {args.workers} workers -> {out.relative_to(ROOT)}", flush=True)
+    if args.dry_run:
+        print(jobs[0]["prompt"])
+        return
+    if args.check:   # exit status 0 when every call has a saved reply
+        done = set()
+        if out.exists():
+            for line in out.read_text().splitlines():
+                try:
+                    r = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if "error" not in r:
+                    done.add(r["id"])
+        left = len({j["id"] for j in jobs} - done)
+        print(f"{len(jobs) - left} of {len(jobs)} calls saved", flush=True)
+        raise SystemExit(0 if left == 0 else 1)
+    res = run_jobs(jobs, args.model, out, workers=args.workers, effort=args.effort)
+    print(f"saved {len(res)} calls to {out}", flush=True)
+
+
 def analyse(args):
     from llm.tasks import Math500, run_grader
     probs = {p["pid"]: p for p in problems()}
@@ -184,5 +236,14 @@ if __name__ == "__main__":
     g.add_argument("--workers", type=int, default=32)
     g.add_argument("--reverse", action="store_true", help="work through the job list from the end")
     g.add_argument("--file", help="output file name inside data/math/main_luna (default generations.jsonl)")
+    v = sub.add_parser("votes")
+    v.add_argument("--model", required=True, choices=["gpt-6-luna", "gpt-6.1-terra"])
+    v.add_argument("--effort", default="none")
+    v.add_argument("--workers", type=int, default=16)
+    v.add_argument("--calls", type=int, default=5)
+    v.add_argument("--batch", type=int, default=1)
+    v.add_argument("--pools", type=int, help="only the first N mixed pools by SHA-1 (repeatability batch)")
+    v.add_argument("--dry-run", action="store_true")
+    v.add_argument("--check", action="store_true", help="report progress; exit 0 when complete")
     args = ap.parse_args()
-    {"select": select, "generate": generate, "analyse": analyse}[args.cmd](args)
+    {"select": select, "generate": generate, "analyse": analyse, "votes": votes}[args.cmd](args)
