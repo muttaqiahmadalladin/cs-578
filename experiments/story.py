@@ -251,6 +251,27 @@ def study(name, answers, judges, pid_filter=None):
     return out
 
 
+def math_repeatability(answers, batch1, batch2, pids):
+    """GPT Luna's two independent batches of five calls on the same MATH pools: is an outright loss repeatable?"""
+    def whole(v, p):
+        g = answers[p]
+        S = np.array([-1.0 if k is None else sum(round(v[(p, k)][j]) for j in range(CALLS)) for k, _ in g])
+        U = np.array([c for _, c in g], float)
+        share = U[S == S.max()].mean()
+        return share, share == 0
+    a1, o1 = map(np.array, zip(*[whole(batch1, p) for p in pids]))
+    a2, o2 = map(np.array, zip(*[whole(batch2, p) for p in pids]))
+    keys = [(p, k) for p in pids for k in {k for k, _ in answers[p] if k is not None}]
+    m1 = np.array([np.mean([batch1[x][j] for j in range(CALLS)]) for x in keys])
+    m2 = np.array([np.mean([batch2[x][j] for j in range(CALLS)]) for x in keys])
+    return {"pools": len(pids), "candidates": len(keys),
+            "five_call_accuracy_whole_pool": {"batch 1": r4(a1.mean()), "batch 2": r4(a2.mean())},
+            "lost_outright": {"batch 1": r4(o1.mean()), "batch 2": r4(o2.mean()),
+                              "batch 2 given batch 1": r4(o2[o1].mean()), "pools lost outright in batch 1": int(o1.sum())},
+            "five_call_mean_scores": {"pearson_r": r4(np.corrcoef(m1, m2)[0, 1]),
+                                      "mean_absolute_difference": r4(np.abs(m1 - m2).mean())}}
+
+
 def stack_exchange():
     """Jev choosing the accepted answer among human answers: each candidate present once."""
     out = {}
@@ -312,6 +333,12 @@ def main():
         # Only mixed pools were scored, so only they are complete; "all" and "mixed" coincide.
         out["MATH main, GPT Luna's answers"] = study("MATH main (417 mixed pools, levels 3 to 5)", math_answers("main_luna"),
                                                      {n: (load_votes(f), CALLS) for n, f in judges.items()})
+        b2 = main / "votes_gpt-6-luna_batch2.jsonl"
+        if b2.exists():
+            from experiments.math_main import mixed_candidates
+            first100 = sorted({p for p, _ in mixed_candidates(100)[0]})
+            out["MATH main, GPT Luna repeatability (second batch of five calls)"] = math_repeatability(
+                math_answers("main_luna"), load_votes(judges["GPT Luna"]), load_votes(b2), first100)
 
     out["Stack Exchange, human answers, Jev"] = stack_exchange()
 

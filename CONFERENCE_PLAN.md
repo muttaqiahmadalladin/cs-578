@@ -20,7 +20,11 @@ vote away. Whether that helps depends on whether the finer ranking beats the vot
   0.60 → 0.67 for Luna) but only Gemini's accuracy rises (58.5 → 81.2%); Luna's does not.
 - MATH, the standard benchmark the current paper lacks: 900 problems × 64 Luna answers graded
   and audited; **417 mixed pools**, above the 330 the power analysis needs. Pilot on 26 pools
-  shows the same shape. No verifier has scored the main pools yet: that is the main test.
+  shows the same shape. **Scored on 4 December** (GPT Luna and GPT Terra, five calls each,
+  `results/story.json`): on the 417 pools five calls raise Terra's A(64) by 7.3 points [4.6, 10.1]
+  and lower Luna's by 3.5 [0.7, 6.3]; the effect on A(64) − A(8) differs by 6.2 points [3.4, 9.0].
+  Luna's ranking is near chance (AUROC 0.52 → 0.53, change +0.9 [−1.6, +3.2]); breaking Luna's
+  one-call ties over distinct answers costs 9.7 points [7.8, 11.6], Terra's 6.2 [4.7, 7.9].
 
 **Steps, in order.**
 
@@ -28,7 +32,8 @@ vote away. Whether that helps depends on whether the finer ranking beats the vot
 |---|---|---|
 | done 4 Dec | Analysis plan for MATH: `data/math/ANALYSIS_PLAN.md` (hypotheses, grading, judges, quantities) | Muttaqi, Claude |
 | 5 Dec | Decide on Gemini: Flash left Antigravity on 30 Nov; through Google's Gemini API it costs about $100. Without it, H6 is not tested and Terra against Luna (H6b) is the judge contrast | Muttaqi |
-| 6–12 Dec | Score the 417 mixed pools (3,545 candidates): GPT Luna and GPT Terra, five calls each (~17,700 calls per judge), Gemini Flash the same way if funded; Jev, one request per candidate; Gemini 4 Hydrogen optionally, after Luna and Terra finish; GPT Luna's second batch of five calls on 100 pools for repeatability | Claude runs, Muttaqi watches quota |
+| done 4 Dec | Scored the 417 mixed pools (3,545 candidates): GPT Luna and GPT Terra, five calls each (17,725 calls per judge), and GPT Luna's second batch of five calls on 100 pools for repeatability (`data/math/main_luna/votes_*.jsonl`, `results/story.json`) | Claude, on the Mac Mini |
+| open | Gemini Flash the same way if funded; Jev, one request per candidate; Gemini 4 Hydrogen optionally | Muttaqi decides |
 | 12–16 Dec | Analysis as in the plan: loss split, AUROC, A(64) − A(8), plurality-vote and random-distinct-answer baselines, paired bootstrap; one table, one figure; every hypothesis reported as confirmed, not confirmed or contradicted | Claude |
 | 8–20 Dec | Theory (asking the professor): state and prove the tie-as-vote result (below) | Professor, Muttaqi |
 | by 20 Dec | Part 6: read and check the related work; confirm no one already reports "better ranking, no better selection" | a person |

@@ -3907,6 +3907,897 @@
    }
   }
  },
+ "MATH main, GPT Luna's answers": {
+  "pool": "MATH main (417 mixed pools, levels 3 to 5)",
+  "answers_per_problem": 64,
+  "N": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "problems": 417,
+  "mixed_pools": 417,
+  "distinct_parsed_answers_per_problem": 8.5012,
+  "single_answer_accuracy": 0.3737,
+  "sets": {
+   "all": {
+    "problems": 417,
+    "judges": {
+     "GPT Luna": {
+      "one call": {
+       "problems": 417,
+       "A(N)": {
+        "1": 0.3737,
+        "2": 0.3793,
+        "4": 0.3764,
+        "8": 0.3697,
+        "16": 0.3613,
+        "32": 0.3515,
+        "64": 0.342
+       },
+       "A(max)-A(8)": {
+        "mean": -0.0276,
+        "ci95": [
+         -0.0383,
+         -0.017
+        ]
+       },
+       "A(max)-A(1)": {
+        "mean": -0.0317,
+        "ci95": [
+         -0.0508,
+         -0.0135
+        ]
+       },
+       "whole_pool": {
+        "N": "pool size",
+        "accuracy": 0.342,
+        "coverage_loss": 0.0,
+        "outright_loss": 0.3463,
+        "tie_loss": 0.3117,
+        "accuracy_ties_over_distinct_answers": 0.2452,
+        "distinct_answers_in_top_tier_mean": 4.4249,
+        "share_of_pools_with_a_top_tie": 0.9856
+       },
+       "auroc": {
+        "pools": 417,
+        "mean": 0.5196
+       },
+       "ties_over_distinct_minus_drawn": {
+        "mean": -0.0969,
+        "ci95": [
+         -0.1159,
+         -0.0783
+        ]
+       },
+       "minus_plurality_whole_pool": {
+        "mean": -0.0968,
+        "ci95": [
+         -0.1333,
+         -0.0621
+        ]
+       }
+      },
+      "five calls": {
+       "problems": 417,
+       "A(N)": {
+        "1": 0.3737,
+        "2": 0.3847,
+        "4": 0.3828,
+        "8": 0.3723,
+        "16": 0.3556,
+        "32": 0.3319,
+        "64": 0.3072
+       },
+       "A(max)-A(8)": {
+        "mean": -0.0651,
+        "ci95": [
+         -0.0911,
+         -0.0403
+        ]
+       },
+       "A(max)-A(1)": {
+        "mean": -0.0665,
+        "ci95": [
+         -0.1078,
+         -0.0273
+        ]
+       },
+       "whole_pool": {
+        "N": "pool size",
+        "accuracy": 0.3072,
+        "coverage_loss": 0.0,
+        "outright_loss": 0.6091,
+        "tie_loss": 0.0837,
+        "accuracy_ties_over_distinct_answers": 0.2561,
+        "distinct_answers_in_top_tier_mean": 1.8489,
+        "share_of_pools_with_a_top_tie": 0.4077
+       },
+       "auroc": {
+        "pools": 417,
+        "mean": 0.5287
+       },
+       "minus_plurality_whole_pool": {
+        "mean": -0.1317,
+        "ci95": [
+         -0.1848,
+         -0.0808
+        ]
+       }
+      },
+      "five calls, rounded to the one-call grid": {
+       "problems": 417,
+       "A(N)": {
+        "1": 0.3737,
+        "2": 0.3837,
+        "4": 0.3821,
+        "8": 0.373,
+        "16": 0.3576,
+        "32": 0.3353,
+        "64": 0.3124
+       },
+       "A(max)-A(8)": {
+        "mean": -0.0606,
+        "ci95": [
+         -0.0865,
+         -0.0361
+        ]
+       },
+       "A(max)-A(1)": {
+        "mean": -0.0613,
+        "ci95": [
+         -0.1023,
+         -0.0217
+        ]
+       },
+       "whole_pool": {
+        "N": "pool size",
+        "accuracy": 0.3124,
+        "coverage_loss": 0.0,
+        "outright_loss": 0.5875,
+        "tie_loss": 0.1001,
+        "accuracy_ties_over_distinct_answers": 0.2587,
+        "distinct_answers_in_top_tier_mean": 2.0216,
+        "share_of_pools_with_a_top_tie": 0.4556
+       },
+       "auroc": {
+        "pools": 417,
+        "mean": 0.5289
+       }
+      },
+      "five minus one": {
+       "A(max)": {
+        "mean": -0.0349,
+        "ci95": [
+         -0.0632,
+         -0.0066
+        ]
+       },
+       "A(8)": {
+        "mean": 0.0027,
+        "ci95": [
+         -0.0156,
+         0.0205
+        ]
+       },
+       "A(max)-A(8)": {
+        "mean": -0.0375,
+        "ci95": [
+         -0.0575,
+         -0.018
+        ]
+       },
+       "outright_loss_whole_pool": {
+        "mean": 0.2628,
+        "ci95": [
+         0.2283,
+         0.2974
+        ]
+       },
+       "tie_loss_whole_pool": {
+        "mean": -0.228,
+        "ci95": [
+         -0.2532,
+         -0.2031
+        ]
+       },
+       "auroc": {
+        "mean": 0.0091,
+        "ci95": [
+         -0.0155,
+         0.0324
+        ]
+       }
+      },
+      "rounded minus unrounded five calls, whole pool": {
+       "mean": 0.0052,
+       "ci95": [
+        -0.0009,
+        0.0127
+       ]
+      },
+      "ties_over_distinct_one_call_minus_five_calls, whole pool": {
+       "mean": -0.062,
+       "ci95": [
+        -0.0924,
+        -0.0309
+       ]
+      }
+     },
+     "GPT Terra": {
+      "one call": {
+       "problems": 417,
+       "A(N)": {
+        "1": 0.3737,
+        "2": 0.434,
+        "4": 0.4765,
+        "8": 0.5032,
+        "16": 0.5188,
+        "32": 0.5272,
+        "64": 0.5309
+       },
+       "A(max)-A(8)": {
+        "mean": 0.0277,
+        "ci95": [
+         0.0137,
+         0.0424
+        ]
+       },
+       "A(max)-A(1)": {
+        "mean": 0.1572,
+        "ci95": [
+         0.1323,
+         0.1839
+        ]
+       },
+       "whole_pool": {
+        "N": "pool size",
+        "accuracy": 0.5309,
+        "coverage_loss": 0.0,
+        "outright_loss": 0.2321,
+        "tie_loss": 0.237,
+        "accuracy_ties_over_distinct_answers": 0.4686,
+        "distinct_answers_in_top_tier_mean": 2.8921,
+        "share_of_pools_with_a_top_tie": 0.8034
+       },
+       "auroc": {
+        "pools": 417,
+        "mean": 0.7414
+       },
+       "ties_over_distinct_minus_drawn": {
+        "mean": -0.0623,
+        "ci95": [
+         -0.0789,
+         -0.0471
+        ]
+       },
+       "minus_plurality_whole_pool": {
+        "mean": 0.0921,
+        "ci95": [
+         0.0529,
+         0.1319
+        ]
+       }
+      },
+      "five calls": {
+       "problems": 417,
+       "A(N)": {
+        "1": 0.3737,
+        "2": 0.452,
+        "4": 0.5113,
+        "8": 0.552,
+        "16": 0.5808,
+        "32": 0.5989,
+        "64": 0.6042
+       },
+       "A(max)-A(8)": {
+        "mean": 0.0522,
+        "ci95": [
+         0.0246,
+         0.0805
+        ]
+       },
+       "A(max)-A(1)": {
+        "mean": 0.2305,
+        "ci95": [
+         0.1895,
+         0.2736
+        ]
+       },
+       "whole_pool": {
+        "N": "pool size",
+        "accuracy": 0.6042,
+        "coverage_loss": 0.0,
+        "outright_loss": 0.3477,
+        "tie_loss": 0.048,
+        "accuracy_ties_over_distinct_answers": 0.5793,
+        "distinct_answers_in_top_tier_mean": 1.271,
+        "share_of_pools_with_a_top_tie": 0.2014
+       },
+       "auroc": {
+        "pools": 417,
+        "mean": 0.817
+       },
+       "minus_plurality_whole_pool": {
+        "mean": 0.1654,
+        "ci95": [
+         0.1145,
+         0.2194
+        ]
+       }
+      },
+      "five calls, rounded to the one-call grid": {
+       "problems": 417,
+       "A(N)": {
+        "1": 0.3737,
+        "2": 0.4512,
+        "4": 0.5115,
+        "8": 0.555,
+        "16": 0.587,
+        "32": 0.6095,
+        "64": 0.6225
+       },
+       "A(max)-A(8)": {
+        "mean": 0.0675,
+        "ci95": [
+         0.0433,
+         0.0927
+        ]
+       },
+       "A(max)-A(1)": {
+        "mean": 0.2488,
+        "ci95": [
+         0.2104,
+         0.2893
+        ]
+       },
+       "whole_pool": {
+        "N": "pool size",
+        "accuracy": 0.6225,
+        "coverage_loss": 0.0,
+        "outright_loss": 0.2806,
+        "tie_loss": 0.0969,
+        "accuracy_ties_over_distinct_answers": 0.5875,
+        "distinct_answers_in_top_tier_mean": 1.6691,
+        "share_of_pools_with_a_top_tie": 0.3213
+       },
+       "auroc": {
+        "pools": 417,
+        "mean": 0.8143
+       }
+      },
+      "five minus one": {
+       "A(max)": {
+        "mean": 0.0733,
+        "ci95": [
+         0.0463,
+         0.1013
+        ]
+       },
+       "A(8)": {
+        "mean": 0.0488,
+        "ci95": [
+         0.0352,
+         0.0628
+        ]
+       },
+       "A(max)-A(8)": {
+        "mean": 0.0245,
+        "ci95": [
+         0.0041,
+         0.0452
+        ]
+       },
+       "outright_loss_whole_pool": {
+        "mean": 0.1156,
+        "ci95": [
+         0.0849,
+         0.1468
+        ]
+       },
+       "tie_loss_whole_pool": {
+        "mean": -0.1889,
+        "ci95": [
+         -0.2107,
+         -0.1674
+        ]
+       },
+       "auroc": {
+        "mean": 0.0756,
+        "ci95": [
+         0.0598,
+         0.0916
+        ]
+       }
+      },
+      "rounded minus unrounded five calls, whole pool": {
+       "mean": 0.0182,
+       "ci95": [
+        0.0028,
+        0.0341
+       ]
+      },
+      "ties_over_distinct_one_call_minus_five_calls, whole pool": {
+       "mean": -0.1357,
+       "ci95": [
+        -0.1658,
+        -0.1077
+       ]
+      }
+     }
+    },
+    "plurality_whole_pool": 0.4388,
+    "random_distinct_whole_pool": 0.2262,
+    "judge_contrasts": {
+     "GPT Luna minus GPT Terra": {
+      "effect of five calls on A(max)-A(8)": {
+       "mean": -0.062,
+       "ci95": [
+        -0.0895,
+        -0.0341
+       ]
+      },
+      "effect of five calls on A(max)": {
+       "mean": -0.1082,
+       "ci95": [
+        -0.1472,
+        -0.0689
+       ]
+      }
+     }
+    }
+   },
+   "mixed": {
+    "problems": 417,
+    "judges": {
+     "GPT Luna": {
+      "one call": {
+       "problems": 417,
+       "A(N)": {
+        "1": 0.3737,
+        "2": 0.3793,
+        "4": 0.3764,
+        "8": 0.3697,
+        "16": 0.3613,
+        "32": 0.3515,
+        "64": 0.342
+       },
+       "A(max)-A(8)": {
+        "mean": -0.0276,
+        "ci95": [
+         -0.0383,
+         -0.017
+        ]
+       },
+       "A(max)-A(1)": {
+        "mean": -0.0317,
+        "ci95": [
+         -0.0508,
+         -0.0135
+        ]
+       },
+       "whole_pool": {
+        "N": "pool size",
+        "accuracy": 0.342,
+        "coverage_loss": 0.0,
+        "outright_loss": 0.3463,
+        "tie_loss": 0.3117,
+        "accuracy_ties_over_distinct_answers": 0.2452,
+        "distinct_answers_in_top_tier_mean": 4.4249,
+        "share_of_pools_with_a_top_tie": 0.9856
+       },
+       "auroc": {
+        "pools": 417,
+        "mean": 0.5196
+       },
+       "ties_over_distinct_minus_drawn": {
+        "mean": -0.0969,
+        "ci95": [
+         -0.1159,
+         -0.0783
+        ]
+       },
+       "minus_plurality_whole_pool": {
+        "mean": -0.0968,
+        "ci95": [
+         -0.1333,
+         -0.0621
+        ]
+       }
+      },
+      "five calls": {
+       "problems": 417,
+       "A(N)": {
+        "1": 0.3737,
+        "2": 0.3847,
+        "4": 0.3828,
+        "8": 0.3723,
+        "16": 0.3556,
+        "32": 0.3319,
+        "64": 0.3072
+       },
+       "A(max)-A(8)": {
+        "mean": -0.0651,
+        "ci95": [
+         -0.0911,
+         -0.0403
+        ]
+       },
+       "A(max)-A(1)": {
+        "mean": -0.0665,
+        "ci95": [
+         -0.1078,
+         -0.0273
+        ]
+       },
+       "whole_pool": {
+        "N": "pool size",
+        "accuracy": 0.3072,
+        "coverage_loss": 0.0,
+        "outright_loss": 0.6091,
+        "tie_loss": 0.0837,
+        "accuracy_ties_over_distinct_answers": 0.2561,
+        "distinct_answers_in_top_tier_mean": 1.8489,
+        "share_of_pools_with_a_top_tie": 0.4077
+       },
+       "auroc": {
+        "pools": 417,
+        "mean": 0.5287
+       },
+       "minus_plurality_whole_pool": {
+        "mean": -0.1317,
+        "ci95": [
+         -0.1848,
+         -0.0808
+        ]
+       }
+      },
+      "five calls, rounded to the one-call grid": {
+       "problems": 417,
+       "A(N)": {
+        "1": 0.3737,
+        "2": 0.3837,
+        "4": 0.3821,
+        "8": 0.373,
+        "16": 0.3576,
+        "32": 0.3353,
+        "64": 0.3124
+       },
+       "A(max)-A(8)": {
+        "mean": -0.0606,
+        "ci95": [
+         -0.0865,
+         -0.0361
+        ]
+       },
+       "A(max)-A(1)": {
+        "mean": -0.0613,
+        "ci95": [
+         -0.1023,
+         -0.0217
+        ]
+       },
+       "whole_pool": {
+        "N": "pool size",
+        "accuracy": 0.3124,
+        "coverage_loss": 0.0,
+        "outright_loss": 0.5875,
+        "tie_loss": 0.1001,
+        "accuracy_ties_over_distinct_answers": 0.2587,
+        "distinct_answers_in_top_tier_mean": 2.0216,
+        "share_of_pools_with_a_top_tie": 0.4556
+       },
+       "auroc": {
+        "pools": 417,
+        "mean": 0.5289
+       }
+      },
+      "five minus one": {
+       "A(max)": {
+        "mean": -0.0349,
+        "ci95": [
+         -0.0632,
+         -0.0066
+        ]
+       },
+       "A(8)": {
+        "mean": 0.0027,
+        "ci95": [
+         -0.0156,
+         0.0205
+        ]
+       },
+       "A(max)-A(8)": {
+        "mean": -0.0375,
+        "ci95": [
+         -0.0575,
+         -0.018
+        ]
+       },
+       "outright_loss_whole_pool": {
+        "mean": 0.2628,
+        "ci95": [
+         0.2283,
+         0.2974
+        ]
+       },
+       "tie_loss_whole_pool": {
+        "mean": -0.228,
+        "ci95": [
+         -0.2532,
+         -0.2031
+        ]
+       },
+       "auroc": {
+        "mean": 0.0091,
+        "ci95": [
+         -0.0155,
+         0.0324
+        ]
+       }
+      },
+      "rounded minus unrounded five calls, whole pool": {
+       "mean": 0.0052,
+       "ci95": [
+        -0.0009,
+        0.0127
+       ]
+      },
+      "ties_over_distinct_one_call_minus_five_calls, whole pool": {
+       "mean": -0.062,
+       "ci95": [
+        -0.0924,
+        -0.0309
+       ]
+      }
+     },
+     "GPT Terra": {
+      "one call": {
+       "problems": 417,
+       "A(N)": {
+        "1": 0.3737,
+        "2": 0.434,
+        "4": 0.4765,
+        "8": 0.5032,
+        "16": 0.5188,
+        "32": 0.5272,
+        "64": 0.5309
+       },
+       "A(max)-A(8)": {
+        "mean": 0.0277,
+        "ci95": [
+         0.0137,
+         0.0424
+        ]
+       },
+       "A(max)-A(1)": {
+        "mean": 0.1572,
+        "ci95": [
+         0.1323,
+         0.1839
+        ]
+       },
+       "whole_pool": {
+        "N": "pool size",
+        "accuracy": 0.5309,
+        "coverage_loss": 0.0,
+        "outright_loss": 0.2321,
+        "tie_loss": 0.237,
+        "accuracy_ties_over_distinct_answers": 0.4686,
+        "distinct_answers_in_top_tier_mean": 2.8921,
+        "share_of_pools_with_a_top_tie": 0.8034
+       },
+       "auroc": {
+        "pools": 417,
+        "mean": 0.7414
+       },
+       "ties_over_distinct_minus_drawn": {
+        "mean": -0.0623,
+        "ci95": [
+         -0.0789,
+         -0.0471
+        ]
+       },
+       "minus_plurality_whole_pool": {
+        "mean": 0.0921,
+        "ci95": [
+         0.0529,
+         0.1319
+        ]
+       }
+      },
+      "five calls": {
+       "problems": 417,
+       "A(N)": {
+        "1": 0.3737,
+        "2": 0.452,
+        "4": 0.5113,
+        "8": 0.552,
+        "16": 0.5808,
+        "32": 0.5989,
+        "64": 0.6042
+       },
+       "A(max)-A(8)": {
+        "mean": 0.0522,
+        "ci95": [
+         0.0246,
+         0.0805
+        ]
+       },
+       "A(max)-A(1)": {
+        "mean": 0.2305,
+        "ci95": [
+         0.1895,
+         0.2736
+        ]
+       },
+       "whole_pool": {
+        "N": "pool size",
+        "accuracy": 0.6042,
+        "coverage_loss": 0.0,
+        "outright_loss": 0.3477,
+        "tie_loss": 0.048,
+        "accuracy_ties_over_distinct_answers": 0.5793,
+        "distinct_answers_in_top_tier_mean": 1.271,
+        "share_of_pools_with_a_top_tie": 0.2014
+       },
+       "auroc": {
+        "pools": 417,
+        "mean": 0.817
+       },
+       "minus_plurality_whole_pool": {
+        "mean": 0.1654,
+        "ci95": [
+         0.1145,
+         0.2194
+        ]
+       }
+      },
+      "five calls, rounded to the one-call grid": {
+       "problems": 417,
+       "A(N)": {
+        "1": 0.3737,
+        "2": 0.4512,
+        "4": 0.5115,
+        "8": 0.555,
+        "16": 0.587,
+        "32": 0.6095,
+        "64": 0.6225
+       },
+       "A(max)-A(8)": {
+        "mean": 0.0675,
+        "ci95": [
+         0.0433,
+         0.0927
+        ]
+       },
+       "A(max)-A(1)": {
+        "mean": 0.2488,
+        "ci95": [
+         0.2104,
+         0.2893
+        ]
+       },
+       "whole_pool": {
+        "N": "pool size",
+        "accuracy": 0.6225,
+        "coverage_loss": 0.0,
+        "outright_loss": 0.2806,
+        "tie_loss": 0.0969,
+        "accuracy_ties_over_distinct_answers": 0.5875,
+        "distinct_answers_in_top_tier_mean": 1.6691,
+        "share_of_pools_with_a_top_tie": 0.3213
+       },
+       "auroc": {
+        "pools": 417,
+        "mean": 0.8143
+       }
+      },
+      "five minus one": {
+       "A(max)": {
+        "mean": 0.0733,
+        "ci95": [
+         0.0463,
+         0.1013
+        ]
+       },
+       "A(8)": {
+        "mean": 0.0488,
+        "ci95": [
+         0.0352,
+         0.0628
+        ]
+       },
+       "A(max)-A(8)": {
+        "mean": 0.0245,
+        "ci95": [
+         0.0041,
+         0.0452
+        ]
+       },
+       "outright_loss_whole_pool": {
+        "mean": 0.1156,
+        "ci95": [
+         0.0849,
+         0.1468
+        ]
+       },
+       "tie_loss_whole_pool": {
+        "mean": -0.1889,
+        "ci95": [
+         -0.2107,
+         -0.1674
+        ]
+       },
+       "auroc": {
+        "mean": 0.0756,
+        "ci95": [
+         0.0598,
+         0.0916
+        ]
+       }
+      },
+      "rounded minus unrounded five calls, whole pool": {
+       "mean": 0.0182,
+       "ci95": [
+        0.0028,
+        0.0341
+       ]
+      },
+      "ties_over_distinct_one_call_minus_five_calls, whole pool": {
+       "mean": -0.1357,
+       "ci95": [
+        -0.1658,
+        -0.1077
+       ]
+      }
+     }
+    },
+    "plurality_whole_pool": 0.4388,
+    "random_distinct_whole_pool": 0.2262,
+    "judge_contrasts": {
+     "GPT Luna minus GPT Terra": {
+      "effect of five calls on A(max)-A(8)": {
+       "mean": -0.062,
+       "ci95": [
+        -0.0895,
+        -0.0341
+       ]
+      },
+      "effect of five calls on A(max)": {
+       "mean": -0.1082,
+       "ci95": [
+        -0.1472,
+        -0.0689
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "MATH main, GPT Luna repeatability (second batch of five calls)": {
+  "pools": 100,
+  "candidates": 1010,
+  "five_call_accuracy_whole_pool": {
+   "batch 1": 0.2414,
+   "batch 2": 0.2697
+  },
+  "lost_outright": {
+   "batch 1": 0.7,
+   "batch 2": 0.66,
+   "batch 2 given batch 1": 0.8429,
+   "pools lost outright in batch 1": 70
+  },
+  "five_call_mean_scores": {
+   "pearson_r": 0.7076,
+   "mean_absolute_difference": 18.2806
+  }
+ },
  "Stack Exchange, human answers, Jev": {
   "first set (200 questions)": {
    "nodate": {

@@ -203,7 +203,10 @@ paired 95% bootstrap intervals over problems for the verifier minus majority vot
 900 problems from the MATH test set (levels 3 to 5, no MATH-500 problem, stratified by level and
 subject), 64 boxed answers each from GPT Luna (effort none, no working shown).
 `python -m experiments.math_main analyse` grades and merges them: `results/math_main_pools.json`.
-No verifier has scored these pools yet; the analysis plan is `data/math/ANALYSIS_PLAN.md`.
+GPT Luna and GPT Terra have scored every candidate of the 417 mixed pools, five calls each
+(`python -m experiments.math_main votes`, `data/math/main_luna/votes_*.jsonl`); the numbers below
+are in `results/story.json` (`python -m experiments.story`). The analysis plan is
+`data/math/ANALYSIS_PLAN.md`.
 
 | | Problems | Accuracy | Mixed pools | All correct | All wrong | Candidates per pool |
 |---|---|---|---|---|---|---|
@@ -211,6 +214,19 @@ No verifier has scored these pools yet; the analysis plan is `data/math/ANALYSIS
 | Level 3 | 279 | 55.8% | 134 | 34.1% | 17.9% | 6.2 |
 | Level 4 | 296 | 40.2% | 137 | 23.3% | 30.4% | 9.4 |
 | Level 5 | 325 | 24.6% | 146 | 10.8% | 44.3% | 12.4 |
+
+Judges on the 417 mixed pools (whole pool drawn, N = 64; paired 95% bootstrap intervals over
+pools). A single answer is correct 37.4% of the time; plurality vote picks a correct answer in
+43.9% of pools, a uniformly chosen distinct answer in 22.6%.
+
+| Judge | AUROC, one → five calls | A(64), one → five calls | Five minus one on A(64) − A(8) | Tie loss change | Outright loss change | Ties broken over distinct answers (one call) |
+|---|---|---|---|---|---|---|
+| GPT Luna | 0.520 → 0.529 (+0.9 [−1.6, +3.2]) | 34.2% → 30.7% (−3.5 [−6.3, −0.7]) | −3.8 [−5.8, −1.8] | −22.8 | +26.3 | −9.7 [−11.6, −7.8] |
+| GPT Terra | 0.741 → 0.817 (+7.6 [6.0, 9.2]) | 53.1% → 60.4% (+7.3 [4.6, 10.1]) | +2.5 [+0.4, +4.5] | −18.9 | +11.6 | −6.2 [−7.9, −4.7] |
+
+Terra minus Luna, effect of five calls on A(64) − A(8): +6.2 points [3.4, 9.0]. Luna's second,
+independent batch of five calls on 100 pools: a pool lost outright in the first batch is lost
+outright again 84% of the time (overall 66%); five-call means correlate at r = 0.71.
 
 A mixed pool holds at least one correct and one wrong answer; only those can show a difference
 between selectors. Grading audit (`results/math_main_audit.md`): 0 of 200 random labels wrong,

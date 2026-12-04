@@ -2,8 +2,8 @@
 
 CONFERENCE_PLAN.md, Part 2, Step B asks for an answer-equivalence checker and an audit of
 200 graded answers before any verifier scores the pools, because a grading error looks exactly
-like a wrong answer winning. This file records what was checked. No verifier was called and no
-selector (plurality vote or otherwise) was computed on the main pools.
+like a wrong answer winning. This file records what was checked. The audit used no verifier score and no selector (plurality
+vote or otherwise).
 
 ## The grader
 
