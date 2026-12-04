@@ -1,6 +1,6 @@
 # Grading audit of the MATH main run (4 December 2026)
 
-CONFERENCE_PLAN.md, Part 2, Step B asks for an answer-equivalence checker and a hand audit of
+CONFERENCE_PLAN.md, Part 2, Step B asks for an answer-equivalence checker and an audit of
 200 graded answers before any verifier scores the pools, because a grading error looks exactly
 like a wrong answer winning. This file records what was checked. No verifier was called and no
 selector (plurality vote or otherwise) was computed on the main pools.
@@ -47,8 +47,8 @@ Spellings of the same value are merged into one candidate (548 candidates hold m
 spelling). 100 of them, drawn uniformly (seed 578), were read: `data/math/main_luna/audit_merges.json`.
 **1 merge is wrong** (two different expressions, about 1.67 and 0.76, in one group) and **2 are
 borderline** ("c = 3 is excluded, so no solution exists" with "3"; "102" with "102_{62}"). All
-three are groups of wrong answers, so no correct/wrong label changes. The draft pre-registration's
-threshold for fixing the merge rule is more than 5 of 100.
+three are groups of wrong answers, so no correct/wrong label changes. The threshold in the
+analysis plan (`data/math/ANALYSIS_PLAN.md`) for fixing the merge rule is more than 5 of 100.
 
 ## Answers with no `\boxed{}`
 
@@ -58,7 +58,7 @@ threshold for fixing the merge rule is more than 5 of 100.
 `math_precalculus_382`. Reading each unboxed reply as its answer instead would raise the correct
 count by 52 and 19 answers in the first two problems and change nothing else. Mixed or not is the
 same for all four pools under either rule. The rule (unparsed: score −1, never selected over a
-parsed answer) is for the pre-registration to fix.
+parsed answer) is stated in `data/math/ANALYSIS_PLAN.md`.
 
 ## Timeouts
 

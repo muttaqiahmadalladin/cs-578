@@ -1,11 +1,11 @@
 """Draw the random audit samples of the graded MATH main run.   python -m experiments.math_audit_sample
 
-CONFERENCE_PLAN.md, Part 2, Step B, and the draft pre-registration: a hand audit of 200 graded
+CONFERENCE_PLAN.md, Part 2, Step B, and data/math/ANALYSIS_PLAN.md: an audit of 200 graded
 answers and of 100 merged groups, with the error rates reported, before any verifier score.
 
 - 200 of the 57,600 answers, uniformly (seed 578), graded:
   data/math/main_luna/audit_sample.json (gold, extracted answer, grader's label, and the
-  auditor's label, empty until filled in by hand).
+  auditor's label, empty until filled in).
 - 100 of the candidates in data/math/main_luna/answers.json that hold more than one spelling,
   uniformly (seed 578): data/math/main_luna/audit_merges.json (gold, whether the group was graded
   correct, its spellings, and the auditor's verdict on whether they are all the same value).

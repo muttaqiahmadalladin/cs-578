@@ -198,12 +198,12 @@ paired 95% bootstrap intervals over problems for the verifier minus majority vot
   peaks at 0.362 at N=16, above majority vote at the same N (0.341).
 - Five-call Gemini is the only verifier clearly above majority vote, by 24 points at N=64.
 
-## MATH: answer pools for the pre-registered study (4 Dec 2026)
+## MATH: answer pools for the main experiment (4 Dec 2026)
 
 900 problems from the MATH test set (levels 3 to 5, no MATH-500 problem, stratified by level and
 subject), 64 boxed answers each from GPT Luna (effort none, no working shown).
 `python -m experiments.math_main analyse` grades and merges them: `results/math_main_pools.json`.
-No verifier has scored these pools yet.
+No verifier has scored these pools yet; the analysis plan is `data/math/ANALYSIS_PLAN.md`.
 
 | | Problems | Accuracy | Mixed pools | All correct | All wrong | Candidates per pool |
 |---|---|---|---|---|---|---|

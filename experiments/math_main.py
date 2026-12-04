@@ -1,4 +1,4 @@
-"""Main run of Part 2 of CONFERENCE_PLAN.md: frozen MATH pools.
+"""Main run of Part 2 of CONFERENCE_PLAN.md: the MATH answer pools (Step B).
 
     python -m experiments.math_main select       # choose the 900 problems
     python -m experiments.math_main generate     # anywhere with Codex: 64 answers per problem
@@ -20,8 +20,8 @@ results/math_main_pools.json: accuracy, mixed pools (at least one correct and on
 among the 64), distinct answers, by level and subject. A reply with no \\boxed{} is unparsed.
 It computes no selector (no plurality vote, no verifier).
 
-No verifier is called in this file. Verifier calls come only after data/math/PREREGISTRATION.md
-is committed.
+No verifier is called in this file. The analysis plan for the verifier scores is
+data/math/ANALYSIS_PLAN.md.
 """
 import argparse
 import collections

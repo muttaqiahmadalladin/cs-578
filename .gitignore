@@ -5,4 +5,3 @@ __pycache__/
 secrets.yaml
 zenodo_upload/
 .grader/
-.tools/

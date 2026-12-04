@@ -4,12 +4,11 @@
     python -m experiments.math_pilot generate --model gpt-6.1-terra --mode work
     python -m experiments.math_pilot analyse          # needs the grader in .grader/
     python -m experiments.math_pilot merge            # merge spellings, write answers.json
-    python -m experiments.math_pilot votes            # verifier calls on the pilot pools (allowed
-                                                      # before pre-registration: pilot problems only)
+    python -m experiments.math_pilot votes            # verifier calls on the pilot pools
 
 The 60 pilot problems (12 per MATH level, seed 578, from the 200 MATH-500 problems in
 data/cs577_hw2) are listed in data/math/pilot_pids.json and are excluded from every
-confirmatory number of Part 2. `generate`, `analyse` and `merge` call no verifier.
+number of the main analysis of Part 2. `generate`, `analyse` and `merge` call no verifier.
 
 Two prompts, 64 answers per problem each:
   answer: reply with the boxed answer only, no working (the paper's setting);
@@ -160,7 +159,7 @@ def scores(args):
     done = [p for p in sorted(answers)
             if all(all(j in votes[(p, k)] for j in range(CALLS)) for k, _ in answers[p] if k is not None)]
     ns = [2, 4, 8, 16, 32, 64]
-    out = {"note": "Pilot problems only; excluded from every confirmatory number.", "model": args.model}
+    out = {"note": "Pilot problems only; excluded from every number of the main analysis.", "model": args.model}
     sets = {"all levels": done, "levels 3 to 5": [p for p in done if saved[p]["stratum"] in
                                                    ("level 3", "level 4", "level 5")]}
     sets["mixed pools"] = [p for p in done if 0 < sum(c for _, c in answers[p]) < len(answers[p])]

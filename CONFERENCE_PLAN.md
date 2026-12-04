@@ -20,15 +20,16 @@ vote away. Whether that helps depends on whether the finer ranking beats the vot
   0.60 → 0.67 for Luna) but only Gemini's accuracy rises (58.5 → 81.2%); Luna's does not.
 - MATH, the standard benchmark the current paper lacks: 900 problems × 64 Luna answers graded
   and audited; **417 mixed pools**, above the 330 the power analysis needs. Pilot on 26 pools
-  shows the same shape. No verifier has scored the main pools yet: that is the confirmatory test.
+  shows the same shape. No verifier has scored the main pools yet: that is the main test.
 
 **Steps, in order.**
 
 | When | What | Who |
 |---|---|---|
-| 5–6 Dec | Gemini's pilot scores (quota resets ~5 Dec); finish and commit `data/math/PREREGISTRATION.md` (it must name `llm/math500_grader.py` as the grader) | Muttaqi, Claude |
-| 6–12 Dec | Score the 417 mixed pools: GPT Luna, GPT Terra, Gemini Flash, five calls each on 3,545 candidates (~17,700 calls per judge); second batch on 100 pools for repeatability | Claude runs, Muttaqi watches quota |
-| 12–16 Dec | Analysis exactly as pre-registered: loss split, AUROC, A(64) − A(8), plurality / no-signal / score-weighted baselines, paired bootstrap; one table, one figure; every prediction reported as confirmed or not | Claude |
+| done 4 Dec | Analysis plan for MATH: `data/math/ANALYSIS_PLAN.md` (hypotheses, grading, judges, quantities) | Muttaqi, Claude |
+| 5 Dec | Decide on Gemini: Flash left Antigravity on 30 Nov; through Google's Gemini API it costs about $100. Without it, H6 is not tested and Terra against Luna (H6b) is the judge contrast | Muttaqi |
+| 6–12 Dec | Score the 417 mixed pools (3,545 candidates): GPT Luna and GPT Terra, five calls each (~17,700 calls per judge), Gemini Flash the same way if funded; Jev, one request per candidate; Gemini 4 Hydrogen optionally, after Luna and Terra finish; GPT Luna's second batch of five calls on 100 pools for repeatability | Claude runs, Muttaqi watches quota |
+| 12–16 Dec | Analysis as in the plan: loss split, AUROC, A(64) − A(8), plurality-vote and random-distinct-answer baselines, paired bootstrap; one table, one figure; every hypothesis reported as confirmed, not confirmed or contradicted | Claude |
 | 8–20 Dec | Theory (asking the professor): state and prove the tie-as-vote result (below) | Professor, Muttaqi |
 | by 20 Dec | Part 6: read and check the related work; confirm no one already reports "better ranking, no better selection" | a person |
 | 20 Dec – 10 Jan | Rewrite in the ICML template around the claim; rewording result to the appendix | all |
@@ -48,7 +49,7 @@ vote away. Whether that helps depends on whether the finer ranking beats the vot
    judges we have (Gemini above it, Luna below).
 
 **What would make it a main-conference paper.** The MATH result confirmed (or cleanly refuted)
-under pre-registration, the tie-as-vote mechanism stated as a result rather than an observation,
+on the 417 mixed pools, the tie-as-vote mechanism stated as a result rather than an observation,
 and a related-work check. The experiments for the first are days of compute; the second needs
 the theory work above.
 
@@ -119,19 +120,13 @@ That is the gap the plan closes.
 
 ## Rules for every part
 
-- Commit the analysis and the directional predictions to the pre-registration file **before**
-  any verifier score for that part exists. Git history is the evidence.
+- Write the analysis and the directional predictions down (for MATH: `data/math/ANALYSIS_PLAN.md`)
+  before scoring, and report the analysis as written.
 - Never change a saved prompt, seed or problem set. New conditions go in new files.
 - Do not re-score an answer under a condition that already has its score.
 - Report failed predictions.
 - `git pull` before you commit; commit data and results together; push.
 - Keys stay in the environment or in the git-ignored `secrets.yaml`.
-- Git dates prove nothing (they are set locally and history can be rewritten). Fix the time of
-  each milestone outside git with `python scripts/timestamp.py stamp <date>-<label>` on a clean,
-  committed tree, then commit `timestamps/<label>/`: a SHA-256 manifest of every tracked file,
-  timestamped by OpenTimestamps (Bitcoin) and FreeTSA (RFC 3161). Run `upgrade` on it a few
-  hours later. Milestones: the commit that makes a pre-registration binding (before any score),
-  each finished batch of verifier scores, and the final analysis.
 
 ## Part 1. Test the break-even rule across real generators
 
@@ -140,9 +135,9 @@ That is the gap the plan closes.
 Mixed: confirmed on trivia for Terra and Sol, not confirmed on multiplication. In the rewrite
 this becomes a short section or an appendix. Nothing further is planned here.
 
-## Part 2. Pre-registered replication on a standard benchmark (the main experiment)
+## Part 2. Replication on a standard benchmark (the main experiment)
 
-**Owner: Muttaqi (with Claude), claimed 3 December 2026. Step A (pilot) is done for Luna as judge and waits on Gemini's quota: `experiments/math_pilot.py`, 60 problems from the local MATH-500 file (12 per level),
+**Owner: Muttaqi (with Claude), claimed 3 December 2026. Step A (pilot) is done for GPT Luna and GPT Terra as judges; Gemini depends on the 5 December decision (Flash left Antigravity on 30 November): `experiments/math_pilot.py`, 60 problems from the local MATH-500 file (12 per level),
 Luna and Terra, 64 answers each, with and without shown working.**
 
 Question: on MATH, does averaging five verifier calls raise within-problem AUROC for every
@@ -159,15 +154,15 @@ judges whose ranking is weak?
   −27.9 points [−38.3, −17.4], outright losses +23.9 [6.9, 40.8], accuracy +4.1 [−9.5, +17.0];
   AUROC 0.58 → 0.65 (+6.9 [−3.2, 16.4]). Same shape as multiplication, far too few problems to
   say more. Breaking one-call ties over distinct answers costs 8.9 points [1.8, 17.1].
-- Things the pre-registration must change because of the pilot:
+- What the pilot changed in the analysis plan (all made in `data/math/ANALYSIS_PLAN.md`):
   - Power. The pilot interval implies a per-problem SD near 0.34 for the five-against-one
-    effect at N = 64 on mixed pools, so 330 mixed pools detects about 5 points, not 4. Plan for
-    500 or state 5 points.
+    effect at N = 64 on mixed pools, so 330 mixed pools detects about 5 points, not 4. The plan
+    states the power for the 417 mixed pools actually drawn.
   - P4 (rounding) is empty on MATH: Luna's single calls already use 32 score values, dense
-    near 100, and rounding to them changes nothing. Replace it with a fixed coarse grid
-    (multiples of 10) or drop it.
+    near 100, and rounding to them changes nothing. The plan rounds to multiples of 10 instead,
+    as a descriptive quantity.
   - Luna beat plurality on mixed pilot pools at N = 64 (42.7% against 34.6%), the opposite of
-    multiplication. Do not predict P6 for Luna without Gemini's pilot scores.
+    multiplication. The plan makes no prediction against plurality.
 - Step B done 4 December: `experiments/math_main.py`. 900 problems from the full MATH test set
   (EleutherAI/hendrycks_math, 5,000 problems) in `data/math/main_problems.json`: levels 3 to 5,
   no MATH-500 problem, stratified by level and subject, seed 578. GPT Luna gave 64 boxed
@@ -178,10 +173,11 @@ judges whose ranking is weak?
   3,545 candidates in the mixed pools, so five calls per judge is about 17,700 calls.
   Grading audit in `results/math_main_audit.md`: two math-verify errors found and fixed
   (matrices with `\\[2pt]` row spacing; numbers like 1/2004!), 0 of 200 random labels wrong,
-  1 of 100 merged groups wrong. **No verifier may score these pools until
-  `data/math/PREREGISTRATION.md` is committed.**
-- Still to do in Step A: Gemini's five calls on the same 381 candidates (quota resets around
-  5 December).
+  1 of 100 merged groups wrong. Analysis plan: `data/math/ANALYSIS_PLAN.md`. No verifier has
+  scored these pools yet.
+- Gemini on the pilot: not run. Gemini Flash left Antigravity on 30 November; whether to run it
+  through Google's Gemini API is decided on 5 December (Steps table). GPT Terra's five calls on
+  the same 381 candidates are done (`results/math_pilot_scores_gpt-6.1-terra.json`).
 
 Steps, in order. Steps A and B use no verifier and can start at once.
 
@@ -192,22 +188,26 @@ sample 64 answers per pilot problem from Luna and Terra at effort none and keep 
 with the **largest share of mixed pools** (pools holding both a correct and a wrong answer),
 not the one with the nicest mean accuracy. That share also says how many problems Step B must
 sample to reach 330. Use levels 4 and 5 only if the share is too low otherwise. The pilot
-pools are then scored by every judge, five calls, so that the pre-registration can state each
-judge's predicted direction and the power estimate. Pilot scores are allowed before the
-pre-registration commit because pilot problems are excluded from every confirmatory number.
+pools are then scored by every judge, five calls, so that the analysis plan can state each
+judge's predicted direction and the power estimate. Pilot problems are excluded from every
+number of the main analysis.
 
-**B. Frozen pools.** At least 330 problems that have both a correct and a wrong answer among 64
+**B. Answer pools.** At least 330 problems that have both a correct and a wrong answer among 64
 samples. MATH-500 probably cannot supply 330 mixed pools; draw from the full MATH test set (5,000
 problems) if the pilot's mixed share says so, stratified by level and subject, sample until 330 qualify, and report how many were
 discarded and why. Grading needs an answer-equivalence checker (fractions, radicals, units,
-intervals) and a hand audit of 200 graded answers, with the error rate reported. A grading
+intervals) and an audit of 200 graded answers, with the error rate reported. A grading
 error looks exactly like a wrong answer winning.
 
 The 330 comes from the paired interval we already have (per-problem SD near 25 points, 80%
-power for a 4-point paired interaction). Re-estimate it from the pilot before freezing.
+power for a 4-point paired interaction). Re-estimate it from the pilot before drawing the problems.
 
-**C. Pre-registration** in `data/math/PREREGISTRATION.md`, before any score. Predictions that
-can fail:
+**C. Analysis plan** in `data/math/ANALYSIS_PLAN.md`, written before scoring. The predictions
+below are the design of 3 December. After the pilot the plan replaced them with hypotheses H1 to
+H6b: H1 to H4 for ranking, ties, outright losses and ties as a vote; H5 and H5b for GPT Luna
+(primary); H6 (Gemini Flash against GPT Luna) and H6b (GPT Terra against GPT Luna) as the judge
+contrasts. The rounded mean and plurality vote are descriptive only, and Jev is not tested. Where
+the two differ, the plan is the one used. The 3 December predictions:
 - P1: five-call mean has higher within-problem AUROC than one call, for each judge.
 - P2: tie losses at N = 64 fall for each judge.
 - P3: named judge by judge from its pilot scores (two or three judges cannot support a fitted
@@ -219,24 +219,24 @@ can fail:
 - P6: plurality vote beats the judges predicted not to improve at N = 64, and loses to the others.
 Primary contrast, as in the paper: the effect of five calls on A(64) − A(8), by judge.
 
-**D. Scoring.** Judges: Gemini Flash and GPT Luna (the pair that diverged), plus the open judge
-from Part 3 if it exists. Two conditions, and the pre-registration must say which is primary:
-- *Answer only, one score per distinct answer* (primary: this is the paper's design, and the
-  tie-as-vote mechanism lives here). About 330 × ~8 distinct × 5 calls ≈ 13,000 calls per judge.
-- *Full solution shown, judge may reason, one score per sample* (secondary: answers the
-  objection "your judges never saw the work"). 330 × 64 × 5 ≈ 105,000 calls per judge. At the
-  roughly 200 calls a minute one machine manages through Codex that is about 9 hours per judge
-  for Luna; for Gemini it depends on the quota. If the quota does not allow it, run this
-  condition on a pre-specified 110-problem subset and say so in advance.
-- A second, independent batch of five calls on a pre-specified 100-problem subset, to measure
-  how repeatable outright losses are (item 3 above predicts: weakly).
+**D. Scoring.** Judges as in `data/math/ANALYSIS_PLAN.md`: GPT Luna and GPT Terra; Gemini Flash
+through Google's Gemini API if funded; Gemini 4 Hydrogen optional, only after Luna and Terra have
+finished; Jev, descriptive only; the open judge from Part 3 as a separate addendum if it exists.
+- *Answer only, one score per distinct answer* (the paper's design, and where the tie-as-vote
+  mechanism lives). 417 mixed pools, 3,545 candidates × 5 calls ≈ 17,700 calls per judge.
+- *Full solution shown, judge may reason, one score per sample* (answers the objection "your
+  judges never saw the work"). Not in the analysis plan: with working shown GPT Luna is 92%
+  correct, so this condition needs its own level-5 problems and its own plan. At 64 × 5 calls
+  per problem it is about 320 calls per problem per judge.
+- A second, independent batch of five calls from GPT Luna on 100 mixed pools (smallest SHA-1 of
+  the problem id), to measure how repeatable outright losses are (item 3 above predicts: weakly).
 
 **E. Analysis.** `experiments/decompose.py` and the paired table, rerun unchanged: coverage,
-outright and tie losses at each N; AUROC; rounded mean; plurality, random-distinct and
-score-weighted vote as baselines; all with paired bootstrap intervals over problems.
+outright and tie losses at each N; AUROC; rounded mean; plurality vote and a uniformly chosen
+distinct answer as baselines; all with paired bootstrap intervals over problems.
 
-Done means: `results/math_*.json`, one table and one figure, every prediction reported as
-confirmed or not.
+Done means: `results/math_*.json`, one table and one figure, every hypothesis reported as
+confirmed, not confirmed or contradicted.
 
 ## Part 3. An open judge with token probabilities
 

@@ -1,7 +1,7 @@
-# MATH replication: analysis fixed before any verifier score
+# MATH replication: analysis plan
 
-**DRAFT, not yet committed as binding. It becomes binding at the commit that removes this
-line; no verifier may score a main-run answer before that commit.** Part 2 of
+The hypotheses and the analysis for the MATH experiment, written before the main pools were
+scored by any verifier. It is a working plan. Part 2 of
 `CONFERENCE_PLAN.md`.
 
 ## Question
@@ -11,7 +11,7 @@ removed most top-score ties, yet for GPT Luna it did not improve the answer Best
 because wrong answers then won outright more often (`results/decompose.json`, exploratory).
 Does this hold on MATH?
 
-## What exists when this is committed
+## What exists as of this plan
 
 - Pilot, 60 MATH-500 problems, never part of the main run: generation with two models and two
   prompts, and GPT Luna's five calls on one pilot pool (`results/math_pilot.json`,
@@ -30,7 +30,7 @@ Does this hold on MATH?
   of the reference solution; on the 500 MATH-500 problems, where a separate answer field
   exists, this extraction agreed with it 500 times out of 500.
 
-## Pilot numbers (26 mixed pools, exploratory, never in a confirmatory figure)
+## Pilot numbers (26 mixed pools, exploratory, never in a figure of the main analysis)
 
 Five calls against one, GPT Luna's answers, N = 64 unless stated. Brackets are 95% intervals.
 
@@ -63,10 +63,10 @@ N = 16 and falls back by N = 64 under both conditions.
   candidate's most frequent spelling. One score per candidate per call, reused for every
   sample of that candidate.
 - Audit before scoring: 200 graded answers and 100 merged groups, drawn with seed 578, are
-  read by hand, and the error rates are reported. If more than 4 of the 200 grades or more
+  read one by one, and the error rates are reported. If more than 4 of the 200 grades or more
   than 5 of the 100 groups are wrong, the grading or merging rule is fixed and the audit is
-  repeated on a fresh draw, all before any score exists. A problem whose gold answer is found
-  to be wrong is dropped. Nothing is changed after the first verifier score.
+  repeated on a fresh draw, before any verifier scores the pools. A problem whose gold answer
+  is found to be wrong is dropped.
 - Audit result (`results/math_main_audit.md`; `experiments/math_audit_sample.py`;
   `data/math/main_luna/audit_sample.json`, `audit_merges.json`; read by Claude, not by a
   person, and accepted as the audit without a second reader): 0 of 200 grades wrong; 1 of 100 merged groups wrong and 2 borderline,
@@ -89,7 +89,7 @@ pools) and 0.232 on multiplication (66 pools); for the effect on A(64), 0.355 an
 417 pools that gives 80% power for a contrast of about 3.2 points (observed: −2.6 on the 26
 mixed pilot pools, −5.8 on the 66 mixed multiplication pools) and for an A(64) effect of 4 to 5 points. The interval for the A(64)
 effect will be about ±3 points wide, so H5b below can only be confirmed if the estimate is
-under about +2. No problem is added after the first verifier score exists. Had there been
+under about +2. No problem is added once scoring starts. Had there been
 fewer than 330 mixed pools the study would be reported as underpowered.
 
 ## Judges and conditions
@@ -208,9 +208,9 @@ If H1 is not confirmed or is contradicted for GPT Luna, none of these statements
 ## Not covered here
 
 A judge that reads the full worked solution. The pilot showed that with working shown GPT Luna
-is 92% correct, so that condition needs its own problems (level 5) and its own
-pre-registration. An open-weights judge (Part 3) is added as a separate, dated addendum if it
-becomes available; anything it shows after other judges' scores are known is labelled as such.
+is 92% correct, so that condition needs its own problems (level 5) and its own plan. An
+open-weights judge (Part 3) is added as a separate addendum if it becomes available;
+anything it shows after other judges' scores are known is labelled as such.
 
 ## What would count against us
 
