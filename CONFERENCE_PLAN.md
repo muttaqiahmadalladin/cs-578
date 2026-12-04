@@ -126,6 +126,12 @@ That is the gap the plan closes.
 - Report failed predictions.
 - `git pull` before you commit; commit data and results together; push.
 - Keys stay in the environment or in the git-ignored `secrets.yaml`.
+- Git dates prove nothing (they are set locally and history can be rewritten). Fix the time of
+  each milestone outside git with `python scripts/timestamp.py stamp <date>-<label>` on a clean,
+  committed tree, then commit `timestamps/<label>/`: a SHA-256 manifest of every tracked file,
+  timestamped by OpenTimestamps (Bitcoin) and FreeTSA (RFC 3161). Run `upgrade` on it a few
+  hours later. Milestones: the commit that makes a pre-registration binding (before any score),
+  each finished batch of verifier scores, and the final analysis.
 
 ## Part 1. Test the break-even rule across real generators
 

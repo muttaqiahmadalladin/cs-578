@@ -45,9 +45,15 @@ def sha256(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def rel(c):
+    """Paths relative to the repository root: openssl 3 cuts certificate paths at spaces."""
+    return str(c.relative_to(ROOT)) if isinstance(c, Path) and c.is_relative_to(ROOT) else str(c)
+
+
 def run(cmd, **kw):
-    print("$", " ".join(str(c) for c in cmd))
-    return subprocess.run([str(c) for c in cmd], cwd=ROOT, check=True, **kw)
+    cmd = [rel(c) for c in cmd]
+    print("$", " ".join(cmd))
+    return subprocess.run(cmd, cwd=ROOT, check=True, **kw)
 
 
 def stamp(label):
@@ -109,7 +115,8 @@ def verify(label):
     tsr = folder / "MANIFEST.sha256.tsr"
     run(["openssl", "ts", "-verify", "-data", manifest, "-in", tsr, "-CAfile", folder / "cacert.pem",
          "-untrusted", folder / "tsa.crt"])
-    when = subprocess.run(["openssl", "ts", "-reply", "-in", tsr, "-text"], capture_output=True, text=True).stdout
+    when = subprocess.run(["openssl", "ts", "-reply", "-in", rel(tsr), "-text"], cwd=ROOT,
+                          capture_output=True, text=True).stdout
     print("RFC 3161 time:", next((l.split(":", 1)[1].strip() for l in when.splitlines() if l.startswith("Time stamp")), "?"))
     info = subprocess.run([str(OTS), "info", str(folder / "MANIFEST.sha256.ots")], capture_output=True, text=True).stdout
     print("OpenTimestamps:", "Bitcoin attestation present" if "BitcoinBlockHeaderAttestation" in info
