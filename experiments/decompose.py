@@ -3,7 +3,7 @@
     python -m experiments.decompose
 
 EXPLORATORY. Added on 3 December 2026, after every result in the paper was known and after an
-outside reviewer suggested the split. Nothing was committed in advance. It uses no new model
+outside reviewer suggested the split. No analysis plan preceded it. It uses no new model
 calls and changes no saved prompt, seed, problem set or score.
 
 For N answers drawn without replacement from a problem's saved pool, a wrong selection is one of

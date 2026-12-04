@@ -1,7 +1,7 @@
-# Math Stack Exchange task: analysis fixed before scoring
+# Math Stack Exchange task: analysis plan
 
-Written and committed on 2 Dec 2026, before any verifier scored these answers. At this commit
-`data/mse/` holds only the questions and human answers. The analysis is `experiments/mse.py`.
+Written before any verifier scored these answers. The analysis is
+`experiments/mse.py`.
 
 ## Data
 
@@ -44,7 +44,7 @@ Everything above is reported whatever the outcome. Anything else is labelled exp
 
 # Addendum: growing the field with rewrites (2 Dec 2026)
 
-Written and committed before any rewrite was generated or scored. Code: `experiments/mse_paraphrase.py`.
+Written before any rewrite was generated or scored. Code: `experiments/mse_paraphrase.py`.
 
 ## Design
 
@@ -81,7 +81,7 @@ inherited, drawing N without replacement (the `analyse` command).
 
 # Addendum: a second question set with larger real pools (2 Dec 2026)
 
-Written and committed before any answer in this set was scored. Data: `mse_answers_large16.jsonl`,
+Written before any answer in this set was scored. Data: `mse_answers_large16.jsonl`,
 99 questions with 16 to 29 human answers and exactly one accepted (all eligible questions among
 the 1,715 fetched that are not in the first set; 86 from 2011-2016). Run with `MSE_SET=large16`.
 

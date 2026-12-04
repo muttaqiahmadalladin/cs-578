@@ -53,4 +53,4 @@ generator or model; never mix two models' answers in one folder.
 
 Jev and GPT Luna have scored all 100 questions. Run `python -m experiments.trivia_checks`
 to reproduce the [results](../../results/trivia_checks.json) from the saved scores.
-The two directional tests are specified in the [preregistration](PREREGISTRATION.md).
+The two directional tests are specified in the [analysis plan](ANALYSIS_PLAN.md).

@@ -45,7 +45,7 @@ $N=8$ to $64$ by 3.5 percentage points for Gemini and worsen it by 4.5 points fo
 The paired difference between these effects is 8.0 points (95\% CI $[2.5,13.3]$).
 For Jev the estimated effect is $-1.1$ points ($[-3.5,1.4]$).
 On 100 number and date questions from SimpleQA, Best-of-64 falls below single-sample
-accuracy by 5.8 points with Jev and 6.5 points with Luna. Neither of our preregistered
+accuracy by 5.8 points with Jev and 6.5 points with Luna. Neither of our planned
 predictions about averaging votes and rounding scores was confirmed on trivia.
 When Jev selects the accepted answer among human answers on Mathematics Stack Exchange,
 accuracy rises with $N$, but rewordings of rival answers lower it by 10.3 points at $N=64$.
@@ -116,9 +116,9 @@ by 8.0 points more than extra Luna calls (Table~\ref{tab:votes}).
 We selected 100 SimpleQA questions~\citep{wei2024simpleqa}, 25 each with a numeric, year,
 month-and-year or full-date answer (seed 578). GPT Luna generated 64 answers per question.
 We graded normalized answers by exact match. Sixty-eight questions have at least one correct
-answer, and 52 have both correct and incorrect answers. Before verifier scoring, we committed
-two directional predictions, their decision rules and the analysis code in the
-\ifanonymous study protocol\else\href{https://github.com/muttaqiahmadalladin/cs-578/blob/944c4db2e2513a2be1b8e8e9b790c6f2c5e96d12/data/trivia/PREREGISTRATION.md}{study protocol}\fi.
+answer, and 52 have both correct and incorrect answers. Before verifier scoring, we wrote
+two directional predictions, their decision rules and the analysis code in an
+\ifanonymous analysis plan\else\href{https://github.com/muttaqiahmadalladin/cs-578/blob/main/data/trivia/ANALYSIS_PLAN.md}{analysis plan}\fi.
 The plan designated
 the overall decline as descriptive. All trivia intervals use 4,000 paired bootstrap draws
 over questions.
@@ -144,7 +144,7 @@ with either verifier (Table~\ref{tab:trivia}). On questions with both classes, m
 within-question AUROC is 0.50 for Jev and 0.51 for five-call Luna. These values summarize
 how often a correct answer outranks an incorrect one, with half credit for ties.
 
-\paragraph{Preregistered tests.} On multiplication, rounding Jev's scores to tenths had
+\paragraph{Planned tests.} On multiplication, rounding Jev's scores to tenths had
 raised $A(64)$. H1 predicted a positive effect on trivia. The paired change was $-0.08$
 percentage points (95\% CI $[-2.60,+1.95]$). H2 predicted that five Luna calls would
 amplify the direction of the one-call change from $N=8$ to 64. The one-call decline of
@@ -169,7 +169,7 @@ $[-15.1,-5.9]$).
 from hundredths to tenths on these 96 problems increases $A(64)$ from 44.0\% to 51.9\%
 ($+7.9$ points, $[+2.7,+13.8]$). Tying nearby scores changes which candidates can win
 at high budgets. We chose this rule after inspecting the multiplication scores. Its
-preregistered test on trivia gave the smaller estimate above.
+planned test on trivia gave the smaller estimate above.
 
 \paragraph{Changing the generator.} GPT Luna generated 128 answers for each of 50 new
 multiplication problems. With Luna as verifier, five-call accuracy falls from 31.1\%
@@ -222,9 +222,9 @@ questions from Mathematics Stack Exchange in which the asker accepted exactly on
 There is no generator. The candidates are the human answers, and the verifier is asked,
 for one answer at a time, whether it was the accepted one. The first set has 200 closed
 questions with 8 to 23 answers (1,907 answers). The second has 99 further questions with
-16 to 29 answers (1,927 answers). For each set we committed the analysis and directional
-predictions before scoring, in the
-\ifanonymous study protocol\else\href{https://github.com/muttaqiahmadalladin/cs-578/blob/main/data/mse/PREREGISTRATION.md}{study protocol}\fi.
+16 to 29 answers (1,927 answers). For each set we wrote the analysis and directional
+predictions before scoring, in an
+\ifanonymous analysis plan\else\href{https://github.com/muttaqiahmadalladin/cs-578/blob/main/data/mse/ANALYSIS_PLAN.md}{analysis plan}\fi.
 Acceptance is one asker's choice, so the label is itself noisy. The answer with the most
 votes is the accepted one on 62.8\% of the first set.
 
@@ -266,7 +266,7 @@ so accuracy can only fall as the field grows. This is the multiplication setting
 correct value held in the sample: there, too, repeated correct answers share one score
 while distinct wrong answers accumulate. The informative comparison is with a reference in
 which each rewrite receives the score of its source, as it would from a verifier that
-ignored wording. We committed the prediction that the measured curve lies below this reference.
+ignored wording. The analysis plan predicted that the measured curve lies below this reference.
 
 With the accepted answer as target, the target wins 29.3\% of fields of 8 against 34.4\%
 under the reference (5.1 points, $[3.3,7.1]$), and 15.5\% of fields of 64 against 25.8\%
@@ -329,8 +329,8 @@ Sol answer the 50 multiplication problems and 100 trivia questions that GPT Luna
 answered, 64 times each, and scored the new answers with Jev. For a target generator we
 predict each problem's curve from the target's base accuracy, the score of the true answer
 and the scores of Luna's incorrect answers. We compare it with Proposition~\ref{prop:formula}
-on the target's own scored answers. The tests were committed before scoring in the
-\ifanonymous study protocol\else\href{https://github.com/muttaqiahmadalladin/cs-578/blob/main/data/transfer/PREREGISTRATION.md}{study protocol}\fi:
+on the target's own scored answers. The tests were written before scoring in an
+\ifanonymous analysis plan\else\href{https://github.com/muttaqiahmadalladin/cs-578/blob/main/data/transfer/ANALYSIS_PLAN.md}{analysis plan}\fi:
 the prediction should have lower mean absolute error than assuming no change from $N=1$, and
 predicted and actual per-problem changes should correlate. Base accuracy and the true answer's
 score are the same on both sides by construction. Only the scores of incorrect answers are

@@ -137,9 +137,9 @@ has passed, so the targets are a workshop, ICML, TMLR or NeurIPS.
 |---|---|
 | One call against five | `paper/tab_votes_paired.tex`, `paper/make_votes_figure.py` |
 | Jev peak and decline on multiplication | `results/revision_checks.json` |
-| Trivia | `results/trivia_checks.json`, `data/trivia/PREREGISTRATION.md` |
+| Trivia | `results/trivia_checks.json`, `data/trivia/ANALYSIS_PLAN.md` |
 | Stack Exchange, both sets | `results/mse_checks.json`, `results/mse_checks_large16.json` |
 | Rewrites | `results/mse_field.json`, `results/mse_paraphrase.json` |
 | Simulation | `results/simulate_base.json`, `figures/fig_sim.png` |
-| Real generators | `results/transfer.json`, `data/transfer/PREREGISTRATION.md` |
+| Real generators | `results/transfer.json`, `data/transfer/ANALYSIS_PLAN.md` |
 | Paper | `paper/main.pdf` |

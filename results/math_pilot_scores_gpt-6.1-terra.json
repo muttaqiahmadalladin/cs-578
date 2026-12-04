@@ -1,5 +1,5 @@
 {
- "note": "Pilot problems only; excluded from every confirmatory number.",
+ "note": "Pilot problems only; excluded from every number of the main analysis.",
  "model": "gpt-6.1-terra",
  "all levels": {
   "problems": 60,

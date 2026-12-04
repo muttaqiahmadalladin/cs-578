@@ -8,7 +8,7 @@ The [current workshop paper](paper/main.pdf) compares one through five verifier 
 85 multiplication problems. Five calls improve the accuracy change from 8 to 64 candidates by
 3.48 percentage points for Gemini and worsen it by 4.49 points for GPT Luna. The paired
 difference is 7.97 points (95% CI 2.54 to 13.33). Jev's estimate is −1.05 points (−3.53 to 1.43).
-On trivia, Best-of-64 scores below a single draw for both tested verifiers. Neither preregistered
+On trivia, Best-of-64 scores below a single draw for both tested verifiers. Neither planned
 prediction about changing the scores was confirmed.
 
 **Continuing the Gemini run with your own quota? Read [CONTINUE.md](CONTINUE.md).**
@@ -24,7 +24,7 @@ The [LM Studio Qwen experiments](lm_studio_qwen_experiments/README.md) contain a
 | Real LLM pilot (24 problems x 16 answers, 5 verifier votes) | Done (`results/llm_pilot.json`) |
 | Real LLM full run (102 problems x 64 answers) | **Partly done.** 96 of 102 problems have all 64 answers, and 85 have complete five-vote scores. |
 | MATH-500 feasibility probe | Gemini Flash is 88% correct and only 37 of 200 problems have both correct and incorrect answers (`results/llm_math_probe.json`). |
-| SimpleQA number and date questions | 100 questions, 64 answers each, scored by Jev and GPT Luna. [Preregistration](data/trivia/PREREGISTRATION.md) and [results](results/trivia_checks.json) |
+| SimpleQA number and date questions | 100 questions, 64 answers each, scored by Jev and GPT Luna. [Analysis plan](data/trivia/ANALYSIS_PLAN.md) and [results](results/trivia_checks.json) |
 | Final report, AI-use statement, presentation | [Workshop paper](paper/main.pdf) and [slides](slides/). To rebuild the paper, run `python paper/make_figures.py` and `python paper/make_votes_figure.py`, then `latexmk -pdf main.tex` in `paper/`. |
 
 ### Gemini Flash extension to N=128
@@ -123,8 +123,8 @@ Details, tables and figures are in the paper draft, [paper/main.pdf](paper/main.
 ## Second task: trivia (1 Dec 2026)
 
 GPT Luna's 64 answers to 100 SimpleQA number and date questions, scored by Jev and by five GPT Luna
-votes. The analysis and two predictions were committed before any scoring
-([data/trivia/PREREGISTRATION.md](data/trivia/PREREGISTRATION.md)); results are in
+votes. The analysis and two predictions were written before any scoring
+([data/trivia/ANALYSIS_PLAN.md](data/trivia/ANALYSIS_PLAN.md)); results are in
 `results/trivia_checks.json`.
 
 | Verifier | A(1) | A(8) | A(64) | Change 1 to 64 (95% CI) |
@@ -141,14 +141,14 @@ votes. The analysis and two predictions were committed before any scoring
 [Figure 1](paper/fig_votes.pdf) averages selection accuracy over all subsets of each size from
 the five saved passes. The [curve data and paired intervals](results/votes_1_to_5.json) can
 be regenerated with `python paper/make_votes_figure.py`. The descriptive trivia comparisons
-and preregistered tests can be regenerated with `python -m experiments.trivia_checks`.
+and planned tests can be regenerated with `python -m experiments.trivia_checks`.
 
 ## Third task: choosing the accepted answer on Math Stack Exchange (2 Dec 2026)
 
 No generator: the candidates are the 8 to 23 human answers to each of 200 questions, and
 Best-of-N draws N of them. Jev scores each answer on its own ("was this answer accepted?").
-Predictions and analysis were committed before scoring
-([data/mse/PREREGISTRATION.md](data/mse/PREREGISTRATION.md)); results are in `results/mse_checks.json`.
+Predictions and analysis were written before scoring
+([data/mse/ANALYSIS_PLAN.md](data/mse/ANALYSIS_PLAN.md)); results are in `results/mse_checks.json`.
 
 | Chooser | N=1 | N=4 | N=8 | Whole pool |
 |---|---|---|---|---|
@@ -168,8 +168,8 @@ Predictions and analysis were committed before scoring
 
 ## Baselines: majority vote and a no-signal selector (2 Dec 2026, exploratory)
 
-**Exploratory.** Added after every verifier result above was known, with no prediction
-committed. It uses the saved answers only (no new calls). `python -m experiments.baselines`
+**Exploratory.** Added after every verifier result above was known, with no analysis plan
+before it. It uses the saved answers only (no new calls). `python -m experiments.baselines`
 writes `results/baselines.json`.
 
 - **Majority vote:** return the most frequent parsed answer among the N drawn, ties broken

@@ -9,7 +9,7 @@ Every answer, accepted or not, is rewritten the same number of times, and a rewr
 its source's label. So the share of accepted candidates stays at 1/R whatever the pool size, and
 every answer gets the same number of draws from the verifier. A pool of 9R candidates still
 holds only R distinct answers: this tests how the verifier's sensitivity to wording plays out as
-N grows, not 9R independent answers. Analysis fixed before scoring: data/mse/PREREGISTRATION.md.
+N grows, not 9R independent answers. Analysis plan: data/mse/ANALYSIS_PLAN.md.
 """
 import argparse
 import json

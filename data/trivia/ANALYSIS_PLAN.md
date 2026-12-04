@@ -1,8 +1,7 @@
-# Trivia task: analysis fixed before scoring
+# Trivia task: analysis plan
 
-Written and committed on 1 Dec 2026, before any verifier scored the trivia answers. At this
-commit `data/gpt_luna_trivia/` holds only GPT Luna's answers (100 questions x 64) and no verifier
-scores. The analysis code is `experiments/trivia_checks.py` at this commit.
+Written before any verifier scored the trivia answers. The analysis code is
+`experiments/trivia_checks.py`.
 
 ## Data
 

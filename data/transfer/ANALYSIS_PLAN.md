@@ -1,7 +1,7 @@
-# Transfer test of the base-accuracy simulation: analysis fixed before scoring
+# Transfer test of the base-accuracy simulation: analysis plan
 
-Committed 2 December 2026, while the new answers are being generated and before any of them
-has a verifier score. Part 1 of `CONFERENCE_PLAN.md`.
+Written while the new answers were being generated and before any of them
+had a verifier score. Part 1 of `CONFERENCE_PLAN.md`.
 
 ## Question
 

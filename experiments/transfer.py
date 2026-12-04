@@ -3,7 +3,7 @@
     python -m experiments.transfer score      # Jev on answers that have no score yet (resumes)
     python -m experiments.transfer analyse
 
-Analysis fixed before scoring in data/transfer/PREREGISTRATION.md. Three generators (GPT Luna,
+Analysis plan: data/transfer/ANALYSIS_PLAN.md. Three generators (GPT Luna,
 Terra, Sol) answered the same multiplication problems and trivia questions. Jev scores are
 cached per distinct (problem, answer): an answer two generators share has one score, and each
 problem's true answer is scored once whether or not any generator gave it.

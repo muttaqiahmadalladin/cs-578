@@ -1,7 +1,7 @@
 """Majority vote and a no-signal selector on the saved answer pools.   python -m experiments.baselines
 
 EXPLORATORY. Added on 2 December 2026, after every verifier result in the paper was known. No
-prediction was committed for it, and nothing here changes a saved prompt, seed, problem set or
+analysis plan preceded it, and nothing here changes a saved prompt, seed, problem set or
 score. It uses no verifier calls.
 
 Selectors, applied to N answers drawn without replacement from a problem's saved pool:

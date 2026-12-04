@@ -5,7 +5,7 @@ Vote 0 is the original pass (data/full_mul/jev_scores_single.jsonl); votes 1-4 a
 of the identical requests (jev_scores_single_v1..v4.jsonl, `jev_verify --vote k`). The score
 with k votes is the mean of votes 0..k-1.
 
-Analysis fixed before the repeat passes were scored, matching what the paper reports for the
+Analysis planned before the repeat passes were scored, matching what the paper reports for the
 other verifiers:
   1. For k = 1, 2, 3, 5 on all 96 problems and on the 85 shared with every verifier: exact
      finite-pool Best-of-N (64 answers per problem), the change from N = 8 to 64 with a

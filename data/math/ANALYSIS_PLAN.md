@@ -52,7 +52,7 @@ N = 16 and falls back by N = 64 under both conditions.
 
 ## Candidates and grading
 
-- Grader: `llm/math500_grader.py` (math-verify 0.9.0, run from `.grader/`), as committed: the
+- Grader: `llm/math500_grader.py` (math-verify 0.9.0, run from `.grader/`): the
   answer is the content of the last `\boxed{}`; two corrections to math-verify found by the
   audit (matrices with `\\[2pt]` row spacing; numbers smaller than 1e-6, such as 1/2004!). An
   answer with no `\boxed{}` is unparsed: incorrect, score −1. There are 103 such answers, 98 of
