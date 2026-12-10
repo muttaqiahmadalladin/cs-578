@@ -45,8 +45,13 @@ $N=8$ to $64$ by 3.5 percentage points for Gemini and worsen it by 4.5 points fo
 The paired difference between these effects is 8.0 points (95\% CI $[2.5,13.3]$).
 For Jev the estimated effect is $-1.1$ points ($[-3.5,1.4]$).
 On 100 number and date questions from SimpleQA, Best-of-64 falls below single-sample
-accuracy by 5.8 points with Jev and 6.5 points with Luna. Neither of our planned
-predictions about averaging votes and rounding scores was confirmed on trivia.
+accuracy by 5.8 points with Jev and 6.5 points with Luna. Rounding scores and averaging
+calls each changed trivia accuracy by an amount whose interval includes zero.
+On 417 MATH problems whose 64 answers include both correct and incorrect ones, five calls
+raise Best-of-64 accuracy by 7.3 points for GPT Terra, which ranks answers well (AUROC 0.74),
+and lower it by 3.5 points for GPT Luna, which ranks them near chance (AUROC 0.52), leaving
+Luna 13 points below plurality vote. For both judges averaging removes most top-score ties,
+and the errors move from lost ties to wrong answers that win outright.
 When Jev selects the accepted answer among human answers on Mathematics Stack Exchange,
 accuracy rises with $N$, but rewordings of rival answers lower it by 10.3 points at $N=64$.
 In a simulation that holds each verifier's scores fixed and varies the generator's accuracy,
@@ -61,7 +66,9 @@ More draws increase the chance that one answer is correct~\citep{brown2024monkey
 also give incorrect answers more chances to earn a high score. The resulting accuracy
 depends on the verifier's within-question ranking~\citep{dorner2025rocnreroll,gui2026whether}.
 We keep the answers and rating prompt fixed and ask how averaging repeated verifier calls
-changes the return from sampling more candidates.
+changes the return from sampling more candidates. Section~\ref{sec:exp} does this on
+multiplication, and Section~\ref{sec:math} repeats it on MATH~\citep{hendrycks2021math} and
+splits every wrong selection into a lost tie or a wrong answer that won outright.
 
 \begin{figure}[!htb]
 \centering
@@ -151,6 +158,95 @@ amplify the direction of the one-call change from $N=8$ to 64. The one-call decl
 3.3 points grew to 4.9 points, a paired difference of $-1.59$ points ($[-4.82,+1.34]$).
 Both intervals include zero. An exploratory comparison that reduced Jev to two score
 levels raised $A(64)$ by 4.0 points ($[+0.4,+7.5]$).
+
+\section{MATH: lost ties become outright losses}\label{sec:math}
+
+\paragraph{Pools.} We took 900 problems from the MATH test set~\citep{hendrycks2021math}, levels
+3 to 5, stratified by level and subject (seed 578) and excluding the 500 problems of the common
+MATH-500 subset. GPT Luna gave 64 answers to each, as a boxed final answer with no working
+shown. A single answer is correct 39.4\% of the time. We graded answers with math-verify and
+merged spellings of the same value into one candidate, 9.5 candidates per problem on average. In
+a hand check, 0 of 200 randomly drawn grades and 1 of 100 merged groups were wrong. A pool is
+\emph{mixed} if its 64 answers include at least one correct and one incorrect answer: 417 of the
+900 pools are mixed, 22.1\% are all correct and 31.6\% are all wrong. Every selector has the
+same accuracy on a pool that is not mixed, so the judges scored only the 417 mixed pools, and
+all numbers below are on those pools. There a single answer is correct 37.4\% of the time.
+
+\paragraph{Judges.} GPT Luna and GPT Terra each rated every candidate from 0 to 100, five
+separate times, with the same prompt (the problem and the proposed answer). Accuracy at each
+budget is exact, as in Section~\ref{sec:exp}, and the one-call figures average the five single
+calls. Intervals are paired 95\% bootstrap intervals over the 417 pools.
+
+\begin{table}[!htb]
+\centering
+\caption{Best-of-$N$ accuracy (\%) on the 417 mixed MATH pools. Plurality vote and a uniform
+choice among distinct answers use the whole pool.}
+\label{tab:mathcurve}
+\small
+\input{tab_math_curve.tex}
+\end{table}
+
+\paragraph{Selection.} Terra's accuracy rises with $N$ under both call budgets, and five calls
+raise $A(64)$ from 53.1\% to 60.4\% ($+7.3$ points, $[+4.6,+10.1]$;
+Table~\ref{tab:mathcurve}). Luna's accuracy is highest at $N=2$ among these budgets and then falls. With one call it
+ends at 34.2\%, which is 3.2 points below a single answer ($[-5.1,-1.4]$). With five calls it
+ends at 30.7\%, which is 6.7 points below ($[-10.8,-2.7]$). Five calls therefore lower Luna's
+$A(64)$ by 3.5 points ($[-6.3,-0.7]$) and change its accuracy at $N=8$ by $+0.3$
+($[-1.6,+2.1]$). The effect of five calls on $A(64)-A(8)$ is $-3.8$ points for Luna
+($[-5.8,-1.8]$) and $+2.5$ for Terra ($[+0.4,+4.5]$), a paired difference of 6.2 points
+($[3.4,9.0]$). Plurality vote, which uses no judge, is correct on 43.9\% of pools. Terra is
+above it by 9.2 points with one call ($[5.3,13.2]$) and 16.5 with five ($[11.5,21.9]$). Luna is
+below it by 9.7 points with one call ($[6.2,13.3]$) and 13.2 with five ($[8.1,18.5]$).
+
+\paragraph{Ranking.} Terra's within-problem AUROC rises from 0.741 with one call to 0.817 with
+five ($+7.6$ points, $[6.0,9.2]$). Luna's is 0.520 and 0.529 ($+0.9$, $[-1.6,+3.2]$): on MATH
+answers Luna ranks close to chance, and averaging does not change that. On multiplication
+Luna's AUROC did rise with five calls, from 0.546 to 0.611, while its $A(64)$ did not
+(Table~\ref{tab:loss}).
+
+\begin{table}[!htb]
+\centering
+\caption{One verifier call against five, with the whole pool of 64 answers drawn. Each cell
+gives the one-call value, then the five-call value. Accuracy and losses are percentages. Tie
+loss and outright loss sum to one minus accuracy on the MATH pools, which all hold a correct
+answer; on multiplication the remainder is pools with no correct answer. The last column is
+the change in one-call $A(64)$ when a top tie is broken uniformly over the distinct answers
+in it instead of over the drawn answers. Brackets are paired 95\% bootstrap intervals over
+problems.}
+\label{tab:loss}
+\resizebox{\linewidth}{!}{\input{tab_loss.tex}}
+\end{table}
+
+\paragraph{Where the errors go.} A wrong selection from a pool that holds a correct answer is
+one of two things. In an \emph{outright loss} every top-scored answer is wrong. In a \emph{tie
+loss} a correct answer shares the top score and the uniform tie-break picks a wrong one; we
+count the wrong share of the tied draws. With one call almost every pool has a tie at the top
+(98.6\% for Luna, 80.3\% for Terra). With five
+calls the share falls to 40.8\% and 20.1\%. Tie loss falls with it, by 22.8 points for Luna
+and 18.9 for Terra, and outright loss rises by 26.3 and 11.6 points (Table~\ref{tab:loss}).
+For Terra the tie loss removed is larger than the outright loss added, and accuracy rises. For
+Luna it is smaller, and accuracy falls. The same exchange appears for all three judges on
+multiplication.
+
+\paragraph{A tie acts as a vote.} Ties are broken uniformly over the drawn answers, so within a
+tie an answer that was sampled often is chosen more often. In these pools a correct answer is
+sampled more often than the average wrong one (a single draw is correct 37.4\% of the time, a
+uniformly chosen distinct answer 22.6\%), so a tie leans toward it. Breaking one-call ties uniformly
+over distinct answers instead removes that weight and lowers $A(64)$ for every judge and task
+in Table~\ref{tab:loss}, by 9.7 points for Luna and 6.2 for Terra on MATH. Averaging five
+calls breaks the ties by score instead. That helps when the score ranks answers well and
+hurts when it does not: for Luna the averaged score replaces a vote that carried more
+information than the score.
+
+\paragraph{The losses repeat.} For 100 of the mixed pools Luna gave a second, independent batch
+of five calls. Of the 70 pools lost outright with the first batch, 84\% were lost outright
+again with the second, against 66\% of all 100. The five-call mean scores of the two batches
+correlate at $r=0.71$. Luna's high scores for particular wrong answers are therefore largely
+stable from one batch of calls to the next.
+
+\paragraph{Pilot.} Before the main set we ran the same pipeline on 60 MATH-500 problems,
+which are not among the 900. On its 26 mixed pools the effect of five calls on $A(64)$ was
+$+4.1$ points for Luna ($[-9.5,+17.0]$) and $+10.0$ for Terra ($[+1.0,+19.9]$).
 
 \section{Where the multiplication decline occurs}\label{sec:controls}
 
@@ -409,7 +505,9 @@ across three judges on identical answers.
 \section{Limitations and conclusion}
 
 Multiplication and trivia have a single normalized correct answer, and repeated answers
-share a cached score. The Stack Exchange task uses one verifier, and its rewrites are rewordings
+share a cached score. The MATH results use one generator, answers given without working, two
+judges from one model family, and only the 417 pools that hold both correct and incorrect
+answers; Gemini and Jev have not scored the MATH pools. The Stack Exchange task uses one verifier, and its rewrites are rewordings
 of existing answers, not new ones. Once the entire pool is drawn, a low endpoint can follow directly from the rank of
 that one answer. The 85 fully scored Gemini problems include all five- and six-digit
 problems and fewer seven-digit problems. We added Luna and Jev after seeing the Gemini
@@ -421,6 +519,10 @@ budgets and do not estimate the most cost-effective allocation of calls.
 On fixed multiplication answers, spending more on the verifier changed the return to
 sampling more candidates in opposite directions for Gemini and Luna. On trivia the decline
 replicated, while the two proposed ways of changing it had intervals spanning zero.
+On MATH the same split appeared between two judges: five calls helped GPT Terra and hurt GPT
+Luna, which fell further below plurality vote. In every case averaging traded lost ties for
+outright losses. The net effect on $A(64)$ was positive for Gemini and Terra, negative for
+Luna on MATH, and had an interval including zero for Luna and Jev on multiplication.
 In simulation with the verifier held fixed, whether more samples help depends on whether the
 generator's accuracy is below or above the reliability of the verifier's top-scored answer.
 That prediction carried over to stronger real generators on trivia, where generators share
