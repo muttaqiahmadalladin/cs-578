@@ -144,3 +144,26 @@ for i,(x,name,color) in enumerate([(4,'Luna',blue),(51,'Terra',orange)]):
     label(x+6,3.5,name,8,color,True)
 label(240,3.5,'95% paired intervals',7.6,ink,False,2)
 c.save()
+# Matched integer products. All nonempty subsets of the five rounds.
+shared = json.loads((here.parent/'results/cross_judges.json').read_text())['arithmetic']['shared']
+judges = [('Gemini','#00775f'), ('Luna',blue), ('Jev',orange)]
+c=page('judges',141)
+for j,(name,color) in enumerate(judges):
+    x=[46,113,169][j]
+    line(x-13,136,x+1,136,color,1.1,j==2)
+    dot(x-6,136,color,j!=2,j==0)
+    label(x+5,133,name,8,color,True)
+for field,l,lo,hi,step,title in [('tie',20,0,80,20,'Top ties (%)'),('D',149,40,90,10,'Draw accuracy (%)')]:
+    X=lambda k:l+22.5*(k-1)
+    Y=lambda p:25+(p-lo)*84/(hi-lo)
+    label(l+45,116,title,8.2,bold=True,pos=1)
+    for tick in range(lo,hi+1,step):
+        line(l-1,Y(tick),l+91,Y(tick))
+        label(l-5,Y(tick)-2.3,tick,7.4,pos=2)
+    for k in range(1,6): label(X(k),13,k,7.5,pos=1)
+    for j,(name,color) in enumerate(judges):
+        coords=[(X(k),Y(shared[name][f'k{k}_{field}'][0])) for k in range(1,6)]
+        for a,b in zip(coords,coords[1:]): line(*a,*b,color,1.15,j==2)
+        for x,y in coords: dot(x,y,color,j!=2,j==0)
+label(124,1,'Ratings per distinct value',8,ink,True,1)
+c.save()

@@ -27,7 +27,7 @@ Suppose each draw independently produces a score and correctness pair. Let $s_1<
 The maximum equals $s_j$ with probability $F_j^N-F_{j-1}^N$, and conditional on that event the selected draw has expected correctness $m_j$. Rearrangement and differencing yield the increment. In a finite pool sampled without replacement the corresponding CDF power is $\binom{n_{\leq j}}{N}/\binom{R}{N}$, with $n_{\leq j}$ the number of stored draws through level $j$. This recovers \eqref{eq:finite} when only one level contains correct draws.
 
 \paragraph{Why there are few turns.}
-For the independent-draw model the number of sign changes of the increments, ignoring zeros, is bounded by the number of sign changes in $m_{j+1}-m_j$ \citep[see also Theorem~3.2 of][]{gui2026whether}. Write the increment at real $x$ as an exponential sum with increasing exponents $\log F_j$ and coefficients $(m_{j+1}-m_j)(1-F_j)$. Drop zero terms. If all vanish, the curve is constant. Otherwise the generalized rule of signs \citep{polya1998problems,jameson2006counting} bounds its real zeros by coefficient sign changes. Indeed, when adjacent nonzero coefficients have opposite signs, multiply the sum by $e^{-\mu x}$ for $\mu$ strictly between their exponents and differentiate. This reverses all coefficient signs through that boundary and leaves the later signs unchanged. Induction from a sum of one sign and Rolle's theorem give the bound. Each sign reversal on the integer grid requires a different real zero.
+For the independent-draw model the number of sign changes of the increments, ignoring zeros, is bounded by the number of sign changes in $m_{j+1}-m_j$. This discrete independent-draw argument parallels the continuous-score Theorem~3.2 of \citet{gui2026whether}. Their Proposition~A.1 treats finite tied ranks without replacement. Write the increment at real $x$ as an exponential sum with increasing exponents $\log F_j$ and coefficients $(m_{j+1}-m_j)(1-F_j)$. Drop zero terms. If all vanish, the curve is constant. Otherwise the generalized rule of signs \citep{polya1998problems,jameson2006counting} bounds its real zeros by coefficient sign changes. Indeed, when adjacent nonzero coefficients have opposite signs, multiply the sum by $e^{-\mu x}$ for $\mu$ strictly between their exponents and differentiate. This reverses all coefficient signs through that boundary and leaves the later signs unchanged. Induction from a sum of one sign and Rolle's theorem give the bound. Each sign reversal on the integer grid requires a different real zero.
 
 For three levels satisfying $m_1<m_2>m_3$, the first maximizing integer budget is
 \[
@@ -63,7 +63,10 @@ The plan predicted improved ranking, lower tie loss, higher outright loss and a 
 
 \section{Repeat ratings and additional tasks}\label{app:more}
 \paragraph{Repeated ratings.}
-The 100 mixed problems with smallest SHA-1 hashes of their identifiers received a second batch of five Luna ratings per value. On exactly these problems, $\dpair$ was $-3.55$ points $[-8.36,1.84]$ in the first batch and $-3.42$ $[-8.27,1.51]$ in the second. $\Delta B$ was $-3.92$ $[-6.64,-1.14]$ and $-5.51$ $[-8.56,-2.46]$. The repeated ratings probe variability conditional on fixed answers. These same 100 problems defined the exploratory calibration split in Section~\ref{sec:policies}, which used first-batch ratings only.
+The 100 mixed problems with smallest SHA-1 hashes of their identifiers received a second batch of five Luna ratings per value. On exactly these problems, $\dpair$ was $-3.55$ points $[-8.36,1.84]$ in the first batch and $-3.42$ $[-8.27,1.51]$ in the second. $\Delta B$ was $-3.92$ $[-6.64,-1.14]$ and $-5.51$ $[-8.56,-2.46]$. The repeated ratings probe variability conditional on fixed answers. These 100 problems also defined the exploratory calibration split below, which used first-batch ratings only.
+
+\paragraph{Exploratory calibration split.}
+We selected the most accurate of the eight rows in Table~\ref{tab:policies} on the 100 calibration problems and evaluated it on the remaining 317. For Luna the selected rule was plurality. It gained 12.16 points $[6.19,18.58]$ over the five-pass draw rule on the remainder. For Terra the selected five-pass product rule lost 4.18 points $[-8.80,0.39]$. We designed this comparison after examining aggregate results. A prospective evaluation would need fresh problems and a policy chosen before seeing them.
 
 \begin{table}[ht]
 \centering
@@ -82,13 +85,69 @@ SimpleQA, Luna & Luna &100&64&$-1.40\,[-4.87,2.32]$&$-0.40$&$-1.01$\\
 \end{tabular}
 \end{table}
 
-\paragraph{Arithmetic.}
-Gemini Flash (\texttt{gemini-3.8-flash-low}) generated proposed products of two integers. Of 102 problems, 96 had 64 generations and 85 had complete ratings from all three verifiers. The latter include 34, 34 and 17 problems with 5-, 6- and 7-digit factors, respectively. We used the same generated answers for each judge. Jev (\texttt{jev-1.14.0}) probabilities were multiplied by 100 and rounded to integers in this comparison. The separate Luna-generated set had 25 problems each with 4- and 5-digit factors. On Gemini's answers, Luna's within-problem AUROC rose from 0.546 to 0.611 on mixed pools, yet the full-set accuracy change remained uncertain (Table~\ref{tab:extra}). Luna's decline on MATH does not establish a universal loss.
+\paragraph{Arithmetic and incomplete coverage.}
+Gemini Flash (\texttt{gemini-3.8-flash-low}) generated 64 products for 96 of 102 problems. Of these, 85 had five ratings per parsed value from Gemini, Luna and Jev (\texttt{jev-1.14.0}). Jev's saved probabilities were exact multiples of 0.01. We used integer percentages for all three. The shared set includes 34, 34 and 17 problems with 5-, 6- and 7-digit factors. Luna's within-problem AUROC rose from 0.546 to 0.611 on 66 mixed pools. Its draw-accuracy change on all 85 was inconclusive (Table~\ref{tab:extra}). The 95\% intervals for $\Delta B$ were $[-10.00,-2.17]$ for Gemini, $[-7.83,-2.28]$ for Luna and $[-3.20,-0.72]$ for Jev. Taking the first maximum in numeric sample order gave accuracy changes of $+23.29$, $-1.88$ and $-0.24$ points, respectively.
+
+All 11 additional complete generation pools had seven-digit factors. A uniformly sampled answer was correct on 15.63\% of these draws versus 50.28\% on the 85 shared pools. Luna and Jev had complete ratings on all 96. Their 96-pool $\Delta D$ estimates were $-4.68$ $[-9.75,0.35]$ and $-0.36$ $[-3.52,2.85]$, and $\Delta B$ was $-5.57$ and $-1.88$ points, respectively. We make no extrapolation of Gemini's scores to the omitted problems. The separate Luna-generated multiplication set used 25 problems each with 4- and 5-digit factors.
 
 \paragraph{Factual answers.}
-The SimpleQA subset \citep{wei2024simpleqa} contains 25 questions each with numeric, year, month-and-year and full-date answers. The small estimated changes for Luna are imprecise. Two earlier directional predictions on this task, about a positive effect of finer scores and amplification of the candidate-budget trend with more Luna ratings, were inconclusive. We treat the results across tasks as checks of scope and avoid pooling problems from these different generators and protocols.
+The SimpleQA subset \citep{wei2024simpleqa} contains 25 questions each with numeric, year, month-and-year and full-date answers. The small estimated changes for Luna are imprecise. Two earlier directional predictions on this task, about a benefit from rounding Jev scores to one decimal and amplification of the candidate-budget trend with more Luna ratings, were inconclusive. We treat the results across tasks as checks of scope and avoid pooling problems from these different generators and protocols.
+
+
+\clearpage
+\section{Tie rules with one score per value}\label{app:single}
+These comparisons estimate $B_1=D_1-V_1$ at a fixed budget. They include homogeneous pools unless specified.
+
+\paragraph{Gemini on MATH-500.}
+Gemini Flash generated three answers per problem and scored each distinct answer on 200 questions (258 ratings, 37 mixed pools). At three draws, $D_1=91.67\%$ and $V_1=91.00\%$, a gap of $+0.67$ points $[0.17,1.17]$. These questions include all 60 pilot questions and none of the 900 main problems.
+
+\begin{table}[h]
+\centering
+\caption{One Jev rating per problem--answer pair, shared across generators. Paired changes in points over all questions.}
+\label{tab:onejev}
+\begin{tabular}{llrrrc}
+\toprule
+Task & Generator & Problems & Mixed & Draws & $B_1$ [95\% CI]\\
+\midrule
+Multiplication & GPT Luna &50&27&128&$+3.85\,[0.72,7.76]$\\
+ & GPT Terra &50&32&64&$+4.67\,[1.07,9.27]$\\
+ & GPT Sol &50&2&64&$0.00\,[0.00,0.00]$\\
+SimpleQA & GPT Luna &100&52&64&$+0.65\,[0.00,1.94]$\\
+ & GPT Terra &100&33&64&$-0.03\,[-1.15,1.30]$\\
+ & GPT Sol &100&42&64&$+1.43\,[0.00,3.33]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{One-pass Jev comparisons.}
+The largest differences occur for Luna and Terra on multiplication (Table~\ref{tab:onejev}). Only two Sol arithmetic pools were mixed. Shared questions and scores prevent treating the six rows as independent replications.
+
+\paragraph{Qwen with fixed scoring rules.}
+Qwen 3.5 9B produced 64 samples on each of 240 integer problems covering inventory, grid paths, coin counting and modular updates. Of 76 mixed pools, bounds and modular checks yielded 29 top ties. Draw accuracy was 80.88\% versus 78.70\% for values, a difference of $+2.18$ points $[-1.09,5.47]$. Adding a plausibility score based on distance to an estimate eliminated these ties. Both rules then achieved 85.53\%.
+
+\section{Two-answer replay with recorded scores}\label{app:pairs}
+Pair the correct value with each parsed wrong value, weighting the latter by frequency within wrong parsed draws. Average and resample by problem (3,128 pairs on 417 MATH problems and 782 on 66 multiplication problems). At imposed correct share $r$, selection accuracy is $R+(r-1/2)\tau$, where $R$ is pairwise accuracy with half credit for ties and $\tau$ is tie probability. This identity requires no binary rating assumption.
+
+\begin{table}[h]
+\centering
+\caption{Exploratory five-minus-one changes in points on pairs. Imposed and observed shares use identical ratings.}
+\label{tab:pairs}
+\begin{tabular}{llrrcc}
+\toprule
+Task & Judge & $\Delta R$ & $\Delta\tau$ & Imposed $r=0.9$ [95\% CI] & Observed shares [95\% CI]\\
+\midrule
+MATH & Luna &$+0.91$&$-35.03$&$-13.10\,[-15.78,-10.62]$&$+0.77\,[-1.89,3.28]$\\
+& Terra &$+7.56$&$-24.62$&$-2.29\,[-3.85,-0.71]$&$+8.43\,[6.49,10.37]$\\
+Multiplication & Gemini &$+22.05$&$-44.87$&$+4.10\,[1.17,6.67]$&$+15.26\,[11.56,18.96]$\\
+& Luna &$+6.52$&$-36.88$&$-8.23\,[-13.39,-3.15]$&$+2.66\,[-2.96,8.15]$\\
+& Jev &$+3.04$&$-9.02$&$-0.57\,[-3.32,2.15]$&$+1.52\,[-1.13,4.23]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For Luna on multiplication, $\Delta R$ is positive $[1.35,11.53]$, yet imposing $r=0.9$ yields a loss (Table~\ref{tab:pairs}). No judge clearly loses with observed shares. Pairing matters too. Choose the two most frequent normalized boxed strings on MATH before grading, breaking count ties lexically. Of 737 fully parsed pools with at least two strings, 247 pairs have opposite labels and 246 have both scores. Terra then changes by $+0.24$ $[-2.25,2.56]$ at $r=0.9$.
 
 \ifdefined\blindversion\else
 \paragraph{Version history and reproducibility.}
-An earlier manuscript, \emph{When Does More Sampling Hurt? The Shape of Best-of-$N$ Accuracy under an Imperfect Verifier}, was archived on December 1, 2026, at \href{https://doi.org/10.5281/zenodo.24727509}{doi:10.5281/zenodo.24727509}. It contains the earlier sampling analysis and arithmetic experiments. The present version adds the MATH study, top-set analysis and policy comparisons. Code and saved results for this revision accompany the manuscript in the \href{https://github.com/muttaqiahmadalladin/cs-578/tree/paper/verification-ties}{project repository}.
+Our \href{https://doi.org/10.5281/zenodo.24727509}{December 1, 2026 preprint} covers sampling and arithmetic. This version adds MATH, tie theory and policy comparisons. The \href{https://github.com/muttaqiahmadalladin/cs-578/tree/paper/verification-ties}{repository} contains the analysis and saved results.
 \fi

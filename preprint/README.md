@@ -6,9 +6,15 @@ Muttaqi Ahmad Alladin, Sai Dhanush Bharata, Nalin Rajput
 
 This revision starts with the effect of answer multiplicity on tied verifier scores. It includes the fixed-pool theorem, an informative two-answer example, the MATH experiments, arithmetic and factual checks, and comparisons of verifier cost. The original workshop manuscript remains in [paper](../paper).
 
+## Comparing verifiers
+
+On 85 multiplication problems with identical Gemini-generated answers, the change from one to five ratings is +22.74 points for Gemini, −3.51 for Luna and +0.11 for Jev. The paired difference between the Gemini and Luna gains is +26.25 points [18.33, 34.36]. Section 6 and Figure 5 show the matched experiment. Eleven harder pools have complete Luna and Jev ratings only. Appendix D reports the sensitivity check on all 96.
+
+[Cross-judge estimates](../results/cross_judges.json) include all five budgets on the 85 shared pools, first-maximum comparisons in numeric sample order, the 200-question Gemini MATH-500 probe and six one-rating Jev comparisons. [Qwen checks](../results/qwen_cache.json) use fixed heuristic scores on 15,360 archived samples. Neither fixed scoring nor the one-rating checks measure changes in verification effort. [Two-answer replay](../results/pair_replay.json) compares observed relative counts to an imposed 9-to-1 ratio on identical pairs. All three analyses reuse saved outputs and are exploratory.
+
 ## Rebuild
 
-From the repository root, use Python 3.10+ and a standard TeX Live installation with pdfLaTeX, BibTeX, Times, microtype, natbib, caption, eso-pic and forloop. The conference style and both vector figures are included.
+From the repository root, use Python 3.10+ and a standard TeX Live installation with pdfLaTeX, BibTeX, Times, microtype, natbib, caption, eso-pic and forloop. The conference style and all five vector figures are included.
 
 ```sh
 python3 preprint/build.py --blind
@@ -26,6 +32,9 @@ python3 -m experiments.tie_audit > results/tie_audit.txt
 python3 -m experiments.tied_budget
 python3 -m experiments.verification_controls
 python3 -m experiments.story
+python3 -m experiments.cross_judges
+python3 -m experiments.pair_replay
+python3 -m experiments.qwen_cache > results/qwen_cache.json
 python3 preprint/figures.py
 python3 preprint/build.py
 ```
@@ -38,6 +47,6 @@ The [audit](../results/tie_audit.txt) contains exact subset and permutation chec
 
 - **Primary category** cs.LG
 - **License selection** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for the manuscript. Third-party styles and data retain their own terms.
-- **Comments** 12 pages, 4 figures, 3 tables. Extends the earlier version at doi:10.5281/zenodo.24727509.
+- **Comments** 13 pages, 5 figures, 6 tables. Extends the earlier version at doi:10.5281/zenodo.24727509.
 - **Compiler** pdfLaTeX with main.tex as the entry point
 - **Title, authors and abstract** [Plain text for the submission form](metadata.txt)

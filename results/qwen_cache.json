@@ -1,0 +1,159 @@
+{
+  "generator": "qwen/qwen3.5-9b",
+  "N": 64,
+  "tasks": 240,
+  "all_correct": 2,
+  "all_wrong": 162,
+  "interval": "[estimate, 2.5th, 97.5th percentiles] in percent or percentage points. Resample problems jointly 4,000 times with seed 0. Exploratory.",
+  "scope": "Fixed heuristic scores on four generated integer task families. Changing heuristics is not a repeated-rating experiment.",
+  "all": {
+    "n": 240,
+    "invalid_draws": 64,
+    "unique_parsed_values_across_pools": 6738,
+    "modular_control": {
+      "n": 240,
+      "D": [
+        26.44449,
+        21.14571,
+        31.82458
+      ],
+      "V": [
+        25.75397,
+        20.719,
+        30.96255
+      ],
+      "first": [
+        27.91667,
+        22.08333,
+        33.75
+      ],
+      "top_tie": [
+        41.66667,
+        35.41667,
+        47.91667
+      ],
+      "D_minus_V": [
+        0.69052,
+        -0.2672,
+        1.76069
+      ],
+      "first_minus_D": [
+        1.47218,
+        -0.08136,
+        3.19755
+      ],
+      "top_tie_count": 100,
+      "first_correct_count": 67
+    },
+    "plausibility": {
+      "n": 240,
+      "D": [
+        27.91667,
+        22.08333,
+        33.75
+      ],
+      "V": [
+        27.91667,
+        22.08333,
+        33.75
+      ],
+      "first": [
+        27.91667,
+        22.08333,
+        33.75
+      ],
+      "top_tie": [
+        7.08333,
+        4.16667,
+        10.41667
+      ],
+      "D_minus_V": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_minus_D": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "top_tie_count": 17,
+      "first_correct_count": 67
+    }
+  },
+  "mixed": {
+    "n": 76,
+    "invalid_draws": 5,
+    "unique_parsed_values_across_pools": 1729,
+    "modular_control": {
+      "n": 76,
+      "D": [
+        80.87734,
+        74.13258,
+        87.2033
+      ],
+      "V": [
+        78.69674,
+        72.35276,
+        84.97807
+      ],
+      "first": [
+        85.52632,
+        77.59868,
+        93.42105
+      ],
+      "top_tie": [
+        38.15789,
+        27.63158,
+        48.68421
+      ],
+      "D_minus_V": [
+        2.18059,
+        -1.09122,
+        5.47379
+      ],
+      "first_minus_D": [
+        4.64898,
+        -0.67695,
+        9.94632
+      ],
+      "top_tie_count": 29,
+      "first_correct_count": 65
+    },
+    "plausibility": {
+      "n": 76,
+      "D": [
+        85.52632,
+        77.63158,
+        93.42105
+      ],
+      "V": [
+        85.52632,
+        77.63158,
+        93.42105
+      ],
+      "first": [
+        85.52632,
+        77.63158,
+        93.42105
+      ],
+      "top_tie": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "D_minus_V": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_minus_D": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "top_tie_count": 0,
+      "first_correct_count": 65
+    }
+  }
+}
