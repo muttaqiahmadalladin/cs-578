@@ -24,10 +24,13 @@ The following commands use saved data and require no model calls. Install NumPy 
 python3 -m experiments.check_tie_theory
 python3 -m experiments.tie_audit > results/tie_audit.txt
 python3 -m experiments.tied_budget
+python3 -m experiments.verification_controls
 python3 -m experiments.story
 python3 preprint/figures.py
 python3 preprint/build.py
 ```
+
+The [grouping check](../results/grouping_check.json) is included, so the analysis above needs no symbolic grader. To reproduce that check separately, use a Python environment with math-verify 0.9.0 and run `python3 -m experiments.grouping_check` before the verification controls. The check holds the original wrong-answer decisions fixed and tests the remaining comparisons needed for agreement. [Verification controls](../results/verification_controls.json) report the transition contributions, paired policy contrasts and worst-case bounds on the fixed sample. Costs are matched in expectation conditional on the first pass.
 
 The [audit](../results/tie_audit.txt) contains exact subset and permutation checks, paired contrasts, sensitivity estimates and auxiliary tasks. [Budget results](../results/tied_budget.json) contain the frequency groups, competing policies and calibration split. [Ranking and error rates](../results/story.json) use the mean of per-pass top-tie indicators for the one-call probability. The [MATH plan](../data/math/ANALYSIS_PLAN.md) predates the main verifier ratings. The later diagnostics are exploratory.
 
@@ -35,6 +38,6 @@ The [audit](../results/tie_audit.txt) contains exact subset and permutation chec
 
 - **Primary category** cs.LG
 - **License selection** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for the manuscript. Third-party styles and data retain their own terms.
-- **Comments** 10 pages, 2 figures, 3 tables. Extends the earlier version at doi:10.5281/zenodo.24727509.
+- **Comments** 12 pages, 4 figures, 3 tables. Extends the earlier version at doi:10.5281/zenodo.24727509.
 - **Compiler** pdfLaTeX with main.tex as the entry point
 - **Title, authors and abstract** [Plain text for the submission form](metadata.txt)

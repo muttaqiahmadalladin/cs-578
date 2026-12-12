@@ -1,4 +1,4 @@
-"""Rebuild both figures from the paired analysis. Requires reportlab."""
+"""Rebuild the figures from the paired analysis. Requires reportlab."""
 import json
 from pathlib import Path
 from reportlab.pdfgen.canvas import Canvas
@@ -86,4 +86,61 @@ for i,(g,name) in enumerate([('most','Most frequent'),('middle','Intermediate'),
 for x,s,tint in [(6,'Luna',blue),(50,'Terra',orange),(105,'Permuted scores',ink)]:
     dot(x,7,tint,x!=105,x==105)
     label(x+6,4.4,s,8,tint,True)
+c.save()
+
+# Proposition 3. The two curves are computed from exact binomial probabilities.
+from math import comb
+
+
+def pair_success(k, p, share):
+    z = [comb(2*k,j)*p**j*(1-p)**(2*k-j) for j in range(2*k+1)]
+    return sum(z[k+1:])+share*z[k]
+
+
+c=page('threshold',154)
+label(1,145,'Probability of selecting the correct answer (%)',8.7,bold=True)
+X=lambda k: 23+(k-1)*213/19
+Y=lambda p: 27+100*(p-52)/26
+for y in [55,60,65,70,75]:
+    line(X(1),Y(y),X(20),Y(y))
+    label(18,Y(y)-2.5,y,8,pos=2)
+for k in [1,4,8,12,16,20]:
+    label(X(k),15,k,8,pos=1)
+label(128,2,'Independent ratings per value',8,bold=True,pos=1)
+for share,tint in [(0.9,blue),(0.5,orange)]:
+    path=[Y(pair_success(k,.55,share)*100) for k in range(1,21)]
+    for i in range(19):
+        line(X(i+1),path[i],X(i+2),path[i+1],tint,1.35,share==.5)
+    for k in [1,4,5,10,15,20]:
+        dot(X(k),path[k-1],tint,share==.9)
+label(X(4),Y(75.9),'Draw rule',8,blue,True)
+label(X(4),Y(55.7),'Value rule',8,orange,True)
+c.save()
+
+# The same scale and row order are used for the two verifiers.
+controls = list(json.loads((here.parent/'results/verification_controls.json').read_text()).values())
+c=page('transitions',191)
+label(1,181,'Correct value',8.2,bold=True)
+label(100,181,'Contribution to accuracy change (points)',7.4,bold=True)
+X=lambda x: 93+5.55*(x+13)
+for x in [-12,-8,-4,0,4,8,12]:
+    xx=X(x)
+    line(xx,29,xx,173,ink if x==0 else grid,.65 if x==0 else .38)
+    label(xx,18,x,7.7,pos=1)
+states=[('tied_below','Tied to below'),('sole_below','Sole to below'),('sole_tied','Sole to tied'),
+        ('below_tied','Below to tied'),('tied_tied','Tied to tied'),('below_sole','Below to sole'),
+        ('tied_sole','Tied to sole')]
+for i,(key,title) in enumerate(states):
+    mid=162-i*20.5
+    label(1,mid-2.7,title,8.2)
+    for j,(row,color) in enumerate(zip(controls,[blue,orange])):
+        y=mid+3.5-7*j
+        center,low,high=[X(v*100) for v in row['all']['effect_'+key]]
+        line(low,y,high,y,color,1.3)
+        for a in [low,high]: line(a,y-1.6,a,y+1.6,color,.8)
+        dot(center,y,color,j==0)
+for i,(x,name,color) in enumerate([(4,'Luna',blue),(51,'Terra',orange)]):
+    dot(x,6,color,i==0)
+    label(x+6,3.5,name,8,color,True)
+label(240,3.5,'95% paired intervals',7.6,ink,False,2)
 c.save()

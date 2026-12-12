@@ -1,0 +1,18 @@
+{
+  "pools": 417,
+  "identical": 406,
+  "changed": [
+    "math_algebra_104",
+    "math_algebra_415",
+    "math_counting_and_probability_20",
+    "math_counting_and_probability_270",
+    "math_counting_and_probability_281",
+    "math_counting_and_probability_397",
+    "math_intermediate_algebra_263",
+    "math_intermediate_algebra_361",
+    "math_intermediate_algebra_438",
+    "math_intermediate_algebra_714",
+    "math_prealgebra_825"
+  ],
+  "unresolved": []
+}

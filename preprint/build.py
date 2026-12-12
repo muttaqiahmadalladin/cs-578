@@ -8,7 +8,8 @@ import zipfile
 
 here = Path(__file__).resolve().parent
 sources = ['main.tex','appendix.tex','references.bib','icml2027.sty','icml2027.bst',
-           'fancyhdr.sty','algorithm.sty','algorithmic.sty','fig-budget.pdf','fig-rank.pdf']
+           'fancyhdr.sty','algorithm.sty','algorithmic.sty','fig-budget.pdf','fig-rank.pdf',
+           'fig-threshold.pdf','fig-transitions.pdf']
 
 
 def compile_tex(work, blind=False, bib=True):

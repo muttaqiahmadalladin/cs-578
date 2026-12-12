@@ -1,7 +1,7 @@
 """Exhaustive small-case checks of the top-set theorem and binary-score threshold."""
 from fractions import Fraction as F
 from itertools import combinations, product
-from math import comb
+from math import comb, ceil
 
 
 def check_deletion(counts, y):
@@ -36,6 +36,16 @@ if __name__ == '__main__':
         tie = comb(2*k,k)*(p*(1-p))**k
         ratio = F(2*(2*k+1),k+1)*p*(1-p)
         assert score(k+1,p,r)-score(k,p,r) == tie*((p-half)-(r-half)*(1-ratio))
+    # The first minimum follows by solving the exact increment inequality.
+    for p, r in product([F(51,100), F(11,20), F(3,4), F(49,50)], [F(3,5), F(9,10), F(1,1)]):
+        s, a = 2*p-1, 2*r-1
+        first = max(1, ceil(a*(1-s*s)/(2*s*(1-a*s))-1))
+        for k in range(1, first+3):
+            gap = s*(1-a*s)-a*(1-s*s)/(2*(k+1))
+            assert (gap<0) == (k<first)
+        if first < 10:
+            values = [score(k,p,r) for k in range(1,12)]
+            assert values.index(min(values))+1 == first
     print("All exact checks passed.")
     for k in [1,5]:
         print(k, *(float(score(k,F(11,20),r)) for r in [half,F(9,10)]))
