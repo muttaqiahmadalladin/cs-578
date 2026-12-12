@@ -32,11 +32,11 @@ NAMES = {"gpt-6-luna": "GPT Luna", "gpt-6.1-terra": "GPT Terra",
          "claude-sonnet-5-5": "Claude Sonnet", "claude-haiku-5-5": "Claude Haiku"}
 
 
-def ci(x):
-    x = np.asarray(x, float) * 100
+def ci(x, scale=100):
+    x = np.asarray(x, float) * scale
     b = np.random.default_rng(0).integers(0, len(x), (4000, len(x)))
     lo, hi = np.percentile(x[b].mean(1), [2.5, 97.5])
-    return [round(float(x.mean()), 2), round(float(lo), 2), round(float(hi), 2)]
+    return [round(float(x.mean()), 6), round(float(lo), 6), round(float(hi), 6)]
 
 
 def extra(counts, calls):
@@ -84,8 +84,9 @@ def pool_judge(folder, model):
         "tie_loss": triple(col("tie_loss1"), col("tie_loss5")),
         "outright_loss": triple(col("outright1"), col("outright5")),
         "top_tie_rate": triple(col("tie1"), col("tie5")),
-        "auroc": {"pools": len(both), **{k: [round(x / 100, 4) for x in v] for k, v in triple(
-            np.array([r["auroc1"] for r in both]), np.array([r["auroc5"] for r in both])).items()}},
+        "auroc": {"pools": len(both), **{k: [round(x, 4) for x in ci(v, 1)] for k, v in zip(
+            ("one", "five", "change"), (lambda a, b: (a, b, b - a))(
+                np.array([r["auroc1"] for r in both]), np.array([r["auroc5"] for r in both])))}},
         "D_change_at_8": ci(col("draw_delta_8")),
         "interaction_8_to_64": {"D": ci(col("draw_interaction")), "V": ci(col("distinct_interaction")),
                                 "B": ci(col("weight_interaction"))},
@@ -117,6 +118,44 @@ def markdown(pool, judge, r):
     return "\n".join(lines)
 
 
+def check_against_story(out):
+    """Every quantity that results/story.json also holds must agree with it (two separate implementations)."""
+    story = json.loads((ROOT / "results" / "story.json").read_text())
+    n = 0
+    for name, r in out.items():
+        gen, judge = name.split("'s answers | ")
+        s = story.get(f"MATH main, {gen}'s answers", {}).get("sets", {}).get("mixed", {})
+        j = s.get("judges", {}).get(judge)
+        if j is None:
+            print(f"not in results/story.json yet (run experiments.story): {name}")
+            continue
+        f, w1, w5 = j["five minus one"], j["one call"]["whole_pool"], j["five calls"]["whole_pool"]
+        pairs = [(r["D"]["one"][0], 100 * w1["accuracy"]), (r["D"]["five"][0], 100 * w5["accuracy"]),
+                 (r["V"]["one"][0], 100 * w1["accuracy_ties_over_distinct_answers"]),
+                 (r["V"]["five"][0], 100 * w5["accuracy_ties_over_distinct_answers"]),
+                 (r["tie_loss"]["one"][0], 100 * w1["tie_loss"]), (r["tie_loss"]["five"][0], 100 * w5["tie_loss"]),
+                 (r["outright_loss"]["one"][0], 100 * w1["outright_loss"]),
+                 (r["outright_loss"]["five"][0], 100 * w5["outright_loss"]),
+                 (r["top_tie_rate"]["one"][0], 100 * w1["share_of_pools_with_a_top_tie"]),
+                 (r["plurality"][0], 100 * s["plurality_whole_pool"]),
+                 ]
+        for key, mine in (("A(max)", r["D"]["change"]), ("A(8)", r["D_change_at_8"]),
+                          ("A(max)-A(8)", r["interaction_8_to_64"]["D"]),
+                          ("outright_loss_whole_pool", r["outright_loss"]["change"]),
+                          ("tie_loss_whole_pool", r["tie_loss"]["change"])):
+            pairs += [(mine[0], 100 * f[key]["mean"]), (mine[1], 100 * f[key]["ci95"][0]), (mine[2], 100 * f[key]["ci95"][1])]
+        a, n_pct = r["auroc"]["change"], len(pairs)
+        aur = [(r["auroc"]["one"][0], j["one call"]["auroc"]["mean"]),
+               (r["auroc"]["five"][0], j["five calls"]["auroc"]["mean"])] + [(a[0], f["auroc"]["mean"]), (a[1], f["auroc"]["ci95"][0]), (a[2], f["auroc"]["ci95"][1])]
+        for mine, theirs in pairs[:n_pct]:                   # story.json rounds fractions to 4 places
+            assert abs(mine - theirs) < 0.0051, (name, mine, theirs)
+        for mine, theirs in aur:
+            assert abs(mine - theirs) < 0.000051, (name, mine, theirs)
+        pairs += aur
+        n += len(pairs)
+    print(f"agrees with results/story.json on {n} shared numbers")
+
+
 def main():
     out, text = {}, []
     for name, gen in POOLS.items():
@@ -128,6 +167,7 @@ def main():
             out[f"{gen}'s answers | {NAMES[model]}"] = r
             text.append(markdown(gen, NAMES[model], r))
     (ROOT / "results" / "claude_family.json").write_text(json.dumps(out, indent=1) + "\n")
+    check_against_story(out)
     print("\n".join(text))
 
 

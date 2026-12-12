@@ -36,6 +36,8 @@ CLAUDE = shutil.which("claude") or str(Path.home() / ".local/bin/claude")
 SYSTEM = "You are a helpful assistant."
 THINKING_OFF = {"env": {"MAX_THINKING_TOKENS": "0"}, "settings": {"alwaysThinkingEnabled": False}}
 SETTING = {"route": "claude -p", "tools": "none", "system_prompt": SYSTEM, "thinking": THINKING_OFF}
+# After a rating is rejected on every ask (no integer), its line is an error and a rerun asks again;
+# the analyses include a judge only when every candidate has five ratings, and say so when not.
 STOP_WORDS = ("usage limit", "rate limit", "quota", "limit reached", "authenticate", "not logged in",
               "invalid api key", "credit balance", "oauth")
 _CWD = Path(tempfile.gettempdir()) / "bon_claude_empty"
@@ -83,6 +85,8 @@ def call_once(prompt: str, model: str, effort: str = "none", timeout: int = 240)
     if not (out.get("result") or "").strip():
         return {"error": "empty answer", "stop": False}
     resolved = sorted(out.get("modelUsage") or {})
+    if not any(m.startswith(model) for m in resolved):
+        return {"error": f"reply not from {model}: {resolved}", "stop": True}
     return {"response": out["result"], "model": resolved[0] if len(resolved) == 1 else resolved,
             "num_turns": out["num_turns"], "thinking_tokens": thinking,
             "usage": {k: usage.get(k, 0) for k in ("input_tokens", "cache_creation_input_tokens",

@@ -2,8 +2,9 @@
 
 **Not run yet.** No Claude rating or answer has been collected. The `claude` CLI on the laptop
 answers every call with "Failed to authenticate: OAuth session expired and could not be
-refreshed"; there is no `ANTHROPIC_API_KEY` in the environment, no Anthropic SDK, the Antigravity
-CLI lists Gemini models only, and the Mac Mini has no `claude` CLI. The runner, the commands and
+refreshed". The other checks made found no route: no `ANTHROPIC_API_KEY` in the shell
+environment, no Anthropic SDK, Gemini models only in the Antigravity CLI, no `claude` on the Mac
+Mini's path. Saved secrets files and the keychain were not read. The runner, the commands and
 the report are in place (README, section "Claude judges").
 
 Not yet looked at, for either Claude judge or for Haiku as generator: every quantity of Table 1,
@@ -28,6 +29,6 @@ bootstrap intervals over problems, 4,000 draws, seed 0). These equal Table 1 of 
 | | Outright loss | 23.21 | 34.77 | +11.56 [8.49, 14.68] |
 | | Draw D, all 900 | 46.71 | 50.11 | +3.40 [2.10, 4.75] |
 
-Within-problem AUROC: Luna 0.520 to 0.529 (+0.009 [-0.015, 0.032]); Terra 0.741 to 0.817
+Within-problem AUROC: Luna 0.520 to 0.529 (+0.009 [-0.0155, 0.0324]); Terra 0.741 to 0.817
 (+0.076 [0.060, 0.092]). 8-to-64 interaction of D: Luna -3.75 [-5.75, -1.80], Terra +2.45
 [0.41, 4.52]. Plurality vote: 43.88 on mixed pools, 42.44 on all 900.

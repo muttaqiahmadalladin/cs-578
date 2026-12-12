@@ -244,8 +244,9 @@ The MATH experiment of `preprint/` has one generator (GPT Luna) and two judges (
 The code can now repeat it with Claude Sonnet (`claude-sonnet-5-5`) and Claude Haiku
 (`claude-haiku-5-5`) as judges of the same 417 mixed pools, and with Claude Haiku as a second
 generator. **No Claude call has been made yet**: the `claude` CLI on the laptop is installed but
-its sign-in has expired, and there is no other Claude access on the laptop or the Mac Mini. Nothing
-below has results; see [results/claude_family.md](results/claude_family.md).
+its sign-in has expired, and the checks made found no other route (no `ANTHROPIC_API_KEY` in the
+shell environment, no Anthropic SDK, Gemini models only in the Antigravity CLI, no `claude` on the
+Mac Mini's path; saved secrets files and the keychain were not read). Nothing below has results; see [results/claude_family.md](results/claude_family.md).
 
 - [llm/claude.py](llm/claude.py): `run_jobs` with the interface of `llm/codex.py`, through
   `claude -p`. No tools, no MCP servers, a one-line system prompt, a clean environment, thinking
@@ -258,12 +259,14 @@ below has results; see [results/claude_family.md](results/claude_family.md).
   judge once its five ratings cover every candidate of the mixed pools; until then their outputs
   are the same as before.
 - `experiments.claude_family` prints Table 1 of the manuscript for every (pool, judge) and writes
-  `results/claude_family.json`. On the two GPT judges it reproduces the manuscript's Table 1.
+  `results/claude_family.json`, and checks its numbers against `results/story.json`. On the two
+  GPT judges it reproduces the manuscript's Table 1.
 
 After signing in (`claude auth login`), on the laptop:
 
 ```sh
-python -m experiments.math_main votes --model claude-haiku-5-5 --calls 2 --pools 5   # 56 calls: speed, tokens, thinking off
+# 56 test calls into a scratch file: speed, tokens, zero thinking tokens, share of replies that are not a bare integer
+python -m experiments.math_main votes --model claude-haiku-5-5 --calls 2 --pools 5 --file test_claude-haiku-5-5.jsonl
 python -m experiments.math_main votes --model claude-haiku-5-5
 python -m experiments.math_main votes --model claude-sonnet-5-5
 python -m experiments.story && python -m experiments.claude_family

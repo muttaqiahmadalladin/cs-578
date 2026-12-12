@@ -149,7 +149,7 @@ def votes(args):
     jobs = [{"id": f"{pid}_v{hashlib.sha1(key.encode()).hexdigest()[:12]}_k{k}", "pid": pid, "key": key,
              "prompt": task.verify_prompt(by_pid[pid], key)}
             for k in range(args.calls) for pid, key in cands]
-    name = f"votes_{args.model}" + ("" if args.batch == 1 else f"_batch{args.batch}") + ".jsonl"
+    name = args.file or f"votes_{args.model}" + ("" if args.batch == 1 else f"_batch{args.batch}") + ".jsonl"
     out = DATA / args.pool / name
     print(f"{n_pools} mixed pools, {len(cands)} candidates, {len(jobs)} calls to {args.model} "
           f"(effort {args.effort}), {args.workers} workers -> {out.relative_to(ROOT)}", flush=True)
@@ -256,6 +256,7 @@ if __name__ == "__main__":
     v.add_argument("--batch", type=int, default=1)
     v.add_argument("--pools", type=int, help="only the first N mixed pools by SHA-1 (repeatability batch)")
     v.add_argument("--dry-run", action="store_true")
+    v.add_argument("--file", help="output file name inside the pool folder (for a test run; default votes_<model>.jsonl)")
     v.add_argument("--check", action="store_true", help="report progress; exit 0 when complete")
     for s in (a, g, v):
         s.add_argument("--pool", default="main_luna", help="folder of data/math with one generator's answers")
