@@ -37,6 +37,24 @@ def load(path):
     return votes
 
 
+GPT_JUDGES = ('gpt-6-luna', 'gpt-6.1-terra')
+CLAUDE_JUDGES = ('claude-sonnet-5-5', 'claude-haiku-5-5')
+
+
+def judge_models(folder):
+    """The two GPT judges, then every Claude judge whose five ratings cover each candidate of the mixed pools."""
+    pools = json.loads((folder / 'answers.json').read_text())
+    need = [(pid, c['key']) for pid, pool in pools.items() for c in pool['candidates']
+            if 0 < sum(c['count'] for c in pool['candidates'] if c['correct']) < 64]
+    out = [m for m in GPT_JUDGES if (folder / f'votes_{m}.jsonl').exists()]
+    for m in CLAUDE_JUDGES:
+        if (folder / f'votes_{m}.jsonl').exists():
+            v = load(folder / f'votes_{m}.jsonl')
+            if all(len(v.get(k, ())) == 5 for k in need):
+                out.append(m)
+    return tuple(out)
+
+
 def accuracy(counts, scores, n):
     """Return exact probabilities with ties uniform over draws or distinct values.
 
@@ -244,7 +262,7 @@ def self_test():
 def main(root):
     folder = root / 'data/math/main_luna'
     pools = json.loads((folder / 'answers.json').read_text())
-    models = ('gpt-6-luna', 'gpt-6.1-terra')
+    models = judge_models(folder)
     scores = {m: load(folder / f'votes_{m}.jsonl') for m in models}
     rows = {m: [] for m in models}
     base = Counter()
@@ -286,7 +304,7 @@ def main(root):
         report(batch, ('draw_delta_64','distinct_delta_64','weight_delta_64','shuffled_delta',
                        'delta_vs_shuffled','draw_interaction','distinct_interaction','weight_interaction'))
     print('\nTerra minus Luna, paired by problem')
-    report([{k: b[k]-a[k] for k in a} for a, b in zip(*rows.values())],
+    report([{k: b[k]-a[k] for k in a} for a, b in zip(rows[models[0]], rows[models[1]])],
            ('draw_delta_64', 'distinct_delta_64', 'weight_delta_64', 'draw_interaction', 'distinct_interaction', 'weight_interaction'))
 
 

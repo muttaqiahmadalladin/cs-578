@@ -28,7 +28,8 @@ from llm.tasks import Math500
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "math"
 PER_LEVEL, RESPONSES = 12, 64
-MODELS = {"gpt-6-luna": "luna", "gpt-6.1-terra": "terra"}
+MODELS = {"gpt-6-luna": "luna", "gpt-6.1-terra": "terra", "claude-haiku-5-5": "haiku",
+          "claude-sonnet-5-5": "sonnet"}
 WORK = ("Solve this problem. Do not use any tools or code. Show your working step by step, then "
         "end with the final answer in the form \\boxed{answer}.\n\n")
 
@@ -42,7 +43,8 @@ def problems(mode):
 
 
 def generate(args):
-    from llm.codex import run_jobs
+    from llm.claude import runner
+    run_jobs = runner(args.model)
     probs = problems(args.mode)
     DATA.mkdir(parents=True, exist_ok=True)
     (DATA / "pilot_pids.json").write_text(json.dumps(sorted(p["pid"] for p in probs), indent=1))

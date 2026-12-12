@@ -6,7 +6,7 @@ from itertools import combinations
 import hashlib
 import json
 import numpy as np
-from experiments.tie_audit import accuracy, load, shuffled_curve
+from experiments.tie_audit import accuracy, judge_models, load, shuffled_curve
 
 folder = Path('data/math/main_luna')
 def ci(x):
@@ -100,6 +100,6 @@ def evaluate(model):
     return out
 
 if __name__=='__main__':
-    res={j:evaluate(j) for j in ('gpt-6-luna','gpt-6.1-terra')}
+    res={j:evaluate(j) for j in judge_models(folder)}
     Path('results/tied_budget.json').write_text(json.dumps(res,indent=2,default=float)+'\n')
 

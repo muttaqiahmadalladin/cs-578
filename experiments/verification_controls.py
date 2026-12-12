@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from experiments.tie_audit import load
+from experiments.tie_audit import judge_models, load
 from experiments.tied_budget import ci, folder
 
 
@@ -99,7 +99,7 @@ def run(model, excluded):
 if __name__=='__main__':
     audit = json.loads(Path('results/grouping_check.json').read_text())
     excluded = set(audit['changed']) | set(audit['unresolved'])
-    result = {m:run(m, excluded) for m in ['gpt-6-luna','gpt-6.1-terra']}
+    result = {m:run(m, excluded) for m in judge_models(folder)}
     Path('results/verification_controls.json').write_text(json.dumps(result,indent=2)+'\n')
     for name,row in result.items():
         print(name, row['common'], row['worst_case_delta'])

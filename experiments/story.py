@@ -47,6 +47,31 @@ from experiments.score_priority import load_answers
 ROOT = Path(__file__).resolve().parent.parent
 NS = [1, 2, 4, 8, 16, 32, 64]
 CALLS = 5
+MATH_JUDGES = {"GPT Luna": "gpt-6-luna", "GPT Terra": "gpt-6.1-terra",
+               "Claude Sonnet": "claude-sonnet-5-5", "Claude Haiku": "claude-haiku-5-5"}
+MATH_POOLS = {"main_luna": "GPT Luna", "main_haiku": "Claude Haiku"}   # folder of data/math -> generator
+
+
+def math_main_judges(folder):
+    """name -> votes of every judge whose five calls cover every candidate of the folder's mixed pools.
+
+    A judge whose file is missing or unfinished is left out (and named on the terminal), so the
+    problems of the other judges do not change while its calls are still being collected.
+    """
+    from experiments.math_main import mixed_candidates
+    cands = mixed_candidates(pool=folder.name)[0]
+    out = {}
+    for name, model in MATH_JUDGES.items():
+        path = folder / f"votes_{model}.jsonl"
+        if not path.exists():
+            continue
+        v = load_votes(path)
+        left = sum(1 for c in cands for j in range(CALLS) if j not in v.get(c, {}))
+        if left:
+            print(f"{folder.name}: {name} left out, {left} of {CALLS * len(cands)} ratings not saved yet")
+        else:
+            out[name] = v
+    return out
 
 
 def r4(x):
@@ -328,18 +353,24 @@ def main():
         "GPT Luna": (load_votes(pilot / "votes_gpt-6-luna.jsonl"), CALLS),
         "GPT Terra": (load_votes(pilot / "votes_gpt-6.1-terra.jsonl"), CALLS)})
 
-    main = ROOT / "data" / "math" / "main_luna"
-    judges = {name: main / f"votes_{model}.jsonl" for name, model in (("GPT Luna", "gpt-6-luna"), ("GPT Terra", "gpt-6.1-terra"))}
-    if all(f.exists() for f in judges.values()):
+    for folder_name, gen in MATH_POOLS.items():
+        folder = ROOT / "data" / "math" / folder_name
+        if not (folder / "answers.json").exists():
+            continue
+        votes = math_main_judges(folder)
+        if not votes:
+            continue
+        answers = math_answers(folder_name)
+        n_mixed = sum(any(c for _, c in g) and not all(c for _, c in g) for g in answers.values())
         # Only mixed pools were scored, so only they are complete; "all" and "mixed" coincide.
-        out["MATH main, GPT Luna's answers"] = study("MATH main (417 mixed pools, levels 3 to 5)", math_answers("main_luna"),
-                                                     {n: (load_votes(f), CALLS) for n, f in judges.items()})
-        b2 = main / "votes_gpt-6-luna_batch2.jsonl"
-        if b2.exists():
+        out[f"MATH main, {gen}'s answers"] = study(f"MATH main ({n_mixed} mixed pools, levels 3 to 5)", answers,
+                                                   {n: (v, CALLS) for n, v in votes.items()})
+        b2 = folder / "votes_gpt-6-luna_batch2.jsonl"
+        if b2.exists() and "GPT Luna" in votes:
             from experiments.math_main import mixed_candidates
-            first100 = sorted({p for p, _ in mixed_candidates(100)[0]})
+            first100 = sorted({p for p, _ in mixed_candidates(100, folder_name)[0]})
             out["MATH main, GPT Luna repeatability (second batch of five calls)"] = math_repeatability(
-                math_answers("main_luna"), load_votes(judges["GPT Luna"]), load_votes(b2), first100)
+                answers, votes["GPT Luna"], load_votes(b2), first100)
 
     out["Stack Exchange, human answers, Jev"] = stack_exchange()
 

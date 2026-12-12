@@ -238,6 +238,42 @@ A mixed pool holds at least one correct and one wrong answer; only those can sho
 between selectors. Grading audit (`results/math_main_audit.md`): 0 of 200 random labels wrong,
 1 of 100 merged groups wrong, two math-verify errors found and fixed.
 
+## Claude judges
+
+The MATH experiment of `preprint/` has one generator (GPT Luna) and two judges (GPT Luna, GPT Terra).
+The code can now repeat it with Claude Sonnet (`claude-sonnet-5-5`) and Claude Haiku
+(`claude-haiku-5-5`) as judges of the same 417 mixed pools, and with Claude Haiku as a second
+generator. **No Claude call has been made yet**: the `claude` CLI on the laptop is installed but
+its sign-in has expired, and there is no other Claude access on the laptop or the Mac Mini. Nothing
+below has results; see [results/claude_family.md](results/claude_family.md).
+
+- [llm/claude.py](llm/claude.py): `run_jobs` with the interface of `llm/codex.py`, through
+  `claude -p`. No tools, no MCP servers, a one-line system prompt, a clean environment, thinking
+  switched off and checked on every reply (a reply that reports thinking tokens or a second turn
+  is saved as an error). Each line records the model id the API resolved. A rating with no integer
+  is asked again up to three times. The thinking-off setting has not been confirmed on a live call.
+- `experiments.math_main` and `experiments.math_pilot` take the Claude model ids;
+  `math_main generate|analyse|votes` take `--pool` (`main_luna`, or `main_haiku` for Haiku's answers).
+- `experiments.story`, `tie_audit`, `tied_budget` and `verification_controls` include a Claude
+  judge once its five ratings cover every candidate of the mixed pools; until then their outputs
+  are the same as before.
+- `experiments.claude_family` prints Table 1 of the manuscript for every (pool, judge) and writes
+  `results/claude_family.json`. On the two GPT judges it reproduces the manuscript's Table 1.
+
+After signing in (`claude auth login`), on the laptop:
+
+```sh
+python -m experiments.math_main votes --model claude-haiku-5-5 --calls 1 --pools 5   # about 50 calls: speed, tokens, thinking off
+python -m experiments.math_main votes --model claude-haiku-5-5
+python -m experiments.math_main votes --model claude-sonnet-5-5
+python -m experiments.story && python -m experiments.claude_family
+python -m experiments.math_pilot generate --model claude-haiku-5-5 --mode answer   # 60 pilot problems
+python -m experiments.math_main generate --model claude-haiku-5-5 --pool main_haiku
+python -m experiments.math_main analyse --pool main_haiku                          # needs .grader
+python -m experiments.math_main votes --model claude-haiku-5-5 --pool main_haiku
+python -m experiments.math_main votes --model claude-sonnet-5-5 --pool main_haiku
+```
+
 ## Run
 
 ```bash
