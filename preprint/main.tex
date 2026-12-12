@@ -36,17 +36,17 @@
 ]
 \printAffiliationsAndNotice{}
 \begin{abstract}
-A verifier can score each distinct answer once and share that score across repeated samples. Choosing uniformly among the highest-scoring samples then favors frequent answers in a tie. Under exchangeable scores, larger ties weakly improve expected accuracy when the correct answer is most frequent and weakly reduce it when it is least frequent. For two answers and independent binary ratings, we characterize exactly when better ranking reduces selection accuracy and how long the decline lasts. On 417 mixed pools from 900 MATH problems, averaging five ratings instead of using one changes Best-of-64 accuracy by $-3.49$ points for GPT Luna and $+7.33$ for GPT Terra. Choosing uniformly among tied values changes these estimates to $+1.10$ and $+11.07$. On the same 85 sets of Gemini-generated multiplication answers, additional ratings change accuracy by $+22.74$ points for Gemini Flash, $-3.51$ for Luna and $+0.11$ for Jev. All three lose some benefit from frequency weighting. The gap between Gemini and Luna persists when tied values receive equal weight.
+When a verifier scores each distinct answer once, choosing uniformly among the highest-scoring samples gives frequent answers more weight in a tie. More ratings can remove this advantage. With one correct answer and randomly assigned scores, larger ties weakly help if it is most frequent and weakly hurt if it is least frequent. For two answers with independent binary ratings, we derive exactly when selection gets worse as pairwise ranking improves, and prove that the decline can occur only at the start. On 417 mixed pools from 900 MATH problems, averaging five ratings instead of using one changes Best-of-64 accuracy by $-3.49$ percentage points for GPT Luna and $+7.33$ for GPT Terra. Giving tied answers equal weight changes these estimates to $+1.10$ and $+11.07$. On the same 85 pools of multiplication answers, the changes under sample-based tie-breaking are $+22.74$ for Gemini Flash, $-3.51$ for Luna and $+0.11$ for Jev. The choice of tie rule matters within verifiers but explains little of the gap between them.
 \end{abstract}
 
 \section{Introduction}
 Suppose nine samples give the same correct answer and a tenth gives a different, incorrect answer. A verifier assigns both answers 90 out of 100. If we draw uniformly from the ten winning samples, we succeed with probability $0.9$. If we ask for more ratings until one answer wins outright, the verifier must pick the correct answer more than nine times in ten to improve on that tie. Even a verifier that wins four comparisons in five would make selection worse.
 
-This example depends on an implementation choice in answer selection. The verifier sees a proposed final answer, so scoring the same string ten times may seem wasteful. Scoring each distinct answer once saves work. Yet selecting uniformly among the highest-scoring samples then combines two signals. Scores determine which answers can win, and sample counts determine how much probability each winner receives. A finer score scale can silently change the relative influence of the two signals.
+Reusing scores reduces verification cost. When the verifier sees only a final answer, a system can score each distinct answer once and copy its score to every occurrence. Even returning the first maximum then weights tied answers by frequency if the samples arrive in random order. A finer score scale can weaken this implicit vote without any change to the selection code.
 
-Prior analyses study how selection changes as the number of candidates grows \citep{dorner2025rocnreroll,gui2026whether,abdaljalil2026discrete}. A shared rating induces dependence across copies of the same value. We hold the multiset of answers fixed and change the number of ratings per value. Even a system that returns the first maximum implicitly weights by frequency if the samples arrive in random order.
+Prior work analyzes how selection changes as the number of candidates grows, including discrete scores with uniform tie-breaking \citep{dorner2025rocnreroll,gui2026whether,abdaljalil2026discrete}. We hold the candidates fixed and vary the number of ratings. Repeated copies share a score, so the number of winning samples can differ sharply from the number of winning answers.
 
-We derive an exact comparison of two tie rules, prove a monotonicity result for exchangeable scores and give an informative verifier with better ranking but worse selection. We then test how much the tie rule matters. On MATH, count weighting loses 4.58 and 3.74 points for two verifiers. On multiplication, three verifiers judging the same Gemini samples all lose some benefit from counts. For both tasks the accuracy changes differ sharply across verifiers, even when tied values have equal weight.
+We isolate the contribution of frequency by replaying the same scores under two tie rules. We first show when a smaller tie hurts under random assignment of ratings. We then prove that an informative binary verifier can rank answers better at every step while selecting the correct answer less often for several steps. On MATH and multiplication, additional ratings reduce the benefit of frequency weighting across all five verifier--task pairs. Yet large differences between verifiers persist under both rules.
 
 \section{What a top tie preserves}\label{sec:theory}
 Consider $N$ sampled answers grouped into $d$ distinct values. Value $i$ has positive count $c_i$, correctness $y_i\in\{0,1\}$ and ratings $s_{i1},\ldots,s_{ik}$. Every copy shares the mean score $s_i=k^{-1}\sum_j s_{ij}$. Let $T=\arg\max_i s_i$, $h=|T|$, and $C_T=\sum_{i\in T}c_i$. We count ties between \emph{distinct} values, so $h=1$ is a unique winner even if it appears many times.
@@ -115,44 +115,42 @@ The same calculation gives a reference for a verifier with an arbitrary dependen
 To compute $\Delta G$, evaluate $G$ at the realized size on every pass and then average. Substituting the average size into $G$ would lose the nonlinearity in the example above. Equation~\eqref{eq:align} compares the identities of winners with random assignment at fixed sizes. Equation~\eqref{eq:decomp} instead keeps those identities fixed and changes how probability is shared among them. Each comparison accounts for the full change in accuracy.
 
 \subsection{An informative verifier can still lose accuracy}
-The permutation analysis deliberately removes skill. We next allow a verifier to favor the correct answer on every call. Consider two values, correct and incorrect, with correct draw share $r$. At each pass they receive independent binary scores with probabilities $p$ and $1-p$ of scoring one, respectively. Calls are independent across passes and $1/2<p<1$. Let $D_k,V_k$ be expected success under the two rules and $\tau_k$ the probability of a tie.
+Consider two answers. The correct one accounts for a fraction $r$ of draws. Each pass gives the correct and incorrect answers Bernoulli scores with respective success probabilities $p$ and $q$, where $0<q<p<1$. Scores are independent across answers and passes. Let $S_k$ be the correct answer's lead in total score after $k$ passes, $\tau_k=\Pr(S_k=0)$ and $\rho_k=\tau_{k+1}/\tau_k$. Write $D_k,V_k$ for expected accuracy.
 
 \begin{proposition}[Break-even condition]\label{prop:threshold}
-Write $\rho_k=2(2k+1)p(1-p)/(k+1)$. Then
+For $k\geq1$, the tie ratios $\rho_k$ increase strictly in $(0,1)$ and
 \begin{align}
- V_{k+1}-V_k&=(p-\tfrac12)\tau_k>0,\label{eq:fair}\\
- D_{k+1}-D_k&=\tau_k\big[(p-\tfrac12)\nonumber\\
- &\hspace{3em}-(r-\tfrac12)(1-\rho_k)\big].\label{eq:threshold}
+ V_{k+1}-V_k&=\tfrac12(p-q)\tau_k>0,\label{eq:fair}\\
+ D_{k+1}-D_k&=\tfrac12\tau_k\big[p-q\nonumber\\
+ &\hspace{2em}-(2r-1)(1-\rho_k)\big].\label{eq:threshold}
 \end{align}
-In particular, the next call per value reduces draw accuracy exactly when $r>1/2+(p-1/2)/(1-\rho_k)$.
+The next pass reduces draw accuracy exactly when
+\[
+ r>\tfrac12+\frac{p-q}{2(1-\rho_k)} .
+\]
+Any decline is initial, with at most one flat step at the minimum.
 \end{proposition}
 \begin{proof}
-Add the number of correct-value successes to the number of incorrect-value failures. The sum $Z$ is binomial with parameters $(2k,p)$, and the correct value wins outright iff $Z>k$. Thus $\tau_k=\binom{2k}{k}[p(1-p)]^k$, with ratio $\tau_{k+1}/\tau_k=\rho_k<1$. A fair tie-break on $2k+2$ trials agrees in expectation with majority on $2k+1$ trials by deleting one uniformly random trial. Adding one trial to $2k$ changes expected success only on a tie, from $1/2$ to $p$. This proves \eqref{eq:fair}. Substitute $D_k=V_k+(r-1/2)\tau_k$.
-\end{proof}
+A step of $S_k$ is $+1,-1,0$ with probabilities $u=p(1-q)$, $v=q(1-p)$ and $w=1-u-v$. Only leads $-1,0,1$ can change the fair comparison. Reflecting paths gives $u\Pr(S_k=-1)=v\Pr(S_k=1)$, so gains and losses at unit leads cancel. A tie gains $(u-v)/2=(p-q)/2$ in expectation. This proves \eqref{eq:fair}, and $D_k=V_k+(r-1/2)\tau_k$ gives \eqref{eq:threshold}.
 
-For $p=0.55$ and $r=0.9$, fair pairwise accuracy rises from $55.00\%$ to $62.14\%$ between one and five passes. Draw accuracy falls from $74.80\%$ to $71.50\%$. Eventually it tends to one by the law of large numbers. Thus a finite-budget decline is compatible with both strict improvement in pairwise comparisons and eventual consistency. The binary example establishes possibility. The empirical analysis below uses the actual integer ratings without fitting this model.
+For uniform $\Theta$ on $[0,2\pi]$, put $X=w+2\sqrt{uv}\cos\Theta$. Expanding the cosine into exponentials leaves only terms with equally many up and down steps after integration. Hence $\tau_k=\E X^k$. By AM--GM, $w=pq+(1-p)(1-q)\geq2\sqrt{uv}$, while $w+2\sqrt{uv}=1-(\sqrt u-\sqrt v)^2<1$. Thus $0<X<1$ almost surely. Strict Cauchy--Schwarz for this nonconstant variable gives $\tau_{k+1}^2<\tau_k\tau_{k+2}$, proving the ratio claim. The threshold therefore rises strictly. Eventually $D_k$ must increase because $D_k<1$ and $D_k\to1$ by the law of large numbers.
+\end{proof}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig-threshold.pdf}
-\caption{Exact success probabilities for two values with $p=0.55$ and correct draw share $r=0.9$. The value rule improves at each step. The draw rule reaches its minimum at four ratings per value, then recovers slowly. The two curves eventually converge to one.}
+\caption{With $p=0.55$, $q=0.45$ and $r=0.9$, fair ranking improves at every step. Draw accuracy reaches its minimum at four ratings per answer. Both curves eventually approach one.}
 \label{fig:threshold}
 \end{figure}
 
 \paragraph{How long does the loss last?}
-The threshold also determines the shape of the entire sequence. Put $s=2p-1$ and $a=2r-1$. If $a\leq 0$, both terms in the difference in \eqref{eq:threshold} favor improvement or are zero, with the first strictly positive. For $a>0$ write the increment as
-\begin{equation}
- D_{k+1}-D_k=\frac{\tau_k}{2}
- \left[s(1-as)-\frac{a(1-s^2)}{2(k+1)}\right].
- \label{eq:duration}
-\end{equation}
-The bracket is strictly increasing and has positive limit because $0<s<1$ and $a\leq 1$. Consequently the draw rule can switch from decline to improvement at most once. Its first minimizing budget is
+If $q=1-p$, adding correct successes to incorrect failures gives a $\mathrm{Binomial}(2k,p)$ variable. A tie occurs at $k$, so $\tau_k=\binom{2k}{k}[p(1-p)]^k$. With $s=2p-1$ and $a=2r-1>0$, substitution in \eqref{eq:threshold} gives the first minimizing budget
 \[
  k_{\min}=\max\left\{1,\left\lceil
  \frac{a(1-s^2)}{2s(1-as)}-1
  \right\rceil\right\}.
 \]
-If the threshold inside the ceiling is a positive integer, that budget and the next one tie for the minimum. In Figure~\ref{fig:threshold}, the gain in pairwise ranking is already present at two ratings, yet draw accuracy remains below its starting point for many more rounds. Increasing $p$ can only shorten this initial decline or leave its length unchanged. The conclusion concerns the binary model alone. It offers a reason to measure intermediate budgets in a real system even if a one-versus-five comparison is the primary endpoint.
+In Figure~\ref{fig:threshold} fair ranking improves from $55.00\%$ to $62.14\%$ between one and five passes while draw accuracy falls from $74.80\%$ to $71.50\%$. With dependence between scores on a pass, draw accuracy can reverse direction repeatedly even at these same marginal probabilities (Appendix~\ref{app:limits}). We use the recorded integer scores directly in the experiments.
 
 \section{Measuring the effect on fixed answer pools}\label{sec:design}
 \paragraph{Problems and answers.}
@@ -200,7 +198,7 @@ All $(900)$ & Draw $D$ &37.96&36.34&$-1.61\,[-2.91,-0.30]$ &46.71&50.11&$+3.40\,
 \subsection{Luna loses accuracy under the draw rule}
 Table~\ref{tab:main} shows a loss of 3.49 points for Luna and a gain of 7.33 for Terra on the mixed pools. Over all 900 problems these changes are smaller by the factor $417/900$ because the two policies agree on every homogeneous pool. For comparison, plurality voting, with uniform choice among the most frequent values, achieves 43.88\% on mixed pools and 42.44\% overall. It beats Luna at both budgets and trails Terra at both.
 
-For Luna, a single pass gains 9.69 points from choosing among draws instead of values. After averaging, the gain is 5.10 points. This reduction of 4.58 points is larger than the observed decline in draw accuracy. With equal weight per tied value the point estimate changes sign, but the interval spans zero. The data leave open a small loss or gain under that rule. For Terra, the frequency contribution also shrinks. The 11.07-point gain under the value rule is large enough to leave a substantial improvement under either policy.
+For Luna, the benefit of count weighting falls from 9.69 to 5.10 points. Removing it changes the sign of the estimated gain, although the interval for $\Delta V$ includes zero. Does this explain why Terra fares better? Terra's gain exceeds Luna's by $10.82$ points $[6.89,14.72]$ under $D$ and $9.98$ $[6.31,13.73]$ under $V$. The paired difference in $\Delta B$ is just $0.84$ $[-0.77,2.41]$. Most of the gap survives equal weighting.
 
 \begin{figure}[t]
 \centering
@@ -243,7 +241,7 @@ The net effects differ even in the first group. Luna's draw accuracy changes by 
 For each pool we evaluate $G_h$ at the observed top-set sizes before and after averaging. We then average changes across pools. The reference predicts a loss of 4.65 points for Luna and 3.21 for Terra. Subtracting this reference from the observed draw-accuracy change gives $+1.17$ $[-1.40,3.77]$ for Luna and $+10.55$ $[7.97,13.34]$ for Terra. This comparison preserves the ties each verifier produces. It tests how much the identities of the winners matter relative to a uniform reassignment, without assuming that a trained verifier actually assigns scores at random.
 
 \paragraph{Sensitivity.}
-On 293 mixed pools without merged spellings or parse failures, $\dpair$ is $-4.54$ $[-7.90,-1.16]$ for Luna and $+4.75$ $[1.62,7.92]$ for Terra. $\Delta B$ remains negative for both at $-5.12$ and $-4.43$. Excluding ambiguous groups changes the population as well as the grouping risk. A separate batch of ratings for Luna on 100 fixed problems gives similar point estimates with wider intervals (Appendix~\ref{app:more}).
+On 293 mixed pools without merged spellings or parse failures, $\dpair$ is $-4.54$ $[-7.90,-1.16]$ for Luna and $+4.75$ $[1.62,7.92]$ for Terra. $\Delta B$ remains negative for both at $-5.12$ and $-4.43$. Excluding ambiguous groups changes the population as well as the grouping risk. On 100 pools with two Luna batches, the gain under full sharing differs from that under partial sharing by $+0.76$ points $[-1.94,3.37]$ (Appendix~\ref{app:split}).
 
 \paragraph{Would grouping without the answer key change the result?}
 We checked a rule that processes all spellings in descending frequency and assigns each to the first equivalent representative, without consulting the reference solution. Holding the original comparisons between wrong answers fixed, this rule preserves every group, count and representative on 406 of the 417 mixed pools (Appendix~\ref{app:protocol}). On these 406, the five-minus-one draw effect is $-3.50$ points for Luna and $+6.78$ for Terra. For the other 11 problems we make no assumptions about how the revised groups would score.
@@ -360,18 +358,20 @@ Outcome verification ranks solutions \citep{cobbe2021training}, while process su
 Imperfect verification can limit the returns to sampling \citep{stroebl2024flaws,dorner2025rocnreroll}. \citet{gui2026whether} relate changes in curve direction to the reward profile for continuous scores and give a finite-pool result with ties. \citet{abdaljalil2026discrete} analyze discrete judges with independent candidate quality--score pairs. Appendix~\ref{app:shape} considers discrete independent draws. Our main result instead conditions on counts and permutes score vectors across distinct values.
 
 \paragraph{Scaling verification.}
-Table~19 of the NeurIPS version of \citet{saadfalcon2025weaver} includes losses from aggregating judgments across prompts. \citet{iyengar2026sample} studies allocation with imperfect verifiers, and \citet{buvanesh2026limits} separate bias and variance in repeated self-evaluation. We ask how much of the change survives removing count weighting at tied maxima. Weighted voting \citep{wu2024scaling} sums scores across samples, yielding $c_i s_i$ for shared scores. Unlike the draw rule, this product can change its winner under a common additive shift.
+\citet{saadfalcon2025weaver} report losses from aggregating judgments across prompts. \citet{iyengar2026sample} studies allocation with imperfect verifiers, and \citet{buvanesh2026limits} separate bias and variance in repeated self-evaluation. We ask how much of the change survives removing count weighting at tied maxima. Weighted voting \citep{wu2024scaling} sums scores across samples, yielding $c_i s_i$ for shared scores. Unlike the draw rule, this product can change its winner under a common additive shift.
 
 \section{Limitations and conclusion}
-Our MATH experiment uses short answers from one generator and two related verifiers. The three-verifier comparison uses arithmetic, with fewer complete pools for the hardest problems. Neither study establishes what happens when a judge sees a full derivation. Model identifiers may outlast the underlying weights. Correlated calls can change tie rates and ranking gains. The exchangeability result allows dependent ratings, whereas the binary threshold relies on independent, symmetric trials.
+Our MATH experiment uses short answers from one generator and two related verifiers. The three-verifier comparison uses arithmetic, with fewer complete pools for the hardest problems. Neither study establishes what happens when a judge sees a full derivation. Model identifiers may outlast the underlying weights. Correlated calls can change tie rates and ranking gains. The exchangeability result allows dependent ratings. The guarantee of at most one reversal assumes independent binary ratings.
 
-Log all tied winners and their counts to replay both rules. If only the draw rule loses, compare an explicit frequency vote. If both lose, changing the treatment of exact ties may do little. Include plurality as a baseline requiring no verifier calls.
+Our main MATH grouping uses the answer key. The agreement check on 406 pools limits how much the other 11 can change the recorded result, but leaves grading errors possible. A deployment test should group answers before revealing labels and record a separate score for each occurrence. One could then replay a shared score by choosing a random occurrence per answer. The partial comparison in Appendix~\ref{app:split} leaves uncertainty about that intervention.
+
+For a system with shared scores, log every tied winner and its count. Replay the same scores with equal weight per tied value, then compare both rules against plurality. For Luna on MATH, changing the tie rule removes the estimated decline, yet plurality still beats both verification budgets. For Terra, a second full pass is competitive with spending a similar number of calls refining only the first-pass winners.
 
 Repeated answers make the tie rule part of the estimator. On MATH and multiplication, extra ratings reduce the benefit from counts. Whether selection improves depends on what the verifier gains under equal weighting.
 
 \clearpage
 \section*{AI Disclosure Statement}
-The study uses language models to generate and verify answers. AI assistants also contributed to experimental design, code, mathematical derivations and proofs, analysis, literature review, figure generation and manuscript drafting. Claude performed the pre-scoring audit of grades and merged groups in Appendix~\ref{app:protocol}. That audit had no independent human second reader. Checks of the AI-assisted analysis included comparing exact selection formulas with exhaustive enumeration on small pools, reconstructing sample counts from saved outputs, and independently computing the accuracy contrasts from the original rating files. We checked the reported transition contributions against the total accuracy change. These computational checks cannot establish the correctness of all grades or proofs. The authors bear responsibility for the manuscript.
+The study uses language models to generate and verify answers. AI assistants also contributed to experimental design, code, mathematical derivations and proofs, analysis, literature review, figure generation and manuscript drafting. Claude performed the pre-scoring audit of grades and merged groups in Appendix~\ref{app:protocol}. That audit had no independent human second reader. Checks of the AI-assisted analysis included comparing exact selection formulas with exhaustive enumeration on small pools, reconstructing sample counts from saved outputs, and independently computing the accuracy contrasts from the original rating files. We checked transition totals and tested the binary identities with exact rational arithmetic. These computational checks cannot establish the correctness of all grades or proofs. The authors bear responsibility for the manuscript.
 
 \section*{Impact Statement}
 Automated selection can favor a frequent misconception or discard a correct minority answer. Confidence scores alone can conceal this behavior when the selection rule changes between evaluations. Reporting tie policies and verification cost can help users assess reliability and resource demands. The benchmarks here do not establish reliability for decisions affecting people, including automated educational assessment.

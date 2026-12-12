@@ -1,0 +1,53 @@
+{
+  "problems": 100,
+  "draws_per_problem": 64,
+  "unparsed": 0,
+  "shared_panels_per_problem": 10.1,
+  "split_panels_per_problem": 16.0,
+  "notes": "Exploratory. Estimate, lower and upper 95% pointwise paired percentile bounds in percent or percentage points. Bootstrap 4000 problem resamples, seed 0. Change means five minus one. Interaction is shared change minus split change.",
+  "shared_one": [
+    29.037476,
+    23.744824,
+    34.624198
+  ],
+  "shared_five": [
+    25.05946,
+    18.570073,
+    32.14713
+  ],
+  "shared_change": [
+    -3.978016,
+    -7.836624,
+    0.044507
+  ],
+  "split_one": [
+    30.407187,
+    24.585553,
+    36.573364
+  ],
+  "split_five": [
+    25.671316,
+    18.337032,
+    33.554951
+  ],
+  "split_change": [
+    -4.735871,
+    -10.300744,
+    0.774848
+  ],
+  "shared_minus_split_one": [
+    -1.369711,
+    -2.810452,
+    0.062996
+  ],
+  "shared_minus_split_five": [
+    -0.611856,
+    -3.091149,
+    1.816043
+  ],
+  "shared_minus_split_change": [
+    0.757855,
+    -1.944714,
+    3.369958
+  ]
+}

@@ -4,7 +4,7 @@ Muttaqi Ahmad Alladin, Sai Dhanush Bharata, Nalin Rajput
 
 [Read the preprint](preprint.pdf) · [Download the arXiv source archive](arxiv-source.zip) · [Earlier Zenodo version](https://doi.org/10.5281/zenodo.24727509)
 
-This revision starts with the effect of answer multiplicity on tied verifier scores. It includes the fixed-pool theorem, an informative two-answer example, the MATH experiments, arithmetic and factual checks, and comparisons of verifier cost. The original workshop manuscript remains in [paper](../paper).
+This revision starts with the effect of answer multiplicity on tied verifier scores. It includes the fixed-pool theorem, a break-even theorem for independent binary ratings and a counterexample with dependent scores, the MATH experiments, arithmetic and factual checks, and comparisons of verifier cost. The original workshop manuscript remains in [paper](../paper).
 
 ## Comparing verifiers
 
@@ -28,6 +28,8 @@ The following commands use saved data and require no model calls. Install NumPy 
 
 ```sh
 python3 -m experiments.check_tie_theory
+python3 -m experiments.check_binary_ratings
+python3 -m experiments.half_panels > results/half_panels.json
 python3 -m experiments.tie_audit > results/tie_audit.txt
 python3 -m experiments.tied_budget
 python3 -m experiments.verification_controls
@@ -47,6 +49,6 @@ The [audit](../results/tie_audit.txt) contains exact subset and permutation chec
 
 - **Primary category** cs.LG
 - **License selection** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for the manuscript. Third-party styles and data retain their own terms.
-- **Comments** 13 pages, 5 figures, 6 tables. Extends the earlier version at doi:10.5281/zenodo.24727509.
+- **Comments** 14 pages, 5 figures, 7 tables. Extends the earlier version at doi:10.5281/zenodo.24727509.
 - **Compiler** pdfLaTeX with main.tex as the entry point
 - **Title, authors and abstract** [Plain text for the submission form](metadata.txt)

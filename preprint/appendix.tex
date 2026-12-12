@@ -147,6 +147,51 @@ Multiplication & Gemini &$+22.05$&$-44.87$&$+4.10\,[1.17,6.67]$&$+15.26\,[11.56,
 
 For Luna on multiplication, $\Delta R$ is positive $[1.35,11.53]$, yet imposing $r=0.9$ yields a loss (Table~\ref{tab:pairs}). No judge clearly loses with observed shares. Pairing matters too. Choose the two most frequent normalized boxed strings on MATH before grading, breaking count ties lexically. Of 737 fully parsed pools with at least two strings, 247 pairs have opposite labels and 246 have both scores. Terra then changes by $+0.24$ $[-2.25,2.56]$ at $r=0.9$.
 
+\clearpage
+\section{When dependence changes the result}\label{app:limits}
+\paragraph{Duration under independent ratings.}
+In the symmetric case of Proposition~\ref{prop:threshold}, the central binomial probabilities give $\rho_k=2(2k+1)p(1-p)/(k+1)$. With $s=2p-1$ and $a=2r-1$ we obtain
+\begin{equation}
+ \frac{2(D_{k+1}-D_k)}{\tau_k}=s(1-as)-\frac{a(1-s^2)}{2(k+1)} .
+ \label{eq:duration}
+\end{equation}
+For $a\leq0$ every increment is positive. Otherwise the first nonnegative increment yields $k_{\min}$ in the main text. If it vanishes, both $k_{\min}$ and $k_{\min}+1$ attain the minimum. We also evaluated the general formulas by exact convolution for all $p,q$ on the grid $\{0.05,0.10,\ldots,0.95\}$ with $p>q$, five shares $r\in\{0.1,0.5,0.6,0.8,0.9\}$ and $k=1,\ldots,12$. All 10,260 comparisons agreed with the break-even condition.
+
+\paragraph{A counterexample with the same marginals.}
+Keep the passes independent but couple the ratings within each pass. Let the score pairs (correct, incorrect) be $(1,0),(0,1),(1,1),(0,0)$ with probabilities $0.54,0.44,0.01,0.01$. The marginal probabilities remain $p=0.55$ and $q=0.45$, as in Figure~\ref{fig:threshold}. Now $w=0.02<2\sqrt{uv}$, so the variable $X$ in the proof can be negative. Path reflection still gives the fair-ranking identity, but the tie probabilities can oscillate. At $r=0.9$ the first five accuracies in percent are
+\[
+\begin{array}{c|rrrrr}
+ k&1&2&3&4&5\\\hline
+ V_k&55.00&55.10&57.48&57.62&59.32\\
+ D_k&55.80&74.12&58.62&71.22&60.68
+\end{array}
+\]
+Thus the direction of the change in $D_k$ alternates at every observed step even as $V_k$ improves throughout. The two marginal success probabilities alone cannot predict the shape of the draw curve.
+
+\section{Sharing a score across some copies of an answer}\label{app:split}
+The tie-rule comparisons keep the assignment of scores fixed. We can also change the assignment itself on the 100 problems with two batches of Luna ratings (Appendix~\ref{app:more}). For each value independently, flip a fair coin to designate one batch as primary. Under full sharing all $c$ copies receive its score. Under partial sharing $\lceil c/2\rceil$ copies receive that score and $\lfloor c/2\rfloor$ receive the other batch's score. Singletons are identical in both arms. We average the one-pass policy over corresponding rounds in the two batches and use the two five-round means for the five-pass policy.
+
+\begin{table}[h]
+\centering
+\caption{Luna on the same 100 mixed MATH pools. A batch supplies one score per round for one value. The final row compares changes in draw accuracy, with paired 95\% problem bootstrap intervals in points.}
+\label{tab:sharing}
+\begin{tabular}{lrrrr}
+\toprule
+Assignment & Batches per pool & One (\%) & Five (\%) & Five minus one [95\% CI]\\
+\midrule
+Full sharing &10.10&29.04&25.06&$-3.98\,[-7.84,0.04]$\\
+Partial sharing &16.00&30.41&25.67&$-4.74\,[-10.30,0.77]$\\
+\midrule
+Full minus partial & & & &$+0.76\,[-1.94,3.37]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Exact averaging over batch choices.}
+Condition on the correct value's highest score $t$ and the number $m$ of its copies attaining $t$. Start with mass one at zero tied wrong draws. For each wrong value, split every mass equally between the two assignments. Discard a branch if its maximum exceeds $t$. Otherwise add the number of its copies at $t$ to the current count. With final masses $f_j$, conditional success is $\sum_j f_j m/(m+j)$. Average over the correct value's two assignments. This integrates all coin flips without simulating them.
+
+Table~\ref{tab:sharing} gives no clear evidence of a difference. Partial sharing uses more ratings and still reuses them whenever a count exceeds two. A comparison with a fresh rating for every occurrence remains open.
+
 \ifdefined\blindversion\else
 \paragraph{Version history and reproducibility.}
 Our \href{https://doi.org/10.5281/zenodo.24727509}{December 1, 2026 preprint} covers sampling and arithmetic. This version adds MATH, tie theory and policy comparisons. The \href{https://github.com/muttaqiahmadalladin/cs-578/tree/paper/verification-ties}{repository} contains the analysis and saved results.
