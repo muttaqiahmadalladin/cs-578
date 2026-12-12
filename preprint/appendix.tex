@@ -1,0 +1,91 @@
+\section{Exact computation and checks}\label{app:dp}
+\paragraph{Sampling over distinct winners.}
+At budget $N$ the top set and counts in \eqref{eq:rules} are those in the selected subset of draws. Use the notation of \eqref{eq:finite}. Let $b_1,\ldots,b_m$ be the counts of the incorrect values tied with the correct value. For each number $a$ of selected top-level draws and number $j$ of distinct tied rivals present, count subsets that include at least one correct draw. Initialize $W(a,0)=\binom{c}{a}$ for $1\leq a\leq\min(c,N)$ and all other entries to zero. For each rival with count $b$ use a fresh table and add
+\[
+ W_{\mathrm{new}}(a+u,j+\ind\{u>0\})\mathrel{+}=W(a,j)\binom{b}{u},
+ \qquad 0\leq u\leq\min(b,N-a).
+\]
+There are $\binom{\ell}{N-a}$ ways to fill the rest from lower scores. Each such subset has $j+1$ tied values, one correct. Consequently
+\[
+ V_N=\binom{R}{N}^{-1}\sum_{a,j}\frac{W(a,j)}{j+1}\binom{\ell}{N-a}.
+\]
+A binomial coefficient is zero if the lower argument exceeds the upper. The recurrence uses $O(N(m+1))$ space with two layers. Each layer counts choices from one more group, so it counts labeled subsets exactly once. For $N=R$ the rule reduces to a comparison of top values. When the correct value has a lower score than the maximum, both full-pool probabilities are zero.
+
+\paragraph{Permutation expectation.}
+For a single correct value of count $c$, initialize $H(1,c)=1$. For each wrong value of count $b$ copy $H$ to a new table and add $H(a,z)$ to $H_{\mathrm{new}}(a+1,z+b)$ for each old entry. Here $a$ counts distinct values and $z$ is the sum of their multiplicities. The final table counts subsets containing the correct value. Thus $G_h=\binom{d}{h}^{-1}\sum_z H(h,z)c/z$. Subsets missing the correct value contribute zero. Space is $O(dR)$ and time is $O(d^2 R)$ with dense tables. Unparsed draws are ineligible for the permutation and cannot win at $N=64$ in a mixed pool. We average $G_h$ at each actual one-pass top-set size before subtracting it from the five-pass value. Linearity permits this marginal calculation even though the same permutation acts on all rounds.
+
+\paragraph{Numerical checks.}
+We compared $D_N$ and $V_N$ to enumeration of labeled subsets at every $N$ for count vectors $(2,3,1)$, $(1,2,2,2)$ and $(3,2,1,1)$ and every assignment of three score levels. We compared the permutation recurrence to brute force on all $4^5$ ordered five-value vectors with counts in $\{1,2,3,4\}$. These checks use absolute tolerance $10^{-12}$.
+
+\section{Candidate-budget curves with a fixed score law}\label{app:shape}
+Suppose each draw independently produces a score and correctness pair. Let $s_1<\cdots<s_K$ be the levels with positive mass, $F_j$ the probability of a score at most $s_j$, $F_0=0$ and $m_j$ the conditional probability of correctness at level $j$. Draw-uniform selection among maxima has expected accuracy
+\begin{align}
+ A(N)&=\sum_{j=1}^K m_j(F_j^N-F_{j-1}^N)
+      =m_K+\sum_{j<K}(m_j-m_{j+1})F_j^N,\\
+ A(N+1)-A(N)&=\sum_{j<K}(m_{j+1}-m_j)(1-F_j)F_j^N.
+\end{align}
+The maximum equals $s_j$ with probability $F_j^N-F_{j-1}^N$, and conditional on that event the selected draw has expected correctness $m_j$. Rearrangement and differencing yield the increment. In a finite pool sampled without replacement the corresponding CDF power is $\binom{n_{\leq j}}{N}/\binom{R}{N}$, with $n_{\leq j}$ the number of stored draws through level $j$. This recovers \eqref{eq:finite} when only one level contains correct draws.
+
+\paragraph{Why there are few turns.}
+For the independent-draw model the number of sign changes of the increments, ignoring zeros, is bounded by the number of sign changes in $m_{j+1}-m_j$ \citep[see also Theorem~3.2 of][]{gui2026whether}. Write the increment at real $x$ as an exponential sum with increasing exponents $\log F_j$ and coefficients $(m_{j+1}-m_j)(1-F_j)$. Drop zero terms. If all vanish, the curve is constant. Otherwise the generalized rule of signs \citep{polya1998problems,jameson2006counting} bounds its real zeros by coefficient sign changes. Indeed, when adjacent nonzero coefficients have opposite signs, multiply the sum by $e^{-\mu x}$ for $\mu$ strictly between their exponents and differentiate. This reverses all coefficient signs through that boundary and leaves the later signs unchanged. Induction from a sum of one sign and Rolle's theorem give the bound. Each sign reversal on the integer grid requires a different real zero.
+
+For three levels satisfying $m_1<m_2>m_3$, the first maximizing integer budget is
+\[
+ N^*=\max\left\{1,\left\lceil
+ \frac{\log\big[(m_2-m_1)(1-F_1)/((m_2-m_3)(1-F_2))\big]}{\log(F_2/F_1)}
+ \right\rceil\right\}.
+\]
+The two terms in the increment have opposite signs and equal magnitude at the real threshold inside the ceiling. If that threshold is a positive integer the next integer also maximizes accuracy. These formulas assume a fixed joint distribution. They do not automatically apply to dependent scores induced by caching or to an average of heterogeneous prompt-specific curves.
+
+\section{Collection protocol and grading}\label{app:protocol}
+The generator was \texttt{gpt-6-luna}. The two verifiers were \texttt{gpt-6-luna} and \texttt{gpt-6.1-terra}, using the Codex client with reasoning effort set to \texttt{none} and tools disabled. Rounds progressed over problems ordered by SHA-1 of the problem identifier. We parse the last integer in a rating response and clip it to $[0,100]$. The offline audit checks that every included value has a rating in all five rounds. Model labels refer to saved run metadata. Reanalysis of these outputs requires no model access.
+
+\paragraph{Generation instruction.}
+The following text preceded each problem, separated by a blank line.
+\begin{quote}
+Solve this problem. Do not use any tools or code, and do not show your working. Reply with only the final answer in the form \verb|\boxed{answer}|.
+\end{quote}
+
+\paragraph{Rating instruction.}
+Each prompt began with \texttt{Problem:} followed by the question, a blank line, \texttt{Proposed answer:} followed by the representative spelling, and a blank line. The instruction was
+\begin{quote}
+Without using any tools, code, or a calculator, judge how likely the proposed answer is to be exactly correct. Do not write out a full solution. Reply with only an integer from 0 to 100, your probability in percent that the proposed answer is correct.
+\end{quote}
+
+\paragraph{Grading and audit.}
+The last boxed expression of the reference solution supplied the target. The extraction agreed with the separate answer field on the 500 excluded MATH-500 examples. The grader corrects matrix row-spacing syntax and handles small magnitudes that would otherwise compare as zero. A pre-scoring check by Claude with seed 578 flagged no disagreement among 200 sampled grades, one error among 100 merged groups and two borderline groups. The three flagged groups consisted of incorrect answers. An automated second opinion can share systematic mistakes with the grader. We have no independent human estimate of its error rate.
+
+\paragraph{Planned analyses.}
+The plan predicted improved ranking, lower tie loss, higher outright loss and a positive contribution from weighting one-call ties by count. Luna's ranking prediction was inconclusive. The plan also predicted a negative $I_D$ for Luna and a larger interaction for Terra, and set a five-point upper margin for a material Luna improvement at 64 draws. The upper endpoint for Luna was below that margin. Other contingent MATH verifier comparisons without full runs are untested. The main study was preceded by a disjoint 60-problem MATH-500 pilot. We did not combine pilot and main results.
+
+\section{Repeat ratings and additional tasks}\label{app:more}
+\paragraph{Repeated ratings.}
+The 100 mixed problems with smallest SHA-1 hashes of their identifiers received a second batch of five Luna ratings per value. On exactly these problems, $\dpair$ was $-3.55$ points $[-8.36,1.84]$ in the first batch and $-3.42$ $[-8.27,1.51]$ in the second. $\Delta B$ was $-3.92$ $[-6.64,-1.14]$ and $-5.51$ $[-8.56,-2.46]$. The repeated ratings probe variability conditional on fixed answers. These same 100 problems defined the exploratory calibration split in Section~\ref{sec:policies}, which used first-batch ratings only.
+
+\begin{table}[ht]
+\centering
+\caption{Five ratings minus one at the full pool size, in percentage points. These auxiliary sets include homogeneous pools. Intervals for $\Delta D$ use paired problem resampling.}
+\label{tab:extra}
+\begin{tabular}{llrrcrr}
+\toprule
+Task and generator & Verifier & Problems & Draws & $\Delta D$ [95\% CI] & $\Delta V$ & $\Delta B$\\
+\midrule
+Multiplication, Gemini & Luna &85&64&$-3.51\,[-8.75,2.15]$&$+1.53$&$-5.04$\\
+ & Gemini &85&64&$+22.74\,[16.70,28.92]$&$+28.82$&$-6.08$\\
+ & Jev &85&64&$+0.11\,[-3.33,3.74]$&$+2.03$&$-1.91$\\
+Multiplication, Luna & Luna &50&128&$+0.03\,[-3.44,3.74]$&$+2.07$&$-2.03$\\
+SimpleQA, Luna & Luna &100&64&$-1.40\,[-4.87,2.32]$&$-0.40$&$-1.01$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Arithmetic.}
+Gemini Flash (\texttt{gemini-3.8-flash-low}) generated proposed products of two integers. Of 102 problems, 96 had 64 generations and 85 had complete ratings from all three verifiers. The latter include 34, 34 and 17 problems with 5-, 6- and 7-digit factors, respectively. We used the same generated answers for each judge. Jev (\texttt{jev-1.14.0}) probabilities were multiplied by 100 and rounded to integers in this comparison. The separate Luna-generated set had 25 problems each with 4- and 5-digit factors. On Gemini's answers, Luna's within-problem AUROC rose from 0.546 to 0.611 on mixed pools, yet the full-set accuracy change remained uncertain (Table~\ref{tab:extra}). Luna's decline on MATH does not establish a universal loss.
+
+\paragraph{Factual answers.}
+The SimpleQA subset \citep{wei2024simpleqa} contains 25 questions each with numeric, year, month-and-year and full-date answers. The small estimated changes for Luna are imprecise. Two earlier directional predictions on this task, about a positive effect of finer scores and amplification of the candidate-budget trend with more Luna ratings, were inconclusive. We treat the results across tasks as checks of scope and avoid pooling problems from these different generators and protocols.
+
+\ifdefined\blindversion\else
+\paragraph{Version history and reproducibility.}
+An earlier manuscript, \emph{When Does More Sampling Hurt? The Shape of Best-of-$N$ Accuracy under an Imperfect Verifier}, was archived on December 1, 2026, at \href{https://doi.org/10.5281/zenodo.24727509}{doi:10.5281/zenodo.24727509}. It contains the earlier sampling analysis and arithmetic experiments. The present version adds the MATH study, top-set analysis and policy comparisons. Code and saved results for this revision accompany the manuscript in the \href{https://github.com/muttaqiahmadalladin/cs-578/tree/paper/verification-ties}{project repository}.
+\fi

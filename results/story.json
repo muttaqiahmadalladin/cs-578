@@ -54,7 +54,7 @@
         "tie_loss": 0.3565,
         "accuracy_ties_over_distinct_answers": 0.4426,
         "distinct_answers_in_top_tier_mean": 5.9294,
-        "share_of_pools_with_a_top_tie": 0.7765
+        "share_of_pools_with_a_top_tie": 0.6965
        },
        "auroc": {
         "pools": 66,
@@ -255,7 +255,7 @@
         "tie_loss": 0.1733,
         "accuracy_ties_over_distinct_answers": 0.3857,
         "distinct_answers_in_top_tier_mean": 3.7365,
-        "share_of_pools_with_a_top_tie": 0.7765
+        "share_of_pools_with_a_top_tie": 0.5835
        },
        "auroc": {
         "pools": 66,
@@ -456,7 +456,7 @@
         "tie_loss": 0.0412,
         "accuracy_ties_over_distinct_answers": 0.4562,
         "distinct_answers_in_top_tier_mean": 1.6871,
-        "share_of_pools_with_a_top_tie": 0.5059
+        "share_of_pools_with_a_top_tie": 0.2706
        },
        "auroc": {
         "pools": 66,
@@ -714,7 +714,7 @@
         "tie_loss": 0.4592,
         "accuracy_ties_over_distinct_answers": 0.2822,
         "distinct_answers_in_top_tier_mean": 7.3485,
-        "share_of_pools_with_a_top_tie": 1.0
+        "share_of_pools_with_a_top_tie": 0.897
        },
        "auroc": {
         "pools": 66,
@@ -915,7 +915,7 @@
         "tie_loss": 0.2232,
         "accuracy_ties_over_distinct_answers": 0.2088,
         "distinct_answers_in_top_tier_mean": 4.5242,
-        "share_of_pools_with_a_top_tie": 1.0
+        "share_of_pools_with_a_top_tie": 0.7515
        },
        "auroc": {
         "pools": 66,
@@ -1116,7 +1116,7 @@
         "tie_loss": 0.053,
         "accuracy_ties_over_distinct_answers": 0.2997,
         "distinct_answers_in_top_tier_mean": 1.8848,
-        "share_of_pools_with_a_top_tie": 0.6515
+        "share_of_pools_with_a_top_tie": 0.3485
        },
        "auroc": {
         "pools": 66,
@@ -1395,7 +1395,7 @@
         "tie_loss": 0.1494,
         "accuracy_ties_over_distinct_answers": 0.1813,
         "distinct_answers_in_top_tier_mean": 23.024,
-        "share_of_pools_with_a_top_tie": 0.88
+        "share_of_pools_with_a_top_tie": 0.832
        },
        "auroc": {
         "pools": 27,
@@ -1664,7 +1664,7 @@
         "tie_loss": 0.2767,
         "accuracy_ties_over_distinct_answers": 0.1506,
         "distinct_answers_in_top_tier_mean": 10.8296,
-        "share_of_pools_with_a_top_tie": 0.963
+        "share_of_pools_with_a_top_tie": 0.8741
        },
        "auroc": {
         "pools": 27,
@@ -1951,7 +1951,7 @@
         "tie_loss": 0.0453,
         "accuracy_ties_over_distinct_answers": 0.2373,
         "distinct_answers_in_top_tier_mean": 2.186,
-        "share_of_pools_with_a_top_tie": 0.68
+        "share_of_pools_with_a_top_tie": 0.344
        },
        "auroc": {
         "pools": 52,
@@ -2216,7 +2216,7 @@
         "tie_loss": 0.087,
         "accuracy_ties_over_distinct_answers": 0.1487,
         "distinct_answers_in_top_tier_mean": 2.4808,
-        "share_of_pools_with_a_top_tie": 0.8462
+        "share_of_pools_with_a_top_tie": 0.4231
        },
        "auroc": {
         "pools": 52,
@@ -3088,7 +3088,7 @@
         "tie_loss": 0.1526,
         "accuracy_ties_over_distinct_answers": 0.512,
         "distinct_answers_in_top_tier_mean": 3.4133,
-        "share_of_pools_with_a_top_tie": 0.5667
+        "share_of_pools_with_a_top_tie": 0.4767
        },
        "auroc": {
         "pools": 26,
@@ -3289,7 +3289,7 @@
         "tie_loss": 0.1067,
         "accuracy_ties_over_distinct_answers": 0.6342,
         "distinct_answers_in_top_tier_mean": 2.3567,
-        "share_of_pools_with_a_top_tie": 0.4333
+        "share_of_pools_with_a_top_tie": 0.35
        },
        "auroc": {
         "pools": 26,
@@ -3515,7 +3515,7 @@
         "tie_loss": 0.3521,
         "accuracy_ties_over_distinct_answers": 0.297,
         "distinct_answers_in_top_tier_mean": 3.9154,
-        "share_of_pools_with_a_top_tie": 0.9615
+        "share_of_pools_with_a_top_tie": 0.8
        },
        "auroc": {
         "pools": 26,
@@ -3716,7 +3716,7 @@
         "tie_loss": 0.2462,
         "accuracy_ties_over_distinct_answers": 0.579,
         "distinct_answers_in_top_tier_mean": 2.6231,
-        "share_of_pools_with_a_top_tie": 0.6923
+        "share_of_pools_with_a_top_tie": 0.5385
        },
        "auroc": {
         "pools": 26,
@@ -3961,7 +3961,7 @@
         "tie_loss": 0.3117,
         "accuracy_ties_over_distinct_answers": 0.2452,
         "distinct_answers_in_top_tier_mean": 4.4249,
-        "share_of_pools_with_a_top_tie": 0.9856
+        "share_of_pools_with_a_top_tie": 0.8331
        },
        "auroc": {
         "pools": 417,
@@ -4162,7 +4162,7 @@
         "tie_loss": 0.237,
         "accuracy_ties_over_distinct_answers": 0.4686,
         "distinct_answers_in_top_tier_mean": 2.8921,
-        "share_of_pools_with_a_top_tie": 0.8034
+        "share_of_pools_with_a_top_tie": 0.5813
        },
        "auroc": {
         "pools": 417,
@@ -4388,7 +4388,7 @@
         "tie_loss": 0.3117,
         "accuracy_ties_over_distinct_answers": 0.2452,
         "distinct_answers_in_top_tier_mean": 4.4249,
-        "share_of_pools_with_a_top_tie": 0.9856
+        "share_of_pools_with_a_top_tie": 0.8331
        },
        "auroc": {
         "pools": 417,
@@ -4589,7 +4589,7 @@
         "tie_loss": 0.237,
         "accuracy_ties_over_distinct_answers": 0.4686,
         "distinct_answers_in_top_tier_mean": 2.8921,
-        "share_of_pools_with_a_top_tie": 0.8034
+        "share_of_pools_with_a_top_tie": 0.5813
        },
        "auroc": {
         "pools": 417,

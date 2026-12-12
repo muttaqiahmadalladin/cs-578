@@ -144,7 +144,8 @@ def evaluate(answers, pids, score_fns, ns):
             pk = K >= 0
             au.append(auroc(S[pk], U[pk]))
         curves.append(np.mean(cs, 0))
-        pool.append(np.mean(ws, 0))
+        # A one-pass tie probability averages indicators, not top-set sizes.
+        pool.append(np.r_[np.mean(ws, 0), np.mean([w[5] > 1 for w in ws])])
         aur.append(None if au[0] is None else float(np.mean(au)))
     return np.array(curves), np.array(pool), aur
 
@@ -175,7 +176,7 @@ def describe(C, W, A, ns):
                        "outright_loss": r4(W[:, 2].mean()), "tie_loss": r4(W[:, 3].mean()),
                        "accuracy_ties_over_distinct_answers": r4(W[:, 4].mean()),
                        "distinct_answers_in_top_tier_mean": r4(W[:, 5].mean()),
-                       "share_of_pools_with_a_top_tie": r4((W[:, 5] > 1.0001).mean())},
+                       "share_of_pools_with_a_top_tie": r4(W[:, 6].mean())},
         "auroc": {"pools": int(sum(has_both)),
                   "mean": r4(np.mean([a for a in A if a is not None])) if any(has_both) else None},
     }

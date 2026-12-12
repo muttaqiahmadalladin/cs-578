@@ -1,0 +1,257 @@
+Passed exact subset, permutation and tie-breaking checks.
+900 pools, 284 all wrong, 199 all correct
+
+gpt-6-luna, 417 mixed pools
+Metric                       Estimate      Low     High  (%, or points)
+draw1_8                         36.97    33.74    40.23
+distinct1_8                     34.13    31.25    37.00
+draw5_8                         37.23    33.25    41.13
+distinct5_8                     35.89    32.14    39.55
+draw_delta_8                     0.27    -1.56     2.05
+distinct_delta_8                 1.77    -0.01     3.50
+weight_delta_8                  -1.50    -2.05    -0.95
+draw1_64                        34.20    31.21    37.21
+distinct1_64                    24.52    22.46    26.57
+draw5_64                        30.72    26.45    34.82
+distinct5_64                    25.61    21.94    29.25
+draw_delta_64                   -3.49    -6.32    -0.66
+distinct_delta_64                1.10    -1.31     3.60
+weight_delta_64                 -4.58    -5.99    -3.15
+draw_interaction                -3.75    -5.75    -1.80
+distinct_interaction            -0.67    -2.45     1.05
+weight_interaction              -3.08    -4.17    -2.01
+shuffled1                       32.20    29.68    34.69
+shuffled5                       27.55    25.34    29.74
+shuffled_delta                  -4.65    -5.85    -3.51
+delta_vs_shuffled                1.17    -1.40     3.77
+plurality                       43.88    39.09    48.56
+any_pass_tie                    98.56    97.36    99.52
+outside_fraction                11.82    10.11    13.67
+only_refine                     30.10    26.26    33.85
+refine_minus_one                -4.10    -6.56    -1.76
+five_minus_refine                0.62    -0.45     1.69
+tie1                            83.31    80.82    85.76
+top_plurality1                  37.87    34.32    41.49
+weighted1                       38.79    34.97    42.41
+top_plurality1_vs_draw           3.67     2.20     5.17
+weighted1_vs_draw                4.59     2.61     6.59
+weighted1_vs_vote               -5.09    -8.13    -2.18
+top_plurality1_vs_vote          -6.01    -9.12    -3.03
+weight_benefit1                  9.69     7.83    11.59
+tie5                            40.77    36.21    45.56
+top_plurality5                  31.89    27.34    36.33
+weighted5                       43.05    38.25    47.60
+top_plurality5_vs_draw           1.18     0.08     2.31
+weighted5_vs_draw               12.33     7.59    17.13
+weighted5_vs_vote               -0.84    -3.60     1.68
+top_plurality5_vs_vote         -11.99   -17.39    -6.83
+weight_benefit5                  5.10     3.43     6.79
+
+Sensitivity analysis, 293 mixed pools without merging or unparsed answers
+Metric                       Estimate      Low     High  (%, or points)
+draw_delta_64                   -4.54    -7.90    -1.16
+distinct_delta_64                0.58    -2.29     3.43
+weight_delta_64                 -5.12    -6.90    -3.43
+weight_interaction              -3.52    -4.87    -2.21
+
+All pools including constant outcomes
+Metric                       Estimate      Low     High  (%, or points)
+draw1_64                        37.96    35.24    40.75
+draw5_64                        36.34    33.29    39.45
+draw_delta_64                   -1.61    -2.91    -0.30
+plurality                       42.44    39.22    45.61
+weighted5                       42.06    38.83    45.33
+top_plurality1                  39.66    36.80    42.67
+
+gpt-6.1-terra, 417 mixed pools
+Metric                       Estimate      Low     High  (%, or points)
+draw1_8                         50.32    46.73    53.94
+distinct1_8                     48.85    45.37    52.32
+draw5_8                         55.20    51.28    59.19
+distinct5_8                     54.53    50.61    58.46
+draw_delta_8                     4.88     3.52     6.28
+distinct_delta_8                 5.68     4.31     7.08
+weight_delta_8                  -0.80    -1.24    -0.37
+draw1_64                        53.09    49.44    56.77
+distinct1_64                    46.86    43.45    50.29
+draw5_64                        60.42    55.82    65.08
+distinct5_64                    57.93    53.52    62.37
+draw_delta_64                    7.33     4.63    10.13
+distinct_delta_64               11.07     8.47    13.86
+weight_delta_64                 -3.74    -5.12    -2.33
+draw_interaction                 2.45     0.41     4.52
+distinct_interaction             5.40     3.52     7.34
+weight_interaction              -2.94    -4.03    -1.84
+shuffled1                       27.15    25.22    29.16
+shuffled5                       23.94    22.23    25.66
+shuffled_delta                  -3.21    -4.11    -2.33
+delta_vs_shuffled               10.55     7.97    13.34
+plurality                       43.88    39.09    48.56
+any_pass_tie                    80.34    76.50    84.17
+outside_fraction                11.58     9.85    13.38
+only_refine                     57.89    53.64    62.19
+refine_minus_one                 4.80     2.61     7.10
+five_minus_refine                2.53     1.32     3.86
+tie1                            58.13    54.44    61.82
+top_plurality1                  56.41    52.55    60.41
+weighted1                       57.69    53.63    61.80
+top_plurality1_vs_draw           3.32     2.18     4.50
+weighted1_vs_draw                4.60     2.58     6.72
+weighted1_vs_vote               13.81    10.31    17.56
+top_plurality1_vs_vote          12.53     8.85    16.31
+weight_benefit1                  6.23     4.71     7.89
+tie5                            20.14    16.31    24.22
+top_plurality5                  61.27    56.59    66.07
+weighted5                       58.35    53.64    62.99
+top_plurality5_vs_draw           0.85     0.05     1.72
+weighted5_vs_draw               -2.07    -6.35     2.17
+weighted5_vs_vote               14.47    10.71    18.35
+top_plurality5_vs_vote          17.39    12.23    22.78
+weight_benefit5                  2.49     1.38     3.66
+
+Sensitivity analysis, 293 mixed pools without merging or unparsed answers
+Metric                       Estimate      Low     High  (%, or points)
+draw_delta_64                    4.75     1.62     7.92
+distinct_delta_64                9.18     6.15    12.27
+weight_delta_64                 -4.43    -6.08    -2.80
+weight_interaction              -3.25    -4.54    -1.98
+
+All pools including constant outcomes
+Metric                       Estimate      Low     High  (%, or points)
+draw1_64                        46.71    43.78    49.64
+draw5_64                        50.11    46.90    53.32
+draw_delta_64                    3.40     2.10     4.75
+plurality                       42.44    39.22    45.61
+weighted5                       49.15    45.93    52.37
+top_plurality1                  48.25    45.31    51.28
+
+Luna, same 100 MATH problems, batch 1
+Metric                       Estimate      Low     High  (%, or points)
+draw_delta_64                   -3.55    -8.36     1.84
+distinct_delta_64                0.37    -3.92     5.30
+weight_delta_64                 -3.92    -6.64    -1.14
+shuffled_delta                  -4.22    -6.71    -1.86
+delta_vs_shuffled                0.67    -3.82     5.81
+draw_interaction                -2.39    -5.78     1.24
+distinct_interaction             0.40    -2.54     3.57
+weight_interaction              -2.78    -4.71    -0.86
+
+Luna, same 100 MATH problems, batch 2
+Metric                       Estimate      Low     High  (%, or points)
+draw_delta_64                   -3.42    -8.27     1.51
+distinct_delta_64                2.09    -2.08     6.43
+weight_delta_64                 -5.51    -8.56    -2.46
+shuffled_delta                  -4.93    -7.23    -2.75
+delta_vs_shuffled                1.51    -2.78     6.11
+draw_interaction                -5.11    -8.66    -1.81
+distinct_interaction            -0.81    -3.80     2.28
+weight_interaction              -4.31    -6.78    -1.83
+
+Terra minus Luna, paired by problem
+Metric                       Estimate      Low     High  (%, or points)
+draw_delta_64                   10.82     6.89    14.72
+distinct_delta_64                9.98     6.31    13.73
+weight_delta_64                  0.84    -0.77     2.41
+draw_interaction                 6.20     3.41     8.95
+distinct_interaction             6.06     3.53     8.74
+weight_interaction               0.14    -1.24     1.48
+
+full_mul, Luna, 85 pools, N=64
+Metric                       Estimate      Low     High  (%, or points)
+draw1_64                        46.67    38.96    54.30
+draw5_64                        43.17    33.03    53.78
+draw_delta_64                   -3.51    -8.75     2.15
+distinct_delta_64                1.53    -2.68     6.21
+weight_delta_64                 -5.04    -7.83    -2.28
+draw_interaction                -4.49    -8.85    -0.32
+distinct_interaction            -0.77    -4.26     2.47
+weight_interaction              -3.73    -6.01    -1.41
+plurality                       57.06    47.06    67.06
+weighted5                       58.53    48.24    68.53
+weighted5_vs_draw               15.36     5.97    24.83
+top_plurality1                  50.71    42.59    58.35
+top_plurality5                  43.53    32.94    54.12
+refine_minus_one                -4.38    -8.75     0.26
+five_minus_refine                0.87    -1.25     3.02
+shuffled_delta                  -5.08    -7.23    -2.99
+delta_vs_shuffled                1.57    -3.22     7.03
+
+full_mul, Gemini, 85 pools, N=64
+Metric                       Estimate      Low     High  (%, or points)
+draw1_64                        58.47    51.61    65.46
+draw5_64                        81.20    73.90    87.77
+draw_delta_64                   22.74    16.70    28.92
+distinct_delta_64               28.82    22.26    35.67
+weight_delta_64                 -6.08   -10.00    -2.17
+draw_interaction                 3.48     0.12     6.83
+distinct_interaction             7.32     2.98    11.60
+weight_interaction              -3.84    -7.15    -0.46
+plurality                       57.06    47.06    67.06
+weighted5                       72.94    63.53    82.35
+weighted5_vs_draw               -8.26   -16.76     0.17
+top_plurality1                  69.41    61.41    77.18
+top_plurality5                  85.88    77.65    92.94
+refine_minus_one                21.69    15.84    27.59
+five_minus_refine                1.04     0.06     2.17
+shuffled_delta                  -8.13   -10.53    -5.92
+delta_vs_shuffled               30.87    24.44    37.44
+
+full_mul, Jev, 85 pools, N=64
+Metric                       Estimate      Low     High  (%, or points)
+draw1_64                        48.35    39.23    57.66
+draw5_64                        48.47    38.30    58.78
+draw_delta_64                    0.11    -3.33     3.74
+distinct_delta_64                2.03    -1.25     5.56
+weight_delta_64                 -1.91    -3.20    -0.72
+draw_interaction                -1.05    -3.53     1.43
+distinct_interaction             0.49    -1.82     2.96
+weight_interaction              -1.54    -2.66    -0.49
+plurality                       57.06    47.06    67.06
+weighted5                       63.53    52.94    74.12
+weighted5_vs_draw               15.06     3.53    27.10
+top_plurality1                  49.88    40.71    59.29
+top_plurality5                  49.41    38.82    60.00
+refine_minus_one                -1.51    -3.21     0.02
+five_minus_refine                1.63    -0.98     4.45
+shuffled_delta                  -2.12    -3.17    -1.25
+delta_vs_shuffled                2.24    -1.13     5.84
+
+gpt_luna_mul, Luna, 50 pools, N=128
+Metric                       Estimate      Low     High  (%, or points)
+draw1_128                       27.86    17.57    38.64
+draw5_128                       27.90    16.23    39.83
+draw_delta_128                   0.03    -3.44     3.74
+distinct_delta_128               2.07    -0.53     4.92
+weight_delta_128                -2.03    -4.36     0.12
+draw_interaction                -2.08    -5.03     0.05
+distinct_interaction            -1.45    -4.02     0.75
+weight_interaction              -0.63    -2.91     1.70
+plurality                       35.00    22.00    48.00
+weighted5                       32.22    20.00    46.00
+weighted5_vs_draw                4.33    -2.43    12.26
+top_plurality1                  30.99    19.60    42.80
+top_plurality5                  30.00    18.00    42.00
+refine_minus_one                -0.90    -3.91     2.02
+five_minus_refine                0.94    -0.20     2.34
+shuffled_delta                  -3.64    -5.62    -1.85
+delta_vs_shuffled                3.67    -0.35     8.38
+
+gpt_luna_trivia, Luna, 100 pools, N=64
+Metric                       Estimate      Low     High  (%, or points)
+draw1_64                        24.67    17.58    31.92
+draw5_64                        23.27    15.25    31.77
+draw_delta_64                   -1.40    -4.87     2.32
+distinct_delta_64               -0.40    -3.65     3.16
+weight_delta_64                 -1.01    -2.57     0.68
+draw_interaction                -1.59    -4.82     1.34
+distinct_interaction            -0.92    -3.86     1.92
+weight_interaction              -0.68    -2.12     0.91
+plurality                       35.50    26.50    45.00
+weighted5                       34.00    25.00    43.00
+weighted5_vs_draw               10.73     3.26    18.69
+top_plurality1                  25.63    18.41    32.83
+top_plurality5                  23.00    15.00    31.00
+refine_minus_one                -1.25    -2.99     0.42
+five_minus_refine               -0.15    -3.07     2.93
+shuffled_delta                  -0.75    -1.80     0.32
+delta_vs_shuffled               -0.65    -3.85     2.87

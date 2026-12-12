@@ -1,10 +1,16 @@
-# When Does More Sampling Hurt? Best-of-N with an Imperfect Verifier
+# When More Verification Hurts Best-of-N Selection with Repeated Answers
+
+[Read the revised preprint](preprint/preprint.pdf) · [arXiv source archive](preprint/arxiv-source.zip) · [Reproduce the results](preprint/README.md)
+
+The revision leads with the theory of score ties and repeated answers. On 417 mixed MATH pools, averaging five ratings changes Best-of-64 accuracy by −3.49 points for Luna and +7.33 for Terra. Across all 900 problems the corresponding changes are −1.61 and +3.40 points. See the paper for intervals, grouping assumptions and alternative tie policies.
+
+## Earlier project materials
 
 CS 578 final project (Nalin Rajput, Muttaqi Ahmad Alladin, Sai Dhanush Bharata).
 
 Archived snapshot (paper, code and data as of 1 Dec 2026): [doi:10.5281/zenodo.24727509](https://doi.org/10.5281/zenodo.24727509) (v2; [all versions](https://doi.org/10.5281/zenodo.24727222)).
 
-The [current workshop paper](paper/main.pdf) compares one through five verifier calls on the same
+The [earlier workshop paper](paper/main.pdf) compares one through five verifier calls on the same
 85 multiplication problems. Five calls improve the accuracy change from 8 to 64 candidates by
 3.48 percentage points for Gemini and worsen it by 4.49 points for GPT Luna. The paired
 difference is 7.97 points (95% CI 2.54 to 13.33). Jev's estimate is −1.05 points (−3.53 to 1.43).

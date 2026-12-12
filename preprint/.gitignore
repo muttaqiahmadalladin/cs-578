@@ -1,0 +1,9 @@
+icml-blind.pdf
+*.out
+*.aux
+*.blg
+*.bbl
+*.fls
+*.fdb_latexmk
+main.pdf
+*.synctex.gz
