@@ -263,7 +263,7 @@ below has results; see [results/claude_family.md](results/claude_family.md).
 After signing in (`claude auth login`), on the laptop:
 
 ```sh
-python -m experiments.math_main votes --model claude-haiku-5-5 --calls 1 --pools 5   # about 50 calls: speed, tokens, thinking off
+python -m experiments.math_main votes --model claude-haiku-5-5 --calls 2 --pools 5   # 56 calls: speed, tokens, thinking off
 python -m experiments.math_main votes --model claude-haiku-5-5
 python -m experiments.math_main votes --model claude-sonnet-5-5
 python -m experiments.story && python -m experiments.claude_family
