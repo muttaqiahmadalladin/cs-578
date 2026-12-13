@@ -70,9 +70,14 @@ the analysed candidates. Accuracy at N = 8 is *A*(8) with ties over drawn answer
   judge is not run on the main pools. (Collected with an earlier version of the tree, which read
   only the leading digits of a reply; every one of its 910 sampled replies was a bare integer or an
   integer followed by "%", for which the two versions agree.)
-- **Qwen3.5-4B:** *filled in from its pilot before the main run.* One-call AUROC: **TBD**.
-  Predicted direction for O7: **TBD**. If it also fails the gate, no open judge is run on the main
-  pools and Part 3 is reported as a negative pilot result.
+- **Qwen3.5-4B: gate failed.** One-call AUROC 0.502 (five calls 0.432, *E* 0.470); 75 distinct
+  single-call values; *D*(64) 25.4% with one call, 23.1% with five, 23.1% with *E*, greedy
+  29.7%, plurality 34.6%. Its replies are very spread: *E* correlates only 0.75 with the mean of
+  its own five samples. Tree checks: 909 of 910 sampled values have tree probability ≥ 1e-4;
+  mean unseen mass 0.8% (max 3.6%), invalid 0.25%; 4 calls retried for a missing integer, 3
+  replies hit the 64-token cap, none left without an integer. (Collected in two parts, 353 then
+  28 candidates, around a restart of the machine; results do not depend on the split.) Under the
+  plan as first written, no open judge would now be run on the main pools; see the addendum.
 
 ## Addendum: a larger open judge, Qwen3-8B (added 13 December 2026, after the 4B pilots)
 
