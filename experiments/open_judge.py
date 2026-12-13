@@ -94,7 +94,9 @@ def setup(model):
     prompts = [p for _, _, p in candidates("pilot")[0][:5]]
     think_block, worst = ollama.detect_think_block(model, prompts, meta["thinking"])
     print(json.dumps({k: v for k, v in meta.items() if k != "template"}), flush=True)
-    print(f"raw render {'with' if think_block else 'without'} an empty think block; largest "
+    form = {False: "without an empty think block", True: "with an empty think block",
+            ollama.NO_THINK: "with ' /no_think' and an empty think block"}[think_block]
+    print(f"raw render {form}; largest "
           f"raw-vs-chat first-token probability difference on 5 prompts: {worst:.2e}", flush=True)
     if worst > 1e-3:
         raise SystemExit("the raw render does not reproduce /api/chat; the logit tree would score a different prompt")

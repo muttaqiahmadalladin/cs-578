@@ -69,9 +69,19 @@ def info(model: str) -> dict:
             "thinking": "thinking" in show.get("capabilities", []), "template": show.get("template", "")}
 
 
-def render(prompt: str, thinking: bool) -> str:
-    """Qwen ChatML with a single user turn and no system turn, as /api/chat renders it."""
-    head = f"<|im_start|>user\n{prompt}<|im_end|>\n<|im_start|>assistant\n"
+NO_THINK = "no_think"
+RENDERS = (False, True, NO_THINK)   # tried in this order by detect_think_block
+
+
+def render(prompt: str, thinking: bool | str) -> str:
+    """Qwen ChatML with a single user turn and no system turn, as /api/chat renders it.
+
+    thinking: False, no think block (instruct models); True, an empty think block opens the reply
+    (Qwen3.5 with think=false); NO_THINK, as True and the user turn also ends with " /no_think"
+    (Ollama's Qwen3 template with think=false, e.g. qwen3:8b).
+    """
+    suffix = " /no_think" if thinking == NO_THINK else ""
+    head = f"<|im_start|>user\n{prompt}{suffix}<|im_end|>\n<|im_start|>assistant\n"
     return head + ("<think>\n\n</think>\n\n" if thinking else "")
 
 
@@ -142,7 +152,7 @@ def check_template(model: str, prompt: str, thinking: bool, think_block: bool | 
 def detect_think_block(model: str, prompts: list[str], thinking: bool) -> tuple[bool, float]:
     """Which raw render reproduces /api/chat exactly: (think_block, worst difference)."""
     best = None
-    for tb in (False, True):
+    for tb in RENDERS:
         worst = max(check_template(model, p, thinking, tb) for p in prompts)
         if best is None or worst < best[1]:
             best = (tb, worst)
