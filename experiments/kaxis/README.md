@@ -62,6 +62,13 @@ and the decomposition W, tau, V. It checks that A = W + tau * V holds exactly on
   added, and it stays at or above plurality minus 2 points. For GPT Luna on MATH that floor is
   41.9 (plurality 43.9 minus 2).
 
+**Added after the first run (post hoc).** The first run refuted P3. The cause was the combined
+selector's score table: fitted on 11 score bins, it was noisy and could run backwards where few
+answers fell (for Jev, a score near 0 counted as strong evidence of a correct answer), and lambda was
+picked from that noise. The suite now also reports a second combined selector whose table can only
+rise with the score and whose lambda is fixed at 1, the value theorem part (c) gives. Its P3 check is
+reported separately and labeled post hoc. The original selector and its P3 check are unchanged.
+
 **Check.** On MATH with the paper's tie-break, the script reproduces the paper's numbers: GPT Luna
 34.2 at one call and 30.7 at five, GPT Terra 53.1 and 60.4, plurality 43.9.
 

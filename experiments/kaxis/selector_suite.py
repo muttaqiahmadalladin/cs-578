@@ -13,6 +13,10 @@ What it tests (NEW_EXPERIMENT_PLAN predictions P2 and P3):
   P3  The repaired selector is monotone. The cross-fitted combined selector (log copies + lambda times
       the score's log likelihood ratio) never falls as calls are added and is at least plurality
       minus 2 points. Refuted, for GPT Luna on MATH, if it falls below plurality - 2 (43.9 - 2 = 41.9).
+  P3 post hoc. Added after the first run refuted P3: the same check on a second combined selector
+      whose likelihood-ratio table can only rise with the score (selectors.fit_loglr_monotone) and
+      whose lambda is fixed at 1, the value theorem part (c) gives, so nothing is tuned. The first
+      selector and its P3 check are kept unchanged, so both results are reported.
 It also checks theorem part (a), A = W + tau * V, on every pool (the identity must hold exactly).
 
 For each cell and judge, on the judge's complete problems (mixed pools by default):
@@ -83,19 +87,40 @@ def fit_combined(pools, mats, k, cap, seed):
     return fitted
 
 
-def whole_pool_k(pools, mats, k, cap, seed, fitted):
+MONO = "combined, monotone LR, lambda=1 (post hoc)"
+
+
+def fit_monotone(pools, mats, k, cap, seed):
+    """Per fold: monotone log-LR table fitted on the other fold; lambda fixed at 1."""
+    rng = np.random.default_rng(seed)
+    fitted = {}
+    for f in (0, 1):
+        means, corr = [], []
+        for i, p in enumerate(pools):
+            if kd.fold_of(p.pid) == f:
+                continue
+            for s in score_sets(mats[i], k, cap, rng):
+                means += list(s / k)
+                corr += list(p.correct)
+        fitted[f] = (ks.fit_loglr_monotone(means, corr) if means else np.zeros(ks.BINS), 1.0)
+    return fitted
+
+
+def whole_pool_k(pools, mats, k, cap, seed, fitted, mono):
     """(problems, columns) whole-pool accuracies for one k, plus decomposition arrays."""
     rng = np.random.default_rng(seed)
-    names = list(ks.SELECTORS) + ["combined (cross-fitted)", "pass@N"]
+    names = list(ks.SELECTORS) + ["combined (cross-fitted)", MONO, "pass@N"]
     acc = np.zeros((len(pools), len(names)))
     dec = np.zeros((len(pools), 6))   # W, tau, tauV for drawn, then distinct
     for i, (p, M) in enumerate(zip(pools, mats)):
         C = p.counts[None, :]
         table, lam = fitted[kd.fold_of(p.pid)]
+        mtable = mono[kd.fold_of(p.pid)][0]
         rows, drows = [], []
         for s in score_sets(M, k, cap, rng):
             row = [f(C, p.correct, s)[0] for f in ks.SELECTORS.values()]
             row.append(ks.combined(C, p.correct, table[ks.score_bin(s / k)], lam)[0])
+            row.append(ks.combined(C, p.correct, mtable[ks.score_bin(s / k)], 1.0)[0])
             row.append(ks.pass_at_n(C, p.correct)[0])
             rows.append(row)
             d = [x[0] for x in ks.decompose(C, p.correct, s, "drawn")] + \
@@ -106,17 +131,18 @@ def whole_pool_k(pools, mats, k, cap, seed, fitted):
     return names, acc, dec
 
 
-def curves(pools, mats, k, cap, ns, B, seed, fitted):
+def curves(pools, mats, k, cap, ns, B, seed, fitted, mono):
     """Monte Carlo A(N) at this k: selector -> (problems, len(ns)); also distinct answers drawn."""
     rng = np.random.default_rng(seed)
     names = ["Best-of-N, ties over drawn copies", "Best-of-N, ties over distinct answers",
              "Best-of-N, ties to the most frequent", "score-weighted vote", "plurality",
-             "combined (cross-fitted)", "pass@N"]
+             "combined (cross-fitted)", MONO, "pass@N"]
     out = {n: np.zeros((len(pools), len(ns))) for n in names}
     distinct = np.zeros((len(pools), len(ns)))
     for i, (p, M) in enumerate(zip(pools, mats)):
         sets = score_sets(M, k, cap, rng)
         table, lam = fitted[kd.fold_of(p.pid)]
+        mtable = mono[kd.fold_of(p.pid)][0]
         for j, n in enumerate(ns):
             C = ks.draws(p, n, B, rng)
             distinct[i, j] = (C > 0).sum(1).mean()
@@ -127,6 +153,8 @@ def curves(pools, mats, k, cap, ns, B, seed, fitted):
                     v = ks.pass_at_n(C, p.correct).mean()
                 elif name == "combined (cross-fitted)":
                     v = np.mean([ks.combined(C, p.correct, table[ks.score_bin(s / k)], lam).mean() for s in sets])
+                elif name == MONO:
+                    v = np.mean([ks.combined(C, p.correct, mtable[ks.score_bin(s / k)], 1.0).mean() for s in sets])
                 else:
                     v = np.mean([ks.SELECTORS[name](C, p.correct, s).mean() for s in sets])
                 out[name][i, j] = v
@@ -149,11 +177,13 @@ def run_judge(cell, judge, pools, args):
     R = max(p.size for p in pools)
     ns = [n for n in NS if n < R] + [R]
     res = {"judge": judge.name, "calls": K, "problems": len(pools), "N": ns, "by_k": {}}
-    fitted_by_k, acc_by_k = {}, {}
+    fitted_by_k, mono_by_k, acc_by_k = {}, {}, {}
     for k in range(1, K + 1):
         fitted = fit_combined(pools, mats, k, args.combos, args.seed + k)
         fitted_by_k[k] = fitted
-        names, acc, dec = whole_pool_k(pools, mats, k, args.combos, args.seed + k, fitted)
+        mono = fit_monotone(pools, mats, k, args.combos, args.seed + k)
+        mono_by_k[k] = mono
+        names, acc, dec = whole_pool_k(pools, mats, k, args.combos, args.seed + k, fitted, mono)
         acc_by_k[k] = acc
         total = acc[:, names.index("Best-of-N, ties over drawn copies")]
         ident = dec[:, 0] + dec[:, 2]
@@ -171,39 +201,47 @@ def run_judge(cell, judge, pools, args):
     contrasts = {}
     if K > 1:
         for n in ("Best-of-N, ties over drawn copies", "Best-of-N, ties over distinct answers",
-                  "Best-of-N, ties to the most frequent", "score-weighted vote", "combined (cross-fitted)"):
+                  "Best-of-N, ties to the most frequent", "score-weighted vote", "combined (cross-fitted)", MONO):
             contrasts[f"{n}: A_K - A_1"] = ks.est(AK[:, col[n]] - A1[:, col[n]])
     for k in (1, K):
         for n in ("Best-of-N, ties over drawn copies", "Best-of-N, ties over distinct answers",
-                  "combined (cross-fitted)", "score-weighted vote"):
+                  "combined (cross-fitted)", MONO, "score-weighted vote"):
             contrasts[f"{n} minus plurality, k={k}"] = ks.est(acc_by_k[k][:, col[n]] - acc_by_k[k][:, col["plurality"]])
     contrasts["combined minus Best-of-N drawn (size of the selector artifact), k=1"] = ks.est(
         A1[:, col["combined (cross-fitted)"]] - A1[:, col["Best-of-N, ties over drawn copies"]])
     if K > 1:
         contrasts[f"combined minus Best-of-N drawn, k={K}"] = ks.est(
             AK[:, col["combined (cross-fitted)"]] - AK[:, col["Best-of-N, ties over drawn copies"]])
+    for k in sorted({1, K}):
+        for n in ("Best-of-N, ties over drawn copies", "Best-of-N, ties to the most frequent"):
+            contrasts[f"{MONO} minus {n}, k={k}"] = ks.est(acc_by_k[k][:, col[MONO]] - acc_by_k[k][:, col[n]])
     res["contrasts"] = contrasts
 
-    comb = [float(acc_by_k[k][:, col["combined (cross-fitted)"]].mean()) for k in range(1, K + 1)]
-    drops = [comb[i] - comb[i + 1] for i in range(len(comb) - 1)]
-    worst = int(np.argmax(drops)) if drops else None
-    drop_est = None if worst is None else ks.est(acc_by_k[worst + 2][:, col["combined (cross-fitted)"]]
-                                                - acc_by_k[worst + 1][:, col["combined (cross-fitted)"]])
     plur = float(A1[:, col["plurality"]].mean())
+
+    def p3(name):
+        comb = [float(acc_by_k[k][:, col[name]].mean()) for k in range(1, K + 1)]
+        drops = [comb[i] - comb[i + 1] for i in range(len(comb) - 1)]
+        worst = int(np.argmax(drops)) if drops else None
+        drop_est = None if worst is None else ks.est(acc_by_k[worst + 2][:, col[name]]
+                                                    - acc_by_k[worst + 1][:, col[name]])
+        return {"combined_by_k": [r4(x) for x in comb], "plurality": r4(plur),
+                "worst_step": None if worst is None else {"from_k": worst + 1, "to_k": worst + 2, "change": drop_est},
+                "refuted": bool(min(comb) < plur - 0.02 or (drop_est is not None and drop_est["ci95"][1] < 0))}
+
     d_dist = contrasts.get("Best-of-N, ties over distinct answers: A_K - A_1")
     res["predictions"] = {
         "P2 distinct tie-break: A_K - A_1 >= -0.01, refuted if CI excludes 0 below": None if d_dist is None else {
             "estimate": d_dist, "refuted": bool(d_dist["ci95"][1] < 0)},
-        "P3 combined selector monotone in k and >= plurality - 0.02": {
-            "combined_by_k": [r4(x) for x in comb], "plurality": r4(plur),
-            "worst_step": None if worst is None else {"from_k": worst + 1, "to_k": worst + 2, "change": drop_est},
-            "refuted": bool(min(comb) < plur - 0.02 or (drop_est is not None and drop_est["ci95"][1] < 0))},
+        "P3 combined selector monotone in k and >= plurality - 0.02": p3("combined (cross-fitted)"),
+        "P3 post hoc, monotone LR with lambda=1: monotone in k and >= plurality - 0.02": p3(MONO),
     }
 
     if not args.no_curves:
         res["curves"] = {}
         for k in sorted({1, K}):
-            cur, distinct = curves(pools, mats, k, args.combos, ns, args.draws, args.seed + 100 + k, fitted_by_k[k])
+            cur, distinct = curves(pools, mats, k, args.combos, ns, args.draws, args.seed + 100 + k, fitted_by_k[k],
+                                   mono_by_k[k])
             mp = matched_plurality(pools, ns, distinct, k, args.draws, args.seed + 200 + k)
             res["curves"][str(k)] = {
                 "A(N)": {n: [r4(x) for x in v.mean(0)] for n, v in cur.items()},

@@ -29,6 +29,7 @@
         "Best-of-N, ties to the most frequent": 0.3787,
         "score-weighted vote": 0.3879,
         "combined (cross-fitted)": 0.4208,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.4391,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -56,6 +57,7 @@
         "Best-of-N, ties to the most frequent": 0.3496,
         "score-weighted vote": 0.4107,
         "combined (cross-fitted)": 0.4259,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.4384,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -83,6 +85,7 @@
         "Best-of-N, ties to the most frequent": 0.3314,
         "score-weighted vote": 0.4231,
         "combined (cross-fitted)": 0.4273,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.4412,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -110,6 +113,7 @@
         "Best-of-N, ties to the most frequent": 0.3167,
         "score-weighted vote": 0.4283,
         "combined (cross-fitted)": 0.43,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.4408,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -137,6 +141,7 @@
         "Best-of-N, ties to the most frequent": 0.3189,
         "score-weighted vote": 0.4305,
         "combined (cross-fitted)": 0.4077,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.4281,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -192,6 +197,13 @@
         0.0046
        ]
       },
+      "combined, monotone LR, lambda=1 (post hoc): A_K - A_1": {
+       "mean": -0.011,
+       "ci95": [
+        -0.0242,
+        0.0007
+       ]
+      },
       "Best-of-N, ties over drawn copies minus plurality, k=1": {
        "mean": -0.0968,
        "ci95": [
@@ -211,6 +223,13 @@
        "ci95": [
         -0.0324,
         -0.0051
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus plurality, k=1": {
+       "mean": 0.0002,
+       "ci95": [
+        -0.0134,
+        0.0134
        ]
       },
       "score-weighted vote minus plurality, k=1": {
@@ -241,6 +260,13 @@
         -0.0084
        ]
       },
+      "combined, monotone LR, lambda=1 (post hoc) minus plurality, k=5": {
+       "mean": -0.0108,
+       "ci95": [
+        -0.0312,
+        0.0072
+       ]
+      },
       "score-weighted vote minus plurality, k=5": {
        "mean": -0.0084,
        "ci95": [
@@ -260,6 +286,34 @@
        "ci95": [
         0.0526,
         0.1512
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties over drawn copies, k=1": {
+       "mean": 0.097,
+       "ci95": [
+        0.0654,
+        0.1294
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties to the most frequent, k=1": {
+       "mean": 0.0604,
+       "ci95": [
+        0.0341,
+        0.0868
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties over drawn copies, k=5": {
+       "mean": 0.1209,
+       "ci95": [
+        0.0712,
+        0.1706
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties to the most frequent, k=5": {
+       "mean": 0.1091,
+       "ci95": [
+        0.0588,
+        0.1595
        ]
       }
      },
@@ -291,6 +345,28 @@
          "ci95": [
           -0.0408,
           -0.0053
+         ]
+        }
+       },
+       "refuted": true
+      },
+      "P3 post hoc, monotone LR with lambda=1: monotone in k and >= plurality - 0.02": {
+       "combined_by_k": [
+        0.4391,
+        0.4384,
+        0.4412,
+        0.4408,
+        0.4281
+       ],
+       "plurality": 0.4388,
+       "worst_step": {
+        "from_k": 4,
+        "to_k": 5,
+        "change": {
+         "mean": -0.0127,
+         "ci95": [
+          -0.0235,
+          -0.0046
          ]
         }
        },
@@ -353,6 +429,15 @@
          0.4178,
          0.423,
          0.4208
+        ],
+        "combined, monotone LR, lambda=1 (post hoc)": [
+         0.3743,
+         0.3786,
+         0.4021,
+         0.4196,
+         0.4295,
+         0.4372,
+         0.4391
         ],
         "pass@N": [
          0.3743,
@@ -448,6 +533,15 @@
          0.4121,
          0.4077
         ],
+        "combined, monotone LR, lambda=1 (post hoc)": [
+         0.3734,
+         0.3858,
+         0.4054,
+         0.4223,
+         0.4324,
+         0.4372,
+         0.4281
+        ],
         "pass@N": [
          0.3734,
          0.4904,
@@ -511,6 +605,7 @@
         "Best-of-N, ties to the most frequent": 0.5641,
         "score-weighted vote": 0.5769,
         "combined (cross-fitted)": 0.5855,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.5535,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -538,6 +633,7 @@
         "Best-of-N, ties to the most frequent": 0.5933,
         "score-weighted vote": 0.5768,
         "combined (cross-fitted)": 0.6182,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.5782,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -565,6 +661,7 @@
         "Best-of-N, ties to the most frequent": 0.6033,
         "score-weighted vote": 0.5781,
         "combined (cross-fitted)": 0.6329,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.5843,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -592,6 +689,7 @@
         "Best-of-N, ties to the most frequent": 0.6098,
         "score-weighted vote": 0.5867,
         "combined (cross-fitted)": 0.6365,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.5912,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -619,6 +717,7 @@
         "Best-of-N, ties to the most frequent": 0.6127,
         "score-weighted vote": 0.5835,
         "combined (cross-fitted)": 0.6427,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.5899,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -674,6 +773,13 @@
         0.0855
        ]
       },
+      "combined, monotone LR, lambda=1 (post hoc): A_K - A_1": {
+       "mean": 0.0365,
+       "ci95": [
+        0.012,
+        0.0619
+       ]
+      },
       "Best-of-N, ties over drawn copies minus plurality, k=1": {
        "mean": 0.0921,
        "ci95": [
@@ -693,6 +799,13 @@
        "ci95": [
         0.1147,
         0.182
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus plurality, k=1": {
+       "mean": 0.1146,
+       "ci95": [
+        0.0849,
+        0.1456
        ]
       },
       "score-weighted vote minus plurality, k=1": {
@@ -723,6 +836,13 @@
         0.253
        ]
       },
+      "combined, monotone LR, lambda=1 (post hoc) minus plurality, k=5": {
+       "mean": 0.1511,
+       "ci95": [
+        0.1127,
+        0.1918
+       ]
+      },
       "score-weighted vote minus plurality, k=5": {
        "mean": 0.1447,
        "ci95": [
@@ -742,6 +862,34 @@
        "ci95": [
         0.0103,
         0.0678
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties over drawn copies, k=1": {
+       "mean": 0.0226,
+       "ci95": [
+        -0.0059,
+        0.0501
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties to the most frequent, k=1": {
+       "mean": -0.0107,
+       "ci95": [
+        -0.0349,
+        0.013
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties over drawn copies, k=5": {
+       "mean": -0.0143,
+       "ci95": [
+        -0.0535,
+        0.0259
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties to the most frequent, k=5": {
+       "mean": -0.0228,
+       "ci95": [
+        -0.0624,
+        0.018
        ]
       }
      },
@@ -773,6 +921,28 @@
          "ci95": [
           -0.0056,
           0.0127
+         ]
+        }
+       },
+       "refuted": false
+      },
+      "P3 post hoc, monotone LR with lambda=1: monotone in k and >= plurality - 0.02": {
+       "combined_by_k": [
+        0.5535,
+        0.5782,
+        0.5843,
+        0.5912,
+        0.5899
+       ],
+       "plurality": 0.4388,
+       "worst_step": {
+        "from_k": 4,
+        "to_k": 5,
+        "change": {
+         "mean": -0.0013,
+         "ci95": [
+          -0.0126,
+          0.0108
          ]
         }
        },
@@ -835,6 +1005,15 @@
          0.5497,
          0.5695,
          0.5855
+        ],
+        "combined, monotone LR, lambda=1 (post hoc)": [
+         0.3743,
+         0.4322,
+         0.4828,
+         0.5216,
+         0.5344,
+         0.5454,
+         0.5535
         ],
         "pass@N": [
          0.3743,
@@ -930,6 +1109,15 @@
          0.6271,
          0.6427
         ],
+        "combined, monotone LR, lambda=1 (post hoc)": [
+         0.3734,
+         0.4512,
+         0.5133,
+         0.5536,
+         0.579,
+         0.5917,
+         0.5899
+        ],
         "pass@N": [
          0.3734,
          0.4904,
@@ -999,6 +1187,7 @@
         "Best-of-N, ties to the most frequent": 0.336,
         "score-weighted vote": 0.344,
         "combined (cross-fitted)": 0.403,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.3985,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -1026,6 +1215,7 @@
         "Best-of-N, ties to the most frequent": 0.29,
         "score-weighted vote": 0.3513,
         "combined (cross-fitted)": 0.396,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.389,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -1053,6 +1243,7 @@
         "Best-of-N, ties to the most frequent": 0.2785,
         "score-weighted vote": 0.374,
         "combined (cross-fitted)": 0.399,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.39,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -1080,6 +1271,7 @@
         "Best-of-N, ties to the most frequent": 0.2623,
         "score-weighted vote": 0.387,
         "combined (cross-fitted)": 0.381,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.39,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -1107,6 +1299,7 @@
         "Best-of-N, ties to the most frequent": 0.27,
         "score-weighted vote": 0.4,
         "combined (cross-fitted)": 0.361,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.385,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -1134,6 +1327,7 @@
         "Best-of-N, ties to the most frequent": 0.252,
         "score-weighted vote": 0.382,
         "combined (cross-fitted)": 0.3875,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.384,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -1161,6 +1355,7 @@
         "Best-of-N, ties to the most frequent": 0.2673,
         "score-weighted vote": 0.373,
         "combined (cross-fitted)": 0.3705,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.398,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -1188,6 +1383,7 @@
         "Best-of-N, ties to the most frequent": 0.27,
         "score-weighted vote": 0.371,
         "combined (cross-fitted)": 0.353,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.3825,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -1215,6 +1411,7 @@
         "Best-of-N, ties to the most frequent": 0.2683,
         "score-weighted vote": 0.372,
         "combined (cross-fitted)": 0.3845,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.374,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -1242,6 +1439,7 @@
         "Best-of-N, ties to the most frequent": 0.26,
         "score-weighted vote": 0.38,
         "combined (cross-fitted)": 0.325,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.375,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -1297,6 +1495,13 @@
         0.008
        ]
       },
+      "combined, monotone LR, lambda=1 (post hoc): A_K - A_1": {
+       "mean": -0.0235,
+       "ci95": [
+        -0.056,
+        0.008
+       ]
+      },
       "Best-of-N, ties over drawn copies minus plurality, k=1": {
        "mean": -0.1146,
        "ci95": [
@@ -1315,6 +1520,13 @@
        "mean": -0.002,
        "ci95": [
         -0.014,
+        0.01
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus plurality, k=1": {
+       "mean": -0.0065,
+       "ci95": [
+        -0.024,
         0.01
        ]
       },
@@ -1346,6 +1558,13 @@
         0.0
        ]
       },
+      "combined, monotone LR, lambda=1 (post hoc) minus plurality, k=10": {
+       "mean": -0.03,
+       "ci95": [
+        -0.075,
+        0.015
+       ]
+      },
       "score-weighted vote minus plurality, k=10": {
        "mean": -0.025,
        "ci95": [
@@ -1365,6 +1584,34 @@
        "ci95": [
         -0.0257,
         0.1758
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties over drawn copies, k=1": {
+       "mean": 0.1081,
+       "ci95": [
+        0.0461,
+        0.1721
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties to the most frequent, k=1": {
+       "mean": 0.0625,
+       "ci95": [
+        0.0152,
+        0.1102
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties over drawn copies, k=10": {
+       "mean": 0.1231,
+       "ci95": [
+        0.0247,
+        0.2206
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties to the most frequent, k=10": {
+       "mean": 0.115,
+       "ci95": [
+        0.015,
+        0.21
        ]
       }
      },
@@ -1401,6 +1648,33 @@
          "ci95": [
           -0.1345,
           0.012
+         ]
+        }
+       },
+       "refuted": true
+      },
+      "P3 post hoc, monotone LR with lambda=1: monotone in k and >= plurality - 0.02": {
+       "combined_by_k": [
+        0.3985,
+        0.389,
+        0.39,
+        0.39,
+        0.385,
+        0.384,
+        0.398,
+        0.3825,
+        0.374,
+        0.375
+       ],
+       "plurality": 0.405,
+       "worst_step": {
+        "from_k": 7,
+        "to_k": 8,
+        "change": {
+         "mean": -0.0155,
+         "ci95": [
+          -0.045,
+          0.0095
          ]
         }
        },
@@ -1463,6 +1737,15 @@
          0.3921,
          0.4053,
          0.403
+        ],
+        "combined, monotone LR, lambda=1 (post hoc)": [
+         0.3292,
+         0.3332,
+         0.3555,
+         0.372,
+         0.3872,
+         0.3989,
+         0.3985
         ],
         "pass@N": [
          0.3292,
@@ -1558,6 +1841,15 @@
          0.3088,
          0.325
         ],
+        "combined, monotone LR, lambda=1 (post hoc)": [
+         0.3279,
+         0.3267,
+         0.3445,
+         0.3592,
+         0.3688,
+         0.3763,
+         0.375
+        ],
         "pass@N": [
          0.3279,
          0.4395,
@@ -1627,6 +1919,7 @@
         "Best-of-N, ties to the most frequent": 0.6061,
         "score-weighted vote": 0.6091,
         "combined (cross-fitted)": 0.6121,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.6121,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -1654,6 +1947,7 @@
         "Best-of-N, ties to the most frequent": 0.6962,
         "score-weighted vote": 0.6402,
         "combined (cross-fitted)": 0.7083,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.7083,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -1681,6 +1975,7 @@
         "Best-of-N, ties to the most frequent": 0.747,
         "score-weighted vote": 0.6583,
         "combined (cross-fitted)": 0.7652,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.7652,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -1708,6 +2003,7 @@
         "Best-of-N, ties to the most frequent": 0.7788,
         "score-weighted vote": 0.6576,
         "combined (cross-fitted)": 0.7939,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.7939,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -1735,6 +2031,7 @@
         "Best-of-N, ties to the most frequent": 0.8182,
         "score-weighted vote": 0.6515,
         "combined (cross-fitted)": 0.803,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.8182,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -1790,6 +2087,13 @@
         0.2788
        ]
       },
+      "combined, monotone LR, lambda=1 (post hoc): A_K - A_1": {
+       "mean": 0.2061,
+       "ci95": [
+        0.1242,
+        0.2909
+       ]
+      },
       "Best-of-N, ties over drawn copies minus plurality, k=1": {
        "mean": 0.0181,
        "ci95": [
@@ -1805,6 +2109,13 @@
        ]
       },
       "combined (cross-fitted) minus plurality, k=1": {
+       "mean": 0.1652,
+       "ci95": [
+        0.1106,
+        0.2212
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus plurality, k=1": {
        "mean": 0.1652,
        "ci95": [
         0.1106,
@@ -1839,6 +2150,13 @@
         0.4697
        ]
       },
+      "combined, monotone LR, lambda=1 (post hoc) minus plurality, k=5": {
+       "mean": 0.3712,
+       "ci95": [
+        0.2576,
+        0.4848
+       ]
+      },
       "score-weighted vote minus plurality, k=5": {
        "mean": 0.2045,
        "ci95": [
@@ -1858,6 +2176,34 @@
        "ci95": [
         -0.0127,
         0.1014
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties over drawn copies, k=1": {
+       "mean": 0.147,
+       "ci95": [
+        0.082,
+        0.2165
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties to the most frequent, k=1": {
+       "mean": 0.0061,
+       "ci95": [
+        0.0,
+        0.0152
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties over drawn copies, k=5": {
+       "mean": 0.0602,
+       "ci95": [
+        0.0155,
+        0.1098
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties to the most frequent, k=5": {
+       "mean": 0.0,
+       "ci95": [
+        -0.0455,
+        0.0455
        ]
       }
      },
@@ -1889,6 +2235,28 @@
          "ci95": [
           -0.0182,
           0.0364
+         ]
+        }
+       },
+       "refuted": false
+      },
+      "P3 post hoc, monotone LR with lambda=1: monotone in k and >= plurality - 0.02": {
+       "combined_by_k": [
+        0.6121,
+        0.7083,
+        0.7652,
+        0.7939,
+        0.8182
+       ],
+       "plurality": 0.447,
+       "worst_step": {
+        "from_k": 4,
+        "to_k": 5,
+        "change": {
+         "mean": 0.0242,
+         "ci95": [
+          -0.0061,
+          0.0606
          ]
         }
        },
@@ -1944,6 +2312,15 @@
          0.447
         ],
         "combined (cross-fitted)": [
+         0.3624,
+         0.4166,
+         0.4667,
+         0.5133,
+         0.551,
+         0.585,
+         0.6121
+        ],
+        "combined, monotone LR, lambda=1 (post hoc)": [
          0.3624,
          0.4166,
          0.4667,
@@ -2046,6 +2423,15 @@
          0.7985,
          0.803
         ],
+        "combined, monotone LR, lambda=1 (post hoc)": [
+         0.3625,
+         0.4855,
+         0.6096,
+         0.7083,
+         0.7792,
+         0.8113,
+         0.8182
+        ],
         "pass@N": [
          0.3625,
          0.5134,
@@ -2109,6 +2495,7 @@
         "Best-of-N, ties to the most frequent": 0.3652,
         "score-weighted vote": 0.3098,
         "combined (cross-fitted)": 0.45,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.4561,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -2136,6 +2523,7 @@
         "Best-of-N, ties to the most frequent": 0.3197,
         "score-weighted vote": 0.3758,
         "combined (cross-fitted)": 0.478,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.4788,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -2163,6 +2551,7 @@
         "Best-of-N, ties to the most frequent": 0.2955,
         "score-weighted vote": 0.4148,
         "combined (cross-fitted)": 0.475,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.4894,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -2190,6 +2579,7 @@
         "Best-of-N, ties to the most frequent": 0.2788,
         "score-weighted vote": 0.4326,
         "combined (cross-fitted)": 0.5258,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.5015,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -2217,6 +2607,7 @@
         "Best-of-N, ties to the most frequent": 0.2727,
         "score-weighted vote": 0.4659,
         "combined (cross-fitted)": 0.4848,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.4924,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -2272,6 +2663,13 @@
         0.1212
        ]
       },
+      "combined, monotone LR, lambda=1 (post hoc): A_K - A_1": {
+       "mean": 0.0364,
+       "ci95": [
+        -0.0212,
+        0.1
+       ]
+      },
       "Best-of-N, ties over drawn copies minus plurality, k=1": {
        "mean": -0.1338,
        "ci95": [
@@ -2291,6 +2689,13 @@
        "ci95": [
         -0.0273,
         0.0303
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus plurality, k=1": {
+       "mean": 0.0091,
+       "ci95": [
+        -0.0212,
+        0.0394
        ]
       },
       "score-weighted vote minus plurality, k=1": {
@@ -2321,6 +2726,13 @@
         0.1364
        ]
       },
+      "combined, monotone LR, lambda=1 (post hoc) minus plurality, k=5": {
+       "mean": 0.0455,
+       "ci95": [
+        -0.0303,
+        0.1212
+       ]
+      },
       "score-weighted vote minus plurality, k=5": {
        "mean": 0.0189,
        "ci95": [
@@ -2340,6 +2752,34 @@
        "ci95": [
         0.0849,
         0.3502
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties over drawn copies, k=1": {
+       "mean": 0.1429,
+       "ci95": [
+        0.0478,
+        0.2417
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties to the most frequent, k=1": {
+       "mean": 0.0909,
+       "ci95": [
+        0.0091,
+        0.1758
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties over drawn copies, k=5": {
+       "mean": 0.2244,
+       "ci95": [
+        0.0892,
+        0.3608
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties to the most frequent, k=5": {
+       "mean": 0.2197,
+       "ci95": [
+        0.0833,
+        0.3561
        ]
       }
      },
@@ -2371,6 +2811,28 @@
          "ci95": [
           -0.1121,
           0.0303
+         ]
+        }
+       },
+       "refuted": false
+      },
+      "P3 post hoc, monotone LR with lambda=1: monotone in k and >= plurality - 0.02": {
+       "combined_by_k": [
+        0.4561,
+        0.4788,
+        0.4894,
+        0.5015,
+        0.4924
+       ],
+       "plurality": 0.447,
+       "worst_step": {
+        "from_k": 4,
+        "to_k": 5,
+        "change": {
+         "mean": -0.0091,
+         "ci95": [
+          -0.0485,
+          0.0333
          ]
         }
        },
@@ -2433,6 +2895,15 @@
          0.4467,
          0.46,
          0.45
+        ],
+        "combined, monotone LR, lambda=1 (post hoc)": [
+         0.3624,
+         0.3745,
+         0.3951,
+         0.4228,
+         0.4477,
+         0.4632,
+         0.4561
         ],
         "pass@N": [
          0.3624,
@@ -2528,6 +2999,15 @@
          0.4637,
          0.4848
         ],
+        "combined, monotone LR, lambda=1 (post hoc)": [
+         0.3625,
+         0.3963,
+         0.4225,
+         0.454,
+         0.4838,
+         0.4969,
+         0.4924
+        ],
         "pass@N": [
          0.3625,
          0.5134,
@@ -2591,6 +3071,7 @@
         "Best-of-N, ties to the most frequent": 0.3545,
         "score-weighted vote": 0.5318,
         "combined (cross-fitted)": 0.5318,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.5409,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -2618,6 +3099,7 @@
         "Best-of-N, ties to the most frequent": 0.3379,
         "score-weighted vote": 0.5364,
         "combined (cross-fitted)": 0.5826,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.5629,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -2645,6 +3127,7 @@
         "Best-of-N, ties to the most frequent": 0.3371,
         "score-weighted vote": 0.5341,
         "combined (cross-fitted)": 0.6015,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.5742,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -2672,6 +3155,7 @@
         "Best-of-N, ties to the most frequent": 0.3364,
         "score-weighted vote": 0.5303,
         "combined (cross-fitted)": 0.547,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.5652,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -2699,6 +3183,7 @@
         "Best-of-N, ties to the most frequent": 0.3485,
         "score-weighted vote": 0.5303,
         "combined (cross-fitted)": 0.447,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.5227,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -2754,6 +3239,13 @@
         -0.003
        ]
       },
+      "combined, monotone LR, lambda=1 (post hoc): A_K - A_1": {
+       "mean": -0.0182,
+       "ci95": [
+        -0.0818,
+        0.0455
+       ]
+      },
       "Best-of-N, ties over drawn copies minus plurality, k=1": {
        "mean": -0.1121,
        "ci95": [
@@ -2773,6 +3265,13 @@
        "ci95": [
         0.0121,
         0.1636
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus plurality, k=1": {
+       "mean": 0.0939,
+       "ci95": [
+        0.0212,
+        0.1697
        ]
       },
       "score-weighted vote minus plurality, k=1": {
@@ -2803,6 +3302,13 @@
         0.0909
        ]
       },
+      "combined, monotone LR, lambda=1 (post hoc) minus plurality, k=5": {
+       "mean": 0.0758,
+       "ci95": [
+        0.0,
+        0.1515
+       ]
+      },
       "score-weighted vote minus plurality, k=5": {
        "mean": 0.0833,
        "ci95": [
@@ -2822,6 +3328,34 @@
        "ci95": [
         -0.0347,
         0.2579
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties over drawn copies, k=1": {
+       "mean": 0.2061,
+       "ci95": [
+        0.0874,
+        0.3234
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties to the most frequent, k=1": {
+       "mean": 0.1864,
+       "ci95": [
+        0.0621,
+        0.3061
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties over drawn copies, k=5": {
+       "mean": 0.1864,
+       "ci95": [
+        0.0464,
+        0.3276
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties to the most frequent, k=5": {
+       "mean": 0.1742,
+       "ci95": [
+        0.0303,
+        0.3182
        ]
       }
      },
@@ -2857,6 +3391,28 @@
         }
        },
        "refuted": true
+      },
+      "P3 post hoc, monotone LR with lambda=1: monotone in k and >= plurality - 0.02": {
+       "combined_by_k": [
+        0.5409,
+        0.5629,
+        0.5742,
+        0.5652,
+        0.5227
+       ],
+       "plurality": 0.447,
+       "worst_step": {
+        "from_k": 4,
+        "to_k": 5,
+        "change": {
+         "mean": -0.0424,
+         "ci95": [
+          -0.097,
+          0.0
+         ]
+        }
+       },
+       "refuted": false
       }
      },
      "curves": {
@@ -2915,6 +3471,15 @@
          0.5023,
          0.5275,
          0.5318
+        ],
+        "combined, monotone LR, lambda=1 (post hoc)": [
+         0.3624,
+         0.4137,
+         0.4427,
+         0.4764,
+         0.5113,
+         0.5333,
+         0.5409
         ],
         "pass@N": [
          0.3624,
@@ -3010,6 +3575,15 @@
          0.4354,
          0.447
         ],
+        "combined, monotone LR, lambda=1 (post hoc)": [
+         0.3625,
+         0.3998,
+         0.4294,
+         0.4621,
+         0.4894,
+         0.5057,
+         0.5227
+        ],
         "pass@N": [
          0.3625,
          0.5134,
@@ -3080,6 +3654,7 @@
         "Best-of-N, ties to the most frequent": 0.3887,
         "score-weighted vote": 0.3204,
         "combined (cross-fitted)": 0.4444,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.4444,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -3107,6 +3682,7 @@
         "Best-of-N, ties to the most frequent": 0.3417,
         "score-weighted vote": 0.3851,
         "combined (cross-fitted)": 0.437,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.4389,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -3134,6 +3710,7 @@
         "Best-of-N, ties to the most frequent": 0.3342,
         "score-weighted vote": 0.3907,
         "combined (cross-fitted)": 0.4286,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.4398,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -3161,6 +3738,7 @@
         "Best-of-N, ties to the most frequent": 0.3407,
         "score-weighted vote": 0.4041,
         "combined (cross-fitted)": 0.4126,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.4444,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -3188,6 +3766,7 @@
         "Best-of-N, ties to the most frequent": 0.3704,
         "score-weighted vote": 0.4115,
         "combined (cross-fitted)": 0.3333,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.4444,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -3243,6 +3822,13 @@
         -0.0148
        ]
       },
+      "combined, monotone LR, lambda=1 (post hoc): A_K - A_1": {
+       "mean": 0.0,
+       "ci95": [
+        -0.0444,
+        0.0444
+       ]
+      },
       "Best-of-N, ties over drawn copies minus plurality, k=1": {
        "mean": -0.1322,
        "ci95": [
@@ -3258,6 +3844,13 @@
        ]
       },
       "combined (cross-fitted) minus plurality, k=1": {
+       "mean": -0.0185,
+       "ci95": [
+        -0.0519,
+        0.0
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus plurality, k=1": {
        "mean": -0.0185,
        "ci95": [
         -0.0519,
@@ -3292,6 +3885,13 @@
         -0.0185
        ]
       },
+      "combined, monotone LR, lambda=1 (post hoc) minus plurality, k=5": {
+       "mean": -0.0185,
+       "ci95": [
+        -0.0556,
+        0.0
+       ]
+      },
       "score-weighted vote minus plurality, k=5": {
        "mean": -0.0514,
        "ci95": [
@@ -3311,6 +3911,34 @@
        "ci95": [
         -0.106,
         0.1058
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties over drawn copies, k=1": {
+       "mean": 0.1137,
+       "ci95": [
+        0.0278,
+        0.2059
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties to the most frequent, k=1": {
+       "mean": 0.0557,
+       "ci95": [
+        0.0039,
+        0.1185
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties over drawn copies, k=5": {
+       "mean": 0.113,
+       "ci95": [
+        0.0038,
+        0.243
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties to the most frequent, k=5": {
+       "mean": 0.0741,
+       "ci95": [
+        -0.0741,
+        0.2222
        ]
       }
      },
@@ -3342,6 +3970,28 @@
          "ci95": [
           -0.183,
           0.0133
+         ]
+        }
+       },
+       "refuted": true
+      },
+      "P3 post hoc, monotone LR with lambda=1: monotone in k and >= plurality - 0.02": {
+       "combined_by_k": [
+        0.4444,
+        0.4389,
+        0.4398,
+        0.4444,
+        0.4444
+       ],
+       "plurality": 0.463,
+       "worst_step": {
+        "from_k": 1,
+        "to_k": 2,
+        "change": {
+         "mean": -0.0056,
+         "ci95": [
+          -0.0167,
+          0.0037
          ]
         }
        },
@@ -3409,6 +4059,16 @@
          0.4406,
          0.4401,
          0.4412,
+         0.4444
+        ],
+        "combined, monotone LR, lambda=1 (post hoc)": [
+         0.3231,
+         0.3463,
+         0.3782,
+         0.4162,
+         0.4388,
+         0.4419,
+         0.4424,
          0.4444
         ],
         "pass@N": [
@@ -3515,6 +4175,16 @@
          0.3381,
          0.3333
         ],
+        "combined, monotone LR, lambda=1 (post hoc)": [
+         0.3301,
+         0.362,
+         0.4056,
+         0.4277,
+         0.4515,
+         0.4585,
+         0.4594,
+         0.4444
+        ],
         "pass@N": [
          0.3301,
          0.4417,
@@ -3583,6 +4253,7 @@
         "Best-of-N, ties to the most frequent": 0.4815,
         "score-weighted vote": 0.4815,
         "combined (cross-fitted)": 0.4444,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.5,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -3624,6 +4295,13 @@
         0.0
        ]
       },
+      "combined, monotone LR, lambda=1 (post hoc) minus plurality, k=1": {
+       "mean": 0.037,
+       "ci95": [
+        0.0,
+        0.1111
+       ]
+      },
       "score-weighted vote minus plurality, k=1": {
        "mean": 0.0185,
        "ci95": [
@@ -3637,6 +4315,20 @@
         -0.1921,
         0.1809
        ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties over drawn copies, k=1": {
+       "mean": 0.0534,
+       "ci95": [
+        -0.1194,
+        0.2257
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties to the most frequent, k=1": {
+       "mean": 0.0185,
+       "ci95": [
+        -0.1667,
+        0.2037
+       ]
       }
      },
      "predictions": {
@@ -3644,6 +4336,14 @@
       "P3 combined selector monotone in k and >= plurality - 0.02": {
        "combined_by_k": [
         0.4444
+       ],
+       "plurality": 0.463,
+       "worst_step": null,
+       "refuted": false
+      },
+      "P3 post hoc, monotone LR with lambda=1: monotone in k and >= plurality - 0.02": {
+       "combined_by_k": [
+        0.5
        ],
        "plurality": 0.463,
        "worst_step": null,
@@ -3712,6 +4412,16 @@
          0.4542,
          0.4619,
          0.4444
+        ],
+        "combined, monotone LR, lambda=1 (post hoc)": [
+         0.3231,
+         0.3534,
+         0.4002,
+         0.4437,
+         0.4782,
+         0.4845,
+         0.4951,
+         0.5
         ],
         "pass@N": [
          0.3231,
@@ -3786,6 +4496,7 @@
         "Best-of-N, ties to the most frequent": 0.1852,
         "score-weighted vote": 0.3585,
         "combined (cross-fitted)": 0.3558,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.3635,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -3813,6 +4524,7 @@
         "Best-of-N, ties to the most frequent": 0.1804,
         "score-weighted vote": 0.3538,
         "combined (cross-fitted)": 0.3474,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.3798,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -3840,6 +4552,7 @@
         "Best-of-N, ties to the most frequent": 0.1663,
         "score-weighted vote": 0.3519,
         "combined (cross-fitted)": 0.3552,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.3846,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -3867,6 +4580,7 @@
         "Best-of-N, ties to the most frequent": 0.1731,
         "score-weighted vote": 0.35,
         "combined (cross-fitted)": 0.3815,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.3873,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -3894,6 +4608,7 @@
         "Best-of-N, ties to the most frequent": 0.1346,
         "score-weighted vote": 0.3462,
         "combined (cross-fitted)": 0.3567,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.3942,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -3949,6 +4664,13 @@
         0.0635
        ]
       },
+      "combined, monotone LR, lambda=1 (post hoc): A_K - A_1": {
+       "mean": 0.0308,
+       "ci95": [
+        -0.0038,
+        0.0808
+       ]
+      },
       "Best-of-N, ties over drawn copies minus plurality, k=1": {
        "mean": -0.2082,
        "ci95": [
@@ -3968,6 +4690,13 @@
        "ci95": [
         -0.0577,
         0.0077
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus plurality, k=1": {
+       "mean": -0.0115,
+       "ci95": [
+        -0.05,
+        0.0154
        ]
       },
       "score-weighted vote minus plurality, k=1": {
@@ -3998,6 +4727,13 @@
         0.0404
        ]
       },
+      "combined, monotone LR, lambda=1 (post hoc) minus plurality, k=5": {
+       "mean": 0.0192,
+       "ci95": [
+        0.0,
+        0.0577
+       ]
+      },
       "score-weighted vote minus plurality, k=5": {
        "mean": -0.0288,
        "ci95": [
@@ -4017,6 +4753,34 @@
        "ci95": [
         0.0596,
         0.3722
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties over drawn copies, k=1": {
+       "mean": 0.1967,
+       "ci95": [
+        0.087,
+        0.3113
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties to the most frequent, k=1": {
+       "mean": 0.1783,
+       "ci95": [
+        0.0731,
+        0.2885
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties over drawn copies, k=5": {
+       "mean": 0.2544,
+       "ci95": [
+        0.1058,
+        0.4038
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties to the most frequent, k=5": {
+       "mean": 0.2596,
+       "ci95": [
+        0.1154,
+        0.4038
        ]
       }
      },
@@ -4052,6 +4816,28 @@
         }
        },
        "refuted": true
+      },
+      "P3 post hoc, monotone LR with lambda=1: monotone in k and >= plurality - 0.02": {
+       "combined_by_k": [
+        0.3635,
+        0.3798,
+        0.3846,
+        0.3873,
+        0.3942
+       ],
+       "plurality": 0.375,
+       "worst_step": {
+        "from_k": 3,
+        "to_k": 4,
+        "change": {
+         "mean": 0.0027,
+         "ci95": [
+          -0.0089,
+          0.0142
+         ]
+        }
+       },
+       "refuted": false
       }
      },
      "curves": {
@@ -4110,6 +4896,15 @@
          0.3235,
          0.3383,
          0.3558
+        ],
+        "combined, monotone LR, lambda=1 (post hoc)": [
+         0.2633,
+         0.268,
+         0.2905,
+         0.3099,
+         0.3256,
+         0.3428,
+         0.3635
         ],
         "pass@N": [
          0.2633,
@@ -4205,6 +5000,15 @@
          0.3301,
          0.3567
         ],
+        "combined, monotone LR, lambda=1 (post hoc)": [
+         0.2617,
+         0.2727,
+         0.2949,
+         0.3169,
+         0.3383,
+         0.3586,
+         0.3942
+        ],
         "pass@N": [
          0.2617,
          0.3708,
@@ -4268,6 +5072,7 @@
         "Best-of-N, ties to the most frequent": 0.1538,
         "score-weighted vote": 0.3462,
         "combined (cross-fitted)": 0.2788,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.3942,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -4309,6 +5114,13 @@
         -0.0192
        ]
       },
+      "combined, monotone LR, lambda=1 (post hoc) minus plurality, k=1": {
+       "mean": 0.0192,
+       "ci95": [
+        0.0,
+        0.0577
+       ]
+      },
       "score-weighted vote minus plurality, k=1": {
        "mean": -0.0288,
        "ci95": [
@@ -4322,6 +5134,20 @@
         -0.0096,
         0.2636
        ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties over drawn copies, k=1": {
+       "mean": 0.2424,
+       "ci95": [
+        0.1098,
+        0.3846
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties to the most frequent, k=1": {
+       "mean": 0.2404,
+       "ci95": [
+        0.1058,
+        0.3846
+       ]
       }
      },
      "predictions": {
@@ -4333,6 +5159,14 @@
        "plurality": 0.375,
        "worst_step": null,
        "refuted": true
+      },
+      "P3 post hoc, monotone LR with lambda=1: monotone in k and >= plurality - 0.02": {
+       "combined_by_k": [
+        0.3942
+       ],
+       "plurality": 0.375,
+       "worst_step": null,
+       "refuted": false
       }
      },
      "curves": {
@@ -4391,6 +5225,15 @@
          0.2425,
          0.2495,
          0.2788
+        ],
+        "combined, monotone LR, lambda=1 (post hoc)": [
+         0.2633,
+         0.2609,
+         0.2879,
+         0.3107,
+         0.3314,
+         0.3564,
+         0.3942
         ],
         "pass@N": [
          0.2633,
@@ -4461,6 +5304,7 @@
         "Best-of-N, ties to the most frequent": 0.3731,
         "score-weighted vote": 0.3803,
         "combined (cross-fitted)": 0.3962,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.3615,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -4488,6 +5332,7 @@
         "Best-of-N, ties to the most frequent": 0.4269,
         "score-weighted vote": 0.374,
         "combined (cross-fitted)": 0.4327,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.3673,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -4515,6 +5360,7 @@
         "Best-of-N, ties to the most frequent": 0.4481,
         "score-weighted vote": 0.3731,
         "combined (cross-fitted)": 0.4327,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.3577,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -4542,6 +5388,7 @@
         "Best-of-N, ties to the most frequent": 0.4538,
         "score-weighted vote": 0.3615,
         "combined (cross-fitted)": 0.3115,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.3538,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -4569,6 +5416,7 @@
         "Best-of-N, ties to the most frequent": 0.4615,
         "score-weighted vote": 0.3462,
         "combined (cross-fitted)": 0.3462,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.3462,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -4624,6 +5472,13 @@
         0.1038
        ]
       },
+      "combined, monotone LR, lambda=1 (post hoc): A_K - A_1": {
+       "mean": -0.0154,
+       "ci95": [
+        -0.0385,
+        0.0
+       ]
+      },
       "Best-of-N, ties over drawn copies minus plurality, k=1": {
        "mean": 0.0402,
        "ci95": [
@@ -4643,6 +5498,13 @@
        "ci95": [
         0.0038,
         0.1038
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus plurality, k=1": {
+       "mean": 0.0154,
+       "ci95": [
+        0.0,
+        0.0385
        ]
       },
       "score-weighted vote minus plurality, k=1": {
@@ -4673,6 +5535,13 @@
         0.1538
        ]
       },
+      "combined, monotone LR, lambda=1 (post hoc) minus plurality, k=5": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
       "score-weighted vote minus plurality, k=5": {
        "mean": 0.0,
        "ci95": [
@@ -4692,6 +5561,34 @@
        "ci95": [
         -0.2511,
         0.0964
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties over drawn copies, k=1": {
+       "mean": -0.0248,
+       "ci95": [
+        -0.1336,
+        0.0892
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties to the most frequent, k=1": {
+       "mean": -0.0115,
+       "ci95": [
+        -0.0962,
+        0.0731
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties over drawn copies, k=5": {
+       "mean": -0.0807,
+       "ci95": [
+        -0.2659,
+        0.1
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties to the most frequent, k=5": {
+       "mean": -0.1154,
+       "ci95": [
+        -0.3077,
+        0.0769
        ]
       }
      },
@@ -4727,6 +5624,28 @@
         }
        },
        "refuted": true
+      },
+      "P3 post hoc, monotone LR with lambda=1: monotone in k and >= plurality - 0.02": {
+       "combined_by_k": [
+        0.3615,
+        0.3673,
+        0.3577,
+        0.3538,
+        0.3462
+       ],
+       "plurality": 0.3462,
+       "worst_step": {
+        "from_k": 2,
+        "to_k": 3,
+        "change": {
+         "mean": -0.0096,
+         "ci95": [
+          -0.0212,
+          0.0
+         ]
+        }
+       },
+       "refuted": false
       }
      },
      "curves": {
@@ -4785,6 +5704,15 @@
          0.3994,
          0.3927,
          0.3962
+        ],
+        "combined, monotone LR, lambda=1 (post hoc)": [
+         0.3551,
+         0.3796,
+         0.3808,
+         0.3814,
+         0.3732,
+         0.366,
+         0.3615
         ],
         "pass@N": [
          0.3551,
@@ -4880,6 +5808,15 @@
          0.3498,
          0.3462
         ],
+        "combined, monotone LR, lambda=1 (post hoc)": [
+         0.3487,
+         0.4023,
+         0.3895,
+         0.3803,
+         0.3682,
+         0.3587,
+         0.3462
+        ],
         "pass@N": [
          0.3487,
          0.4799,
@@ -4943,6 +5880,7 @@
         "Best-of-N, ties to the most frequent": 0.6449,
         "score-weighted vote": 0.6,
         "combined (cross-fitted)": 0.5923,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.5385,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -4970,6 +5908,7 @@
         "Best-of-N, ties to the most frequent": 0.6718,
         "score-weighted vote": 0.5971,
         "combined (cross-fitted)": 0.6026,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.55,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -4997,6 +5936,7 @@
         "Best-of-N, ties to the most frequent": 0.7071,
         "score-weighted vote": 0.5808,
         "combined (cross-fitted)": 0.5667,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.5833,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -5024,6 +5964,7 @@
         "Best-of-N, ties to the most frequent": 0.7269,
         "score-weighted vote": 0.5731,
         "combined (cross-fitted)": 0.5077,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.5641,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -5051,6 +5992,7 @@
         "Best-of-N, ties to the most frequent": 0.75,
         "score-weighted vote": 0.5808,
         "combined (cross-fitted)": 0.5,
+        "combined, monotone LR, lambda=1 (post hoc)": 0.5577,
         "pass@N": 1.0
        },
        "lambda_by_fold": {
@@ -5106,6 +6048,13 @@
         -0.0154
        ]
       },
+      "combined, monotone LR, lambda=1 (post hoc): A_K - A_1": {
+       "mean": 0.0192,
+       "ci95": [
+        -0.0231,
+        0.0731
+       ]
+      },
       "Best-of-N, ties over drawn copies minus plurality, k=1": {
        "mean": 0.2846,
        "ci95": [
@@ -5125,6 +6074,13 @@
        "ci95": [
         0.1,
         0.4
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus plurality, k=1": {
+       "mean": 0.1923,
+       "ci95": [
+        0.0615,
+        0.3462
        ]
       },
       "score-weighted vote minus plurality, k=1": {
@@ -5155,6 +6111,13 @@
         0.3462
        ]
       },
+      "combined, monotone LR, lambda=1 (post hoc) minus plurality, k=5": {
+       "mean": 0.2115,
+       "ci95": [
+        0.0769,
+        0.3654
+       ]
+      },
       "score-weighted vote minus plurality, k=5": {
        "mean": 0.2346,
        "ci95": [
@@ -5174,6 +6137,34 @@
        "ci95": [
         -0.3875,
         -0.0836
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties over drawn copies, k=1": {
+       "mean": -0.0923,
+       "ci95": [
+        -0.188,
+        -0.007
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties to the most frequent, k=1": {
+       "mean": -0.1064,
+       "ci95": [
+        -0.1987,
+        -0.0308
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties over drawn copies, k=5": {
+       "mean": -0.1735,
+       "ci95": [
+        -0.3137,
+        -0.0506
+       ]
+      },
+      "combined, monotone LR, lambda=1 (post hoc) minus Best-of-N, ties to the most frequent, k=5": {
+       "mean": -0.1923,
+       "ci95": [
+        -0.3462,
+        -0.0577
        ]
       }
      },
@@ -5209,6 +6200,28 @@
         }
        },
        "refuted": true
+      },
+      "P3 post hoc, monotone LR with lambda=1: monotone in k and >= plurality - 0.02": {
+       "combined_by_k": [
+        0.5385,
+        0.55,
+        0.5833,
+        0.5641,
+        0.5577
+       ],
+       "plurality": 0.3462,
+       "worst_step": {
+        "from_k": 3,
+        "to_k": 4,
+        "change": {
+         "mean": -0.0192,
+         "ci95": [
+          -0.0462,
+          0.0001
+         ]
+        }
+       },
+       "refuted": false
       }
      },
      "curves": {
@@ -5267,6 +6280,15 @@
          0.5666,
          0.5787,
          0.5923
+        ],
+        "combined, monotone LR, lambda=1 (post hoc)": [
+         0.3551,
+         0.427,
+         0.4888,
+         0.5185,
+         0.5411,
+         0.5436,
+         0.5385
         ],
         "pass@N": [
          0.3551,
@@ -5361,6 +6383,15 @@
          0.5011,
          0.4995,
          0.5
+        ],
+        "combined, monotone LR, lambda=1 (post hoc)": [
+         0.3487,
+         0.4435,
+         0.4772,
+         0.5194,
+         0.5411,
+         0.5511,
+         0.5577
         ],
         "pass@N": [
          0.3487,

@@ -150,6 +150,32 @@ def fit_loglr(means, correct, alpha=0.5):
     return np.log(hc / hc.sum()) - np.log(hw / hw.sum())
 
 
+def fit_loglr_monotone(means, correct, alpha=0.5):
+    """Post hoc (added after seeing the first results): a log likelihood ratio that can only rise
+    with the score. P(correct | bin) is smoothed with alpha pseudo-counts per class, made
+    non-decreasing by weighted pool-adjacent-violators, and turned into
+    logit P(correct | bin) - logit P(correct). Empty bins borrow from their neighbours through the
+    pooling, so a nearly empty bin can no longer count as strong evidence either way."""
+    b = score_bin(means)
+    correct = np.asarray(correct) > 0
+    nc = np.bincount(b[correct], minlength=BINS).astype(float)
+    nw = np.bincount(b[~correct], minlength=BINS).astype(float)
+    n = nc + nw
+    p = (nc + alpha) / (n + 2 * alpha)
+    w = n + 2 * alpha
+    blocks = []                      # [value, weight, size]
+    for v, wt in zip(p, w):
+        blocks.append([v, wt, 1])
+        while len(blocks) > 1 and blocks[-2][0] > blocks[-1][0]:
+            v2, w2, s2 = blocks.pop()
+            v1, w1, s1 = blocks.pop()
+            blocks.append([(v1 * w1 + v2 * w2) / (w1 + w2), w1 + w2, s1 + s2])
+    iso = np.concatenate([[v] * s for v, _, s in blocks])
+    base = (nc.sum() + alpha) / (n.sum() + 2 * alpha)
+    logit = lambda x: np.log(x) - np.log1p(-x)
+    return logit(np.clip(iso, 1e-6, 1 - 1e-6)) - logit(base)
+
+
 def spearman(x, y):
     x, y = np.asarray(x, float), np.asarray(y, float)
     if len(x) < 3:
