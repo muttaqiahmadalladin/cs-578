@@ -57,17 +57,49 @@ score, answer frequency, or an axis for the number of verifier calls k.
 sparse bins. A second version uses a table that can only rise with the score and fixes lambda at 1.
 Both are reported, each with its own P3 check.
 
-## 3. Experiments, in order of value per cost
+## 3. Experiments, cheapest first
 
-| # | What | Cost | Tests |
+Experiments 1 to 3 below are done (results in `results/kaxis/`), together with the two combined
+selectors and the selector chosen by the two-call forecast. This section lists what is left, in
+order of cost. Call counts are for the 417 MATH pools, which hold 3,545 distinct answers, so one
+verifier call on every answer is 3,545 calls. A saved GPT judge call averages about 12k input
+tokens, so one such round is roughly 43M input tokens.
+
+### Free: reanalyses of saved data, no model calls
+
+| # | What | What it shows | Concern it answers |
 |---|---|---|---|
-| 1 | Every selector on every saved pool: MATH 417 pools with GPT Luna and GPT Terra at 5 calls (Luna has a second batch on 100 pools, giving 10 calls), multiplication with Gemini, Luna and Jev, trivia with Luna, the MATH pilot. lambda fitted on half the problems. | Free | P2, P3 |
-| 2 | Forecast from two calls on held-out problems; the 10-call pools extend k to 10. Also tests whether calls are independent given the answer. | Free | P1 |
-| 3 | Tie-rate dial with three tie-breaks (drawn copies, distinct answers, most frequent in the tier). Replaces the Jev rounding result. | Free | P4 |
-| 4 | New judges on the existing 417 MATH pools, no new generation. Local Qwen 3.5 9B: 5 sampled calls plus one probability from token log-probabilities, about 21k local calls. Optionally an API judge from another family, about 18k to 20k calls. | Local compute, plus API calls for the optional judge | Same-family objection; probabilities against more calls |
-| 5 | Preregistered replication: a generator from another family, about 1,400 to 1,500 fresh MATH problems with 64 answers each (about 96k short calls), 3 or 4 judges at about 30k calls each. Expected 600 to 700 mixed pools, enough for 80% power on a 3 to 4 point effect with Holm correction. | The main spend | Everything, on new data |
+| F1 | Rerun the 10-call cell with every subset of calls (`--combos` large enough to enumerate all 252), in both `selector_suite.py` and `gated.py`. | The middle-k numbers then agree across files. | Inconsistent numbers between result files |
+| F2 | Report accuracy on all 900 problems, not only the 417 mixed pools. Pools whose answers are all correct or all wrong score the same under every selector, so this needs no new calls. | The effects shrink by about 417/900: Luna's loss becomes about -1.6 points and Terra's gain about +3.4. Smaller, but honest and comparable with published Best-of-N numbers. | Filtered pools inflate the effect |
+| F3 | Held-out forecast against simple baselines. Fit on one half of the problems, score on the other half, for k = 3 to K. Baselines: A_2 carried flat; a line in 1/k through measured A_1 and A_2; the curve measured on the fitting half. Also an overdispersed prior for wrong answers (a two-component Beta mixture). | Whether the two-call model adds anything beyond the obvious extrapolations, and whether a better prior fixes the 10-call miss. | Forecast is in-sample and has no baseline |
+| F4 | Selector choice against a plain dev-set choice at equal calls: measure every selector on the fitting half using only 2 calls, pick the best, score on the other half. Add the combined and score-weighted selectors to the menu. | Whether the forecast-based choice is worth having. If it only ties the dev-set choice, drop it from the paper. | Gate adds nothing over a dev set |
+| F5 | Crossover across subgroups. Split the 417 pools by MATH level (1 to 5) and subject, and in each subgroup compare the predicted sign of A_5 - A_1 (from the crossover margin) with the measured one. | Many points on the crossover plot instead of two, with the same judges. | Crossover tested on only two judges |
+| F6 | N sweep. Subsample N = 8, 16, 32, 64 draws from each saved pool and recompute tie share, the identity terms, the crossover margin and A_5 - A_1. | How the hidden vote and the harm change with N, a new test of (a) and (b). | N fixed at 64 |
+| F7 | Calls against samples at equal compute, inside the saved draws: for example N = 32 with 2 calls against N = 64 with 1 call, for every selector, with total calls on each row. | Whether extra verifier calls or extra samples are the better use of a budget. | No compute-matched comparison |
 
-Do 1 to 3 first. They are free and they decide the framing.
+### Cheap: one new judge on the existing pools, no new generation
+
+| # | What | Cost | What it shows |
+|---|---|---|---|
+| C1 | Experiment 4: local Qwen 3.5 9B judge, 5 sampled calls plus one probability from token log-probabilities. | About 21k local calls, no API spend | A second model family, an open-weight judge and a continuous score, which tests whether the effect survives without ties. |
+| C2 | Astra and Sol as judges. Run 2 calls on every answer first, write down the forecast of A_3 to A_5 and the predicted sign, then run calls 3 to 5. | About 17.7k calls each, roughly 213M input tokens each | Two more points on the crossover plot at different judge quality, and a forecast made before the data exist. Same model family as Terra and Luna, so they do not answer the family question alone. |
+| C3 | One judge from a third, non-GPT family, same protocol as C2. | About 17.7k calls | Three families in total. |
+
+### Moderate
+
+| # | What | Cost | What it shows |
+|---|---|---|---|
+| M1 | 20 calls per answer for Luna and Terra on a held-out subset of about 150 pools (about 1,300 distinct answers), forecast from 2 calls fitted on the other pools. | About 15 x 1,300 x 2 = 39k calls | Whether the forecast extrapolates to k = 20. |
+
+### Expensive
+
+| # | What | Cost | What it shows |
+|---|---|---|---|
+| E1 | Experiment 5: preregistered replication with a generator from another family on about 1,400 to 1,500 fresh MATH problems, 3 or 4 judges. | About 96k generator calls and 100k to 140k verifier calls | Everything, on new data. |
+
+**Suggested order:** F1 to F7 (about a day of analysis), then C1, then C2 and C3 with the forecast
+written down after 2 calls, then M1. Run E1 only if the judges in C1 to C3 show that the effect
+matters for judges people would use.
 
 **Baselines in every table:** a single draw; plurality; a uniform pick over distinct answers;
 Best-of-N at k = 1 and k = 5 with the drawn, distinct and most-frequent tie-breaks; a score-weighted
@@ -84,5 +116,5 @@ two-call forecast: a test that says, before you pay, whether more verifier calls
 Best-of-N. If the forecast also fails, the fallback is an evaluation paper on the size of the
 selector artifact across judges, generators and benchmarks.
 
-Check these before claiming novelty for repeated verifier calls: FUSE (arXiv 2604.18547), LLM as a
+Check these before claiming novelty for repeated verifier calls: Chen et al. 2024, "Are More LLM Calls All You Need?" (accuracy that is not monotone in the number of calls, predicted from a small sample), FUSE (arXiv 2604.18547), LLM as a
 Verifier (arXiv 2607.05391) and Weaver (Saad-Falcon et al., NeurIPS 2025).
