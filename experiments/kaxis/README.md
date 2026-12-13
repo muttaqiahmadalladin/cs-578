@@ -102,6 +102,19 @@ this three ways:
 - on the ten-call MATH pools, whether calls from the two batches, collected on different days,
   agree as well as calls from the same batch.
 
+## Post hoc: let the forecast choose the selector
+
+```bash
+python -m experiments.kaxis.gated
+```
+
+Added after the first results, and labeled post hoc. For each judge and k, half the problems act as
+a labelled development set on which only two verifier calls are used. The script forecasts Best-of-N
+at k calls there and compares it with plurality on the same problems. It then uses whichever wins
+on the other half. It also reports the same choice made with all K calls on the development set,
+and the better of the two selectors in hindsight. The method needs correctness labels on the
+development problems.
+
 ## Experiment 3: the tie-rate dial
 
 ```bash
@@ -199,5 +212,6 @@ five calls per candidate, about 30,000 if the pools look like the main run's.
 - `PREREGISTRATION.md`: the template to fill in and commit before experiment 5 generates anything.
 - `data.py`: loads every saved pool and judge into one format.
 - `selectors.py`: the selectors, the decomposition and the bootstrap.
+- `gated.py`: post hoc, the selector chosen by the two-call forecast.
 - `backends.py`: model calls through the Codex CLI, LM Studio or any OpenAI-compatible API.
   API keys are read from environment variables and never written to disk.
