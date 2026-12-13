@@ -1,12 +1,17 @@
 """A local open-weight judge served by Ollama (http://127.0.0.1:11434), standard library only.
 
-Two kinds of request, both untruncated sampling at temperature 1 so that the token
-probabilities the server reports are the distribution the sampled calls are drawn from:
+Two kinds of request, both sampling at temperature 1 with no top-k/top-p/min-p truncation and the
+same reply-length cap (MAX_TOKENS), so that the token probabilities the server reports are the
+distribution the sampled calls are drawn from:
 
   sample(prompt, seed)        one chat call, the reply text (scored with parse_int like every judge)
-  score_tree(prompt)          the exact distribution of the integer reply, read from token
-                              log-probabilities by walking the digit prefix tree (Qwen tokenizers
-                              split numbers into single digits, so one position is not enough)
+  score_tree(prompt)          the exact distribution of the scored reply, read from token
+                              log-probabilities by following every likely reply to its end (Qwen
+                              tokenizers split numbers into single digits, so one position is not
+                              enough) and scoring it exactly as a sampled reply is scored
+
+Every response's load_duration is tracked in STATS, so a caller can tell when the model was
+reloaded (another client asked for another model) and the prefix cache was lost.
 
 `render` must reproduce the chat template exactly; `check_template` compares the first-position
 distribution of a raw request with that of a chat request and should be run before a long run.
@@ -19,11 +24,21 @@ import time
 import urllib.error
 import urllib.request
 
+from llm.tasks import parse_int
+
 HOST = "http://127.0.0.1:11434"
 OPTIONS = {"temperature": 1.0, "top_k": 0, "top_p": 1.0, "min_p": 0.0, "typical_p": 1.0,
            "repeat_penalty": 1.0, "presence_penalty": 0.0, "frequency_penalty": 0.0, "num_ctx": 2048}
 TOP = 20          # Ollama's maximum top_logprobs
 PRUNE = 1e-4      # prefixes with less probability than this are not expanded (their mass is reported)
+
+
+RELOAD_SECONDS = 1.0   # a request whose load_duration exceeds this reloaded the model (prefix cache lost)
+STATS = {"requests": 0, "reloads": 0, "max_load_seconds": 0.0}
+
+
+def reset_stats() -> None:
+    STATS.update(requests=0, reloads=0, max_load_seconds=0.0)
 
 
 def _post(path: str, body: dict, timeout: int = 900, tries: int = 6) -> dict:
@@ -32,7 +47,12 @@ def _post(path: str, body: dict, timeout: int = 900, tries: int = 6) -> dict:
         try:
             req = urllib.request.Request(HOST + path, data=data, headers={"Content-Type": "application/json"})
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return json.load(r)
+                out = json.load(r)
+            load = (out.get("load_duration") or 0) / 1e9
+            STATS["requests"] += 1
+            STATS["reloads"] += load > RELOAD_SECONDS
+            STATS["max_load_seconds"] = max(STATS["max_load_seconds"], round(load, 3))
+            return out
         except (urllib.error.URLError, ConnectionError, TimeoutError) as e:
             if attempt == tries - 1:
                 raise
@@ -55,7 +75,8 @@ def render(prompt: str, thinking: bool) -> str:
     return head + ("<think>\n\n</think>\n\n" if thinking else "")
 
 
-def sample(model: str, prompt: str, seed: int, thinking: bool, num_predict: int = 16) -> dict:
+def sample(model: str, prompt: str, seed: int, thinking: bool, num_predict: int | None = None) -> dict:
+    num_predict = MAX_TOKENS if num_predict is None else num_predict
     body = {"model": model, "messages": [{"role": "user", "content": prompt}], "stream": False,
             "keep_alive": "60m", "options": dict(OPTIONS, seed=seed, num_predict=num_predict)}
     if thinking:
@@ -83,16 +104,23 @@ def first_position(model: str, prompt: str, thinking: bool, raw: bool) -> dict:
     return {t["token"]: math.exp(t["logprob"]) for t in r["logprobs"][0]["top_logprobs"]}
 
 
+CACHE_RESET_PROMPT = "0"
+
+
 def warm(model: str, prompt: str, think_block: bool) -> None:
-    """Put the prompt in Ollama's prefix cache and discard the reply.
+    """Put the prompt in Ollama's prefix cache, the same way for every candidate.
 
     The first request on a new prompt computes it in one batch; later requests reuse the cache,
     and on this GPU the two paths give next-token probabilities that differ by up to about 0.03.
     Every measured request for a candidate is therefore made after this warm-up, so the logit tree
     and the sampled calls see the same numbers (cached raw and cached chat requests agree exactly).
+    A fixed unrelated prompt is evaluated first, so that the candidate's prompt is always computed
+    from the same cached state (only the chat header shared) and not from whatever the previous
+    candidate left in the cache: a candidate's numbers do not depend on the order of the run.
     """
-    _post("/api/generate", {"model": model, "prompt": render(prompt, think_block), "raw": True, "stream": False,
-                            "keep_alive": "60m", "options": dict(OPTIONS, seed=0, num_predict=1)})
+    for p in (CACHE_RESET_PROMPT, prompt):
+        _post("/api/generate", {"model": model, "prompt": render(p, think_block), "raw": True, "stream": False,
+                                "keep_alive": "60m", "options": dict(OPTIONS, seed=0, num_predict=1)})
 
 
 def check_template(model: str, prompt: str, thinking: bool, think_block: bool | None = None) -> float:
@@ -145,61 +173,71 @@ def _next(model: str, text: str) -> tuple[list[tuple[str, float]], bool]:
     return [("", 1.0)], True
 
 
-def score_tree(model: str, prompt: str, think_block: bool) -> dict:
-    """Distribution over the integer score 0..100 (values above 100 clipped, as parse_int + clip do).
+MAX_TOKENS = 64   # reply length cap, the same for sampled calls (num_predict) and for the tree
 
-    A reply that starts with a non-digit token is 'invalid' mass; probability outside the top 20
-    alternatives at any expanded node, and prefixes below PRUNE, are 'unseen' mass.
+
+def score(text: str) -> int | None:
+    """The score a sampled reply gets: parse_int, clipped to 0..100 (as revision_checks.load_votes)."""
+    v = parse_int(text)
+    return None if v is None else min(max(v, 0), 100)
+
+
+def score_tree(model: str, prompt: str, think_block: bool) -> dict:
+    """Exact distribution of score(reply) for one call, read from token probabilities.
+
+    The tree is over whole replies: every token sequence whose probability is at least PRUNE is
+    followed until end of turn, and the finished reply is scored with `score`, exactly as a sampled
+    reply is. Replies that `score` cannot read are 'invalid' mass (a sampled call would be asked
+    again, so the distribution is renormalised over valid replies); probability outside the 20
+    reported alternatives and sequences below PRUNE are 'unseen' mass; sequences still open after
+    MAX_TOKENS tokens are 'truncated' mass. Greedy decoding follows the most probable token.
     """
     base = render(prompt, think_block)
+    cache: dict[str, list[tuple[str, float]]] = {}
+    counts = {"calls": 0, "eos_assumed": 0}
+
+    def nxt(text: str):
+        if text not in cache:
+            alts, assumed = _next(model, base + text)
+            cache[text] = alts
+            counts["calls"] += 1
+            counts["eos_assumed"] += assumed
+        return cache[text]
+
     dist: dict[int, float] = {}
-    invalid = unseen = 0.0
-    calls = eos_assumed = 0
-    seen_alts: dict[str, list[tuple[str, float]]] = {}
-    stack = [("", 1.0)]
+    invalid = unseen = truncated = 0.0
+    stack = [("", 1.0, 0)]
     while stack:
-        prefix, p = stack.pop()
-        if prefix and p < PRUNE:
-            unseen += p
-            continue
-        alts, assumed = _next(model, base + prefix)
-        eos_assumed += assumed
-        seen_alts[prefix] = alts
-        calls += 1
-        seen = sum(q for _, q in alts)
-        unseen += p * max(0.0, 1.0 - seen)
+        text, p, depth = stack.pop()
+        alts = nxt(text)
+        unseen += p * max(0.0, 1.0 - sum(q for _, q in alts))
         for tok, q in alts:
             mass = p * q
-            t = tok.strip() if not prefix else tok
-            if t.isdigit() and t:
-                s = prefix + t
-                if len(s) >= 4:                       # 1000 or more: clipped to 100
-                    dist[100] = dist.get(100, 0.0) + mass
+            if tok == "":                                   # end of turn: the reply is finished
+                v = score(text)
+                if v is None:
+                    invalid += mass
                 else:
-                    stack.append((s, mass))
-            elif prefix:
-                v = min(int(prefix), 100)
-                dist[v] = dist.get(v, 0.0) + mass
+                    dist[v] = dist.get(v, 0.0) + mass
+            elif mass < PRUNE:
+                unseen += mass
+            elif depth + 1 >= MAX_TOKENS:
+                truncated += mass
             else:
-                invalid += mass
+                stack.append((text + tok, mass, depth + 1))
     valid = sum(dist.values())
     norm = {v: q / valid for v, q in sorted(dist.items())} if valid > 0 else {}
     expected = sum(v * q for v, q in norm.items()) if norm else None
-    # greedy decoding: follow the most probable token from the root
-    greedy, prefix = None, ""
-    while prefix in seen_alts:
-        tok = max(seen_alts[prefix], key=lambda a: a[1])[0]
-        t = tok.strip() if not prefix else tok
-        if t.isdigit() and t and len(prefix + t) < 4:
-            prefix += t
-            continue
-        greedy = min(int(prefix), 100) if prefix else None
-        if t.isdigit() and t:
-            greedy = 100
-        break
-    else:
-        greedy = min(int(prefix), 100) if prefix else None
+
+    greedy, text = None, ""
+    for _ in range(MAX_TOKENS):
+        tok = max(nxt(text), key=lambda a: a[1])[0]
+        if tok == "":
+            greedy = score(text)
+            break
+        text += tok
     return {"dist": {str(v): round(q, 8) for v, q in norm.items() if q > 1e-6},
             "valid_mass": round(valid, 8), "invalid_mass": round(invalid, 8), "unseen_mass": round(unseen, 8),
-            "expected": expected, "mode": max(norm, key=norm.get) if norm else None,
-            "greedy": greedy, "tree_calls": calls, "eos_assumed": eos_assumed}
+            "truncated_mass": round(truncated, 8), "expected": expected,
+            "mode": max(norm, key=norm.get) if norm else None, "greedy": greedy, "greedy_text": text,
+            "tree_calls": counts["calls"], "eos_assumed": counts["eos_assumed"]}

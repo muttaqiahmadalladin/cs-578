@@ -12,13 +12,17 @@ candidate it collects, in this order:
   logits_<slug>.jsonl   one row per candidate: the exact distribution of the 0-100 reply from one
                         call's token probabilities (llm.ollama.score_tree), its mean ("expected"),
                         mode and the greedy reply;
-  votes_<slug>.jsonl    five sampled calls at temperature 1, untruncated, with the same ids
+  votes_<slug>.jsonl    five sampled calls at temperature 1, no top-k/top-p truncation, replies
+                        capped at llm.ollama.MAX_TOKENS tokens (a reply with no integer is asked
+                        again up to three times; every attempt is saved), with the same ids
                         (<pid>_v<sha1(key)[:12]>_k<j>) and fields as the GPT vote files, so the
                         existing loaders (revision_checks.load_votes, tie_audit.load) read them.
 
 The two files are separate so no loader can mistake a probability-derived score for a sampled
-vote. Every row records the model tag, digest, Ollama version and sampler options. A rerun skips
-saved work, so the run can be stopped and resumed. Whole candidates are finished one at a time
+vote. Every row records the model tag, digest, Ollama version and sampler options. A candidate is
+written only after it is complete and only if the model stayed loaded while it was computed
+(Ollama's load_duration); otherwise it is recomputed. Nothing else may use Ollama during a run.
+A rerun skips saved work, so the run can be stopped and resumed. Whole candidates are finished one at a time
 and pools are visited in a fixed order, so a stopped run leaves a fixed set of complete pools.
 The analysis plan for these data is data/math/ANALYSIS_PLAN_OPEN_JUDGE.md.
 """
@@ -35,6 +39,8 @@ from llm.tasks import Math500
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "math"
 CALLS = 5
+PARSE_RETRIES = 3    # a reply with no integer is asked again, with a new recorded seed (ANALYSIS_PLAN.md)
+RELOAD_RETRIES = 3   # a candidate computed while the model was reloaded is recomputed
 
 
 def slug(model: str) -> str:
@@ -114,26 +120,44 @@ def collect(args):
             or any(f"{vid(c[0], c[1])}_k{k}" not in have_votes for k in range(CALLS))]
     print(f"{args.set}: {len(cands)} candidates, {len(todo)} left; {args.model} {meta['digest'][:12]} "
           f"ollama {meta['ollama_version']} -> {folder.relative_to(ROOT)}", flush=True)
-    t0, opts = time.time(), dict(ollama.OPTIONS)
+    t0, opts = time.time(), dict(ollama.OPTIONS, num_predict=ollama.MAX_TOKENS)
+    tree_opts = {"tree_temperature": ollama.TREE_TEMPERATURE, "top": ollama.TOP, "prune": ollama.PRUNE,
+                 "max_tokens": ollama.MAX_TOKENS, "cache_reset_prompt": ollama.CACHE_RESET_PROMPT}
     with open(votes_path, "a", encoding="utf-8") as fv, open(logits_path, "a", encoding="utf-8") as fl:
         for n, (pid, key, prompt) in enumerate(todo, 1):
             base = vid(pid, key)
-            ollama.warm(args.model, prompt, think_block)
-            if base not in have_logits:
-                tree = ollama.score_tree(args.model, prompt, think_block)
+            for attempt in range(RELOAD_RETRIES + 1):
+                # A whole candidate is computed in memory and written only if the model stayed
+                # loaded throughout, so every saved number comes from the same cached prompt.
+                ollama.reset_stats()
+                ollama.warm(args.model, prompt, think_block)
+                tree = ollama.score_tree(args.model, prompt, think_block) if base not in have_logits else None
+                rows = []
+                for k in range(CALLS):
+                    jid = f"{base}_k{k}"
+                    if jid in have_votes:
+                        continue
+                    for retry in range(PARSE_RETRIES + 1):
+                        tail = "" if retry == 0 else f"_r{retry}"
+                        seed = int(hashlib.sha1((jid + tail).encode()).hexdigest()[:8], 16)
+                        r = ollama.sample(args.model, prompt, seed, meta["thinking"])
+                        rows.append({"id": jid, "pid": pid, "key": key, **r, "num_turns": 1, "seed": seed,
+                                     "parse_retry": retry, **tag, "options": opts})
+                        if ollama.score(r["response"]) is not None:
+                            break
+                if ollama.STATS["reloads"] == 0:
+                    break
+                print(f"  model reloaded during {base} (load {ollama.STATS['max_load_seconds']} s); "
+                      f"candidate recomputed", flush=True)
+            else:
+                raise SystemExit(f"the model kept reloading during {base}: is another client using Ollama?")
+            if tree is not None:
                 fl.write(json.dumps({"id": base, "pid": pid, "key": key, **tree, **tag, "options": opts,
-                                     "tree_temperature": ollama.TREE_TEMPERATURE, "top": ollama.TOP,
-                                     "prune": ollama.PRUNE}) + "\n")
+                                     **tree_opts, "requests": ollama.STATS["requests"]}) + "\n")
                 fl.flush()
-            for k in range(CALLS):
-                jid = f"{base}_k{k}"
-                if jid in have_votes:
-                    continue
-                seed = int(hashlib.sha1(jid.encode()).hexdigest()[:8], 16)
-                r = ollama.sample(args.model, prompt, seed, meta["thinking"])
-                fv.write(json.dumps({"id": jid, "pid": pid, "key": key, **r, "num_turns": 1, "seed": seed,
-                                     **tag, "options": opts}) + "\n")
-                fv.flush()
+            for row in rows:
+                fv.write(json.dumps(row) + "\n")
+            fv.flush()
             if n % 25 == 0 or n == len(todo):
                 rate = (time.time() - t0) / n
                 print(f"  {n}/{len(todo)} candidates, {rate:.2f} s each, about "
