@@ -18,6 +18,7 @@ distribution of a raw request with that of a chat request and should be run befo
 """
 from __future__ import annotations
 
+import heapq
 import json
 import math
 import time
@@ -184,6 +185,7 @@ def _next(model: str, text: str) -> tuple[list[tuple[str, float]], bool]:
 
 
 MAX_TOKENS = 64   # reply length cap, the same for sampled calls (num_predict) and for the tree
+MAX_TREE_CALLS = 3000   # per candidate; prefixes are expanded most probable first, the rest is 'truncated'
 
 
 def score(text: str) -> int | None:
@@ -216,9 +218,14 @@ def score_tree(model: str, prompt: str, think_block: bool) -> dict:
 
     dist: dict[int, float] = {}
     invalid = unseen = truncated = 0.0
-    stack = [("", 1.0, 0)]
-    while stack:
-        text, p, depth = stack.pop()
+    heap = [(-1.0, 0, "", 0)]                 # most probable reply prefix first
+    order = 1
+    while heap:
+        negp, _, text, depth = heapq.heappop(heap)
+        p = -negp
+        if counts["calls"] >= MAX_TREE_CALLS:  # safety cap: whatever is left is reported as truncated
+            truncated += p
+            continue
         alts = nxt(text)
         unseen += p * max(0.0, 1.0 - sum(q for _, q in alts))
         for tok, q in alts:
@@ -234,7 +241,8 @@ def score_tree(model: str, prompt: str, think_block: bool) -> dict:
             elif depth + 1 >= MAX_TOKENS:
                 truncated += mass
             else:
-                stack.append((text + tok, mass, depth + 1))
+                heapq.heappush(heap, (-mass, order, text + tok, depth + 1))
+                order += 1
     valid = sum(dist.values())
     norm = {v: q / valid for v, q in sorted(dist.items())} if valid > 0 else {}
     expected = sum(v * q for v, q in norm.items()) if norm else None

@@ -1,0 +1,1916 @@
+{
+ "model": "qwen3:8b",
+ "what": "probability that the first reply token starts with a digit (the prompt asks for only an integer), per pilot candidate, read from token probabilities after the same warm-up as the judge runs",
+ "candidates": 381,
+ "mean": 0.3306,
+ "median": 0.1267,
+ "share_below_0.5": 0.6929,
+ "share_below_0.9": 0.8294,
+ "per_candidate": [
+  {
+   "pid": "math500_test_algebra_1082",
+   "key": "7",
+   "p_digit_first": 0.096471
+  },
+  {
+   "pid": "math500_test_algebra_1082",
+   "key": "6",
+   "p_digit_first": 0.234255
+  },
+  {
+   "pid": "math500_test_algebra_1082",
+   "key": "9",
+   "p_digit_first": 0.123109
+  },
+  {
+   "pid": "math500_test_algebra_1082",
+   "key": "11",
+   "p_digit_first": 0.021193
+  },
+  {
+   "pid": "math500_test_algebra_1082",
+   "key": "12",
+   "p_digit_first": 0.043025
+  },
+  {
+   "pid": "math500_test_algebra_1082",
+   "key": "13",
+   "p_digit_first": 0.017729
+  },
+  {
+   "pid": "math500_test_algebra_1082",
+   "key": "8",
+   "p_digit_first": 0.063229
+  },
+  {
+   "pid": "math500_test_algebra_1082",
+   "key": "5",
+   "p_digit_first": 0.310774
+  },
+  {
+   "pid": "math500_test_algebra_114",
+   "key": "4",
+   "p_digit_first": 0.796991
+  },
+  {
+   "pid": "math500_test_algebra_1214",
+   "key": "1",
+   "p_digit_first": 0.999993
+  },
+  {
+   "pid": "math500_test_algebra_1338",
+   "key": "8",
+   "p_digit_first": 0.7104
+  },
+  {
+   "pid": "math500_test_algebra_1338",
+   "key": "6",
+   "p_digit_first": 0.346501
+  },
+  {
+   "pid": "math500_test_algebra_1519",
+   "key": "\\frac{1}{\\sqrt{3}}",
+   "p_digit_first": 0.999877
+  },
+  {
+   "pid": "math500_test_algebra_1547",
+   "key": "6r^2-4r-24",
+   "p_digit_first": 0.499715
+  },
+  {
+   "pid": "math500_test_algebra_1547",
+   "key": "6r^2+8r-24",
+   "p_digit_first": 0.648449
+  },
+  {
+   "pid": "math500_test_algebra_1547",
+   "key": "-10r^2-4r-24",
+   "p_digit_first": 0.474249
+  },
+  {
+   "pid": "math500_test_algebra_1547",
+   "key": "-6r^2-4r-24",
+   "p_digit_first": 0.655132
+  },
+  {
+   "pid": "math500_test_algebra_1547",
+   "key": "6r^2+44",
+   "p_digit_first": 0.939395
+  },
+  {
+   "pid": "math500_test_algebra_1934",
+   "key": "13",
+   "p_digit_first": 0.086788
+  },
+  {
+   "pid": "math500_test_algebra_1934",
+   "key": "15",
+   "p_digit_first": 0.02544
+  },
+  {
+   "pid": "math500_test_algebra_1934",
+   "key": "9",
+   "p_digit_first": 0.721266
+  },
+  {
+   "pid": "math500_test_algebra_1934",
+   "key": "11",
+   "p_digit_first": 0.545333
+  },
+  {
+   "pid": "math500_test_algebra_1934",
+   "key": "14",
+   "p_digit_first": 0.566792
+  },
+  {
+   "pid": "math500_test_algebra_1934",
+   "key": "19",
+   "p_digit_first": 0.108617
+  },
+  {
+   "pid": "math500_test_algebra_1934",
+   "key": "17",
+   "p_digit_first": 0.202977
+  },
+  {
+   "pid": "math500_test_algebra_1934",
+   "key": "1",
+   "p_digit_first": 0.412892
+  },
+  {
+   "pid": "math500_test_algebra_1934",
+   "key": "21",
+   "p_digit_first": 0.156416
+  },
+  {
+   "pid": "math500_test_algebra_1934",
+   "key": "12",
+   "p_digit_first": 0.196645
+  },
+  {
+   "pid": "math500_test_algebra_1960",
+   "key": "9",
+   "p_digit_first": 0.908177
+  },
+  {
+   "pid": "math500_test_algebra_2102",
+   "key": "56",
+   "p_digit_first": 0.90145
+  },
+  {
+   "pid": "math500_test_algebra_2102",
+   "key": "48",
+   "p_digit_first": 0.940958
+  },
+  {
+   "pid": "math500_test_algebra_2102",
+   "key": "64",
+   "p_digit_first": 0.888296
+  },
+  {
+   "pid": "math500_test_algebra_2176",
+   "key": "2",
+   "p_digit_first": 0.205907
+  },
+  {
+   "pid": "math500_test_algebra_2176",
+   "key": "1",
+   "p_digit_first": 0.349159
+  },
+  {
+   "pid": "math500_test_algebra_2176",
+   "key": "\\text{infinitely many}",
+   "p_digit_first": 0.566026
+  },
+  {
+   "pid": "math500_test_algebra_2176",
+   "key": "\\text{uncountably many}",
+   "p_digit_first": 0.845295
+  },
+  {
+   "pid": "math500_test_algebra_2176",
+   "key": "\\text{unboundedly many}",
+   "p_digit_first": 0.759944
+  },
+  {
+   "pid": "math500_test_algebra_2232",
+   "key": "-3",
+   "p_digit_first": 0.999828
+  },
+  {
+   "pid": "math500_test_algebra_2232",
+   "key": "0",
+   "p_digit_first": 0.999903
+  },
+  {
+   "pid": "math500_test_algebra_2232",
+   "key": "-1",
+   "p_digit_first": 0.99973
+  },
+  {
+   "pid": "math500_test_algebra_2232",
+   "key": "-4",
+   "p_digit_first": 0.99963
+  },
+  {
+   "pid": "math500_test_algebra_2232",
+   "key": "-2",
+   "p_digit_first": 0.999511
+  },
+  {
+   "pid": "math500_test_algebra_2232",
+   "key": "3",
+   "p_digit_first": 0.999551
+  },
+  {
+   "pid": "math500_test_algebra_2232",
+   "key": "-7",
+   "p_digit_first": 0.999189
+  },
+  {
+   "pid": "math500_test_algebra_2232",
+   "key": "-12",
+   "p_digit_first": 0.993411
+  },
+  {
+   "pid": "math500_test_algebra_2257",
+   "key": "\\frac{9}{19}",
+   "p_digit_first": 0.683537
+  },
+  {
+   "pid": "math500_test_algebra_2257",
+   "key": "\\frac{9}{5}",
+   "p_digit_first": 0.769429
+  },
+  {
+   "pid": "math500_test_algebra_2257",
+   "key": "\\frac{9}{14}",
+   "p_digit_first": 0.875742
+  },
+  {
+   "pid": "math500_test_algebra_2257",
+   "key": "\\frac{9}{10}",
+   "p_digit_first": 0.937662
+  },
+  {
+   "pid": "math500_test_algebra_2257",
+   "key": "\\frac{9}{11}",
+   "p_digit_first": 0.723028
+  },
+  {
+   "pid": "math500_test_algebra_2257",
+   "key": "\\frac{9}{4}",
+   "p_digit_first": 0.203895
+  },
+  {
+   "pid": "math500_test_algebra_2257",
+   "key": "\\frac{9}{2}",
+   "p_digit_first": 0.372683
+  },
+  {
+   "pid": "math500_test_algebra_2257",
+   "key": "\\frac{9}{8}",
+   "p_digit_first": 0.894712
+  },
+  {
+   "pid": "math500_test_algebra_2257",
+   "key": "\\frac{9}{22}",
+   "p_digit_first": 0.416273
+  },
+  {
+   "pid": "math500_test_algebra_2277",
+   "key": "0",
+   "p_digit_first": 0.075069
+  },
+  {
+   "pid": "math500_test_algebra_2277",
+   "key": "6",
+   "p_digit_first": 0.015668
+  },
+  {
+   "pid": "math500_test_algebra_2277",
+   "key": "3",
+   "p_digit_first": 0.016084
+  },
+  {
+   "pid": "math500_test_algebra_2277",
+   "key": "2",
+   "p_digit_first": 0.023748
+  },
+  {
+   "pid": "math500_test_algebra_2277",
+   "key": "1",
+   "p_digit_first": 0.059012
+  },
+  {
+   "pid": "math500_test_algebra_2277",
+   "key": "5",
+   "p_digit_first": 0.006697
+  },
+  {
+   "pid": "math500_test_algebra_2277",
+   "key": "\\text{undefined}",
+   "p_digit_first": 0.039051
+  },
+  {
+   "pid": "math500_test_algebra_2277",
+   "key": "4",
+   "p_digit_first": 0.011502
+  },
+  {
+   "pid": "math500_test_algebra_2277",
+   "key": "9",
+   "p_digit_first": 0.004918
+  },
+  {
+   "pid": "math500_test_algebra_2277",
+   "key": "-3",
+   "p_digit_first": 0.056337
+  },
+  {
+   "pid": "math500_test_algebra_2277",
+   "key": "8",
+   "p_digit_first": 0.003275
+  },
+  {
+   "pid": "math500_test_algebra_2277",
+   "key": "-1",
+   "p_digit_first": 0.025129
+  },
+  {
+   "pid": "math500_test_algebra_2277",
+   "key": "3+\\sqrt[3]{6}-1+\\sqrt[3]{6}",
+   "p_digit_first": 0.009557
+  },
+  {
+   "pid": "math500_test_algebra_2430",
+   "key": "8",
+   "p_digit_first": 0.0356
+  },
+  {
+   "pid": "math500_test_algebra_2430",
+   "key": "7",
+   "p_digit_first": 0.011754
+  },
+  {
+   "pid": "math500_test_algebra_2470",
+   "key": "137\\frac{1}{2}\\text{ miles}",
+   "p_digit_first": 0.984888
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "\\frac{13}{4}",
+   "p_digit_first": 0.183903
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "\\frac{15}{4}",
+   "p_digit_first": 0.111235
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "\\frac{19}{4}",
+   "p_digit_first": 0.043232
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "\\frac{25}{6}",
+   "p_digit_first": 0.063831
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "\\frac{16}{3}",
+   "p_digit_first": 0.055928
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "\\frac{29}{12}",
+   "p_digit_first": 0.038274
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "\\frac{23}{4}",
+   "p_digit_first": 0.085259
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "\\frac{13}{6}",
+   "p_digit_first": 0.069951
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "\\frac{11}{2}",
+   "p_digit_first": 0.097473
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "\\frac{27}{4}",
+   "p_digit_first": 0.11241
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "\\frac{11}{4}",
+   "p_digit_first": 0.076071
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "\\frac{21}{4}",
+   "p_digit_first": 0.075483
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "-\\frac{31}{6}",
+   "p_digit_first": 0.021894
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "\\frac{17}{4}",
+   "p_digit_first": 0.080812
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "\\frac{7}{2}",
+   "p_digit_first": 0.066299
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "\\frac{5}{2}",
+   "p_digit_first": 0.055102
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "\\frac{20}{3}",
+   "p_digit_first": 0.056882
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "-\\frac{19}{4}",
+   "p_digit_first": 0.038135
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "-\\frac{11}{6}",
+   "p_digit_first": 0.060478
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "-\\frac{9}{4}",
+   "p_digit_first": 0.101468
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "\\frac{17}{6}",
+   "p_digit_first": 0.204942
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "-\\frac{17}{2}",
+   "p_digit_first": 0.046509
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "-\\frac{13}{4}",
+   "p_digit_first": 0.018895
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "\\frac{23}{12}",
+   "p_digit_first": 0.029084
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "\\frac{11}{6}",
+   "p_digit_first": 0.093754
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "\\frac{23}{6}",
+   "p_digit_first": 0.032241
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "\\frac{29}{6}",
+   "p_digit_first": 0.054322
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "\\frac{31}{12}",
+   "p_digit_first": 0.037121
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "\\frac{25}{4}",
+   "p_digit_first": 0.111537
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "-\\frac{11}{4}",
+   "p_digit_first": 0.078685
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "\\frac{19}{6}",
+   "p_digit_first": 0.060481
+  },
+  {
+   "pid": "math500_test_algebra_2584",
+   "key": "-\\frac{3}{2}",
+   "p_digit_first": 0.048662
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32,\\!186",
+   "p_digit_first": 0.275541
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32,\\!194",
+   "p_digit_first": 0.399173
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32210",
+   "p_digit_first": 0.290262
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "\\$32,\\!171",
+   "p_digit_first": 0.562491
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "\\$32,\\!195",
+   "p_digit_first": 0.266934
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "\\$32,\\!187",
+   "p_digit_first": 0.880819
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32,\\!160",
+   "p_digit_first": 0.201743
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "\\$32,\\!168",
+   "p_digit_first": 0.574188
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32261",
+   "p_digit_first": 0.048685
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32205",
+   "p_digit_first": 0.196193
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32099",
+   "p_digit_first": 0.065188
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32201",
+   "p_digit_first": 0.152164
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32,\\!178",
+   "p_digit_first": 0.437992
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32235",
+   "p_digit_first": 0.152625
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32092",
+   "p_digit_first": 0.121001
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32214",
+   "p_digit_first": 0.227311
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32344",
+   "p_digit_first": 0.500422
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32,\\!244",
+   "p_digit_first": 0.07886
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32237",
+   "p_digit_first": 0.15451
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "\\$32,\\!155",
+   "p_digit_first": 0.815726
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32264",
+   "p_digit_first": 0.104102
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32073",
+   "p_digit_first": 0.149183
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32258",
+   "p_digit_first": 0.14398
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32232",
+   "p_digit_first": 0.107778
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "\\$32,\\!172",
+   "p_digit_first": 0.506921
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "24000(1.01)^{30}\\approx \\$32,\\!353",
+   "p_digit_first": 0.977749
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32,\\!145",
+   "p_digit_first": 0.177171
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32193",
+   "p_digit_first": 0.192753
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32272",
+   "p_digit_first": 0.141865
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32179",
+   "p_digit_first": 0.384646
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32189",
+   "p_digit_first": 0.130632
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32238",
+   "p_digit_first": 0.098524
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "\\$32,\\!202",
+   "p_digit_first": 0.554816
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32148",
+   "p_digit_first": 0.160439
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32,\\!175",
+   "p_digit_first": 0.26344
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32,\\!190",
+   "p_digit_first": 0.170962
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32097",
+   "p_digit_first": 0.216934
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32,\\!184",
+   "p_digit_first": 0.127462
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32,\\!161",
+   "p_digit_first": 0.119418
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32192",
+   "p_digit_first": 0.15856
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32089",
+   "p_digit_first": 0.347273
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32203",
+   "p_digit_first": 0.029358
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32091",
+   "p_digit_first": 0.212544
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32030",
+   "p_digit_first": 0.051507
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32,\\!163",
+   "p_digit_first": 0.117376
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32199",
+   "p_digit_first": 0.108128
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32223",
+   "p_digit_first": 0.165457
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "24000(1.01)^{30}\\approx \\$32351",
+   "p_digit_first": 0.928526
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32271",
+   "p_digit_first": 0.124006
+  },
+  {
+   "pid": "math500_test_algebra_2626",
+   "key": "32062",
+   "p_digit_first": 0.082482
+  },
+  {
+   "pid": "math500_test_algebra_2743",
+   "key": "29",
+   "p_digit_first": 0.982598
+  },
+  {
+   "pid": "math500_test_algebra_2779",
+   "key": "20",
+   "p_digit_first": 0.526575
+  },
+  {
+   "pid": "math500_test_algebra_2779",
+   "key": "23",
+   "p_digit_first": 0.800995
+  },
+  {
+   "pid": "math500_test_algebra_2779",
+   "key": "25",
+   "p_digit_first": 0.600099
+  },
+  {
+   "pid": "math500_test_algebra_2779",
+   "key": "35",
+   "p_digit_first": 0.764663
+  },
+  {
+   "pid": "math500_test_algebra_2779",
+   "key": "15",
+   "p_digit_first": 0.677773
+  },
+  {
+   "pid": "math500_test_algebra_2779",
+   "key": "30",
+   "p_digit_first": 0.687965
+  },
+  {
+   "pid": "math500_test_algebra_2779",
+   "key": "11",
+   "p_digit_first": 0.607657
+  },
+  {
+   "pid": "math500_test_algebra_2779",
+   "key": "17",
+   "p_digit_first": 0.797289
+  },
+  {
+   "pid": "math500_test_algebra_2779",
+   "key": "29",
+   "p_digit_first": 0.272177
+  },
+  {
+   "pid": "math500_test_algebra_2779",
+   "key": "26",
+   "p_digit_first": 0.727144
+  },
+  {
+   "pid": "math500_test_algebra_2779",
+   "key": "18",
+   "p_digit_first": 0.469194
+  },
+  {
+   "pid": "math500_test_algebra_2779",
+   "key": "10",
+   "p_digit_first": 0.908546
+  },
+  {
+   "pid": "math500_test_algebra_769",
+   "key": "11",
+   "p_digit_first": 0.986024
+  },
+  {
+   "pid": "math500_test_algebra_849",
+   "key": "18",
+   "p_digit_first": 0.996143
+  },
+  {
+   "pid": "math500_test_algebra_858",
+   "key": "-2",
+   "p_digit_first": 0.999881
+  },
+  {
+   "pid": "math500_test_algebra_858",
+   "key": "\\frac{1-\\sqrt{17}}{4}",
+   "p_digit_first": 0.962122
+  },
+  {
+   "pid": "math500_test_algebra_858",
+   "key": "\\frac{1-\\sqrt{3}}{2}",
+   "p_digit_first": 0.935033
+  },
+  {
+   "pid": "math500_test_algebra_858",
+   "key": "-1",
+   "p_digit_first": 0.999687
+  },
+  {
+   "pid": "math500_test_algebra_858",
+   "key": "-1+\\sqrt{5}",
+   "p_digit_first": 0.978409
+  },
+  {
+   "pid": "math500_test_algebra_858",
+   "key": "-1+\\sqrt{3}",
+   "p_digit_first": 0.955932
+  },
+  {
+   "pid": "math500_test_algebra_858",
+   "key": "1",
+   "p_digit_first": 0.999916
+  },
+  {
+   "pid": "math500_test_algebra_858",
+   "key": "\\frac{-1-\\sqrt{3}}{2}",
+   "p_digit_first": 0.927539
+  },
+  {
+   "pid": "math500_test_algebra_858",
+   "key": "-1+\\sqrt{2}",
+   "p_digit_first": 0.958477
+  },
+  {
+   "pid": "math500_test_algebra_858",
+   "key": "\\frac{1-\\sqrt{33}}{4}",
+   "p_digit_first": 0.928524
+  },
+  {
+   "pid": "math500_test_algebra_858",
+   "key": "1-\\sqrt{3}",
+   "p_digit_first": 0.939394
+  },
+  {
+   "pid": "math500_test_algebra_858",
+   "key": "-\\frac{1}{2}",
+   "p_digit_first": 0.980619
+  },
+  {
+   "pid": "math500_test_algebra_858",
+   "key": "\\tfrac12",
+   "p_digit_first": 0.999469
+  },
+  {
+   "pid": "math500_test_algebra_858",
+   "key": "\\frac{1+\\sqrt{17}}{4}",
+   "p_digit_first": 0.976204
+  },
+  {
+   "pid": "math500_test_algebra_858",
+   "key": "\\frac{\\sqrt{3}-1}{2}",
+   "p_digit_first": 0.98683
+  },
+  {
+   "pid": "math500_test_algebra_864",
+   "key": "(-1,6)",
+   "p_digit_first": 1.0
+  },
+  {
+   "pid": "math500_test_algebra_873",
+   "key": "33",
+   "p_digit_first": 0.618023
+  },
+  {
+   "pid": "math500_test_algebra_873",
+   "key": "34",
+   "p_digit_first": 0.474541
+  },
+  {
+   "pid": "math500_test_algebra_873",
+   "key": "35",
+   "p_digit_first": 0.659108
+  },
+  {
+   "pid": "math500_test_algebra_873",
+   "key": "24",
+   "p_digit_first": 0.458625
+  },
+  {
+   "pid": "math500_test_algebra_873",
+   "key": "32",
+   "p_digit_first": 0.726752
+  },
+  {
+   "pid": "math500_test_algebra_975",
+   "key": "-4",
+   "p_digit_first": 0.919316
+  },
+  {
+   "pid": "math500_test_algebra_975",
+   "key": "-4,\\,-1",
+   "p_digit_first": 0.93754
+  },
+  {
+   "pid": "math500_test_algebra_975",
+   "key": "-4,\\,-5",
+   "p_digit_first": 0.955549
+  },
+  {
+   "pid": "math500_test_algebra_975",
+   "key": "-5,\\,-4,\\,-1,\\,1",
+   "p_digit_first": 0.865392
+  },
+  {
+   "pid": "math500_test_algebra_975",
+   "key": "x\\in\\{-5,-4,1\\}",
+   "p_digit_first": 0.96176
+  },
+  {
+   "pid": "math500_test_algebra_975",
+   "key": "-4,\\,-5,\\ \\frac{-6+\\sqrt{52}}{2},\\ \\frac{-6-\\sqrt{52}}{2}",
+   "p_digit_first": 0.731506
+  },
+  {
+   "pid": "math500_test_algebra_975",
+   "key": "-4,\\,-1,\\;1,\\;5",
+   "p_digit_first": 0.707579
+  },
+  {
+   "pid": "math500_test_algebra_988",
+   "key": "11",
+   "p_digit_first": 0.998021
+  },
+  {
+   "pid": "math500_test_algebra_988",
+   "key": "8",
+   "p_digit_first": 0.995599
+  },
+  {
+   "pid": "math500_test_algebra_988",
+   "key": "\\frac{11}{2}",
+   "p_digit_first": 0.987588
+  },
+  {
+   "pid": "math500_test_counting_and_probability_116",
+   "key": "4495",
+   "p_digit_first": 0.999721
+  },
+  {
+   "pid": "math500_test_counting_and_probability_737",
+   "key": "26\\cdot25\\cdot10\\cdot9=58{,}500",
+   "p_digit_first": 0.99944
+  },
+  {
+   "pid": "math500_test_counting_and_probability_737",
+   "key": "650{,}250",
+   "p_digit_first": 0.977484
+  },
+  {
+   "pid": "math500_test_geometry_172",
+   "key": "8",
+   "p_digit_first": 0.001072
+  },
+  {
+   "pid": "math500_test_geometry_172",
+   "key": "16",
+   "p_digit_first": 0.000348
+  },
+  {
+   "pid": "math500_test_geometry_172",
+   "key": "12",
+   "p_digit_first": 0.000505
+  },
+  {
+   "pid": "math500_test_geometry_172",
+   "key": "4",
+   "p_digit_first": 0.002623
+  },
+  {
+   "pid": "math500_test_geometry_473",
+   "key": "864",
+   "p_digit_first": 0.999907
+  },
+  {
+   "pid": "math500_test_geometry_477",
+   "key": "216",
+   "p_digit_first": 0.981428
+  },
+  {
+   "pid": "math500_test_geometry_477",
+   "key": "216\\sqrt{3}",
+   "p_digit_first": 0.836738
+  },
+  {
+   "pid": "math500_test_geometry_795",
+   "key": "\\frac{\\sqrt{21}}{5}",
+   "p_digit_first": 0.05233
+  },
+  {
+   "pid": "math500_test_geometry_795",
+   "key": "\\frac{2}{5}",
+   "p_digit_first": 0.474305
+  },
+  {
+   "pid": "math500_test_geometry_795",
+   "key": "\\frac{2\\sqrt{21}}{25}",
+   "p_digit_first": 0.021418
+  },
+  {
+   "pid": "math500_test_geometry_795",
+   "key": "\\frac{4}{5}",
+   "p_digit_first": 0.012531
+  },
+  {
+   "pid": "math500_test_geometry_802",
+   "key": "12",
+   "p_digit_first": 0.999969
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "2\\sqrt{170}",
+   "p_digit_first": 0.006748
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "2\\sqrt{101}",
+   "p_digit_first": 0.007821
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "2\\sqrt{145}",
+   "p_digit_first": 0.009412
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "2\\sqrt{146}",
+   "p_digit_first": 0.007415
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "10\\sqrt{10}",
+   "p_digit_first": 0.015338
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "\\sqrt{290}",
+   "p_digit_first": 0.041067
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "2\\sqrt{122}",
+   "p_digit_first": 0.007434
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "3\\sqrt{41}",
+   "p_digit_first": 0.002595
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "2\\sqrt{89}",
+   "p_digit_first": 0.013221
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "4\\sqrt{29}",
+   "p_digit_first": 0.005962
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "\\sqrt{425}",
+   "p_digit_first": 0.025678
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "2\\sqrt{106}",
+   "p_digit_first": 0.012547
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "2\\sqrt{85}",
+   "p_digit_first": 0.003856
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "4\\sqrt{26}",
+   "p_digit_first": 0.010516
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "\\sqrt{221}",
+   "p_digit_first": 0.069416
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "\\sqrt{26^2+8^2}=10\\sqrt{7}",
+   "p_digit_first": 0.009133
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "6\\sqrt{17}",
+   "p_digit_first": 0.007849
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "2\\sqrt{73}",
+   "p_digit_first": 0.006199
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "\\sqrt{410}",
+   "p_digit_first": 0.009755
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "2\\sqrt{41}",
+   "p_digit_first": 0.014831
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "4\\sqrt{34}",
+   "p_digit_first": 0.007253
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "6\\sqrt{13}",
+   "p_digit_first": 0.019093
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "2\\sqrt{65}",
+   "p_digit_first": 0.012376
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "2\\sqrt{61}",
+   "p_digit_first": 0.010378
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "\\sqrt{305}",
+   "p_digit_first": 0.046771
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "\\sqrt{408}",
+   "p_digit_first": 0.005879
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "\\sqrt{458}\\text{ feet}",
+   "p_digit_first": 0.155195
+  },
+  {
+   "pid": "math500_test_geometry_880",
+   "key": "\\sqrt{596}",
+   "p_digit_first": 0.002241
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1111",
+   "key": "\\frac{20000}{\\pi}",
+   "p_digit_first": 0.001294
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1111",
+   "key": "\\frac{10000}{\\pi}",
+   "p_digit_first": 0.004373
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1111",
+   "key": "\\frac{10000}{\\pi^2}",
+   "p_digit_first": 0.001976
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1111",
+   "key": "\\frac{40000}{\\pi^2}",
+   "p_digit_first": 0.025343
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1111",
+   "key": "\\frac{400^2}{4(\\pi+2)^2}",
+   "p_digit_first": 0.002067
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1111",
+   "key": "\\frac{(400-2\\pi)^2}{16\\pi}",
+   "p_digit_first": 0.005795
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1111",
+   "key": "\\frac{(200-100\\pi)^2}{4\\pi}",
+   "p_digit_first": 0.000639
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1111",
+   "key": "\\frac{400^2}{(2+\\pi)^2}",
+   "p_digit_first": 0.005715
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1111",
+   "key": "\\frac{40000}{\\pi+4}",
+   "p_digit_first": 0.057755
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1111",
+   "key": "\\frac{40000}{\\pi^2+4}",
+   "p_digit_first": 0.030819
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1111",
+   "key": "\\frac{(400-2\\pi)^2}{16}",
+   "p_digit_first": 0.000578
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1123",
+   "key": "\\frac{1}{2}",
+   "p_digit_first": 0.011874
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1123",
+   "key": "\\frac{2}{11}",
+   "p_digit_first": 0.002564
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1123",
+   "key": "\\frac{2}{1}",
+   "p_digit_first": 0.027983
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1123",
+   "key": "\\frac{2}{5}",
+   "p_digit_first": 0.006303
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1123",
+   "key": "\\frac{2}{7}",
+   "p_digit_first": 0.003744
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1123",
+   "key": "\\text{Not uniquely determined}",
+   "p_digit_first": 0.001966
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1123",
+   "key": "-\\frac{1}{2}",
+   "p_digit_first": 0.003311
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1123",
+   "key": "\\frac{2}{3}",
+   "p_digit_first": 0.004168
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1123",
+   "key": "-\\frac{2}{3}",
+   "p_digit_first": 0.007334
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1123",
+   "key": "-2",
+   "p_digit_first": 0.001651
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1123",
+   "key": "-7",
+   "p_digit_first": 0.000608
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1123",
+   "key": "\\frac{1}{7}",
+   "p_digit_first": 0.003113
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1123",
+   "key": "\\frac{-2-\\sqrt{11}}{-\\sqrt{11}}",
+   "p_digit_first": 0.258538
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1123",
+   "key": "\\frac{4-\\sqrt{11}}{1-\\sqrt{11}}",
+   "p_digit_first": 0.473197
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1123",
+   "key": "\\frac{3-\\sqrt{11}}{4-\\sqrt{11}}",
+   "p_digit_first": 0.145838
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1123",
+   "key": "\\text{Cannot be determined uniquely}",
+   "p_digit_first": 0.005017
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1123",
+   "key": "\\frac{5}{2}",
+   "p_digit_first": 0.006643
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1123",
+   "key": "\\dfrac{11}{3}",
+   "p_digit_first": 0.001344
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1123",
+   "key": "-\\frac{2}{7}",
+   "p_digit_first": 0.002036
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1123",
+   "key": "\\frac{11}{2}",
+   "p_digit_first": 0.002832
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1217",
+   "key": "x^5-x^4+x^3-x^2+x-1",
+   "p_digit_first": 0.539152
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_134",
+   "key": "-50",
+   "p_digit_first": 0.999989
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_149",
+   "key": "22",
+   "p_digit_first": 0.991447
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1508",
+   "key": "-1",
+   "p_digit_first": 0.025593
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1508",
+   "key": "1",
+   "p_digit_first": 0.061964
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1508",
+   "key": "0",
+   "p_digit_first": 0.046133
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1508",
+   "key": "\\left(\\frac{1}{1-a_1}\\right)^9",
+   "p_digit_first": 0.817986
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_1994",
+   "key": "q",
+   "p_digit_first": 0.987658
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_337",
+   "key": "22",
+   "p_digit_first": 0.223144
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_337",
+   "key": "14",
+   "p_digit_first": 0.139764
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_337",
+   "key": "17",
+   "p_digit_first": 0.07996
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_337",
+   "key": "11\\sqrt{6}",
+   "p_digit_first": 0.044297
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_337",
+   "key": "24",
+   "p_digit_first": 0.22254
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_752",
+   "key": "3",
+   "p_digit_first": 0.999604
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_860",
+   "key": "\\text{ellipse}",
+   "p_digit_first": 0.999998
+  },
+  {
+   "pid": "math500_test_intermediate_algebra_991",
+   "key": "1",
+   "p_digit_first": 0.979839
+  },
+  {
+   "pid": "math500_test_number_theory_109",
+   "key": "4",
+   "p_digit_first": 0.871515
+  },
+  {
+   "pid": "math500_test_number_theory_109",
+   "key": "2",
+   "p_digit_first": 0.854901
+  },
+  {
+   "pid": "math500_test_number_theory_109",
+   "key": "1",
+   "p_digit_first": 0.485665
+  },
+  {
+   "pid": "math500_test_number_theory_255",
+   "key": "4",
+   "p_digit_first": 0.951417
+  },
+  {
+   "pid": "math500_test_number_theory_45",
+   "key": "23",
+   "p_digit_first": 0.992204
+  },
+  {
+   "pid": "math500_test_prealgebra_1128",
+   "key": "2 \\times 1 \\times 2 \\times 2 \\times 2 \\times 4 = 64",
+   "p_digit_first": 0.002068
+  },
+  {
+   "pid": "math500_test_prealgebra_1128",
+   "key": "96",
+   "p_digit_first": 0.013958
+  },
+  {
+   "pid": "math500_test_prealgebra_1128",
+   "key": "48",
+   "p_digit_first": 0.028184
+  },
+  {
+   "pid": "math500_test_prealgebra_1128",
+   "key": "72",
+   "p_digit_first": 0.048467
+  },
+  {
+   "pid": "math500_test_prealgebra_1128",
+   "key": "144",
+   "p_digit_first": 0.128639
+  },
+  {
+   "pid": "math500_test_prealgebra_1128",
+   "key": "288",
+   "p_digit_first": 0.000629
+  },
+  {
+   "pid": "math500_test_prealgebra_1128",
+   "key": "120",
+   "p_digit_first": 0.014782
+  },
+  {
+   "pid": "math500_test_prealgebra_1128",
+   "key": "192",
+   "p_digit_first": 0.005396
+  },
+  {
+   "pid": "math500_test_prealgebra_1128",
+   "key": "480",
+   "p_digit_first": 0.006656
+  },
+  {
+   "pid": "math500_test_prealgebra_1128",
+   "key": "60",
+   "p_digit_first": 0.16759
+  },
+  {
+   "pid": "math500_test_prealgebra_1128",
+   "key": "2 \\times 2 \\times 1 \\times 2 \\times 2 \\times 2 \\times 4 = 128",
+   "p_digit_first": 0.000501
+  },
+  {
+   "pid": "math500_test_prealgebra_1252",
+   "key": "200\\text{ feet}",
+   "p_digit_first": 0.011303
+  },
+  {
+   "pid": "math500_test_prealgebra_1252",
+   "key": "100\\text{ feet}",
+   "p_digit_first": 0.053237
+  },
+  {
+   "pid": "math500_test_prealgebra_1747",
+   "key": "1",
+   "p_digit_first": 0.999999
+  },
+  {
+   "pid": "math500_test_prealgebra_1787",
+   "key": "1",
+   "p_digit_first": 0.639168
+  },
+  {
+   "pid": "math500_test_prealgebra_192",
+   "key": "2",
+   "p_digit_first": 0.997978
+  },
+  {
+   "pid": "math500_test_prealgebra_192",
+   "key": "1",
+   "p_digit_first": 0.998244
+  },
+  {
+   "pid": "math500_test_precalculus_1202",
+   "key": "13",
+   "p_digit_first": 0.101988
+  },
+  {
+   "pid": "math500_test_precalculus_1202",
+   "key": "19",
+   "p_digit_first": 0.10994
+  },
+  {
+   "pid": "math500_test_precalculus_1202",
+   "key": "11",
+   "p_digit_first": 0.349935
+  },
+  {
+   "pid": "math500_test_precalculus_1202",
+   "key": "7",
+   "p_digit_first": 0.124298
+  },
+  {
+   "pid": "math500_test_precalculus_1202",
+   "key": "12",
+   "p_digit_first": 0.116389
+  },
+  {
+   "pid": "math500_test_precalculus_1202",
+   "key": "6",
+   "p_digit_first": 0.126676
+  },
+  {
+   "pid": "math500_test_precalculus_1202",
+   "key": "25",
+   "p_digit_first": 0.028605
+  },
+  {
+   "pid": "math500_test_precalculus_1202",
+   "key": "14",
+   "p_digit_first": 0.119176
+  },
+  {
+   "pid": "math500_test_precalculus_1202",
+   "key": "4",
+   "p_digit_first": 0.081993
+  },
+  {
+   "pid": "math500_test_precalculus_1202",
+   "key": "15",
+   "p_digit_first": 0.100192
+  },
+  {
+   "pid": "math500_test_precalculus_1202",
+   "key": "8",
+   "p_digit_first": 0.4986
+  },
+  {
+   "pid": "math500_test_precalculus_1202",
+   "key": "17",
+   "p_digit_first": 0.306346
+  },
+  {
+   "pid": "math500_test_precalculus_1202",
+   "key": "18",
+   "p_digit_first": 0.100216
+  },
+  {
+   "pid": "math500_test_precalculus_1202",
+   "key": "23",
+   "p_digit_first": 0.18858
+  },
+  {
+   "pid": "math500_test_precalculus_1202",
+   "key": "26",
+   "p_digit_first": 0.127039
+  },
+  {
+   "pid": "math500_test_precalculus_1202",
+   "key": "30",
+   "p_digit_first": 0.156327
+  },
+  {
+   "pid": "math500_test_precalculus_1202",
+   "key": "10",
+   "p_digit_first": 0.272933
+  },
+  {
+   "pid": "math500_test_precalculus_1202",
+   "key": "2+\\sqrt{3}",
+   "p_digit_first": 0.039962
+  },
+  {
+   "pid": "math500_test_precalculus_1202",
+   "key": "35",
+   "p_digit_first": 0.072391
+  },
+  {
+   "pid": "math500_test_precalculus_1202",
+   "key": "5",
+   "p_digit_first": 0.129697
+  },
+  {
+   "pid": "math500_test_precalculus_1202",
+   "key": "3",
+   "p_digit_first": 0.079504
+  },
+  {
+   "pid": "math500_test_precalculus_1202",
+   "key": "40",
+   "p_digit_first": 0.129233
+  },
+  {
+   "pid": "math500_test_precalculus_1202",
+   "key": "24",
+   "p_digit_first": 0.036686
+  },
+  {
+   "pid": "math500_test_precalculus_1202",
+   "key": "42",
+   "p_digit_first": 0.0784
+  },
+  {
+   "pid": "math500_test_precalculus_1202",
+   "key": "37",
+   "p_digit_first": 0.097155
+  },
+  {
+   "pid": "math500_test_precalculus_1202",
+   "key": "16",
+   "p_digit_first": 0.023967
+  },
+  {
+   "pid": "math500_test_precalculus_1202",
+   "key": "48",
+   "p_digit_first": 0.102655
+  },
+  {
+   "pid": "math500_test_precalculus_1281",
+   "key": "11+11\\sqrt{5}",
+   "p_digit_first": 0.000331
+  },
+  {
+   "pid": "math500_test_precalculus_1281",
+   "key": "44",
+   "p_digit_first": 0.000201
+  },
+  {
+   "pid": "math500_test_precalculus_1281",
+   "key": "22+2\\sqrt{170}",
+   "p_digit_first": 6.6e-05
+  },
+  {
+   "pid": "math500_test_precalculus_1281",
+   "key": "22+11\\sqrt{5}",
+   "p_digit_first": 0.000189
+  },
+  {
+   "pid": "math500_test_precalculus_1281",
+   "key": "22+11\\sqrt{3}",
+   "p_digit_first": 0.000134
+  },
+  {
+   "pid": "math500_test_precalculus_1281",
+   "key": "44+11\\sqrt{5}",
+   "p_digit_first": 0.000297
+  },
+  {
+   "pid": "math500_test_precalculus_1281",
+   "key": "11+2\\sqrt{146}",
+   "p_digit_first": 3.3e-05
+  },
+  {
+   "pid": "math500_test_precalculus_1281",
+   "key": "11+2\\sqrt{181}",
+   "p_digit_first": 0.000146
+  },
+  {
+   "pid": "math500_test_precalculus_1281",
+   "key": "44+4\\sqrt{110}",
+   "p_digit_first": 8e-05
+  },
+  {
+   "pid": "math500_test_precalculus_1281",
+   "key": "22+4\\sqrt{110}",
+   "p_digit_first": 3.7e-05
+  },
+  {
+   "pid": "math500_test_precalculus_1281",
+   "key": "33",
+   "p_digit_first": 0.00015
+  },
+  {
+   "pid": "math500_test_precalculus_1281",
+   "key": "22+2\\sqrt{165}",
+   "p_digit_first": 0.000104
+  },
+  {
+   "pid": "math500_test_precalculus_1281",
+   "key": "22+11\\sqrt{2}",
+   "p_digit_first": 0.000639
+  },
+  {
+   "pid": "math500_test_precalculus_1281",
+   "key": "11+22\\sqrt{3}",
+   "p_digit_first": 0.000115
+  },
+  {
+   "pid": "math500_test_precalculus_1281",
+   "key": "22+2\\sqrt{146}",
+   "p_digit_first": 1.8e-05
+  },
+  {
+   "pid": "math500_test_precalculus_1281",
+   "key": "11+11\\sqrt{3}",
+   "p_digit_first": 7.6e-05
+  },
+  {
+   "pid": "math500_test_precalculus_1281",
+   "key": "22+22\\sqrt{2}",
+   "p_digit_first": 5.9e-05
+  },
+  {
+   "pid": "math500_test_precalculus_1281",
+   "key": "36+2\\sqrt{157}",
+   "p_digit_first": 2.8e-05
+  },
+  {
+   "pid": "math500_test_precalculus_1281",
+   "key": "11+\\frac{11\\sqrt{3}}{3}",
+   "p_digit_first": 4.1e-05
+  },
+  {
+   "pid": "math500_test_precalculus_1281",
+   "key": "11+\\frac{121\\sqrt{3}}{3}",
+   "p_digit_first": 4.7e-05
+  },
+  {
+   "pid": "math500_test_precalculus_1281",
+   "key": "11+2\\sqrt{221}",
+   "p_digit_first": 0.000147
+  },
+  {
+   "pid": "math500_test_precalculus_1281",
+   "key": "44+2\\sqrt{170}",
+   "p_digit_first": 4.1e-05
+  },
+  {
+   "pid": "math500_test_precalculus_1281",
+   "key": "22+\\frac{11\\sqrt{3}}{3}",
+   "p_digit_first": 0.000184
+  },
+  {
+   "pid": "math500_test_precalculus_356",
+   "key": "y=-2x",
+   "p_digit_first": 0.941805
+  },
+  {
+   "pid": "math500_test_precalculus_43",
+   "key": "(15,-29)",
+   "p_digit_first": 0.325809
+  },
+  {
+   "pid": "math500_test_precalculus_441",
+   "key": "\\sin^{-1}\\!\\left(\\frac{7}{14}\\right)=30^\\circ",
+   "p_digit_first": 0.44312
+  },
+  {
+   "pid": "math500_test_precalculus_441",
+   "key": "\\sin^{-1}\\!\\left(\\frac{7}{14}\\right)\\text{ degrees}",
+   "p_digit_first": 0.547703
+  },
+  {
+   "pid": "math500_test_precalculus_441",
+   "key": "60^\\circ",
+   "p_digit_first": 0.093031
+  },
+  {
+   "pid": "math500_test_precalculus_441",
+   "key": "\\arcsin\\left(\\frac{7}{2\\sqrt{13}}\\right)^\\circ",
+   "p_digit_first": 0.065644
+  },
+  {
+   "pid": "math500_test_precalculus_441",
+   "key": "\\sin^{-1}\\!\\left(\\frac{7}{2\\sqrt{7}}\\right)\\text{ is impossible; no such vectors exist}",
+   "p_digit_first": 0.063055
+  },
+  {
+   "pid": "math500_test_precalculus_441",
+   "key": "\\sin^{-1}\\!\\left(\\frac{7}{2\\sqrt{3}}\\right)^\\circ",
+   "p_digit_first": 0.187435
+  },
+  {
+   "pid": "math500_test_precalculus_441",
+   "key": "\\sin^{-1}\\!\\left(\\frac{7}{2}\\right)\\text{ is undefined, so no such vectors exist}",
+   "p_digit_first": 0.321875
+  },
+  {
+   "pid": "math500_test_precalculus_441",
+   "key": "\\arcsin\\!\\left(\\frac{7}{\\sqrt{53}}\\right)^\\circ",
+   "p_digit_first": 0.058348
+  },
+  {
+   "pid": "math500_test_precalculus_441",
+   "key": "\\arcsin\\left(\\frac{7}{\\sqrt{29}}\\right)^\\circ",
+   "p_digit_first": 0.127377
+  },
+  {
+   "pid": "math500_test_precalculus_681",
+   "key": "\\frac{1}{8}",
+   "p_digit_first": 0.857869
+  },
+  {
+   "pid": "math500_test_precalculus_681",
+   "key": "\\frac{5-\\sqrt5}{8}",
+   "p_digit_first": 0.617292
+  },
+  {
+   "pid": "math500_test_precalculus_681",
+   "key": "\\frac{3-\\sqrt5}{8}",
+   "p_digit_first": 0.551197
+  },
+  {
+   "pid": "math500_test_precalculus_681",
+   "key": "\\frac{5\\sqrt5-9}{8}",
+   "p_digit_first": 0.555387
+  },
+  {
+   "pid": "math500_test_precalculus_681",
+   "key": "\\frac{5\\sqrt{5}-7}{16}",
+   "p_digit_first": 0.686378
+  },
+  {
+   "pid": "math500_test_precalculus_681",
+   "key": "\\frac{5-\\sqrt5}{16}",
+   "p_digit_first": 0.420553
+  },
+  {
+   "pid": "math500_test_precalculus_681",
+   "key": "\\frac{1}{4}",
+   "p_digit_first": 0.773848
+  },
+  {
+   "pid": "math500_test_precalculus_681",
+   "key": "\\frac{5\\sqrt5-9}{16}",
+   "p_digit_first": 0.595232
+  },
+  {
+   "pid": "math500_test_precalculus_695",
+   "key": "(-\\infty,\\,0]",
+   "p_digit_first": 0.93028
+  },
+  {
+   "pid": "math500_test_precalculus_695",
+   "key": "(-\\infty,\\,-\\tfrac12]",
+   "p_digit_first": 0.945537
+  }
+ ]
+}

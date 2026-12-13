@@ -95,6 +95,15 @@ labelled as decided after the 4B pilots were seen.
 - If Qwen3.5-4B passes its gate, both Qwen3.5-4B (as planned) and Qwen3-8B (if it also passes) are
   run on the main pools; Qwen3.5-4B's results are the planned ones and Qwen3-8B's the added ones.
   No further model is added.
+- **Outcome: Qwen3-8B cannot be used with this prompt.** With thinking off it mostly ignores the
+  instruction to reply with only an integer and starts a worked solution: across the 381 pilot
+  candidates the probability that its reply begins with a digit has mean 0.33 and median 0.13, and
+  is below 0.5 for 69% of candidates (`results/open_judge_compliance_qwen3-8b.json`). Its sampled
+  "scores" would be the last number of a solution cut at 64 tokens, and its score tree does not
+  terminate in reasonable time (on the fifth pilot candidate, 97% of the first-token mass is on
+  prose). The pilot was stopped after 4 complete candidates, which are kept; no correctness of any
+  8B score was looked at. The prompt is fixed by the project rules, so it was not changed for this
+  model. Qwen3-8B is reported as a judge that does not follow the scoring format.
 
 ## Hypotheses (Qwen judge, 417 mixed main pools)
 
