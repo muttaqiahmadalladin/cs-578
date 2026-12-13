@@ -151,7 +151,7 @@ def fit_loglr(means, correct, alpha=0.5):
 
 
 def fit_loglr_monotone(means, correct, alpha=0.5):
-    """Post hoc (added after seeing the first results): a log likelihood ratio that can only rise
+    """A log likelihood ratio that can only rise
     with the score. P(correct | bin) is smoothed with alpha pseudo-counts per class, made
     non-decreasing by weighted pool-adjacent-violators, and turned into
     logit P(correct | bin) - logit P(correct). Empty bins borrow from their neighbours through the

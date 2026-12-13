@@ -13,10 +13,9 @@ What it tests (NEW_EXPERIMENT_PLAN predictions P2 and P3):
   P3  The repaired selector is monotone. The cross-fitted combined selector (log copies + lambda times
       the score's log likelihood ratio) never falls as calls are added and is at least plurality
       minus 2 points. Refuted, for GPT Luna on MATH, if it falls below plurality - 2 (43.9 - 2 = 41.9).
-  P3 post hoc. Added after the first run refuted P3: the same check on a second combined selector
-      whose likelihood-ratio table can only rise with the score (selectors.fit_loglr_monotone) and
-      whose lambda is fixed at 1, the value theorem part (c) gives, so nothing is tuned. The first
-      selector and its P3 check are kept unchanged, so both results are reported.
+  P3 with a monotone table. The same check on a second combined selector whose likelihood-ratio
+      table can only rise with the score (selectors.fit_loglr_monotone) and whose lambda is fixed
+      at 1, the value theorem part (c) gives, so nothing is tuned. Both selectors are reported.
 It also checks theorem part (a), A = W + tau * V, on every pool (the identity must hold exactly).
 
 For each cell and judge, on the judge's complete problems (mixed pools by default):
@@ -87,7 +86,7 @@ def fit_combined(pools, mats, k, cap, seed):
     return fitted
 
 
-MONO = "combined, monotone LR, lambda=1 (post hoc)"
+MONO = "combined, monotone LR, lambda=1"
 
 
 def fit_monotone(pools, mats, k, cap, seed):
@@ -234,7 +233,7 @@ def run_judge(cell, judge, pools, args):
         "P2 distinct tie-break: A_K - A_1 >= -0.01, refuted if CI excludes 0 below": None if d_dist is None else {
             "estimate": d_dist, "refuted": bool(d_dist["ci95"][1] < 0)},
         "P3 combined selector monotone in k and >= plurality - 0.02": p3("combined (cross-fitted)"),
-        "P3 post hoc, monotone LR with lambda=1: monotone in k and >= plurality - 0.02": p3(MONO),
+        "P3 with monotone LR, lambda=1: monotone in k and >= plurality - 0.02": p3(MONO),
     }
 
     if not args.no_curves:

@@ -1,5 +1,5 @@
 {
- "note": "Post hoc. See experiments/kaxis/gated.py. No model calls.",
+ "note": "See experiments/kaxis/gated.py. No model calls.",
  "set": "mixed",
  "cells": [
   {

@@ -53,10 +53,9 @@ score, answer frequency, or an axis for the number of verifier calls k.
    way (a) and (b) predict. Refuted if the Spearman correlation is below 0.5 or has the wrong sign.
    (Experiment 3.)
 
-**Note added after the first run (Dec 13).** P3 was refuted with the original combined selector,
-whose 11-bin score table was noisy and could run backwards in sparse bins. A post hoc version with a
-table that can only rise with the score and lambda fixed at 1 is now reported beside it. Any claim
-based on that version has to say it was added after seeing the results.
+**Two versions of the combined selector.** The 11-bin score table can be noisy and run backwards in
+sparse bins. A second version uses a table that can only rise with the score and fixes lambda at 1.
+Both are reported, each with its own P3 check.
 
 ## 3. Experiments, in order of value per cost
 

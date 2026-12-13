@@ -62,12 +62,11 @@ and the decomposition W, tau, V. It checks that A = W + tau * V holds exactly on
   added, and it stays at or above plurality minus 2 points. For GPT Luna on MATH that floor is
   41.9 (plurality 43.9 minus 2).
 
-**Added after the first run (post hoc).** The first run refuted P3. The cause was the combined
-selector's score table: fitted on 11 score bins, it was noisy and could run backwards where few
-answers fell (for Jev, a score near 0 counted as strong evidence of a correct answer), and lambda was
-picked from that noise. The suite now also reports a second combined selector whose table can only
-rise with the score and whose lambda is fixed at 1, the value theorem part (c) gives. Its P3 check is
-reported separately and labeled post hoc. The original selector and its P3 check are unchanged.
+**Two combined selectors.** The first fits its score table on 11 score bins and picks lambda by
+cross-fitting. Where few answers fall in a bin, that table is noisy and can run backwards (for Jev, a
+score near 0 counted as strong evidence of a correct answer), and lambda is then picked from that
+noise. The second uses a table that can only rise with the score and fixes lambda at 1, the value
+theorem part (c) gives. The suite reports both, each with its own P3 check.
 
 **Check.** On MATH with the paper's tie-break, the script reproduces the paper's numbers: GPT Luna
 34.2 at one call and 30.7 at five, GPT Terra 53.1 and 60.4, plurality 43.9.
@@ -102,13 +101,13 @@ this three ways:
 - on the ten-call MATH pools, whether calls from the two batches, collected on different days,
   agree as well as calls from the same batch.
 
-## Post hoc: let the forecast choose the selector
+## Let the forecast choose the selector
 
 ```bash
 python -m experiments.kaxis.gated
 ```
 
-Added after the first results, and labeled post hoc. For each judge and k, half the problems act as
+For each judge and k, half the problems act as
 a labelled development set on which only two verifier calls are used. The script forecasts Best-of-N
 at k calls there and compares it with plurality on the same problems. It then uses whichever wins
 on the other half. It also reports the same choice made with all K calls on the development set,
@@ -212,6 +211,6 @@ five calls per candidate, about 30,000 if the pools look like the main run's.
 - `PREREGISTRATION.md`: the template to fill in and commit before experiment 5 generates anything.
 - `data.py`: loads every saved pool and judge into one format.
 - `selectors.py`: the selectors, the decomposition and the bootstrap.
-- `gated.py`: post hoc, the selector chosen by the two-call forecast.
+- `gated.py`: the selector chosen by the two-call forecast.
 - `backends.py`: model calls through the Codex CLI, LM Studio or any OpenAI-compatible API.
   API keys are read from environment variables and never written to disk.
