@@ -79,23 +79,23 @@ models are already downloaded.
 - **What it shows:** a verifier anyone can rerun, from a second model family, with a continuous
   score. That tests whether the effect survives without ties.
 
-### 3. A prospective forecast on new GPT verifiers (16 to 30 December, Codex)
+### 3. New GPT verifiers, including one that reasons (16 to 30 December, Codex)
 
-This answers "the forecast is post hoc" and adds verifiers of different quality, including one that
-reasons.
+This adds verifiers of different quality, including one that reasons, so the theory is tested on
+more than two GPT verifiers. There is no forecast committed in advance: a forecast written before
+the data exist cannot be enforced, so it is not part of the plan. Forecasts and the crossover test
+are judged only by cross-fitting on saved data (fit on one half of the problems, score on the other).
 
 - **Verifiers, in priority order:**
   1. GPT Terra at reasoning effort "low", a verifier that reasons. This answers "effort none".
   2. GPT Sol.
   3. GPT Astra.
-- **Protocol:** run two calls on all 3,545 answers. Commit the forecast of A_3 to A_5, the predicted
-  sign, and the crossover prediction from 1b. Then run calls 3 to 5 and score them against the
-  committed forecast.
+- **Protocol:** five calls on all 3,545 answers, the same prompt and analysis as Luna and Terra.
 - **Cost:** about 17,700 calls per verifier, roughly 210M input tokens each through the Codex client.
   Check the usage allowance before starting. Run Terra-low first, and stop after it if the
   allowance is short.
-- **What it shows:** three to five points on the crossover plot at different verifier quality, and
-  a forecast written down before the data existed.
+- **What it shows:** three to five more points on the crossover plot at different verifier quality,
+  and whether a verifier that reasons still loses the vote.
 
 ### 4. A second generator on new problems (27 December to 3 January, only if 2 and 3 are on time)
 
@@ -153,7 +153,7 @@ answers by how many of their samples tie, so part of the vote may survive.
 |---|---|
 | An informative verifier (Terra-low, Sol, Astra or open) loses with more calls at natural frequencies | Lead with it. This is the result the reviewers asked for. |
 | Every informative verifier gains, and only Luna loses | "The harm is confined to weak verifiers, and the crossover test tells you in advance which kind you have." The theory and the test carry the paper. |
-| The crossover test (1b, 3) predicts the sign in most cells | The two-call test becomes the practical contribution. |
+| The crossover test (1b, 3), judged by cross-fitting, predicts the sign in most cells | The two-call test becomes the practical contribution. |
 | The crossover test fails | Report it. The paper becomes an evaluation of the size of the tie-break artifact across verifiers, closer to TMLR. |
 | The selector (1d) beats both baselines for every verifier | It becomes the method contribution in the abstract. |
 | No open verifier passes the gate | Appendix only. Reproducibility rests on the released ratings and code. |
@@ -163,7 +163,7 @@ answers by how many of their samples tie, so part of the vote may survive.
 | Dates | Work |
 |---|---|
 | 14 to 17 Dec | Addenda for 2 and 3 committed. Free reanalyses 1a to 1f. Speed test and pilot for the 9B open verifier. |
-| 17 to 28 Dec | Experiment 3 (two calls, forecast committed, then three more calls). Experiment 2 main run, if the gate passes, overnight. |
+| 17 to 28 Dec | Experiment 3 (five calls per new verifier). Experiment 2 main run, if the gate passes, overnight. |
 | 27 Dec to 3 Jan | Experiment 4 if on time. Analysis of everything. Related-work reading done. |
 | 3 to 12 Jan | Rewrite around A, B and C, with the body at 8 pages. |
 | 14 Jan | Abstract. |
