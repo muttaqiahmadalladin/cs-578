@@ -38,7 +38,7 @@ For three levels satisfying $m_1<m_2>m_3$, the first maximizing integer budget i
 The two terms in the increment have opposite signs and equal magnitude at the real threshold inside the ceiling. If that threshold is a positive integer the next integer also maximizes accuracy. These formulas assume a fixed joint distribution. They do not automatically apply to dependent scores induced by caching or to an average of heterogeneous prompt-specific curves.
 
 \section{Collection protocol and grading}\label{app:protocol}
-The generator was \texttt{gpt-6-luna}. The two verifiers were \texttt{gpt-6-luna} and \texttt{gpt-6.1-terra}, using the Codex client with reasoning effort set to \texttt{none} and tools disabled. Rounds progressed over problems ordered by SHA-1 of the problem identifier. We parse the last integer in a rating response and clip it to $[0,100]$. The offline audit checks that every included value has a rating in all five rounds. Model labels refer to saved run metadata. Reanalysis of these outputs requires no model access.
+The generator was \texttt{gpt-6-luna}. The two verifiers were \texttt{gpt-6-luna} and \texttt{gpt-6.1-terra}, using the Codex client with reasoning effort set to \texttt{none} and tools disabled. Rounds progressed over problems ordered by SHA-1 of the problem identifier. We parse the last integer in a rating response and clip it to $[0,100]$. The offline audit checks that every included value has a rating in all five rounds. Model labels refer to saved run metadata, and an identifier may outlast the weights behind it. Reanalysis of these outputs requires no model access.
 
 \paragraph{Generation instruction.}
 The following text preceded each problem, separated by a blank line.
@@ -190,7 +190,93 @@ Full minus partial & & & &$+0.76\,[-1.94,3.37]$\\
 \paragraph{Exact averaging over batch choices.}
 Condition on the correct value's highest score $t$ and the number $m$ of its copies attaining $t$. Start with mass one at zero tied wrong draws. For each wrong value, split every mass equally between the two assignments. Discard a branch if its maximum exceeds $t$. Otherwise add the number of its copies at $t$ to the current count. With final masses $f_j$, conditional success is $\sum_j f_j m/(m+j)$. Average over the correct value's two assignments. This integrates all coin flips without simulating them.
 
-Table~\ref{tab:sharing} gives no clear evidence of a difference. Partial sharing uses more ratings and still reuses them whenever a count exceeds two. A comparison with a fresh rating for every occurrence remains open.
+Table~\ref{tab:sharing} gives no clear evidence of a difference. Partial sharing uses more ratings and still reuses them whenever a count exceeds two. A deployment test could record a separate score for every occurrence and replay a shared score by choosing one occurrence per answer at random. That comparison remains open.
+
+
+\section{Further checks of the MATH result}\label{app:robust}
+This appendix collects checks that support Section~\ref{sec:results} and the call-allocation comparisons of Section~\ref{sec:policies}.
+
+\paragraph{Counting ties.}
+The one-call tie rates in Section~\ref{sec:results} average the indicator of a top tie over calls for each problem. Counting problems with a tie on \emph{any} of the five calls would instead give 98.56\% for Luna and 80.34\% for Terra. The two summaries describe different events.
+
+\paragraph{Taking the first maximum.}
+In a uniform random permutation each winning sample is equally likely to appear first, so returning the first maximum has expectation $D$. We also replayed the original numeric sample indices without shuffling. On the mixed pools, five calls change accuracy by $-3.93$ points $[-7.39,-0.62]$ for Luna and $+7.29$ $[4.22,10.46]$ for Terra. Both signs survive this deterministic rule.
+
+\paragraph{Pools without merged spellings.}
+On the 293 mixed pools with no merged spellings and no unparsed answers, $\dpair$ is $-4.54$ $[-7.90,-1.16]$ for Luna and $+4.75$ $[1.62,7.92]$ for Terra. $\Delta B$ remains negative for both, at $-5.12$ and $-4.43$. Excluding these pools changes the population as well as the grouping risk. On the 100 pools with two Luna batches, the gain under full sharing differs from that under partial sharing by $+0.76$ points $[-1.94,3.37]$ (Appendix~\ref{app:split}).
+
+\paragraph{Bounding the grouping check.}
+The label-free grouping rule of Appendix~\ref{app:protocol} agrees with the original grouping on 406 of the 417 mixed pools. For the other 11 problems we make no assumption about how the revised groups would score. Let $S$ be the sum of the 406 observed differences on the probability scale. Each remaining problem contributes between $-1$ and $1$, so the mixed-pool mean lies in
+\[
+ \left[(S-11)/417,\ (S+11)/417\right].
+\]
+In points the bounds are approximately $[-6.04,-0.77]$ for Luna and $[3.96,9.24]$ for Terra, so even an adversarial assignment of all 11 keeps both signs. These are deterministic bounds for the recorded sample, given the grader decisions and cached ratings. They do not include uncertainty from sampling new problems.
+
+\paragraph{Refining ties against full rescoring.}
+For Luna, the difference between rating every answer five times and refining only first-call ties is $+0.62$ points $[-0.45,1.69]$. A first-call screen therefore costs the most for the verifier that gains most from averaging, Terra.
+
+\paragraph{Matching the expected number of calls.}
+Full rescoring changes two things at once: it gives every answer another chance and uses more calls. To compare ways of spending the same expected effort, consider a second rule after the identical first call. For $d$ answers and $h$ winners, let $b=4h\ind\{h>1\}$ be the extra calls the tie rule would use. Write $b=qd+u$ with $0\leq u<d$. Rate every answer for $q$ more rounds, then add one more complete round with probability $u/d$, and rank all answers by their mean score over the rounds used, the first included. The expected extra cost given each observed first call is
+\[
+ (1-u/d)qd+(u/d)(q+1)d=b .
+\]
+We average over the first call, the allocation lottery and every feasible subset of the four remaining rounds. The two rules agree for a unique winner and for a tie among all answers. Partial ties separate them in 60.34\% of Luna comparisons and 50.22\% of Terra comparisons. Spreading calls over all answers gives 56.66\% for Terra, so concentrating them on the tie gains 1.23 points $[0.23,2.31]$. For Luna spreading gives 30.47\%, and concentrating changes accuracy by $-0.37$ points $[-1.20,0.50]$. A rule can thus be competitive at a fixed expected budget and still trail a more expensive rule that rescores every answer five times. Two full calls take 17.00 calls on average and give 57.00\% for Terra. The tie rule uses 18.39 calls and gains 0.89 points $[-0.55,2.40]$ over it, which we cannot distinguish from zero. Unlike the tie rule, two full calls spend the same number of rounds on every problem regardless of the first scores.
+
+\section{Two-call forecast and post hoc selectors}\label{app:forecast}
+This appendix gives the details behind the forecast and the combined selector in Section~\ref{sec:policies}. All of it is exploratory and reuses the saved ratings, with no new model calls.
+
+\paragraph{Forecast model.}
+A call passes when its score is at least 50. On the main pools 89.61\% of Luna's calls and 86.13\% of Terra's are exactly 0 or 100. Every answer has a pass rate, and calls are independent given the answer. Pass rates of correct answers follow one beta prior and those of wrong answers another, fitted by the method of moments to the first two calls of the training half. Halves are fixed by the SHA-1 hash of the problem identifier, and each half is forecast from the other. On a held-out problem each answer's pass rate is drawn from its posterior given its own two calls, the remaining calls are simulated, and the draw rule is applied to the whole pool. The forecasts for one and two calls are the observed values. The target is accuracy computed on the same pass or fail calls, so it differs slightly from Table~\ref{tab:main}.
+
+\begin{table}[h]
+\centering
+\caption{Draw-rule accuracy (\%) on pass or fail calls, forecast from two calls against observed. The ten-call row uses the 100 pools with two Luna batches.}
+\label{tab:forecast}
+\begin{tabular}{llrrrrrr}
+\toprule
+Pools and verifier & & $k=1$ & 2 & 3 & 4 & 5 & 10\\
+\midrule
+417, Luna & forecast &34.7&32.5&31.9&31.6&31.5&30.6\\
+ & observed &35.0&33.4&32.5&31.8&31.9&\\
+417, Terra & forecast &54.2&58.5&60.0&61.1&61.9&63.7\\
+ & observed &54.0&58.2&60.3&61.4&62.1&\\
+100, Luna & forecast &26.4&23.9&22.6&21.6&20.8&19.2\\
+ & observed &29.5&29.5&27.4&26.1&26.5&27.7\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Independence checks.}
+The pass rate does not drift with call order for either verifier. A beta-binomial fit of the number of passes out of five per answer is adequate for both verifiers' correct answers and for Luna's wrong answers (bootstrap $p$ from 0.41 to 0.63), but not for Terra's wrong answers (bootstrap $p$ of zero). On the 100 ten-call pools the fit fails for Luna's wrong answers, and the forecast misses by 6.8 points on average from three to ten calls (Table~\ref{tab:forecast}). Correlations of two-call means are the same within and across the two Luna batches, so the miss is not a batch effect.
+
+\paragraph{Selector chosen by the forecast.}
+For each half, the other half serves as a labelled development set on which only the first two calls are used. The selector forecasts draw-rule accuracy at $k$ calls there, measures plurality there, and picks the higher. It then scores the chosen rule on the held-out half with the raw scores of $k$ calls. For Luna it chooses plurality at every $k$ on both halves, which beats the five-call draw rule by 13.2 points $[8.1,18.5]$. For Terra it chooses the draw rule at every $k$, which beats plurality by 16.5 points $[11.5,21.9]$ at five calls. On the 100 ten-call pools it also chooses plurality for Luna. In every case it matches the better of the two rules in hindsight.
+
+\paragraph{Combined selector.}
+The combined selector returns the answer that maximizes $\log c_i+\lambda z_i$, where $z_i$ is the log likelihood ratio of the answer's score, with $\lambda$ and the likelihood ratios fitted on the other half. With $\lambda=0$ it is plurality. For Luna its accuracy from one to five calls is 42.1, 42.6, 42.7, 43.0 and 40.8\%, so it falls 2.2 points $[-4.1,-0.5]$ at the last step and ends 3.1 points $[0.8,5.5]$ below plurality. Fixing $\lambda=1$ with a monotone likelihood-ratio table gives 43.8 to 44.1\% up to four calls and 42.8\% at five, still a drop of 1.3 points $[-2.4,-0.5]$ at the last step. For Terra the cross-fitted version rises from 58.6\% to 64.3\%, a gain of 5.7 points $[2.9,8.6]$.
+
+\section{Open-weight verifiers}\label{app:open}
+Reviewers cannot rerun the GPT verifiers, so we tried to add a verifier that anyone can run, with its score read from token probabilities as well as from sampled replies. We wrote a separate analysis plan after the GPT results on the main pools were known and before any open verifier scored a main pool. A verifier would be run on the 417 main pools only if its one-call AUROC on 26 mixed pilot pools, with 182 distinct answers, reached 0.55.
+
+\paragraph{Setup.}
+Each model ran locally in Ollama with the same rating instruction, at temperature 1 with all other sampling filters off. For each answer we collected five sampled replies and also enumerated the model's distribution over complete replies, following every prefix with probability at least $10^{-4}$. This gives the expected score $E$ and the greedy reply. We checked that the raw prompt we scored matched the model's chat template exactly.
+
+\paragraph{Outcome.}
+No open verifier passed. Qwen3-4B-Instruct-2507 reached a one-call AUROC of 0.544 and used only 15 distinct score values. Qwen3.5-4B reached 0.502. Qwen3-8B, added after the first two failed, mostly ignored the instruction to reply with an integer and began a worked solution: the probability that its reply starts with a digit has median 0.13 across the pilot answers. So no open verifier was run on the main pools. On the pilot pools both 4B verifiers still show the pattern of Section~\ref{sec:results}. Their scores are coarse, five calls or $E$ remove most ties, draw accuracy falls, and plurality beats every condition (Table~\ref{tab:open}).
+
+\begin{table}[h]
+\centering
+\caption{Draw accuracy (\%) at the full pool on the 26 mixed pilot pools. Plurality is 34.6\% on these pools. GPT Luna and GPT Terra reach 38.6\% and 63.1\% with one call on the same pools.}
+\label{tab:open}
+\begin{tabular}{lrrrrr}
+\toprule
+Verifier & One call & Five calls & $E$ & Greedy & Top ties, one call\\
+\midrule
+Qwen3-4B-Instruct-2507 &32.8&30.9&30.8&31.6&60.0\\
+Qwen3.5-4B &25.4&23.1&23.1&29.7&24.6\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \ifdefined\blindversion\else
 \paragraph{Version history and reproducibility.}
