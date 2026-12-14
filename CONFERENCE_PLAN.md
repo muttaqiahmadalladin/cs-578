@@ -1,5 +1,8 @@
 # Plan: from workshop paper to conference paper
 
+> **13 December 2026:** the focused experiment plan for the ICML deadline, written after six mock
+> reviews, is [NEXT_EXPERIMENTS.md](NEXT_EXPERIMENTS.md). Where the two differ, it takes precedence.
+
 ## Where we stand on 4 December 2026, and the road to ICML 2027
 
 **The claim.** Spending more verifier calls can make an LLM judge rank answers better and still
