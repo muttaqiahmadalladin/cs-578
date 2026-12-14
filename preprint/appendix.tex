@@ -222,8 +222,86 @@ Full rescoring changes two things at once: it gives every answer another chance 
 \]
 We average over the first call, the allocation lottery and every feasible subset of the four remaining rounds. The two rules agree for a unique winner and for a tie among all answers. Partial ties separate them in 60.34\% of Luna comparisons and 50.22\% of Terra comparisons. Spreading calls over all answers gives 56.66\% for Terra, so concentrating them on the tie gains 1.23 points $[0.23,2.31]$. For Luna spreading gives 30.47\%, and concentrating changes accuracy by $-0.37$ points $[-1.20,0.50]$. A rule can thus be competitive at a fixed expected budget and still trail a more expensive rule that rescores every answer five times. Two full calls take 17.00 calls on average and give 57.00\% for Terra. The tie rule uses 18.39 calls and gains 0.89 points $[-0.55,2.40]$ over it, which we cannot distinguish from zero. Unlike the tie rule, two full calls spend the same number of rounds on every problem regardless of the first scores.
 
-\section{Two-call forecast and post hoc selectors}\label{app:forecast}
-This appendix gives the details behind the forecast and the combined selector in Section~\ref{sec:policies}. All of it is exploratory and reuses the saved ratings, with no new model calls.
+\section{Following the correct answer across calls}\label{app:flow}
+This appendix defines the move contributions summarized in Section~\ref{sec:flow}. Call the correct answer \emph{sole} when it wins alone, \emph{tied} when it shares the top score and \emph{below} otherwise. For each problem we pair each single call with the five-call mean, which gives five comparisons that we resample together. Let $X_j$ be the state on call $j$, $X_*$ the state after averaging, and $D_j,D_*$ the corresponding success probabilities. The contribution of a move from $u$ to $v$ is
+\[
+ C_{uv}=\E\!\left[
+ \frac{1}{5}\sum_{j=1}^{5}\ind\{X_j=u,X_*=v\}(D_*-D_j)
+ \right].
+\]
+The nine terms sum to $\Delta D$. Staying the sole winner or staying below contributes zero, while staying tied can matter when the other winners change. Weighting by the probability actually gained or lost matters: counting how often a tie resolves would treat losing a 90\% share like losing a 10\% share.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig-transitions.pdf}
+\caption{Contribution of each move of the correct answer to the change in draw accuracy on 417 mixed MATH problems, from a single call to the five-call mean. The two moves that are always zero are omitted. A negative bar is lost accuracy.}
+\label{fig:transitions}
+\end{figure}
+
+Figure~\ref{fig:transitions} shows all seven nonzero moves. Both verifiers gain about 1.6 points among answers that stay tied. A correct answer below the first-call top can also recover, which adds 2.63 points for Luna and 4.14 for Terra before subtracting the losses in the other direction. 
+
+\section{Limit check, selectors and two-call forecast}\label{app:forecast}
+This appendix gives the details behind the limit check, the Bayes selector and the forecast in Section~\ref{sec:policies}. All of it is exploratory and reuses the saved ratings, with no new model calls.
+
+\paragraph{Limit check.}
+For each point, $W_1$ and $H_1\nu_1$ are computed on pass or fail calls, one call at a time and averaged over the five calls. $D_\infty$ is the posterior chance that the correct answer has the strictly highest pass rate among the answers present, from 400 draws of the pass rates per problem, with priors from the other half. At $N<64$ the samples are 48 random subsets per problem. The measured change is the draw rule's five-call minus one-call accuracy on the raw scores. Table~\ref{tab:limit} lists the 28 points on the main pools. On the 100 ten-call Luna pools the condition predicts a decline at all 11 points (margins from $-4.7$ to $-19.2$). The measured change is negative at 9 of them, including the 2 whose intervals exclude zero. The two misses are level~5 ($+2.9$, $[-5.7,12.4]$) and $N=8$ ($+0.2$, $[-3.8,4.4]$). Proposition~\ref{prop:limit} is about the limit, and Proposition~\ref{prop:threshold} allows the curve to fall before it rises, so agreement at five calls is evidence that five calls already show the limit's direction here, not a consequence of the theory.
+
+\begin{table}[h]
+\centering
+\caption{Limit check on the 417 main pools. Margin is $D_\infty-W_1-H_1\nu_1$; positive predicts that more calls help in the limit. Measured is the five-call minus one-call draw-rule accuracy on raw scores. Both in points. A star marks a measured change whose 95\% interval excludes zero. All 28 signs agree.}
+\label{tab:limit}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Luna} & \multicolumn{2}{c}{Terra}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Problems & $N$ & Margin & Meas. & Margin & Meas.\\
+\midrule
+All 417 & 64 & $-4.7$ & $-3.5^*$ & $+13.3$ & $+7.3^*$\\
+Level 3 (134) & 64 & $-5.4$ & $-7.8^*$ & $+12.1$ & $+8.1^*$\\
+Level 4 (137) & 64 & $-5.4$ & $-1.6$ & $+13.6$ & $+7.1^*$\\
+Level 5 (146) & 64 & $-3.3$ & $-1.3$ & $+14.1$ & $+6.8^*$\\
+Algebra (95) & 64 & $-2.9$ & $-3.7$ & $+13.0$ & $+10.9^*$\\
+Count.\ \& prob.\ (45) & 64 & $-7.6$ & $-2.9$ & $+14.5$ & $+13.4^*$\\
+Geometry (47) & 64 & $-8.0$ & $-2.6$ & $+10.9$ & $+4.2$\\
+Interm.\ algebra (75) & 64 & $-2.0$ & $-0.2$ & $+15.6$ & $+4.2$\\
+Number theory (56) & 64 & $-5.5$ & $-5.1$ & $+13.5$ & $+2.0$\\
+Prealgebra (60) & 64 & $-6.5$ & $-6.6^*$ & $+11.0$ & $+5.3$\\
+Precalculus (39) & 64 & $-2.7$ & $-3.9$ & $+14.4$ & $+12.2^*$\\
+All 417 & 8 & $+0.5$ & $+0.3$ & $+8.3$ & $+5.0^*$\\
+All 417 & 16 & $-0.8$ & $-0.5$ & $+10.3$ & $+6.4^*$\\
+All 417 & 32 & $-3.0$ & $-2.1$ & $+12.1$ & $+7.2^*$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Bayes selector.}
+The count prior is a logistic regression of correctness on an answer's log count and log share of the $N$ samples, fitted separately for each $N$ on 8 random subsets per training problem. The score part is $\log\mathrm{BB}(x;k,\alpha_1,\beta_1)-\log\mathrm{BB}(x;k,\alpha_0,\beta_0)$ for $x$ passes in $k$ calls, with beta-binomial parameters for correct and wrong answers fitted by moments to all calls of the training half. Remaining ties are broken uniformly over distinct answers. Table~\ref{tab:bayes} gives its accuracy by $N$. It matches plurality for Luna and stays within two points of the five-call draw rule for Terra at every $N$. Two other score models were tried: an isotonic likelihood ratio of the $k$-call mean score, which falls by up to 2.0 points between neighbouring $k$ on the ten-call pools, and a sum of per-call likelihood ratios, which treats calls as independent. The second reaches 62.7\% for Terra at five calls but falls from 39.8\% to 35.0\% over ten Luna calls.
+
+\begin{table}[h]
+\centering
+\caption{Bayes selector accuracy (\%) at one and at all calls, against plurality and the draw rule with all calls. Worst step is the largest fall between neighbouring numbers of calls, in points, with its 95\% interval.}
+\label{tab:bayes}
+\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Verifier & $N$ & Plur. & Draw & Bayes 1 & Bayes all & Worst step\\
+\midrule
+Luna & 8 & 41.9 & 37.4 & 42.0 & 42.1 & $-0.1$ $[-0.4,0.2]$\\
+ & 16 & 43.0 & 35.8 & 43.1 & 43.4 & $+0.0$ $[-0.1,0.2]$\\
+ & 32 & 43.6 & 33.3 & 43.7 & 44.0 & $+0.0$ $[-0.4,0.4]$\\
+ & 64 & 43.9 & 30.7 & 43.9 & 44.2 & $-0.1$ $[-0.6,0.5]$\\
+Terra & 8 & 41.9 & 55.0 & 50.4 & 54.3 & $+0.2$ $[-0.0,0.5]$\\
+ & 16 & 43.0 & 58.4 & 52.5 & 57.1 & $+0.3$ $[-0.1,0.7]$\\
+ & 32 & 43.6 & 59.9 & 54.2 & 58.7 & $+0.3$ $[-0.1,0.8]$\\
+ & 64 & 43.9 & 60.4 & 56.1 & 59.0 & $-0.2$ $[-1.2,0.7]$\\
+Luna, 10 calls & 8 & 37.0 & 31.5 & 37.0 & 37.0 & $-0.2$ $[-0.6,0.2]$\\
+ & 16 & 39.0 & 29.7 & 38.8 & 38.6 & $-0.2$ $[-0.7,0.2]$\\
+ & 32 & 40.4 & 27.1 & 40.1 & 39.3 & $-0.4$ $[-0.9,0.0]$\\
+ & 64 & 40.5 & 25.2 & 40.0 & 40.0 & $-0.8$ $[-2.5,1.0]$\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{Forecast model.}
 A call passes when its score is at least 50. On the main pools 89.61\% of Luna's calls and 86.13\% of Terra's are exactly 0 or 100. Every answer has a pass rate, and calls are independent given the answer. Pass rates of correct answers follow one beta prior and those of wrong answers another, fitted by the method of moments to the first two calls of the training half. Halves are fixed by the SHA-1 hash of the problem identifier, and each half is forecast from the other. On a held-out problem each answer's pass rate is drawn from its posterior given its own two calls, the remaining calls are simulated, and the draw rule is applied to the whole pool. The forecasts for one and two calls are the observed values of the first call and of the first two calls. The observed row instead averages over every subset of that size from all the calls, so the two rows differ even at one and two calls, most on the ten-call pools. The target is accuracy computed on the same pass or fail calls, so it differs slightly from Table~\ref{tab:main}.
@@ -246,14 +324,17 @@ Pools and verifier & & $k=1$ & 2 & 3 & 4 & 5 & 10\\
 \end{tabular}
 \end{table}
 
+\paragraph{Forecast against simple baselines.}
+Pooled over both halves, the forecast is off by 0.39 points for Luna and 0.28 for Terra (Table~\ref{tab:forecast}), but the two halves err in opposite directions. Scored on each held-out half separately and averaged over $k=3$ to 5, its error is 1.45 points for Luna and 0.35 for Terra. Three baselines that use the same first two calls do as follows. Carrying two-call accuracy forward is off by 0.47 and 2.78 points. A line in $1/k$ through the one- and two-call values is off by 0.65 and 0.72. The other half's observed curve, shifted to start at the two-call value, is off by 1.19 and 0.37. All four get the direction right on both halves for both verifiers. So the model adds accuracy for Terra but not for Luna.
+
 \paragraph{Independence checks.}
 The pass rate does not drift with call order for either verifier. A beta-binomial fit of the number of passes out of five per answer is adequate for both verifiers' correct answers and for Luna's wrong answers (bootstrap $p$ from 0.41 to 0.63), but not for Terra's wrong answers (bootstrap $p$ of zero). On the 100 ten-call pools the fit fails for Luna's wrong answers, and the forecast misses by 6.8 points on average from three to ten calls (Table~\ref{tab:forecast}). Correlations of two-call means are the same within and across the two Luna batches, so the miss is not a batch effect.
 
 \paragraph{Selector chosen by the forecast.}
 For each half, the other half serves as a labelled development set on which only the first two calls are used. The selector forecasts draw-rule accuracy at $k$ calls there, measures plurality there, and picks the higher. It then scores the chosen rule on the held-out half with the raw scores of $k$ calls. For Luna it chooses plurality at every $k$ on both halves, which beats the five-call draw rule by 13.2 points $[8.1,18.5]$. For Terra it chooses the draw rule at every $k$, which beats plurality by 16.5 points $[11.5,21.9]$ at five calls. On the 100 ten-call pools it also chooses plurality for Luna. In every case it matches the better of the two rules in hindsight.
 
-\paragraph{Combined selector.}
-The combined selector returns the answer that maximizes $\log c_i+\lambda z_i$, where $z_i$ is the log likelihood ratio of the answer's score, with $\lambda$ and the likelihood ratios fitted on the other half. With $\lambda=0$ it is plurality. For Luna its accuracy from one to five calls is 42.1, 42.6, 42.7, 43.0 and 40.8\%, so it falls 2.2 points $[-4.1,-0.5]$ at the last step and ends 3.1 points $[0.8,5.5]$ below plurality. Fixing $\lambda=1$ with a monotone likelihood-ratio table gives 43.8 to 44.1\% up to four calls and 42.8\% at five, still a drop of 1.3 points $[-2.4,-0.5]$ at the last step. For Terra the cross-fitted version rises from 58.6\% to 64.3\%, a gain of 5.7 points $[2.9,8.6]$.
+\paragraph{Earlier combined selector.}
+Before the Bayes selector we tried a combined selector. It returns the answer that maximizes $\log c_i+\lambda z_i$, where $z_i$ is the log likelihood ratio of the answer's score, with $\lambda$ and the likelihood ratios fitted on the other half. With $\lambda=0$ it is plurality. For Luna its accuracy from one to five calls is 42.1, 42.6, 42.7, 43.0 and 40.8\%, so it falls 2.2 points $[-4.1,-0.5]$ at the last step and ends 3.1 points $[0.8,5.5]$ below plurality. Fixing $\lambda=1$ with a monotone likelihood-ratio table gives 43.8 to 44.1\% up to four calls and 42.8\% at five, still a drop of 1.3 points $[-2.4,-0.5]$ at the last step. For Terra the cross-fitted version rises from 58.6\% to 64.3\%, a gain of 5.7 points $[2.9,8.6]$.
 
 \section{Open-weight verifiers}\label{app:open}
 Reviewers cannot rerun the GPT verifiers, so we tried to add a verifier that anyone can run, with its score read from token probabilities as well as from sampled replies. We wrote a separate analysis plan after the GPT results on the main pools were known and before any open verifier scored a main pool. A verifier would be run on the 417 main pools only if its one-call AUROC on 26 mixed pilot pools, with 182 distinct answers, reached 0.55.
