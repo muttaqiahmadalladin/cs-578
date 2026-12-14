@@ -204,6 +204,106 @@ Sign agreement: 14 of 14 points; 10 of 10 where the measured interval excludes z
 
 - Bayes: worst step in k: -0.2 [-1.1, +0.7]
 
+## gpt-6.1-terra_effort-low (math_main, 417 mixed problems, 5 calls)
+
+Random sample on these mixed pools: 37.37%.
+
+### Crossover test (more calls help in the limit iff rho - W_1 > tau_1 V_1)
+
+| Point | N | Problems | rho | W_1 | tau_1 V_1 | Margin | Measured A_K - A_1 (raw) [95% CI] | Predicted | Agrees |
+|---|---|---|---|---|---|---|---|---|---|
+| all problems | 64 | 417 | 0.996 | 0.852 | 0.089 | +0.055 | +4.7 [+3.5, +5.9] | help | yes |
+| level = 3 | 64 | 134 | 0.997 | 0.822 | 0.122 | +0.053 | +4.3 [+2.5, +6.2] | help | yes |
+| level = 4 | 64 | 137 | 0.993 | 0.828 | 0.104 | +0.061 | +4.9 [+2.8, +7.2] | help | yes |
+| level = 5 | 64 | 146 | 0.997 | 0.901 | 0.045 | +0.051 | +5.0 [+3.0, +7.3] | help | yes |
+| subject = Algebra | 64 | 95 | 0.997 | 0.855 | 0.085 | +0.058 | +4.3 [+1.9, +7.2] | help | yes |
+| subject = Counting & Probability | 64 | 45 | 0.998 | 0.796 | 0.134 | +0.068 | +3.8 [+0.9, +7.4] | help | yes |
+| subject = Geometry | 64 | 47 | 0.998 | 0.864 | 0.080 | +0.054 | +5.2 [+2.0, +9.2] | help | yes |
+| subject = Intermediate Algebra | 64 | 75 | 0.994 | 0.835 | 0.091 | +0.068 | +6.8 [+3.6, +10.6] | help | yes |
+| subject = Number Theory | 64 | 56 | 0.991 | 0.896 | 0.050 | +0.045 | +3.9 [+1.5, +6.7] | help | yes |
+| subject = Prealgebra | 64 | 60 | 0.994 | 0.793 | 0.147 | +0.053 | +5.6 [+2.8, +8.9] | help | yes |
+| subject = Precalculus | 64 | 39 | 1.000 | 0.954 | 0.023 | +0.023 | +2.1 [+0.5, +4.3] | help | yes |
+| all problems | 8 | 417 | 0.714 | 0.656 | 0.033 | +0.025 | +1.8 [+1.3, +2.4] | help | yes |
+| all problems | 16 | 417 | 0.814 | 0.732 | 0.048 | +0.034 | +2.6 [+1.9, +3.3] | help | yes |
+| all problems | 32 | 417 | 0.905 | 0.794 | 0.067 | +0.044 | +3.6 [+2.7, +4.5] | help | yes |
+
+Sign agreement: 14 of 14 points; 14 of 14 where the measured interval excludes zero.
+
+### Forecast against baselines (held-out folds)
+
+| Method | Value |
+|---|---|
+| two-call model | 0.6185 |
+| two-call model (sign of A_K - A_1) | 1.0 |
+| A_2 carried flat | 2.2086 |
+| A_2 carried flat (sign of A_K - A_1) | 1.0 |
+| line in 1/k through A_1, A_2 | 2.0983 |
+| line in 1/k through A_1, A_2 (sign of A_K - A_1) | 1.0 |
+| other fold's curve, anchored at A_2 | 1.7704 |
+| other fold's curve, anchored at A_2 (sign of A_K - A_1) | 1.0 |
+
+### Selectors by number of samples N and calls k (accuracy %, mean calls)
+
+**N = 8**
+
+| k | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| mean calls | 3.3 | 6.5 | 9.8 | 13.1 | 16.4 |
+| plurality | 41.9 | 41.9 | 41.9 | 41.9 | 41.9 |
+| draw rule | 69.0 | 70.2 | 70.5 | 70.7 | 70.8 |
+| Bayes selector | 69.3 | 70.4 | 70.7 | 70.9 | 70.9 |
+
+- Bayes minus plurality, last k: +29.0 [+26.7, +31.6]
+
+- Bayes minus draw rule, last k: +0.2 [+0.1, +0.3]
+
+- Bayes: worst step in k: +0.1 [+0.0, +0.1]
+
+**N = 16**
+
+| k | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| mean calls | 4.6 | 9.2 | 13.8 | 18.4 | 23.0 |
+| plurality | 43.0 | 43.0 | 43.0 | 43.0 | 43.0 |
+| draw rule | 78.6 | 80.5 | 81.0 | 81.2 | 81.3 |
+| Bayes selector | 79.1 | 80.8 | 81.2 | 81.4 | 81.5 |
+
+- Bayes minus plurality, last k: +38.5 [+35.3, +41.8]
+
+- Bayes minus draw rule, last k: +0.2 [-0.1, +0.5]
+
+- Bayes: worst step in k: +0.1 [-0.0, +0.2]
+
+**N = 32**
+
+| k | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| mean calls | 6.3 | 12.6 | 18.9 | 25.2 | 31.6 |
+| plurality | 43.6 | 43.6 | 43.6 | 43.6 | 43.6 |
+| draw rule | 86.5 | 89.0 | 89.6 | 89.9 | 90.1 |
+| Bayes selector | 87.1 | 89.4 | 89.9 | 90.2 | 90.3 |
+
+- Bayes minus plurality, last k: +46.8 [+42.9, +50.9]
+
+- Bayes minus draw rule, last k: +0.2 [-0.2, +0.7]
+
+- Bayes: worst step in k: +0.1 [-0.0, +0.2]
+
+**N = 64**
+
+| k | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| mean calls | 8.5 | 17.0 | 25.5 | 34.0 | 42.5 |
+| plurality | 43.9 | 43.9 | 43.9 | 43.9 | 43.9 |
+| draw rule | 94.4 | 97.6 | 98.5 | 98.9 | 99.1 |
+| Bayes selector | 94.9 | 97.8 | 98.7 | 99.1 | 99.3 |
+
+- Bayes minus plurality, last k: +55.4 [+50.6, +60.3]
+
+- Bayes minus draw rule, last k: +0.2 [-0.5, +0.7]
+
+- Bayes: worst step in k: +0.2 [-0.0, +0.4]
+
 ## GPT Luna, 10 calls (math_repeat, 100 mixed problems, 10 calls)
 
 Random sample on these mixed pools: 32.91%.
