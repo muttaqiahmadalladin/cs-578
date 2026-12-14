@@ -222,3 +222,69 @@ This is a check that the measured curves obey the formula, not independent evide
 formula is exact for each problem's empirical distribution. What the data adds is the fact
 that Jev puts a wrong answer strictly on top in half the problems, often enough for the loss
 there to outweigh the gain on the rest.
+
+## 9. More verifier calls with repeated answers: the general result (13 December 2026)
+
+This section answers the mock reviewers' request for a result beyond two answers. It extends
+Proposition 3 of the paper to any number of distinct answers, and states when a count-aware
+selector cannot get worse with more calls. `results/kaxis/reanalysis.md` (branch
+`kaxis-experiments`) tests it on the saved MATH ratings.
+
+**Setup.** One problem has d distinct answers with counts c_1, ..., c_d summing to N. Answer c is
+correct. Every copy of an answer shares its score. Answer i has a pass rate theta_i, and given the
+pass rates, the k calls on each answer are independent passes or fails (a score of at least 50 is a
+pass). The k-call score of answer i is its number of passes S_i. Let T_k be the set of answers tied
+at the top, and pick a tied *sample* uniformly (the draw rule). A_k is the chance the pick is correct,
+averaged over the calls and over the pass rates.
+
+**(a) Identity.** Condition on how the correct answer stands at the top:
+
+    A_k = W_k + tau_k V_k,
+
+where W_k = P(T_k = {c}) is the chance it wins alone, tau_k = P(c in T_k and |T_k| > 1) the chance it
+ties at the top, and V_k = E[c_c / sum_{i in T_k} c_i | tie] its share of the tied samples. This
+holds exactly for any score law. The vote lives entirely in tau_k V_k.
+
+**(b) Limit.** Suppose the pass rates are almost surely distinct (for example, drawn from continuous
+distributions). By the strong law, S_i / k -> theta_i for every answer, so for large k the top set is
+the single answer with the highest pass rate. By dominated convergence,
+
+    A_k -> rho = P(theta_c > max over wrong w of theta_w).
+
+With fixed pass rates the limit is 1 or 0. tau_k -> 0, so the vote disappears.
+
+**(c) Bounds on rho.** rho <= min over w of P(theta_c > theta_w), because the event is contained in
+each pairwise event. If the wrong answers' pass rates are independent given theta_c, with
+distribution functions G_w, then rho = E[prod_w G_w(theta_c)]. Each G_w is nondecreasing in the
+same variable theta_c, so by the Harris (Chebyshev) association inequality
+
+    rho >= prod_w E[G_w(theta_c)] = prod_w AUROC_w,
+
+where AUROC_w = P(theta_c > theta_w). With a common AUROC this is AUROC^(d-1) <= rho <= AUROC.
+
+**(d) When more calls help in the limit.** From (a) at k = 1 and (b),
+
+    lim_k A_k - A_1 = rho - W_1 - tau_1 V_1.
+
+So more calls help in the limit exactly when the outright wins they make possible (rho - W_1) are
+worth more than the vote they remove (tau_1 V_1). The condition uses only one-call quantities and
+rho, so it predicts the sign before any extra call is made, given an estimate of rho.
+
+**(e) A verifier at chance.** If the pass rates are exchangeable across answers (the verifier knows
+nothing), rho = 1/d. If in addition one call ties every answer, A_1 = c_c / N, the correct answer's
+share of the samples. Then more calls hurt in the limit exactly when c_c / N > 1/d, that is, when the
+correct answer is sampled more often than the average distinct answer. This is the limiting case of
+Theorem 1 and Corollary 1 of the paper.
+
+**(f) A selector that cannot get worse.** Suppose the counts and the calls are independent given the
+labels, and the model above is the true one. Let the selector pick the answer with the highest
+posterior probability of being correct given the counts and all k calls. The k-call data is a
+garbling of the (k+1)-call data: drop the last call. So by Blackwell's theorem the Bayes rule's
+expected accuracy is non-decreasing in k. In practice the posterior must be estimated, and an
+estimated rule can still fall. The reanalysis fits it by cross-fitting: logit P(correct | log count,
+log share) plus the beta-binomial log likelihood ratio of the pass count.
+
+**What this does not cover.** Between k = 1 and the limit the curve can fall and rise. Proposition 3
+gives the exact path for two answers, and Appendix H of the paper shows it can alternate under
+dependence. (d) is about the limit only, and rho is estimated with correctness labels, so (d) is a
+diagnostic, not a deployable rule.

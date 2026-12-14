@@ -140,8 +140,11 @@ def votes(args):
     jobs = [{"id": f"{pid}_v{hashlib.sha1(key.encode()).hexdigest()[:12]}_k{k}", "pid": pid, "key": key,
              "prompt": task.verify_prompt(by_pid[pid], key)}
             for k in range(args.calls) for pid, key in cands]
-    name = f"votes_{args.model}" + ("" if args.batch == 1 else f"_batch{args.batch}") + ".jsonl"
+    name = (f"votes_{args.model}" + ("" if args.effort == "none" else f"_effort-{args.effort}")
+            + ("" if args.batch == 1 else f"_batch{args.batch}") + ".jsonl")
     out = DATA / "main_luna" / name
+    if args.limit:
+        jobs = jobs[:args.limit]
     print(f"{n_pools} mixed pools, {len(cands)} candidates, {len(jobs)} calls to {args.model} "
           f"(effort {args.effort}), {args.workers} workers -> {out.relative_to(ROOT)}", flush=True)
     if args.dry_run:
@@ -237,7 +240,7 @@ if __name__ == "__main__":
     g.add_argument("--reverse", action="store_true", help="work through the job list from the end")
     g.add_argument("--file", help="output file name inside data/math/main_luna (default generations.jsonl)")
     v = sub.add_parser("votes")
-    v.add_argument("--model", required=True, choices=["gpt-6-luna", "gpt-6.1-terra"])
+    v.add_argument("--model", required=True, choices=["gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol"])
     v.add_argument("--effort", default="none")
     v.add_argument("--workers", type=int, default=16)
     v.add_argument("--calls", type=int, default=5)
@@ -245,5 +248,6 @@ if __name__ == "__main__":
     v.add_argument("--pools", type=int, help="only the first N mixed pools by SHA-1 (repeatability batch)")
     v.add_argument("--dry-run", action="store_true")
     v.add_argument("--check", action="store_true", help="report progress; exit 0 when complete")
+    v.add_argument("--limit", type=int, help="only the first N calls (speed test)")
     args = ap.parse_args()
     {"select": select, "generate": generate, "analyse": analyse, "votes": votes}[args.cmd](args)

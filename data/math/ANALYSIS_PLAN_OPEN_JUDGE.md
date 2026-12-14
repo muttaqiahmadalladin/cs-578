@@ -105,6 +105,28 @@ labelled as decided after the 4B pilots were seen.
   8B score was looked at. The prompt is fixed by the project rules, so it was not changed for this
   model. Qwen3-8B is reported as a judge that does not follow the scoring format.
 
+## Addendum: Qwen3.5-9B (added 13 December 2026, after the 4B and 8B results)
+
+Written after the Qwen3-4B, Qwen3.5-4B and Qwen3-8B outcomes above, so it is an added analysis,
+labelled as decided after those results. It breaks the rule above that no further model is added;
+the reason is that no open judge has yet produced informative scores, and the paper's main gap is
+that every informative judge is a GPT model.
+
+- Model: Qwen3.5-9B (`qwen3.5:9b` in Ollama, digest 56671c2ab938), thinking off, same prompt,
+  candidates, protocol and analysis (`experiments/open_judge.py`,
+  `experiments/open_judge_analysis.py`). The raw render matches the chat template exactly on the
+  5 check prompts.
+- Before this addendum, 3 pilot candidates were collected as a speed and format test: about 24 s
+  per candidate, valid mass above 0.998, every sampled reply an integer. They are kept. No
+  correctness of any score was looked at.
+- Pilot: the same 26 mixed pilot pools and the same 0.55 gate. If it passes, it judges the 417
+  mixed main pools in the collection order of `open_judge.py`, and O1-O9 are tested with the O7
+  direction set by its own pilot AUROC. At about 24 s per candidate the main run takes about a day;
+  if it is stopped before the end, the analysis set is the pools completed with every candidate,
+  reported with their number. If it fails the gate, it is reported with the other open judges.
+- The main run's calls are also analysed with `experiments.kaxis.reanalysis` (limit condition,
+  Bayes selector), as for the added GPT judges (`ANALYSIS_PLAN.md`, last addendum).
+
 ## Hypotheses (Qwen judge, 417 mixed main pools)
 
 Five sampled calls against one, as H1-H4 of the main plan:

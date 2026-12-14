@@ -220,3 +220,32 @@ anything it shows after other judges' scores are known is labelled as such.
   more verifier calls simply help, and the paper's claim is limited to arithmetic.
 - H4 not confirmed or contradicted: ties do not act as a vote here, and the mechanism we propose is wrong or
   task-specific.
+
+## Addendum: two more GPT judges on the main pools (added 13 December 2026)
+
+Written after the GPT Luna and GPT Terra results and the k-axis reanalysis
+(`results/kaxis/reanalysis.md` on branch `kaxis-experiments`) were known, so everything here is an
+added analysis, labelled as decided after those results. Its purpose is to test the paper's limit
+condition (more calls help in the limit iff rho - W_1 > tau_1 V_1, THEORY.md section 9) and the
+count-aware Bayes selector on judges that played no part in building them. No forecast is written
+in advance: each new judge is evaluated only by cross-fitting on its own calls, as in the
+reanalysis.
+
+- Judges, five calls per candidate on all 3,545 candidates of the 417 mixed main pools, same
+  prompt (`Math500.verify_prompt`), same route (`python -m experiments.math_main votes`):
+  1. GPT Terra at effort low (`gpt-6.1-terra`, `--effort low`), saved to
+     `votes_gpt-6.1-terra_effort-low.jsonl`. Same model as GPT Terra, more reasoning, so it is a
+     judge with a different noise level on identical answers.
+  2. GPT Sol (`gpt-6.2-sol`, effort low; Sol rejects effort none), run after Terra low finishes.
+- Before this addendum, 32 Terra-low calls were made as a speed and format test (about 11 s for
+  32 calls with 16 workers). They are kept. Only the first reply was looked at, to check that it
+  is an integer; no correctness of any score was looked at.
+- Analysis, per judge, unchanged code: `experiments.kaxis.reanalysis` (limit condition on the
+  same 14 points as for Luna and Terra, forecast baselines, Bayes selector by N and k),
+  `experiments.kaxis.selector_suite` and `experiments.kaxis.forecast`. Calls are made in rounds
+  (call 1 on every candidate, then call 2, and so on). If a judge stops early (usage limits), the
+  analysis uses the complete rounds only, with k up to their number, and says so.
+- Reported for each judge: whether the sign of rho - W_1 - tau_1 V_1 agrees with the measured
+  A_5 - A_1 at each point, and the Bayes selector's worst step in k and its difference from
+  plurality and from the draw rule at k = 5. A judge whose sign disagrees at a point whose interval
+  excludes zero counts against the limit condition, and is reported in the paper.
