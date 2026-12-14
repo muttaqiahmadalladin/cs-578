@@ -254,13 +254,17 @@ the single answer with the highest pass rate. By dominated convergence,
 With fixed pass rates the limit is 1 or 0. tau_k -> 0, so the vote disappears.
 
 **(c) Bounds on rho.** rho <= min over w of P(theta_c > theta_w), because the event is contained in
-each pairwise event. If the wrong answers' pass rates are independent given theta_c, with
-distribution functions G_w, then rho = E[prod_w G_w(theta_c)]. Each G_w is nondecreasing in the
-same variable theta_c, so by the Harris (Chebyshev) association inequality
+each pairwise event; this needs no independence. If all pass rates are independent (theta_c and
+every wrong theta_w), with distribution functions G_w, then rho = E[prod_w G_w(theta_c)]. Each G_w
+is nondecreasing in the same variable theta_c, so by the Harris (Chebyshev) association inequality
 
     rho >= prod_w E[G_w(theta_c)] = prod_w AUROC_w,
 
-where AUROC_w = P(theta_c > theta_w). With a common AUROC this is AUROC^(d-1) <= rho <= AUROC.
+where AUROC_w = P(theta_c > theta_w). With a common AUROC this is AUROC^(d-1) <= rho <= AUROC. (Corrected 14 December 2026: independence
+of the wrong rates given theta_c is not enough. Three mock reviewers gave counterexamples where
+the wrong rates are functions of theta_c, all a_w = 1/2, and rho = 0.) Since W_1 + tau_1 V_1 = A_1,
+the condition in (d) is just rho > A_1; the split only shows what is traded. If answers can share a
+pass rate, ties and the vote survive in the limit.
 
 **(d) When more calls help in the limit.** From (a) at k = 1 and (b),
 

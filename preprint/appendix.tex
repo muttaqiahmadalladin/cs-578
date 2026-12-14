@@ -62,6 +62,13 @@ We reconstructed spelling counts from the saved generations by extracting the la
 The plan predicted improved ranking, lower tie loss, higher outright loss and a positive contribution from weighting one-call ties by count. Luna's ranking prediction was inconclusive. The plan also predicted a negative $I_D$ for Luna and a larger interaction for Terra, and set a five-point upper margin for a material Luna improvement at 64 draws. The upper endpoint for Luna was below that margin. Other contingent MATH verifier comparisons without full runs are untested. The main study was preceded by a disjoint 60-problem MATH-500 pilot. We did not combine pilot and main results.
 
 \section{Repeat ratings and additional tasks}\label{app:more}
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig-judges.pdf}
+\caption{The same Gemini samples at all five numbers of calls. Each point averages every subset of that size from the five calls. All three verifiers produce fewer top ties as ratings accumulate, but only Gemini's draw accuracy rises at every step.}
+\label{fig:judges}
+\end{figure}
+
 \paragraph{Repeated ratings.}
 The 100 mixed problems with smallest SHA-1 hashes of their identifiers received a second batch of five Luna ratings per value. On exactly these problems, $\dpair$ was $-3.55$ points $[-8.36,1.84]$ in the first batch and $-3.42$ $[-8.27,1.51]$ in the second. $\Delta B$ was $-3.92$ $[-6.64,-1.14]$ and $-5.51$ $[-8.56,-2.46]$. The repeated ratings probe variability conditional on fixed answers. These 100 problems also defined the exploratory calibration split below, which used first-batch ratings only.
 
@@ -244,39 +251,43 @@ Figure~\ref{fig:transitions} shows all seven nonzero moves. Both verifiers gain 
 This appendix gives the details behind the limit check, the Bayes selector and the forecast in Section~\ref{sec:policies}. All of it is exploratory and reuses the saved ratings, with no new model calls.
 
 \paragraph{Limit check.}
-For each point, $W_1$ and $H_1\nu_1$ are computed on pass or fail calls, one call at a time and averaged over the five calls. $D_\infty$ is the posterior chance that the correct answer has the strictly highest pass rate among the answers present, from 400 draws of the pass rates per problem, with priors from the other half. At $N<64$ the samples are 48 random subsets per problem. The measured change is the draw rule's five-call minus one-call accuracy on the raw scores. Table~\ref{tab:limit} lists the 28 points on the main pools. On the 100 ten-call Luna pools the condition predicts a decline at all 11 points (margins from $-4.7$ to $-19.2$). The measured change is negative at 9 of them, including the 2 whose intervals exclude zero. The two misses are level~5 ($+2.9$, $[-5.7,12.4]$) and $N=8$ ($+0.2$, $[-3.8,4.4]$). Proposition~\ref{prop:limit} is about the limit, and Proposition~\ref{prop:threshold} allows the curve to fall before it rises, so agreement at five calls is evidence that five calls already show the limit's direction here, not a consequence of the theory.
+$D_\infty$ is the posterior chance that the correct answer has the strictly highest pass rate among the answers present, from 400 draws of the pass rates per problem. The posterior uses each answer's first two calls, with priors from the other half. $W_1$ and $H_1\nu_1$ are computed on pass or fail versions of the later calls, one call at a time and averaged. The measured change is the draw rule with all later calls minus the mean over single later calls, on raw scores. So no call enters both the estimate and the measurement. At $N<64$ the samples are 48 random subsets per problem. Table~\ref{tab:limit} lists the 42 groups on the main pools. On the 100 ten-call Luna pools, with calls 3 to 10 measured, the margin is negative at all 11 groups (from $-5.7$ to $-20.4$), and the measured change is negative at 8, including the 2 whose intervals exclude zero. Within a verifier, the correlation across problems between the margin and the measured change at $N=64$ is 0.06 for Luna, 0.16 for Terra, 0.79 for Terra at effort low and $-0.07$ on the ten-call pools. An earlier version that measured the change on all five calls, overlapping the two used for the estimate, gave the same signs at 37 of 39 groups. Proposition~\ref{prop:limit} is about the limit, and Proposition~\ref{prop:threshold} allows the curve to fall before it rises, so agreement after three or five calls is not implied by the theory.
 
 \begin{table}[h]
 \centering
-\caption{Limit check on the 417 main pools. Margin is $D_\infty-W_1-H_1\nu_1$; positive predicts that more calls help in the limit. Measured is the five-call minus one-call draw-rule accuracy on raw scores. Both in points. A star marks a measured change whose 95\% interval excludes zero. All 28 signs agree.}
+\caption{Limit check on the 417 main pools with disjoint calls. Margin is $D_\infty-W_1-H_1\nu_1$ from calls 1 and 2; positive predicts that more calls help in the limit. Measured is the change from one to all of calls 3 to 5 on raw scores. Both in points. A star marks a measured change whose 95\% interval excludes zero. Terra low is Terra at reasoning effort low.}
 \label{tab:limit}
 \small
-\begin{tabular}{@{}lrrrrr@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
- & & \multicolumn{2}{c}{Luna} & \multicolumn{2}{c}{Terra}\\
-\cmidrule(lr){3-4}\cmidrule(l){5-6}
-Problems & $N$ & Margin & Meas. & Margin & Meas.\\
+ & & \multicolumn{2}{c}{Luna} & \multicolumn{2}{c}{Terra} & \multicolumn{2}{c}{Terra low}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Problems & $N$ & Margin & Meas. & Margin & Meas. & Margin & Meas.\\
 \midrule
-All 417 & 64 & $-4.7$ & $-3.5^*$ & $+13.3$ & $+7.3^*$\\
-Level 3 (134) & 64 & $-5.4$ & $-7.8^*$ & $+12.1$ & $+8.1^*$\\
-Level 4 (137) & 64 & $-5.4$ & $-1.6$ & $+13.6$ & $+7.1^*$\\
-Level 5 (146) & 64 & $-3.3$ & $-1.3$ & $+14.1$ & $+6.8^*$\\
-Algebra (95) & 64 & $-2.9$ & $-3.7$ & $+13.0$ & $+10.9^*$\\
-Count.\ \& prob.\ (45) & 64 & $-7.6$ & $-2.9$ & $+14.5$ & $+13.4^*$\\
-Geometry (47) & 64 & $-8.0$ & $-2.6$ & $+10.9$ & $+4.2$\\
-Interm.\ algebra (75) & 64 & $-2.0$ & $-0.2$ & $+15.6$ & $+4.2$\\
-Number theory (56) & 64 & $-5.5$ & $-5.1$ & $+13.5$ & $+2.0$\\
-Prealgebra (60) & 64 & $-6.5$ & $-6.6^*$ & $+11.0$ & $+5.3$\\
-Precalculus (39) & 64 & $-2.7$ & $-3.9$ & $+14.4$ & $+12.2^*$\\
-All 417 & 8 & $+0.5$ & $+0.3$ & $+8.3$ & $+5.0^*$\\
-All 417 & 16 & $-0.8$ & $-0.5$ & $+10.3$ & $+6.4^*$\\
-All 417 & 32 & $-3.0$ & $-2.1$ & $+12.1$ & $+7.2^*$\\
+All 417 & 64 & $-4.9$ & $-2.5^*$ & $+13.4$ & $+4.4^*$ & $+4.8$ & $+3.8^*$ \\
+Level 3 (134) & 64 & $-5.2$ & $-5.2^*$ & $+11.9$ & $+5.0^*$ & $+5.1$ & $+3.5^*$ \\
+Level 4 (137) & 64 & $-5.9$ & $-1.2$ & $+14.3$ & $+5.5^*$ & $+5.2$ & $+3.6^*$ \\
+Level 5 (146) & 64 & $-3.7$ & $-1.3$ & $+14.0$ & $+2.8$ & $+4.2$ & $+4.4^*$ \\
+Algebra (95) & 64 & $-2.0$ & $-3.5$ & $+12.9$ & $+4.7$ & $+6.1$ & $+4.2^*$ \\
+Count.\ \& prob.\ (45) & 64 & $-8.5$ & $+3.5$ & $+12.6$ & $+4.8$ & $+6.3$ & $+3.8^*$ \\
+Geometry (47) & 64 & $-8.0$ & $-0.9$ & $+8.7$ & $+7.2^*$ & $+3.9$ & $+4.0^*$ \\
+Interm.\ algebra (75) & 64 & $-3.1$ & $-3.9$ & $+16.9$ & $+4.2$ & $+5.5$ & $+4.4^*$ \\
+Number theory (56) & 64 & $-6.2$ & $-8.5^*$ & $+16.4$ & $+0.9$ & $+5.0$ & $+4.3^*$ \\
+Prealgebra (60) & 64 & $-5.6$ & $-0.5$ & $+11.0$ & $+3.4$ & $+3.2$ & $+3.4^*$ \\
+Precalculus (39) & 64 & $-4.3$ & $-1.2$ & $+14.1$ & $+6.6^*$ & $+2.1$ & $+1.7$ \\
+All 417 & 8 & $+0.2$ & $-0.2$ & $+8.3$ & $+3.3^*$ & $+2.3$ & $+1.5^*$ \\
+All 417 & 16 & $-1.1$ & $-0.9$ & $+10.4$ & $+4.0^*$ & $+3.1$ & $+2.2^*$ \\
+All 417 & 32 & $-3.3$ & $-1.8$ & $+12.3$ & $+4.4^*$ & $+4.0$ & $+2.9^*$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+\paragraph{Terra at reasoning effort low.}
+This judge was added after the main analysis, with its own plan, and rated all 3,545 answers five times. On the mixed pools at $N=64$ the draw rule rises from 94.40\% to 99.12\% (change $4.72$ $[3.55,5.94]$) and the value rule from 92.03\% to 97.74\%. The vote falls from 2.37 to 1.37 points. A top tie occurs on 13.5\% of single calls and 3.8\% after five calls, and the within-problem AUROC rises from 0.965 to 0.990. Of its calls, 86.0\% are 0 and 12.9\% are 100.
+
 \paragraph{Bayes selector.}
-The count prior is a logistic regression of correctness on an answer's log count and log share of the $N$ samples, fitted separately for each $N$ on 8 random subsets per training problem. The score part is $\log\mathrm{BB}(x;k,\alpha_1,\beta_1)-\log\mathrm{BB}(x;k,\alpha_0,\beta_0)$ for $x$ passes in $k$ calls, with beta-binomial parameters for correct and wrong answers fitted by moments to all calls of the training half. Remaining ties are broken uniformly over distinct answers. Table~\ref{tab:bayes} gives its accuracy by $N$. It matches plurality for Luna and stays within two points of the five-call draw rule for Terra at every $N$. Two other score models were tried: an isotonic likelihood ratio of the $k$-call mean score, which falls by up to 2.0 points between neighbouring $k$ on the ten-call pools, and a sum of per-call likelihood ratios, which treats calls as independent. The second reaches 62.7\% for Terra at five calls but falls from 39.8\% to 35.0\% over ten Luna calls.
+The count prior is a logistic regression of correctness on an answer's log count and log share of the $N$ samples, fitted separately for each $N$ on 8 random subsets per training problem. The score part is $\log\mathrm{BB}(x;k,\alpha_1,\beta_1)-\log\mathrm{BB}(x;k,\alpha_0,\beta_0)$ for $x$ passes in $k$ calls, with beta-binomial parameters for correct and wrong answers fitted by moments to all calls of the training half. Remaining ties are broken uniformly over distinct answers. Table~\ref{tab:bayes} gives its accuracy by $N$. It matches plurality for Luna, stays within two points of the five-call draw rule for Terra at every $N$, and matches the draw rule for Terra at effort low. Two other score models were tried: an isotonic likelihood ratio of the $k$-call mean score, which falls by up to 2.0 points between neighbouring $k$ on the ten-call pools, and a sum of per-call likelihood ratios, which treats calls as independent. The second reaches 62.7\% for Terra at five calls but falls from 39.8\% to 35.0\% over ten Luna calls.
 
 \begin{table}[h]
 \centering
@@ -299,6 +310,10 @@ Luna, 10 calls & 8 & 37.0 & 31.5 & 37.0 & 37.0 & $-0.2$ $[-0.6,0.2]$\\
  & 16 & 39.0 & 29.7 & 38.8 & 38.6 & $-0.2$ $[-0.7,0.2]$\\
  & 32 & 40.4 & 27.1 & 40.1 & 39.3 & $-0.4$ $[-0.9,0.0]$\\
  & 64 & 40.5 & 25.2 & 40.0 & 40.0 & $-0.8$ $[-2.5,1.0]$\\
+Terra low & 8 & 41.9 & 70.8 & 69.3 & 70.9 & $+0.1$ $[0.0,0.1]$\\
+ & 16 & 43.0 & 81.3 & 79.1 & 81.5 & $+0.1$ $[0.0,0.2]$\\
+ & 32 & 43.6 & 90.1 & 87.1 & 90.3 & $+0.1$ $[0.0,0.2]$\\
+ & 64 & 43.9 & 99.1 & 94.9 & 99.3 & $+0.2$ $[0.0,0.4]$\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -343,7 +358,7 @@ Reviewers cannot rerun the GPT verifiers, so we tried to add a verifier that any
 Each model ran locally in Ollama with the same rating instruction, at temperature 1 with all other sampling filters off. For each answer we collected five sampled replies and also enumerated the model's distribution over complete replies, following every prefix with probability at least $10^{-4}$. This gives the expected score $E$ and the greedy reply. We checked that the raw prompt we scored matched the model's chat template exactly.
 
 \paragraph{Outcome.}
-No open verifier passed. Qwen3-4B-Instruct-2507 reached a one-call AUROC of 0.544 and used only 15 distinct score values. Qwen3.5-4B reached 0.502. Qwen3-8B, added after the first two failed, mostly ignored the instruction to reply with an integer and began a worked solution: the probability that its reply starts with a digit has median 0.13 across the pilot answers. So no open verifier was run on the main pools. On the pilot pools both 4B verifiers still show the pattern of Section~\ref{sec:results}. Their scores are coarse, five calls or $E$ remove most ties, draw accuracy falls, and plurality beats every condition (Table~\ref{tab:open}).
+No open verifier passed. Qwen3-4B-Instruct-2507 reached a one-call AUROC of 0.544 and used only 15 distinct score values. Qwen3.5-4B reached 0.502. Qwen3.5-9B, added last, reached 0.536 with 82 distinct score values. Qwen3-8B, added after the first two failed, mostly ignored the instruction to reply with an integer and began a worked solution: the probability that its reply starts with a digit has median 0.13 across the pilot answers. So no open verifier was run on the main pools. On the pilot pools both 4B verifiers still show the pattern of Section~\ref{sec:results}. Their scores are coarse, five calls or $E$ remove most ties, draw accuracy falls, and plurality beats every condition (Table~\ref{tab:open}).
 
 \begin{table}[h]
 \centering
@@ -355,6 +370,7 @@ Verifier & One call & Five calls & $E$ & Greedy & Top ties, one call\\
 \midrule
 Qwen3-4B-Instruct-2507 &32.8&30.9&30.8&31.6&60.0\\
 Qwen3.5-4B &25.4&23.1&23.1&29.7&24.6\\
+Qwen3.5-9B &30.0&31.7&30.8&27.8&32.3\\
 \bottomrule
 \end{tabular}
 \end{table}
