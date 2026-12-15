@@ -5,7 +5,7 @@
 Keeps v2's master, fonts, colours, header, footer and page numbers. The speaker notes are read
 from VIDEO_SCRIPT.md (the words under each "## Slide N:" heading), so the notes and the script
 cannot drift apart. Every number on the slides is from results/kaxis/tie_rules.json or
-results/kaxis/judge_map.json, except -4.65 on slide 12 (framing note of 15 December) and the
+results/kaxis/judge_map.json, except -4.65 on slide 12 (appendix on scores handed out at random) and the
 made-up examples on slides 3 to 7 and 16. VIDEO_SCRIPT.md has the table of sources.
 """
 import copy
