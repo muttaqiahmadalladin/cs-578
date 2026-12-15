@@ -1,9 +1,11 @@
 """Limit check with disjoint calls (answers a review point; exploratory, no model calls).
 
-D_inf is estimated from calls 1-2 only (posterior per answer, priors from the other half).
-W_1, H_1 nu_1 and the measured change use only the later calls 3..K: the measured change is
-draw-rule accuracy with all K-2 later calls minus the mean over single later calls, on raw
-scores. So no call is used both to estimate the limit and to measure the change.
+The margin D_inf - D_1 uses calls 1-2 only: D_inf from the posterior per answer (priors from the
+other half), and D_1 = W_1 + H_1 nu_1 averaged over calls 1 and 2 on pass/fail scores. The
+measured change uses calls 3..K only: draw-rule accuracy with all later calls minus the mean over
+single later calls, on raw scores. Margin and measurement share no call. An earlier version took
+D_1 from calls 3..K, so the two sides shared that term; its margin is kept as "margin, D_1 from
+later calls" for comparison.
 
     python -m experiments.kaxis.limit_disjoint
 """
@@ -18,20 +20,20 @@ def run(judge, pools, groups, Ns=(8, 16, 32, 64), B=48, seed=0):
     post = ra.posterior_params(pools, passes, n_fit=2)
     K = judge.calls
     later = list(range(2, K))
-    per = {N: np.zeros((len(pools), 4)) for N in Ns}
+    per = {N: np.zeros((len(pools), 4)) for N in Ns}   # rho, D1 (calls 1-2), D1 (later), measured
     for i, p in enumerate(pools):
         a, b = post[i]
         for N in Ns:
             C = ks.draws(p, N, B, rng); u = p.correct
             rho = ra.rho_of(C, u, a, b, rng).mean()
-            dec = np.array([[x.mean() for x in ks.decompose(C, u, passes[i][:, [j]].sum(1), "drawn")] for j in later]).mean(0)
+            d1 = [ks.bon_drawn(C, u, passes[i][:, [j]].sum(1)).mean() for j in range(K)]
             A1 = np.mean([ks.bon_drawn(C, u, raw[i][:, [j]].sum(1)).mean() for j in later])
             AK = ks.bon_drawn(C, u, raw[i][:, later].sum(1)).mean()
-            per[N][i] = [rho, dec[0], dec[2], AK - A1]
+            per[N][i] = [rho, np.mean(d1[:2]), np.mean(d1[2:]), AK - A1]
     out = []
     def point(label, idx, N):
-        X = per[N][idx].mean(0); margin = X[0] - X[1] - X[2]; d = ks.est(per[N][idx][:, 3])
-        out.append({"point": label, "N": N, "problems": int(len(idx)), "margin": round(float(margin), 4), "measured": d,
+        X = per[N][idx].mean(0); margin = X[0] - X[1]; old = X[0] - X[2]; d = ks.est(per[N][idx][:, 3])
+        out.append({"point": label, "N": N, "problems": int(len(idx)), "margin": round(float(margin), 4), "margin, D_1 from later calls": round(float(old), 4), "measured": d,
                     "agrees": bool(np.sign(margin) == np.sign(d["mean"])),
                     "clear": bool(d["ci95"][0] > 0 or d["ci95"][1] < 0)})
     point("all problems", np.arange(len(pools)), 64)
@@ -43,14 +45,14 @@ def run(judge, pools, groups, Ns=(8, 16, 32, 64), B=48, seed=0):
     for N in Ns[:-1]:
         point("all problems", np.arange(len(pools)), N)
     # problem level: correlation of per-problem margin with per-problem measured change at N = 64
-    m = per[64][:, 0] - per[64][:, 1] - per[64][:, 2]
+    m = per[64][:, 0] - per[64][:, 1]
     r = float(np.corrcoef(m, per[64][:, 3])[0, 1])
     return out, round(r, 3)
 
 def main():
     gm = ra.meta(); res = {}
     lines = ["# Limit check with disjoint calls", "",
-             "D_inf from calls 1-2; W_1, H_1 nu_1 and the measured change from calls 3..K only. "
+             "Margin D_inf - D_1 from calls 1-2 only; measured change from calls 3..K only. "
              "`python -m experiments.kaxis.limit_disjoint`.", ""]
     for cell in kd.load_cells(["math_main", "math_repeat"]):
         sets = kd.problem_sets(cell, "mixed")
