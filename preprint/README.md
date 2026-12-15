@@ -49,6 +49,6 @@ The [audit](../results/tie_audit.txt) contains exact subset and permutation chec
 
 - **Primary category** cs.LG
 - **License selection** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for the manuscript. Third-party styles and data retain their own terms.
-- **Comments** 24 pages, 6 figures, 12 tables. Extends the earlier version at doi:10.5281/zenodo.24727509.
+- **Comments** 23 pages, 6 figures, 12 tables. Extends the earlier version at doi:10.5281/zenodo.24727509.
 - **Compiler** pdfLaTeX with main.tex as the entry point
 - **Title, authors and abstract** [Plain text for the submission form](metadata.txt)

@@ -34,7 +34,7 @@ Current state (15 December 2026): the [revised preprint](preprint/preprint.pdf) 
 | Real LLM full run (102 problems x 64 answers) | **Partly done.** 96 of 102 problems have all 64 answers, and 85 have complete five-vote scores. |
 | MATH-500 feasibility probe | Gemini Flash is 88% correct and only 37 of 200 problems have both correct and incorrect answers (`results/llm_math_probe.json`). |
 | SimpleQA number and date questions | 100 questions, 64 answers each, scored by Jev and GPT Luna. [Analysis plan](data/trivia/ANALYSIS_PLAN.md) and [results](results/trivia_checks.json) |
-| Final report, AI-use statement, presentation | [Workshop paper](paper/main.pdf) and [slides](slides/). To rebuild the paper, run `python paper/make_figures.py` and `python paper/make_votes_figure.py`, then `latexmk -pdf main.tex` in `paper/`. |
+| Final report, AI-use statement, presentation | Current (15 Dec): [paper](preprint/preprint.pdf), [slides](slides/talk/578ppt_v3.pptx), [video script](slides/talk/VIDEO_SCRIPT.md) and [questions and answers](EXPLAINER_SCRIPT.md). Earlier: [workshop paper](paper/main.pdf). To rebuild the paper, run `python paper/make_figures.py` and `python paper/make_votes_figure.py`, then `latexmk -pdf main.tex` in `paper/`. |
 
 ### Gemini Flash extension to N=128
 
