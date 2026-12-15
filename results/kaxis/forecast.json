@@ -1,0 +1,2372 @@
+{
+ "note": "See experiments/kaxis/forecast.py. No model calls.",
+ "set": "mixed",
+ "cells": [
+  {
+   "cell": "math_main",
+   "label": "MATH main (417 mixed pools), GPT Luna's answers",
+   "judges": [
+    {
+     "judge": "GPT Luna",
+     "calls": 5,
+     "problems": 417,
+     "threshold": 50.0,
+     "priors_by_fold": {
+      "0": {
+       "wrong": [
+        1.0629,
+        0.8156
+       ],
+       "correct": [
+        1.4074,
+        0.8065
+       ]
+      },
+      "1": {
+       "wrong": [
+        1.321,
+        1.0242
+       ],
+       "correct": [
+        1.2711,
+        0.5435
+       ]
+      }
+     },
+     "by_tie_break": {
+      "drawn": {
+       "k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10
+       ],
+       "forecast_A_k": [
+        0.3466,
+        0.3246,
+        0.3191,
+        0.3161,
+        0.3147,
+        0.3063
+       ],
+       "actual_A_k_pass_fail": [
+        0.3496,
+        0.3339,
+        0.3248,
+        0.3179,
+        0.319
+       ],
+       "actual_A_k_raw_scores": [
+        0.342,
+        0.3233,
+        0.3117,
+        0.3033,
+        0.3072
+       ],
+       "forecast_A_inf (rho)": 0.3016,
+       "actual_A_K_minus_A_1": {
+        "mean": -0.0305,
+        "ci95": [
+         -0.0568,
+         -0.0046
+        ]
+       },
+       "forecast_A_K_minus_A_1": -0.0319,
+       "mean_abs_error_k3_to_K": 0.0039,
+       "crossover (theorem b): rho - W_1 vs tau_1 * V_1": {
+        "rho": 0.3016,
+        "W_1": 0.0547,
+        "tau_1": 0.6547,
+        "tau_1_V_1": 0.2949,
+        "predicts_more_calls_help_in_the_limit": false
+       },
+       "P1_refuted": false
+      },
+      "distinct": {
+       "k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10
+       ],
+       "forecast_A_k": [
+        0.2421,
+        0.2363,
+        0.2484,
+        0.2569,
+        0.2632,
+        0.2781
+       ],
+       "actual_A_k_pass_fail": [
+        0.2432,
+        0.247,
+        0.2489,
+        0.2521,
+        0.2552
+       ],
+       "actual_A_k_raw_scores": [
+        0.2452,
+        0.2495,
+        0.2491,
+        0.2515,
+        0.2561
+       ],
+       "forecast_A_inf (rho)": null,
+       "actual_A_K_minus_A_1": {
+        "mean": 0.012,
+        "ci95": [
+         -0.0088,
+         0.0335
+        ]
+       },
+       "forecast_A_K_minus_A_1": 0.0211,
+       "mean_abs_error_k3_to_K": 0.0045,
+       "crossover (theorem b): rho - W_1 vs tau_1 * V_1": null,
+       "P1_refuted": false
+      }
+     },
+     "independence_checks": {
+      "share_of_calls_at_0_or_100": 0.8961,
+      "pass_rate_by_call_index": {
+       "0": {
+        "mean": 0.6368,
+        "ci95": [
+         0.6098,
+         0.6633
+        ]
+       },
+       "1": {
+        "mean": 0.6499,
+        "ci95": [
+         0.6211,
+         0.6773
+        ]
+       },
+       "2": {
+        "mean": 0.6234,
+        "ci95": [
+         0.5947,
+         0.6517
+        ]
+       },
+       "3": {
+        "mean": 0.6235,
+        "ci95": [
+         0.5951,
+         0.6503
+        ]
+       },
+       "4": {
+        "mean": 0.6458,
+        "ci95": [
+         0.6163,
+         0.6745
+        ]
+       }
+      },
+      "last_minus_first_call": {
+       "mean": 0.009,
+       "ci95": [
+        -0.0152,
+        0.0344
+       ]
+      },
+      "beta_binomial_fit_of_K_call_pass_counts": {
+       "correct answers": {
+        "candidates": 417,
+        "prior_alpha_beta": [
+         1.325,
+         0.6589
+        ],
+        "observed_counts": [
+         34,
+         45,
+         43,
+         62,
+         90,
+         143
+        ],
+        "expected_counts": [
+         29.3745,
+         41.7702,
+         53.084,
+         66.3815,
+         86.5317,
+         139.8582
+        ],
+        "chi_square": 3.3924,
+        "bootstrap_p": 0.633
+       },
+       "wrong answers": {
+        "candidates": 3128,
+        "prior_alpha_beta": [
+         1.1793,
+         0.9095
+        ],
+        "observed_counts": [
+         380,
+         433,
+         506,
+         551,
+         621,
+         637
+        ],
+        "expected_counts": [
+         371.1566,
+         445.7567,
+         496.9539,
+         543.0324,
+         594.2639,
+         676.8366
+        ],
+        "chi_square": 4.4049,
+        "bootstrap_p": 0.491
+       }
+      }
+     }
+    },
+    {
+     "judge": "GPT Terra",
+     "calls": 5,
+     "problems": 417,
+     "threshold": 50.0,
+     "priors_by_fold": {
+      "0": {
+       "wrong": [
+        0.3827,
+        0.7236
+       ],
+       "correct": [
+        1.2385,
+        0.3005
+       ]
+      },
+      "1": {
+       "wrong": [
+        0.407,
+        0.6476
+       ],
+       "correct": [
+        0.7377,
+        0.1475
+       ]
+      }
+     },
+     "by_tie_break": {
+      "drawn": {
+       "k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10
+       ],
+       "forecast_A_k": [
+        0.5416,
+        0.5847,
+        0.6,
+        0.6106,
+        0.6185,
+        0.6368
+       ],
+       "actual_A_k_pass_fail": [
+        0.5398,
+        0.5819,
+        0.6026,
+        0.6142,
+        0.6206
+       ],
+       "actual_A_k_raw_scores": [
+        0.5309,
+        0.57,
+        0.5868,
+        0.5979,
+        0.6042
+       ],
+       "forecast_A_inf (rho)": 0.6722,
+       "actual_A_K_minus_A_1": {
+        "mean": 0.0808,
+        "ci95": [
+         0.0573,
+         0.1056
+        ]
+       },
+       "forecast_A_K_minus_A_1": 0.0769,
+       "mean_abs_error_k3_to_K": 0.0028,
+       "crossover (theorem b): rho - W_1 vs tau_1 * V_1": {
+        "rho": 0.6722,
+        "W_1": 0.2873,
+        "tau_1": 0.5741,
+        "tau_1_V_1": 0.2525,
+        "predicts_more_calls_help_in_the_limit": true
+       },
+       "P1_refuted": false
+      },
+      "distinct": {
+       "k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10
+       ],
+       "forecast_A_k": [
+        0.469,
+        0.5264,
+        0.5511,
+        0.5675,
+        0.5786,
+        0.6091
+       ],
+       "actual_A_k_pass_fail": [
+        0.4657,
+        0.5202,
+        0.551,
+        0.57,
+        0.5819
+       ],
+       "actual_A_k_raw_scores": [
+        0.4686,
+        0.5233,
+        0.5517,
+        0.5702,
+        0.5793
+       ],
+       "forecast_A_inf (rho)": null,
+       "actual_A_K_minus_A_1": {
+        "mean": 0.1162,
+        "ci95": [
+         0.0934,
+         0.1405
+        ]
+       },
+       "forecast_A_K_minus_A_1": 0.1097,
+       "mean_abs_error_k3_to_K": 0.002,
+       "crossover (theorem b): rho - W_1 vs tau_1 * V_1": null,
+       "P1_refuted": false
+      }
+     },
+     "independence_checks": {
+      "share_of_calls_at_0_or_100": 0.8613,
+      "pass_rate_by_call_index": {
+       "0": {
+        "mean": 0.4472,
+        "ci95": [
+         0.4229,
+         0.4703
+        ]
+       },
+       "1": {
+        "mean": 0.4595,
+        "ci95": [
+         0.4353,
+         0.4828
+        ]
+       },
+       "2": {
+        "mean": 0.4615,
+        "ci95": [
+         0.4384,
+         0.4845
+        ]
+       },
+       "3": {
+        "mean": 0.4458,
+        "ci95": [
+         0.422,
+         0.47
+        ]
+       },
+       "4": {
+        "mean": 0.4571,
+        "ci95": [
+         0.4336,
+         0.4802
+        ]
+       }
+      },
+      "last_minus_first_call": {
+       "mean": 0.0099,
+       "ci95": [
+        -0.0081,
+        0.029
+       ]
+      },
+      "beta_binomial_fit_of_K_call_pass_counts": {
+       "correct answers": {
+        "candidates": 417,
+        "prior_alpha_beta": [
+         0.9684,
+         0.2141
+        ],
+        "observed_counts": [
+         15,
+         22,
+         23,
+         46,
+         52,
+         259
+        ],
+        "expected_counts": [
+         18.2588,
+         20.979,
+         25.6961,
+         34.4501,
+         56.3018,
+         261.3143
+        ],
+        "chi_square": 5.1356,
+        "bootstrap_p": 0.4145
+       },
+       "wrong answers": {
+        "candidates": 3128,
+        "prior_alpha_beta": [
+         0.3933,
+         0.683
+        ],
+        "observed_counts": [
+         1222,
+         414,
+         359,
+         373,
+         388,
+         372
+        ],
+        "expected_counts": [
+         1169.6662,
+         491.1655,
+         371.6185,
+         331.4893,
+         334.1727,
+         429.8877
+        ],
+        "chi_square": 36.5567,
+        "bootstrap_p": 0.0
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cell": "math_repeat",
+   "label": "MATH main, 100 pools with a second batch of five GPT Luna calls",
+   "judges": [
+    {
+     "judge": "GPT Luna, 10 calls",
+     "calls": 10,
+     "problems": 100,
+     "threshold": 50.0,
+     "priors_by_fold": {
+      "0": {
+       "wrong": [
+        0.8758,
+        0.6734
+       ],
+       "correct": [
+        1.5862,
+        1.3793
+       ]
+      },
+      "1": {
+       "wrong": [
+        1.1673,
+        1.0012
+       ],
+       "correct": [
+        1.1429,
+        0.5714
+       ]
+      }
+     },
+     "by_tie_break": {
+      "drawn": {
+       "k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+       ],
+       "forecast_A_k": [
+        0.2636,
+        0.2386,
+        0.2256,
+        0.2162,
+        0.2085,
+        0.2005,
+        0.1993,
+        0.1955,
+        0.1925,
+        0.1921
+       ],
+       "actual_A_k_pass_fail": [
+        0.2954,
+        0.2947,
+        0.2737,
+        0.2605,
+        0.265,
+        0.2722,
+        0.2725,
+        0.2776,
+        0.2751,
+        0.2773
+       ],
+       "actual_A_k_raw_scores": [
+        0.2904,
+        0.2771,
+        0.2607,
+        0.2384,
+        0.2401,
+        0.2531,
+        0.2483,
+        0.265,
+        0.2596,
+        0.2519
+       ],
+       "forecast_A_inf (rho)": 0.1719,
+       "actual_A_K_minus_A_1": {
+        "mean": -0.0181,
+        "ci95": [
+         -0.0737,
+         0.0402
+        ]
+       },
+       "forecast_A_K_minus_A_1": -0.0716,
+       "mean_abs_error_k3_to_K": 0.068,
+       "crossover (theorem b): rho - W_1 vs tau_1 * V_1": {
+        "rho": 0.1719,
+        "W_1": 0.046,
+        "tau_1": 0.605,
+        "tau_1_V_1": 0.2494,
+        "predicts_more_calls_help_in_the_limit": false
+       },
+       "P1_refuted": true
+      },
+      "distinct": {
+       "k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+       ],
+       "forecast_A_k": [
+        0.1817,
+        0.1827,
+        0.1776,
+        0.1735,
+        0.1738,
+        0.17,
+        0.172,
+        0.1714,
+        0.1706,
+        0.1682
+       ],
+       "actual_A_k_pass_fail": [
+        0.1975,
+        0.2071,
+        0.2104,
+        0.2015,
+        0.2144,
+        0.2246,
+        0.2299,
+        0.2379,
+        0.2328,
+        0.2311
+       ],
+       "actual_A_k_raw_scores": [
+        0.1988,
+        0.204,
+        0.2088,
+        0.1971,
+        0.2022,
+        0.2184,
+        0.2168,
+        0.2337,
+        0.2268,
+        0.2212
+       ],
+       "forecast_A_inf (rho)": null,
+       "actual_A_K_minus_A_1": {
+        "mean": 0.0336,
+        "ci95": [
+         -0.0152,
+         0.087
+        ]
+       },
+       "forecast_A_K_minus_A_1": -0.0135,
+       "mean_abs_error_k3_to_K": 0.0507,
+       "crossover (theorem b): rho - W_1 vs tau_1 * V_1": null,
+       "P1_refuted": true
+      }
+     },
+     "independence_checks": {
+      "share_of_calls_at_0_or_100": 0.8857,
+      "pass_rate_by_call_index": {
+       "0": {
+        "mean": 0.6166,
+        "ci95": [
+         0.5672,
+         0.6669
+        ]
+       },
+       "1": {
+        "mean": 0.64,
+        "ci95": [
+         0.583,
+         0.6958
+        ]
+       },
+       "2": {
+        "mean": 0.6014,
+        "ci95": [
+         0.5448,
+         0.6564
+        ]
+       },
+       "3": {
+        "mean": 0.6093,
+        "ci95": [
+         0.5575,
+         0.6611
+        ]
+       },
+       "4": {
+        "mean": 0.6401,
+        "ci95": [
+         0.583,
+         0.6971
+        ]
+       },
+       "5": {
+        "mean": 0.6156,
+        "ci95": [
+         0.561,
+         0.6687
+        ]
+       },
+       "6": {
+        "mean": 0.6283,
+        "ci95": [
+         0.5757,
+         0.6812
+        ]
+       },
+       "7": {
+        "mean": 0.6186,
+        "ci95": [
+         0.5636,
+         0.6707
+        ]
+       },
+       "8": {
+        "mean": 0.6205,
+        "ci95": [
+         0.5711,
+         0.6697
+        ]
+       },
+       "9": {
+        "mean": 0.6089,
+        "ci95": [
+         0.5564,
+         0.6601
+        ]
+       }
+      },
+      "last_minus_first_call": {
+       "mean": -0.0076,
+       "ci95": [
+        -0.0583,
+        0.0404
+       ]
+      },
+      "beta_binomial_fit_of_K_call_pass_counts": {
+       "correct answers": {
+        "candidates": 100,
+        "prior_alpha_beta": [
+         1.2529,
+         0.801
+        ],
+        "observed_counts": [
+         5,
+         2,
+         6,
+         9,
+         10,
+         6,
+         9,
+         8,
+         14,
+         13,
+         18
+        ],
+        "expected_counts": [
+         4.402,
+         5.6272,
+         6.482,
+         7.2077,
+         7.8876,
+         8.5708,
+         9.3022,
+         10.1428,
+         11.2067,
+         12.7945,
+         16.3765
+        ],
+        "chi_square": 5.5606,
+        "bootstrap_p": 0.8655
+       },
+       "wrong answers": {
+        "candidates": 910,
+        "prior_alpha_beta": [
+         1.0319,
+         0.8461
+        ],
+        "observed_counts": [
+         69,
+         54,
+         89,
+         61,
+         59,
+         76,
+         106,
+         105,
+         100,
+         101,
+         90
+        ],
+        "expected_counts": [
+         66.3939,
+         69.5804,
+         71.9186,
+         74.108,
+         76.3772,
+         78.8871,
+         81.8241,
+         85.485,
+         90.4654,
+         98.3524,
+         116.608
+        ],
+        "chi_square": 32.7716,
+        "bootstrap_p": 0.0
+       }
+      },
+      "batch_effect_two_call_mean_correlations": {
+       "within batch 1": 0.4854,
+       "within batch 2": 0.4913,
+       "across batches": [
+        0.4885,
+        0.4962
+       ],
+       "within minus across (mean)": -0.004
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cell": "mul_gemini",
+   "label": "Multiplication, Gemini's answers",
+   "judges": [
+    {
+     "judge": "Gemini",
+     "calls": 5,
+     "problems": 66,
+     "threshold": 50.0,
+     "priors_by_fold": {
+      "0": {
+       "wrong": [
+        23.2317,
+        21.6863
+       ],
+       "correct": [
+        0.8182,
+        0.0909
+       ]
+      },
+      "1": {
+       "wrong": [
+        6.715,
+        4.1929
+       ],
+       "correct": [
+        437.226,
+        22.2318
+       ]
+      }
+     },
+     "by_tie_break": {
+      "drawn": {
+       "k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10
+       ],
+       "forecast_A_k": [
+        0.4555,
+        0.562,
+        0.6312,
+        0.6869,
+        0.7252,
+        0.8301
+       ],
+       "actual_A_k_pass_fail": [
+        0.4675,
+        0.5684,
+        0.6467,
+        0.7122,
+        0.7717
+       ],
+       "actual_A_k_raw_scores": [
+        0.4651,
+        0.5621,
+        0.6373,
+        0.6966,
+        0.7579
+       ],
+       "forecast_A_inf (rho)": 0.9686,
+       "actual_A_K_minus_A_1": {
+        "mean": 0.3042,
+        "ci95": [
+         0.231,
+         0.3721
+        ]
+       },
+       "forecast_A_K_minus_A_1": 0.2696,
+       "mean_abs_error_k3_to_K": 0.0291,
+       "crossover (theorem b): rho - W_1 vs tau_1 * V_1": {
+        "rho": 0.9686,
+        "W_1": 0.0909,
+        "tau_1": 0.8424,
+        "tau_1_V_1": 0.3766,
+        "predicts_more_calls_help_in_the_limit": true
+       },
+       "P1_refuted": false
+      },
+      "distinct": {
+       "k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10
+       ],
+       "forecast_A_k": [
+        0.289,
+        0.3912,
+        0.4748,
+        0.5465,
+        0.6057,
+        0.7758
+       ],
+       "actual_A_k_pass_fail": [
+        0.2833,
+        0.3883,
+        0.4865,
+        0.5756,
+        0.6609
+       ],
+       "actual_A_k_raw_scores": [
+        0.2822,
+        0.3838,
+        0.4798,
+        0.566,
+        0.6533
+       ],
+       "forecast_A_inf (rho)": null,
+       "actual_A_K_minus_A_1": {
+        "mean": 0.3775,
+        "ci95": [
+         0.3037,
+         0.4517
+        ]
+       },
+       "forecast_A_K_minus_A_1": 0.3167,
+       "mean_abs_error_k3_to_K": 0.032,
+       "crossover (theorem b): rho - W_1 vs tau_1 * V_1": null,
+       "P1_refuted": true
+      }
+     },
+     "independence_checks": {
+      "share_of_calls_at_0_or_100": 0.9988,
+      "pass_rate_by_call_index": {
+       "0": {
+        "mean": 0.5828,
+        "ci95": [
+         0.5359,
+         0.6283
+        ]
+       },
+       "1": {
+        "mean": 0.6464,
+        "ci95": [
+         0.5994,
+         0.6927
+        ]
+       },
+       "2": {
+        "mean": 0.5988,
+        "ci95": [
+         0.5496,
+         0.6503
+        ]
+       },
+       "3": {
+        "mean": 0.6066,
+        "ci95": [
+         0.5579,
+         0.6571
+        ]
+       },
+       "4": {
+        "mean": 0.6383,
+        "ci95": [
+         0.5904,
+         0.6884
+        ]
+       }
+      },
+      "last_minus_first_call": {
+       "mean": 0.0555,
+       "ci95": [
+        -0.0046,
+        0.1184
+       ]
+      },
+      "beta_binomial_fit_of_K_call_pass_counts": {
+       "correct answers": {
+        "candidates": 66,
+        "prior_alpha_beta": [
+         1.7103,
+         0.1402
+        ],
+        "observed_counts": [
+         0,
+         0,
+         3,
+         2,
+         9,
+         52
+        ],
+        "expected_counts": [
+         0.5093,
+         1.0519,
+         1.8158,
+         3.148,
+         6.5024,
+         52.9726
+        ],
+        "chi_square": 3.7293,
+        "bootstrap_p": 0.5555
+       },
+       "wrong answers": {
+        "candidates": 782,
+        "prior_alpha_beta": [
+         9.1567,
+         7.1729
+        ],
+        "observed_counts": [
+         32,
+         104,
+         204,
+         213,
+         174,
+         55
+        ],
+        "expected_counts": [
+         23.4493,
+         96.0885,
+         191.8705,
+         233.3652,
+         173.558,
+         63.6686
+        ],
+        "chi_square": 7.4948,
+        "bootstrap_p": 0.183
+       }
+      }
+     }
+    },
+    {
+     "judge": "GPT Luna",
+     "calls": 5,
+     "problems": 66,
+     "threshold": 50.0,
+     "priors_by_fold": {
+      "0": {
+       "wrong": [
+        1.5126,
+        3.1812
+       ],
+       "correct": [
+        772.1353,
+        1479.9259
+       ]
+      },
+      "1": {
+       "wrong": [
+        0.8734,
+        2.376
+       ],
+       "correct": [
+        1.6154,
+        1.9615
+       ]
+      }
+     },
+     "by_tie_break": {
+      "drawn": {
+       "k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10
+       ],
+       "forecast_A_k": [
+        0.3334,
+        0.3439,
+        0.3113,
+        0.293,
+        0.2881,
+        0.2691
+       ],
+       "actual_A_k_pass_fail": [
+        0.3279,
+        0.3117,
+        0.2987,
+        0.2989,
+        0.309
+       ],
+       "actual_A_k_raw_scores": [
+        0.3132,
+        0.2952,
+        0.2781,
+        0.2695,
+        0.268
+       ],
+       "forecast_A_inf (rho)": 0.2399,
+       "actual_A_K_minus_A_1": {
+        "mean": -0.0189,
+        "ci95": [
+         -0.0873,
+         0.0497
+        ]
+       },
+       "forecast_A_K_minus_A_1": -0.0454,
+       "mean_abs_error_k3_to_K": 0.0131,
+       "crossover (theorem b): rho - W_1 vs tau_1 * V_1": {
+        "rho": 0.2399,
+        "W_1": 0.0788,
+        "tau_1": 0.497,
+        "tau_1_V_1": 0.2491,
+        "predicts_more_calls_help_in_the_limit": false
+       },
+       "P1_refuted": false
+      },
+      "distinct": {
+       "k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10
+       ],
+       "forecast_A_k": [
+        0.2241,
+        0.2524,
+        0.2455,
+        0.2428,
+        0.2437,
+        0.243
+       ],
+       "actual_A_k_pass_fail": [
+        0.2128,
+        0.2289,
+        0.235,
+        0.2401,
+        0.2403
+       ],
+       "actual_A_k_raw_scores": [
+        0.2088,
+        0.2246,
+        0.2277,
+        0.2279,
+        0.2285
+       ],
+       "forecast_A_inf (rho)": null,
+       "actual_A_K_minus_A_1": {
+        "mean": 0.0275,
+        "ci95": [
+         -0.0234,
+         0.0813
+        ]
+       },
+       "forecast_A_K_minus_A_1": 0.0196,
+       "mean_abs_error_k3_to_K": 0.0055,
+       "crossover (theorem b): rho - W_1 vs tau_1 * V_1": null,
+       "P1_refuted": false
+      }
+     },
+     "independence_checks": {
+      "share_of_calls_at_0_or_100": 0.9781,
+      "pass_rate_by_call_index": {
+       "0": {
+        "mean": 0.2966,
+        "ci95": [
+         0.2435,
+         0.3513
+        ]
+       },
+       "1": {
+        "mean": 0.3161,
+        "ci95": [
+         0.2574,
+         0.3735
+        ]
+       },
+       "2": {
+        "mean": 0.3604,
+        "ci95": [
+         0.2951,
+         0.4301
+        ]
+       },
+       "3": {
+        "mean": 0.3095,
+        "ci95": [
+         0.2558,
+         0.3645
+        ]
+       },
+       "4": {
+        "mean": 0.2977,
+        "ci95": [
+         0.2334,
+         0.3638
+        ]
+       }
+      },
+      "last_minus_first_call": {
+       "mean": 0.0012,
+       "ci95": [
+        -0.058,
+        0.0623
+       ]
+      },
+      "beta_binomial_fit_of_K_call_pass_counts": {
+       "correct answers": {
+        "candidates": 66,
+        "prior_alpha_beta": [
+         3.1379,
+         4.8276
+        ],
+        "observed_counts": [
+         13,
+         18,
+         12,
+         11,
+         8,
+         4
+        ],
+        "expected_counts": [
+         9.381,
+         16.6733,
+         17.6282,
+         13.2656,
+         6.986,
+         2.0659
+        ],
+        "chi_square": 5.6435,
+        "bootstrap_p": 0.348
+       },
+       "wrong answers": {
+        "candidates": 782,
+        "prior_alpha_beta": [
+         1.1709,
+         2.7505
+        ],
+        "observed_counts": [
+         232,
+         200,
+         185,
+         101,
+         51,
+         13
+        ],
+        "expected_counts": [
+         237.4293,
+         205.9177,
+         155.4745,
+         103.7772,
+         57.7046,
+         21.6966
+        ],
+        "chi_square": 10.2404,
+        "bootstrap_p": 0.068
+       }
+      }
+     }
+    },
+    {
+     "judge": "Jev",
+     "calls": 5,
+     "problems": 66,
+     "threshold": 50.0,
+     "priors_by_fold": {
+      "0": {
+       "wrong": [
+        0.1668,
+        0.0233
+       ],
+       "correct": [
+        8.981,
+        0.009
+       ]
+      },
+      "1": {
+       "wrong": [
+        0.2239,
+        0.0074
+       ],
+       "correct": [
+        8.981,
+        0.009
+       ]
+      }
+     },
+     "by_tie_break": {
+      "drawn": {
+       "k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10
+       ],
+       "forecast_A_k": [
+        0.3993,
+        0.4025,
+        0.4039,
+        0.4045,
+        0.4049,
+        0.4069
+       ],
+       "actual_A_k_pass_fail": [
+        0.4006,
+        0.407,
+        0.4099,
+        0.4119,
+        0.4134
+       ],
+       "actual_A_k_raw_scores": [
+        0.3349,
+        0.3218,
+        0.3209,
+        0.3216,
+        0.3363
+       ],
+       "forecast_A_inf (rho)": 0.7564,
+       "actual_A_K_minus_A_1": {
+        "mean": 0.0128,
+        "ci95": [
+         0.0055,
+         0.0221
+        ]
+       },
+       "forecast_A_K_minus_A_1": 0.0056,
+       "mean_abs_error_k3_to_K": 0.0073,
+       "crossover (theorem b): rho - W_1 vs tau_1 * V_1": {
+        "rho": 0.7564,
+        "W_1": 0.0333,
+        "tau_1": 0.9667,
+        "tau_1_V_1": 0.3672,
+        "predicts_more_calls_help_in_the_limit": true
+       },
+       "P1_refuted": false
+      },
+      "distinct": {
+       "k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10
+       ],
+       "forecast_A_k": [
+        0.2128,
+        0.2185,
+        0.2196,
+        0.2203,
+        0.2211,
+        0.2221
+       ],
+       "actual_A_k_pass_fail": [
+        0.2154,
+        0.2222,
+        0.2264,
+        0.2299,
+        0.2329
+       ],
+       "actual_A_k_raw_scores": [
+        0.2997,
+        0.3057,
+        0.3101,
+        0.3106,
+        0.3258
+       ],
+       "forecast_A_inf (rho)": null,
+       "actual_A_K_minus_A_1": {
+        "mean": 0.0174,
+        "ci95": [
+         0.0057,
+         0.0338
+        ]
+       },
+       "forecast_A_K_minus_A_1": 0.0082,
+       "mean_abs_error_k3_to_K": 0.0094,
+       "crossover (theorem b): rho - W_1 vs tau_1 * V_1": null,
+       "P1_refuted": false
+      }
+     },
+     "independence_checks": {
+      "share_of_calls_at_0_or_100": 0.0222,
+      "pass_rate_by_call_index": {
+       "0": {
+        "mean": 0.8991,
+        "ci95": [
+         0.8536,
+         0.9402
+        ]
+       },
+       "1": {
+        "mean": 0.8998,
+        "ci95": [
+         0.8538,
+         0.9405
+        ]
+       },
+       "2": {
+        "mean": 0.9005,
+        "ci95": [
+         0.8505,
+         0.9451
+        ]
+       },
+       "3": {
+        "mean": 0.8928,
+        "ci95": [
+         0.848,
+         0.9343
+        ]
+       },
+       "4": {
+        "mean": 0.8972,
+        "ci95": [
+         0.8501,
+         0.9389
+        ]
+       }
+      },
+      "last_minus_first_call": {
+       "mean": -0.0019,
+       "ci95": [
+        -0.0223,
+        0.0182
+       ]
+      },
+      "beta_binomial_fit_of_K_call_pass_counts": {
+       "correct answers": {
+        "candidates": 66,
+        "prior_alpha_beta": [
+         8.981,
+         0.009
+        ],
+        "observed_counts": [
+         0,
+         0,
+         0,
+         0,
+         0,
+         66
+        ],
+        "expected_counts": [
+         0.0001,
+         0.0011,
+         0.007,
+         0.0383,
+         0.2276,
+         65.7259
+        ],
+        "chi_square": 0.2752,
+        "bootstrap_p": 1.0
+       },
+       "wrong answers": {
+        "candidates": 782,
+        "prior_alpha_beta": [
+         0.1755,
+         0.0158
+        ],
+        "observed_counts": [
+         41,
+         14,
+         10,
+         8,
+         15,
+         694
+        ],
+        "expected_counts": [
+         45.8128,
+         10.0079,
+         7.8016,
+         8.4196,
+         13.1604,
+         696.7977
+        ],
+        "chi_square": 3.0068,
+        "bootstrap_p": 0.6965
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cell": "mul_luna",
+   "label": "Multiplication, GPT Luna's answers (128 per problem)",
+   "judges": [
+    {
+     "judge": "GPT Luna",
+     "calls": 5,
+     "problems": 27,
+     "threshold": 50.0,
+     "priors_by_fold": {
+      "0": {
+       "wrong": [
+        0.6748,
+        1.5243
+       ],
+       "correct": [
+        0.1707,
+        0.1951
+       ]
+      },
+      "1": {
+       "wrong": [
+        0.6404,
+        1.14
+       ],
+       "correct": [
+        2.0,
+        1.0
+       ]
+      }
+     },
+     "by_tie_break": {
+      "drawn": {
+       "k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10
+       ],
+       "forecast_A_k": [
+        0.3431,
+        0.3398,
+        0.3241,
+        0.3241,
+        0.329,
+        0.3315
+       ],
+       "actual_A_k_pass_fail": [
+        0.3398,
+        0.3233,
+        0.3172,
+        0.3178,
+        0.3588
+       ],
+       "actual_A_k_raw_scores": [
+        0.3308,
+        0.3093,
+        0.3005,
+        0.305,
+        0.3314
+       ],
+       "forecast_A_inf (rho)": 0.3412,
+       "actual_A_K_minus_A_1": {
+        "mean": 0.019,
+        "ci95": [
+         -0.046,
+         0.0873
+        ]
+       },
+       "forecast_A_K_minus_A_1": -0.0142,
+       "mean_abs_error_k3_to_K": 0.0143,
+       "crossover (theorem b): rho - W_1 vs tau_1 * V_1": {
+        "rho": 0.3412,
+        "W_1": 0.0667,
+        "tau_1": 0.5852,
+        "tau_1_V_1": 0.2731,
+        "predicts_more_calls_help_in_the_limit": true
+       },
+       "P1_refuted": false
+      },
+      "distinct": {
+       "k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10
+       ],
+       "forecast_A_k": [
+        0.1747,
+        0.1833,
+        0.2132,
+        0.2351,
+        0.2509,
+        0.2855
+       ],
+       "actual_A_k_pass_fail": [
+        0.1526,
+        0.1785,
+        0.1873,
+        0.1921,
+        0.1915
+       ],
+       "actual_A_k_raw_scores": [
+        0.1506,
+        0.1781,
+        0.1864,
+        0.1957,
+        0.1889
+       ],
+       "forecast_A_inf (rho)": null,
+       "actual_A_K_minus_A_1": {
+        "mean": 0.0389,
+        "ci95": [
+         -0.0066,
+         0.087
+        ]
+       },
+       "forecast_A_K_minus_A_1": 0.0762,
+       "mean_abs_error_k3_to_K": 0.0428,
+       "crossover (theorem b): rho - W_1 vs tau_1 * V_1": null,
+       "P1_refuted": true
+      }
+     },
+     "independence_checks": {
+      "share_of_calls_at_0_or_100": 0.9739,
+      "pass_rate_by_call_index": {
+       "0": {
+        "mean": 0.3608,
+        "ci95": [
+         0.2804,
+         0.4418
+        ]
+       },
+       "1": {
+        "mean": 0.3639,
+        "ci95": [
+         0.2813,
+         0.4533
+        ]
+       },
+       "2": {
+        "mean": 0.3651,
+        "ci95": [
+         0.2733,
+         0.4591
+        ]
+       },
+       "3": {
+        "mean": 0.3374,
+        "ci95": [
+         0.2546,
+         0.4218
+        ]
+       },
+       "4": {
+        "mean": 0.2886,
+        "ci95": [
+         0.2039,
+         0.3773
+        ]
+       }
+      },
+      "last_minus_first_call": {
+       "mean": -0.0722,
+       "ci95": [
+        -0.1334,
+        -0.015
+       ]
+      },
+      "beta_binomial_fit_of_K_call_pass_counts": {
+       "correct answers": {
+        "candidates": 27,
+        "prior_alpha_beta": [
+         0.4545,
+         0.3636
+        ],
+        "observed_counts": [
+         5,
+         1,
+         7,
+         5,
+         6,
+         3
+        ],
+        "expected_counts": [
+         6.0224,
+         3.1367,
+         2.7128,
+         2.8171,
+         3.5684,
+         8.7425
+        ],
+        "chi_square": 15.5247,
+        "bootstrap_p": 0.0125
+       },
+       "wrong answers": {
+        "candidates": 832,
+        "prior_alpha_beta": [
+         0.6557,
+         1.3648
+        ],
+        "observed_counts": [
+         294,
+         155,
+         145,
+         105,
+         86,
+         47
+        ],
+        "expected_counts": [
+         285.2795,
+         174.3381,
+         132.2627,
+         104.3886,
+         80.685,
+         55.0462
+        ],
+        "chi_square": 5.1681,
+        "bootstrap_p": 0.397
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cell": "trivia_luna",
+   "label": "Trivia, GPT Luna's answers",
+   "judges": [
+    {
+     "judge": "GPT Luna",
+     "calls": 5,
+     "problems": 52,
+     "threshold": 50.0,
+     "priors_by_fold": {
+      "0": {
+       "wrong": [
+        1.5907,
+        0.2279
+       ],
+       "correct": [
+        1.2105,
+        0.2105
+       ]
+      },
+      "1": {
+       "wrong": [
+        1.3228,
+        0.164
+       ],
+       "correct": [
+        1.0952,
+        0.0952
+       ]
+      }
+     },
+     "by_tie_break": {
+      "drawn": {
+       "k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10
+       ],
+       "forecast_A_k": [
+        0.2682,
+        0.2685,
+        0.2663,
+        0.2636,
+        0.2593,
+        0.2544
+       ],
+       "actual_A_k_pass_fail": [
+        0.2761,
+        0.2793,
+        0.2789,
+        0.2779,
+        0.2724
+       ],
+       "actual_A_k_raw_scores": [
+        0.1668,
+        0.1778,
+        0.1659,
+        0.1718,
+        0.1398
+       ],
+       "forecast_A_inf (rho)": 0.2333,
+       "actual_A_K_minus_A_1": {
+        "mean": -0.0037,
+        "ci95": [
+         -0.0624,
+         0.0503
+        ]
+       },
+       "forecast_A_K_minus_A_1": -0.0089,
+       "mean_abs_error_k3_to_K": 0.0134,
+       "crossover (theorem b): rho - W_1 vs tau_1 * V_1": {
+        "rho": 0.2333,
+        "W_1": 0.0192,
+        "tau_1": 0.9077,
+        "tau_1_V_1": 0.2568,
+        "predicts_more_calls_help_in_the_limit": false
+       },
+       "P1_refuted": false
+      },
+      "distinct": {
+       "k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10
+       ],
+       "forecast_A_k": [
+        0.1761,
+        0.176,
+        0.1773,
+        0.1792,
+        0.1794,
+        0.1831
+       ],
+       "actual_A_k_pass_fail": [
+        0.1777,
+        0.1833,
+        0.1847,
+        0.184,
+        0.1827
+       ],
+       "actual_A_k_raw_scores": [
+        0.1487,
+        0.1685,
+        0.1564,
+        0.1647,
+        0.141
+       ],
+       "forecast_A_inf (rho)": null,
+       "actual_A_K_minus_A_1": {
+        "mean": 0.005,
+        "ci95": [
+         -0.0285,
+         0.0354
+        ]
+       },
+       "forecast_A_K_minus_A_1": 0.0033,
+       "mean_abs_error_k3_to_K": 0.0052,
+       "crossover (theorem b): rho - W_1 vs tau_1 * V_1": null,
+       "P1_refuted": false
+      }
+     },
+     "independence_checks": {
+      "share_of_calls_at_0_or_100": 0.1485,
+      "pass_rate_by_call_index": {
+       "0": {
+        "mean": 0.8667,
+        "ci95": [
+         0.8082,
+         0.9178
+        ]
+       },
+       "1": {
+        "mean": 0.8621,
+        "ci95": [
+         0.8002,
+         0.9155
+        ]
+       },
+       "2": {
+        "mean": 0.8644,
+        "ci95": [
+         0.8027,
+         0.9185
+        ]
+       },
+       "3": {
+        "mean": 0.8757,
+        "ci95": [
+         0.8173,
+         0.9275
+        ]
+       },
+       "4": {
+        "mean": 0.9018,
+        "ci95": [
+         0.8468,
+         0.9481
+        ]
+       }
+      },
+      "last_minus_first_call": {
+       "mean": 0.0351,
+       "ci95": [
+        -0.0061,
+        0.0761
+       ]
+      },
+      "beta_binomial_fit_of_K_call_pass_counts": {
+       "correct answers": {
+        "candidates": 52,
+        "prior_alpha_beta": [
+         1.15,
+         0.15
+        ],
+        "observed_counts": [
+         1,
+         0,
+         1,
+         4,
+         7,
+         39
+        ],
+        "expected_counts": [
+         1.1211,
+         1.5534,
+         2.1205,
+         3.1068,
+         5.6057,
+         38.4925
+        ],
+        "chi_square": 2.7689,
+        "bootstrap_p": 0.731
+       },
+       "wrong answers": {
+        "candidates": 616,
+        "prior_alpha_beta": [
+         1.4962,
+         0.2043
+        ],
+        "observed_counts": [
+         18,
+         12,
+         22,
+         26,
+         91,
+         447
+        ],
+        "expected_counts": [
+         9.8829,
+         17.5857,
+         27.3995,
+         43.4586,
+         81.1271,
+         436.5462
+        ],
+        "chi_square": 17.9706,
+        "bootstrap_p": 0.0045
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cell": "math_pilot",
+   "label": "MATH pilot (60 MATH-500 problems), GPT Luna's answers",
+   "judges": [
+    {
+     "judge": "GPT Luna",
+     "calls": 5,
+     "problems": 26,
+     "threshold": 50.0,
+     "priors_by_fold": {
+      "0": {
+       "wrong": [
+        0.8919,
+        0.9459
+       ],
+       "correct": [
+        1.4,
+        0.4
+       ]
+      },
+      "1": {
+       "wrong": [
+        1.606,
+        1.4333
+       ],
+       "correct": [
+        0.9231,
+        0.3846
+       ]
+      }
+     },
+     "by_tie_break": {
+      "drawn": {
+       "k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10
+       ],
+       "forecast_A_k": [
+        0.443,
+        0.5252,
+        0.5229,
+        0.5199,
+        0.5194,
+        0.527
+       ],
+       "actual_A_k_pass_fail": [
+        0.3961,
+        0.4219,
+        0.4313,
+        0.4307,
+        0.43
+       ],
+       "actual_A_k_raw_scores": [
+        0.3863,
+        0.4246,
+        0.4365,
+        0.4359,
+        0.4268
+       ],
+       "forecast_A_inf (rho)": 0.5315,
+       "actual_A_K_minus_A_1": {
+        "mean": 0.0339,
+        "ci95": [
+         -0.098,
+         0.1616
+        ]
+       },
+       "forecast_A_K_minus_A_1": 0.0764,
+       "mean_abs_error_k3_to_K": 0.0901,
+       "crossover (theorem b): rho - W_1 vs tau_1 * V_1": {
+        "rho": 0.5315,
+        "W_1": 0.1077,
+        "tau_1": 0.6615,
+        "tau_1_V_1": 0.2884,
+        "predicts_more_calls_help_in_the_limit": true
+       },
+       "P1_refuted": true
+      },
+      "distinct": {
+       "k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10
+       ],
+       "forecast_A_k": [
+        0.3048,
+        0.3782,
+        0.4043,
+        0.4182,
+        0.4403,
+        0.4644
+       ],
+       "actual_A_k_pass_fail": [
+        0.297,
+        0.3232,
+        0.3373,
+        0.3499,
+        0.3587
+       ],
+       "actual_A_k_raw_scores": [
+        0.297,
+        0.3284,
+        0.3431,
+        0.3521,
+        0.351
+       ],
+       "forecast_A_inf (rho)": null,
+       "actual_A_K_minus_A_1": {
+        "mean": 0.0617,
+        "ci95": [
+         -0.0374,
+         0.1654
+        ]
+       },
+       "forecast_A_K_minus_A_1": 0.1355,
+       "mean_abs_error_k3_to_K": 0.0723,
+       "crossover (theorem b): rho - W_1 vs tau_1 * V_1": null,
+       "P1_refuted": true
+      }
+     },
+     "independence_checks": {
+      "share_of_calls_at_0_or_100": 0.9615,
+      "pass_rate_by_call_index": {
+       "0": {
+        "mean": 0.6065,
+        "ci95": [
+         0.4945,
+         0.7166
+        ]
+       },
+       "1": {
+        "mean": 0.5753,
+        "ci95": [
+         0.461,
+         0.6878
+        ]
+       },
+       "2": {
+        "mean": 0.6747,
+        "ci95": [
+         0.5619,
+         0.7786
+        ]
+       },
+       "3": {
+        "mean": 0.5409,
+        "ci95": [
+         0.4299,
+         0.6475
+        ]
+       },
+       "4": {
+        "mean": 0.6094,
+        "ci95": [
+         0.5106,
+         0.709
+        ]
+       }
+      },
+      "last_minus_first_call": {
+       "mean": 0.0029,
+       "ci95": [
+        -0.0664,
+        0.0687
+       ]
+      },
+      "beta_binomial_fit_of_K_call_pass_counts": {
+       "correct answers": {
+        "candidates": 26,
+        "prior_alpha_beta": [
+         1.0364,
+         0.3818
+        ],
+        "observed_counts": [
+         1,
+         1,
+         4,
+         5,
+         5,
+         10
+        ],
+        "expected_counts": [
+         1.7254,
+         2.0404,
+         2.4572,
+         3.1325,
+         4.5751,
+         12.0695
+        ],
+        "chi_square": 3.3118,
+        "bootstrap_p": 0.664
+       },
+       "wrong answers": {
+        "candidates": 156,
+        "prior_alpha_beta": [
+         1.2202,
+         1.1741
+        ],
+        "observed_counts": [
+         20,
+         24,
+         30,
+         22,
+         30,
+         30
+        ],
+        "expected_counts": [
+         22.1618,
+         26.1312,
+         27.7978,
+         28.2011,
+         27.3704,
+         24.3377
+        ],
+        "chi_square": 3.4927,
+        "bootstrap_p": 0.631
+       }
+      }
+     }
+    },
+    {
+     "judge": "GPT Terra",
+     "calls": 5,
+     "problems": 26,
+     "threshold": 50.0,
+     "priors_by_fold": {
+      "0": {
+       "wrong": [
+        0.3837,
+        0.5826
+       ],
+       "correct": [
+        1.4,
+        0.4
+       ]
+      },
+      "1": {
+       "wrong": [
+        0.2504,
+        0.9094
+       ],
+       "correct": [
+        2.0233,
+        0.3488
+       ]
+      }
+     },
+     "by_tie_break": {
+      "drawn": {
+       "k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10
+       ],
+       "forecast_A_k": [
+        0.5802,
+        0.6326,
+        0.6462,
+        0.656,
+        0.6669,
+        0.6718
+       ],
+       "actual_A_k_pass_fail": [
+        0.6031,
+        0.6228,
+        0.6319,
+        0.6441,
+        0.67
+       ],
+       "actual_A_k_raw_scores": [
+        0.6308,
+        0.6649,
+        0.6919,
+        0.7092,
+        0.7312
+       ],
+       "forecast_A_inf (rho)": 0.6956,
+       "actual_A_K_minus_A_1": {
+        "mean": 0.0669,
+        "ci95": [
+         -0.0031,
+         0.1489
+        ]
+       },
+       "forecast_A_K_minus_A_1": 0.0867,
+       "mean_abs_error_k3_to_K": 0.0098,
+       "crossover (theorem b): rho - W_1 vs tau_1 * V_1": {
+        "rho": 0.6956,
+        "W_1": 0.4154,
+        "tau_1": 0.4923,
+        "tau_1_V_1": 0.1877,
+        "predicts_more_calls_help_in_the_limit": true
+       },
+       "P1_refuted": false
+      },
+      "distinct": {
+       "k": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10
+       ],
+       "forecast_A_k": [
+        0.5718,
+        0.6235,
+        0.636,
+        0.6458,
+        0.6507,
+        0.671
+       ],
+       "actual_A_k_pass_fail": [
+        0.5708,
+        0.6039,
+        0.6178,
+        0.6299,
+        0.6459
+       ],
+       "actual_A_k_raw_scores": [
+        0.579,
+        0.6336,
+        0.6628,
+        0.6865,
+        0.709
+       ],
+       "forecast_A_inf (rho)": null,
+       "actual_A_K_minus_A_1": {
+        "mean": 0.0751,
+        "ci95": [
+         0.0026,
+         0.1525
+        ]
+       },
+       "forecast_A_K_minus_A_1": 0.0788,
+       "mean_abs_error_k3_to_K": 0.013,
+       "crossover (theorem b): rho - W_1 vs tau_1 * V_1": null,
+       "P1_refuted": false
+      }
+     },
+     "independence_checks": {
+      "share_of_calls_at_0_or_100": 0.9242,
+      "pass_rate_by_call_index": {
+       "0": {
+        "mean": 0.3979,
+        "ci95": [
+         0.3143,
+         0.4807
+        ]
+       },
+       "1": {
+        "mean": 0.3786,
+        "ci95": [
+         0.2976,
+         0.4653
+        ]
+       },
+       "2": {
+        "mean": 0.407,
+        "ci95": [
+         0.3212,
+         0.4971
+        ]
+       },
+       "3": {
+        "mean": 0.4144,
+        "ci95": [
+         0.3302,
+         0.5011
+        ]
+       },
+       "4": {
+        "mean": 0.4047,
+        "ci95": [
+         0.3098,
+         0.504
+        ]
+       }
+      },
+      "last_minus_first_call": {
+       "mean": 0.0068,
+       "ci95": [
+        -0.0302,
+        0.0432
+       ]
+      },
+      "beta_binomial_fit_of_K_call_pass_counts": {
+       "correct answers": {
+        "candidates": 26,
+        "prior_alpha_beta": [
+         1.6929,
+         0.3543
+        ],
+        "observed_counts": [
+         1,
+         0,
+         2,
+         3,
+         2,
+         18
+        ],
+        "expected_counts": [
+         0.5567,
+         1.0823,
+         1.7377,
+         2.7257,
+         4.7225,
+         15.175
+        ],
+        "chi_square": 3.5978,
+        "bootstrap_p": 0.59
+       },
+       "wrong answers": {
+        "candidates": 156,
+        "prior_alpha_beta": [
+         0.2871,
+         0.6864
+        ],
+        "observed_counts": [
+         82,
+         13,
+         13,
+         13,
+         15,
+         20
+        ],
+        "expected_counts": [
+         74.2428,
+         22.7375,
+         15.8768,
+         13.5165,
+         13.1726,
+         16.4538
+        ],
+        "chi_square": 6.5394,
+        "bootstrap_p": 0.2555
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1099 @@
+{
+ "GPT Luna": {
+  "points": [
+   {
+    "point": "all problems",
+    "N": 64,
+    "problems": 417,
+    "margin": -0.0437,
+    "margin, D_1 from later calls": -0.0487,
+    "measured": {
+     "mean": -0.0254,
+     "ci95": [
+      -0.0516,
+      -0.0002
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "level = 3",
+    "N": 64,
+    "problems": 134,
+    "margin": -0.0576,
+    "margin, D_1 from later calls": -0.0517,
+    "measured": {
+     "mean": -0.0522,
+     "ci95": [
+      -0.0912,
+      -0.0126
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "level = 4",
+    "N": 64,
+    "problems": 137,
+    "margin": -0.0473,
+    "margin, D_1 from later calls": -0.0585,
+    "measured": {
+     "mean": -0.012,
+     "ci95": [
+      -0.0528,
+      0.0309
+     ]
+    },
+    "agrees": true,
+    "clear": false
+   },
+   {
+    "point": "level = 5",
+    "N": 64,
+    "problems": 146,
+    "margin": -0.0276,
+    "margin, D_1 from later calls": -0.0366,
+    "measured": {
+     "mean": -0.0133,
+     "ci95": [
+      -0.0589,
+      0.0321
+     ]
+    },
+    "agrees": true,
+    "clear": false
+   },
+   {
+    "point": "subject = Algebra",
+    "N": 64,
+    "problems": 95,
+    "margin": -0.0421,
+    "margin, D_1 from later calls": -0.0198,
+    "measured": {
+     "mean": -0.0349,
+     "ci95": [
+      -0.0864,
+      0.0193
+     ]
+    },
+    "agrees": true,
+    "clear": false
+   },
+   {
+    "point": "subject = Counting & Probability",
+    "N": 64,
+    "problems": 45,
+    "margin": -0.0619,
+    "margin, D_1 from later calls": -0.0847,
+    "measured": {
+     "mean": 0.0349,
+     "ci95": [
+      -0.0511,
+      0.1314
+     ]
+    },
+    "agrees": false,
+    "clear": false
+   },
+   {
+    "point": "subject = Geometry",
+    "N": 64,
+    "problems": 47,
+    "margin": -0.0789,
+    "margin, D_1 from later calls": -0.0804,
+    "measured": {
+     "mean": -0.0095,
+     "ci95": [
+      -0.0671,
+      0.0453
+     ]
+    },
+    "agrees": true,
+    "clear": false
+   },
+   {
+    "point": "subject = Intermediate Algebra",
+    "N": 64,
+    "problems": 75,
+    "margin": -0.0049,
+    "margin, D_1 from later calls": -0.0308,
+    "measured": {
+     "mean": -0.0386,
+     "ci95": [
+      -0.0967,
+      0.0234
+     ]
+    },
+    "agrees": true,
+    "clear": false
+   },
+   {
+    "point": "subject = Number Theory",
+    "N": 64,
+    "problems": 56,
+    "margin": -0.0446,
+    "margin, D_1 from later calls": -0.0622,
+    "measured": {
+     "mean": -0.085,
+     "ci95": [
+      -0.1513,
+      -0.0228
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "subject = Prealgebra",
+    "N": 64,
+    "problems": 60,
+    "margin": -0.0787,
+    "margin, D_1 from later calls": -0.0559,
+    "measured": {
+     "mean": -0.0047,
+     "ci95": [
+      -0.0686,
+      0.0585
+     ]
+    },
+    "agrees": true,
+    "clear": false
+   },
+   {
+    "point": "subject = Precalculus",
+    "N": 64,
+    "problems": 39,
+    "margin": -0.0041,
+    "margin, D_1 from later calls": -0.0428,
+    "measured": {
+     "mean": -0.0116,
+     "ci95": [
+      -0.0871,
+      0.0658
+     ]
+    },
+    "agrees": true,
+    "clear": false
+   },
+   {
+    "point": "all problems",
+    "N": 8,
+    "problems": 417,
+    "margin": 0.0087,
+    "margin, D_1 from later calls": 0.0023,
+    "measured": {
+     "mean": -0.0023,
+     "ci95": [
+      -0.0166,
+      0.0118
+     ]
+    },
+    "agrees": false,
+    "clear": false
+   },
+   {
+    "point": "all problems",
+    "N": 16,
+    "problems": 417,
+    "margin": -0.0042,
+    "margin, D_1 from later calls": -0.0105,
+    "measured": {
+     "mean": -0.0094,
+     "ci95": [
+      -0.0275,
+      0.0082
+     ]
+    },
+    "agrees": true,
+    "clear": false
+   },
+   {
+    "point": "all problems",
+    "N": 32,
+    "problems": 417,
+    "margin": -0.0262,
+    "margin, D_1 from later calls": -0.0326,
+    "measured": {
+     "mean": -0.0184,
+     "ci95": [
+      -0.0408,
+      0.0031
+     ]
+    },
+    "agrees": true,
+    "clear": false
+   }
+  ],
+  "problem-level correlation at N=64": 0.159
+ },
+ "GPT Terra": {
+  "points": [
+   {
+    "point": "all problems",
+    "N": 64,
+    "problems": 417,
+    "margin": 0.1313,
+    "margin, D_1 from later calls": 0.1341,
+    "measured": {
+     "mean": 0.0438,
+     "ci95": [
+      0.0213,
+      0.067
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "level = 3",
+    "N": 64,
+    "problems": 134,
+    "margin": 0.124,
+    "margin, D_1 from later calls": 0.1194,
+    "measured": {
+     "mean": 0.0499,
+     "ci95": [
+      0.0096,
+      0.088
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "level = 4",
+    "N": 64,
+    "problems": 137,
+    "margin": 0.1261,
+    "margin, D_1 from later calls": 0.1427,
+    "measured": {
+     "mean": 0.0548,
+     "ci95": [
+      0.0155,
+      0.0937
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "level = 5",
+    "N": 64,
+    "problems": 146,
+    "margin": 0.1428,
+    "margin, D_1 from later calls": 0.1396,
+    "measured": {
+     "mean": 0.0279,
+     "ci95": [
+      -0.0126,
+      0.0673
+     ]
+    },
+    "agrees": true,
+    "clear": false
+   },
+   {
+    "point": "subject = Algebra",
+    "N": 64,
+    "problems": 95,
+    "margin": 0.131,
+    "margin, D_1 from later calls": 0.1288,
+    "measured": {
+     "mean": 0.0474,
+     "ci95": [
+      -0.001,
+      0.0966
+     ]
+    },
+    "agrees": true,
+    "clear": false
+   },
+   {
+    "point": "subject = Counting & Probability",
+    "N": 64,
+    "problems": 45,
+    "margin": 0.1741,
+    "margin, D_1 from later calls": 0.1259,
+    "measured": {
+     "mean": 0.0477,
+     "ci95": [
+      -0.0412,
+      0.1355
+     ]
+    },
+    "agrees": true,
+    "clear": false
+   },
+   {
+    "point": "subject = Geometry",
+    "N": 64,
+    "problems": 47,
+    "margin": 0.1433,
+    "margin, D_1 from later calls": 0.0867,
+    "measured": {
+     "mean": 0.0724,
+     "ci95": [
+      0.0248,
+      0.1242
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "subject = Intermediate Algebra",
+    "N": 64,
+    "problems": 75,
+    "margin": 0.137,
+    "margin, D_1 from later calls": 0.1693,
+    "measured": {
+     "mean": 0.0421,
+     "ci95": [
+      -0.0037,
+      0.0908
+     ]
+    },
+    "agrees": true,
+    "clear": false
+   },
+   {
+    "point": "subject = Number Theory",
+    "N": 64,
+    "problems": 56,
+    "margin": 0.0912,
+    "margin, D_1 from later calls": 0.1635,
+    "measured": {
+     "mean": 0.0086,
+     "ci95": [
+      -0.0517,
+      0.0699
+     ]
+    },
+    "agrees": true,
+    "clear": false
+   },
+   {
+    "point": "subject = Prealgebra",
+    "N": 64,
+    "problems": 60,
+    "margin": 0.1089,
+    "margin, D_1 from later calls": 0.1103,
+    "measured": {
+     "mean": 0.0335,
+     "ci95": [
+      -0.036,
+      0.1039
+     ]
+    },
+    "agrees": true,
+    "clear": false
+   },
+   {
+    "point": "subject = Precalculus",
+    "N": 64,
+    "problems": 39,
+    "margin": 0.1487,
+    "margin, D_1 from later calls": 0.1407,
+    "measured": {
+     "mean": 0.0657,
+     "ci95": [
+      0.0032,
+      0.1362
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "all problems",
+    "N": 8,
+    "problems": 417,
+    "margin": 0.0827,
+    "margin, D_1 from later calls": 0.0826,
+    "measured": {
+     "mean": 0.0327,
+     "ci95": [
+      0.0205,
+      0.045
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "all problems",
+    "N": 16,
+    "problems": 417,
+    "margin": 0.102,
+    "margin, D_1 from later calls": 0.1041,
+    "measured": {
+     "mean": 0.04,
+     "ci95": [
+      0.0239,
+      0.0558
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "all problems",
+    "N": 32,
+    "problems": 417,
+    "margin": 0.118,
+    "margin, D_1 from later calls": 0.1227,
+    "measured": {
+     "mean": 0.044,
+     "ci95": [
+      0.0246,
+      0.0636
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   }
+  ],
+  "problem-level correlation at N=64": 0.301
+ },
+ "gpt-6.1-terra_effort-low": {
+  "points": [
+   {
+    "point": "all problems",
+    "N": 64,
+    "problems": 417,
+    "margin": 0.0648,
+    "margin, D_1 from later calls": 0.0482,
+    "measured": {
+     "mean": 0.0382,
+     "ci95": [
+      0.0276,
+      0.0501
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "level = 3",
+    "N": 64,
+    "problems": 134,
+    "margin": 0.0566,
+    "margin, D_1 from later calls": 0.0506,
+    "measured": {
+     "mean": 0.0345,
+     "ci95": [
+      0.0181,
+      0.0528
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "level = 4",
+    "N": 64,
+    "problems": 137,
+    "margin": 0.0736,
+    "margin, D_1 from later calls": 0.0522,
+    "measured": {
+     "mean": 0.0362,
+     "ci95": [
+      0.0181,
+      0.0585
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "level = 5",
+    "N": 64,
+    "problems": 146,
+    "margin": 0.064,
+    "margin, D_1 from later calls": 0.0423,
+    "measured": {
+     "mean": 0.0436,
+     "ci95": [
+      0.0245,
+      0.0656
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "subject = Algebra",
+    "N": 64,
+    "problems": 95,
+    "margin": 0.0545,
+    "margin, D_1 from later calls": 0.0606,
+    "measured": {
+     "mean": 0.0419,
+     "ci95": [
+      0.0187,
+      0.0712
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "subject = Counting & Probability",
+    "N": 64,
+    "problems": 45,
+    "margin": 0.0763,
+    "margin, D_1 from later calls": 0.0629,
+    "measured": {
+     "mean": 0.0375,
+     "ci95": [
+      0.0042,
+      0.0802
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "subject = Geometry",
+    "N": 64,
+    "problems": 47,
+    "margin": 0.078,
+    "margin, D_1 from later calls": 0.0389,
+    "measured": {
+     "mean": 0.04,
+     "ci95": [
+      0.0136,
+      0.071
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "subject = Intermediate Algebra",
+    "N": 64,
+    "problems": 75,
+    "margin": 0.0875,
+    "margin, D_1 from later calls": 0.0555,
+    "measured": {
+     "mean": 0.0437,
+     "ci95": [
+      0.0164,
+      0.0761
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "subject = Number Theory",
+    "N": 64,
+    "problems": 56,
+    "margin": 0.0368,
+    "margin, D_1 from later calls": 0.0498,
+    "measured": {
+     "mean": 0.0431,
+     "ci95": [
+      0.0158,
+      0.0759
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "subject = Prealgebra",
+    "N": 64,
+    "problems": 60,
+    "margin": 0.0848,
+    "margin, D_1 from later calls": 0.032,
+    "measured": {
+     "mean": 0.0339,
+     "ci95": [
+      0.0132,
+      0.0589
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "subject = Precalculus",
+    "N": 64,
+    "problems": 39,
+    "margin": 0.0262,
+    "margin, D_1 from later calls": 0.0211,
+    "measured": {
+     "mean": 0.0171,
+     "ci95": [
+      0.0,
+      0.0391
+     ]
+    },
+    "agrees": true,
+    "clear": false
+   },
+   {
+    "point": "all problems",
+    "N": 8,
+    "problems": 417,
+    "margin": 0.0283,
+    "margin, D_1 from later calls": 0.0231,
+    "measured": {
+     "mean": 0.0154,
+     "ci95": [
+      0.0104,
+      0.0211
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "all problems",
+    "N": 16,
+    "problems": 417,
+    "margin": 0.0391,
+    "margin, D_1 from later calls": 0.0312,
+    "measured": {
+     "mean": 0.0217,
+     "ci95": [
+      0.0154,
+      0.0289
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "all problems",
+    "N": 32,
+    "problems": 417,
+    "margin": 0.0514,
+    "margin, D_1 from later calls": 0.0396,
+    "measured": {
+     "mean": 0.0295,
+     "ci95": [
+      0.0213,
+      0.0387
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   }
+  ],
+  "problem-level correlation at N=64": 0.509
+ },
+ "gpt-6.2-sol_effort-low": {
+  "points": [
+   {
+    "point": "all problems",
+    "N": 64,
+    "problems": 417,
+    "margin": 0.0345,
+    "margin, D_1 from later calls": 0.0362,
+    "measured": {
+     "mean": 0.028,
+     "ci95": [
+      0.0193,
+      0.0376
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "level = 3",
+    "N": 64,
+    "problems": 134,
+    "margin": 0.0223,
+    "margin, D_1 from later calls": 0.0151,
+    "measured": {
+     "mean": 0.0087,
+     "ci95": [
+      0.0021,
+      0.0168
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "level = 4",
+    "N": 64,
+    "problems": 137,
+    "margin": 0.0357,
+    "margin, D_1 from later calls": 0.049,
+    "measured": {
+     "mean": 0.0336,
+     "ci95": [
+      0.0186,
+      0.0511
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "level = 5",
+    "N": 64,
+    "problems": 146,
+    "margin": 0.0446,
+    "margin, D_1 from later calls": 0.0437,
+    "measured": {
+     "mean": 0.0406,
+     "ci95": [
+      0.0215,
+      0.0632
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "subject = Algebra",
+    "N": 64,
+    "problems": 95,
+    "margin": 0.0288,
+    "margin, D_1 from later calls": 0.0351,
+    "measured": {
+     "mean": 0.0288,
+     "ci95": [
+      0.0113,
+      0.0498
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "subject = Counting & Probability",
+    "N": 64,
+    "problems": 45,
+    "margin": 0.0534,
+    "margin, D_1 from later calls": 0.0574,
+    "measured": {
+     "mean": 0.0244,
+     "ci95": [
+      0.0031,
+      0.0513
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "subject = Geometry",
+    "N": 64,
+    "problems": 47,
+    "margin": 0.0715,
+    "margin, D_1 from later calls": 0.0637,
+    "measured": {
+     "mean": 0.0639,
+     "ci95": [
+      0.0186,
+      0.1203
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "subject = Intermediate Algebra",
+    "N": 64,
+    "problems": 75,
+    "margin": 0.0254,
+    "margin, D_1 from later calls": 0.0309,
+    "measured": {
+     "mean": 0.0231,
+     "ci95": [
+      0.0052,
+      0.045
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "subject = Number Theory",
+    "N": 64,
+    "problems": 56,
+    "margin": 0.0338,
+    "margin, D_1 from later calls": 0.0491,
+    "measured": {
+     "mean": 0.0372,
+     "ci95": [
+      0.0154,
+      0.0638
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "subject = Prealgebra",
+    "N": 64,
+    "problems": 60,
+    "margin": 0.0266,
+    "margin, D_1 from later calls": 0.0161,
+    "measured": {
+     "mean": 0.0145,
+     "ci95": [
+      0.0028,
+      0.0297
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "subject = Precalculus",
+    "N": 64,
+    "problems": 39,
+    "margin": 0.0126,
+    "margin, D_1 from later calls": 0.0043,
+    "measured": {
+     "mean": 0.0043,
+     "ci95": [
+      0.0,
+      0.0128
+     ]
+    },
+    "agrees": true,
+    "clear": false
+   },
+   {
+    "point": "all problems",
+    "N": 8,
+    "problems": 417,
+    "margin": 0.0141,
+    "margin, D_1 from later calls": 0.0154,
+    "measured": {
+     "mean": 0.0096,
+     "ci95": [
+      0.0057,
+      0.0137
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "all problems",
+    "N": 16,
+    "problems": 417,
+    "margin": 0.0194,
+    "margin, D_1 from later calls": 0.0209,
+    "measured": {
+     "mean": 0.0137,
+     "ci95": [
+      0.0088,
+      0.019
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "all problems",
+    "N": 32,
+    "problems": 417,
+    "margin": 0.0268,
+    "margin, D_1 from later calls": 0.0276,
+    "measured": {
+     "mean": 0.0198,
+     "ci95": [
+      0.0135,
+      0.0265
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   }
+  ],
+  "problem-level correlation at N=64": 0.461
+ },
+ "GPT Luna, 10 calls": {
+  "points": [
+   {
+    "point": "all problems",
+    "N": 64,
+    "problems": 100,
+    "margin": -0.0931,
+    "margin, D_1 from later calls": -0.1328,
+    "measured": {
+     "mean": -0.0364,
+     "ci95": [
+      -0.0864,
+      0.015
+     ]
+    },
+    "agrees": true,
+    "clear": false
+   },
+   {
+    "point": "level = 3",
+    "N": 64,
+    "problems": 35,
+    "margin": -0.1121,
+    "margin, D_1 from later calls": -0.1494,
+    "measured": {
+     "mean": -0.0312,
+     "ci95": [
+      -0.1381,
+      0.0773
+     ]
+    },
+    "agrees": true,
+    "clear": false
+   },
+   {
+    "point": "level = 4",
+    "N": 64,
+    "problems": 27,
+    "margin": -0.0764,
+    "margin, D_1 from later calls": -0.1474,
+    "measured": {
+     "mean": -0.0444,
+     "ci95": [
+      -0.1253,
+      0.0407
+     ]
+    },
+    "agrees": true,
+    "clear": false
+   },
+   {
+    "point": "level = 5",
+    "N": 64,
+    "problems": 38,
+    "margin": -0.0874,
+    "margin, D_1 from later calls": -0.1071,
+    "measured": {
+     "mean": -0.0356,
+     "ci95": [
+      -0.1018,
+      0.0336
+     ]
+    },
+    "agrees": true,
+    "clear": false
+   },
+   {
+    "point": "subject = Algebra",
+    "N": 64,
+    "problems": 20,
+    "margin": -0.0904,
+    "margin, D_1 from later calls": -0.0942,
+    "measured": {
+     "mean": -0.0823,
+     "ci95": [
+      -0.1701,
+      -0.0021
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "subject = Geometry",
+    "N": 64,
+    "problems": 19,
+    "margin": -0.1455,
+    "margin, D_1 from later calls": -0.2034,
+    "measured": {
+     "mean": -0.0091,
+     "ci95": [
+      -0.16,
+      0.1448
+     ]
+    },
+    "agrees": true,
+    "clear": false
+   },
+   {
+    "point": "subject = Intermediate Algebra",
+    "N": 64,
+    "problems": 17,
+    "margin": -0.0065,
+    "margin, D_1 from later calls": -0.0566,
+    "measured": {
+     "mean": -0.1002,
+     "ci95": [
+      -0.1685,
+      -0.0232
+     ]
+    },
+    "agrees": true,
+    "clear": true
+   },
+   {
+    "point": "subject = Number Theory",
+    "N": 64,
+    "problems": 18,
+    "margin": -0.1405,
+    "margin, D_1 from later calls": -0.2038,
+    "measured": {
+     "mean": 0.0067,
+     "ci95": [
+      -0.1234,
+      0.1414
+     ]
+    },
+    "agrees": false,
+    "clear": false
+   },
+   {
+    "point": "all problems",
+    "N": 8,
+    "problems": 100,
+    "margin": -0.0366,
+    "margin, D_1 from later calls": -0.0604,
+    "measured": {
+     "mean": 0.0175,
+     "ci95": [
+      -0.0238,
+      0.0589
+     ]
+    },
+    "agrees": false,
+    "clear": false
+   },
+   {
+    "point": "all problems",
+    "N": 16,
+    "problems": 100,
+    "margin": -0.0536,
+    "margin, D_1 from later calls": -0.0863,
+    "measured": {
+     "mean": 0.0116,
+     "ci95": [
+      -0.0343,
+      0.0568
+     ]
+    },
+    "agrees": false,
+    "clear": false
+   },
+   {
+    "point": "all problems",
+    "N": 32,
+    "problems": 100,
+    "margin": -0.0747,
+    "margin, D_1 from later calls": -0.1132,
+    "measured": {
+     "mean": -0.0054,
+     "ci95": [
+      -0.052,
+      0.0419
+     ]
+    },
+    "agrees": true,
+    "clear": false
+   }
+  ],
+  "problem-level correlation at N=64": -0.059
+ }
+}

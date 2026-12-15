@@ -1,0 +1,1267 @@
+{
+ "note": "See experiments/kaxis/gated.py. No model calls.",
+ "set": "mixed",
+ "cells": [
+  {
+   "cell": "math_main",
+   "label": "MATH main (417 mixed pools), GPT Luna's answers",
+   "judges": [
+    {
+     "judge": "GPT Luna",
+     "calls": 5,
+     "problems": 417,
+     "by_k": {
+      "1": {
+       "gated by two-call forecast": 0.4388,
+       "plurality": 0.4388,
+       "Best-of-N, ties over drawn copies": 0.342,
+       "chosen from dev set with all K calls (reference)": 0.4388,
+       "better of the two in hindsight (upper bound)": 0.4388
+      },
+      "2": {
+       "gated by two-call forecast": 0.4388,
+       "plurality": 0.4388,
+       "Best-of-N, ties over drawn copies": 0.3233,
+       "chosen from dev set with all K calls (reference)": 0.4388,
+       "better of the two in hindsight (upper bound)": 0.4388
+      },
+      "3": {
+       "gated by two-call forecast": 0.4388,
+       "plurality": 0.4388,
+       "Best-of-N, ties over drawn copies": 0.3117,
+       "chosen from dev set with all K calls (reference)": 0.4388,
+       "better of the two in hindsight (upper bound)": 0.4388
+      },
+      "4": {
+       "gated by two-call forecast": 0.4388,
+       "plurality": 0.4388,
+       "Best-of-N, ties over drawn copies": 0.3033,
+       "chosen from dev set with all K calls (reference)": 0.4388,
+       "better of the two in hindsight (upper bound)": 0.4388
+      },
+      "5": {
+       "gated by two-call forecast": 0.4388,
+       "plurality": 0.4388,
+       "Best-of-N, ties over drawn copies": 0.3072,
+       "chosen from dev set with all K calls (reference)": 0.4388,
+       "better of the two in hindsight (upper bound)": 0.4388
+      }
+     },
+     "choices_by_held_out_fold": {
+      "0": {
+       "development_problems": 210,
+       "plurality_on_dev": 0.4048,
+       "forecast_BoN_on_dev": [
+        0.3305,
+        0.3008,
+        0.2779,
+        0.2664,
+        0.2572
+       ],
+       "chosen": [
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality"
+       ]
+      },
+      "1": {
+       "development_problems": 207,
+       "plurality_on_dev": 0.4734,
+       "forecast_BoN_on_dev": [
+        0.363,
+        0.3487,
+        0.3276,
+        0.3139,
+        0.306
+       ],
+       "chosen": [
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality"
+       ]
+      }
+     },
+     "contrasts": {
+      "gated minus plurality, k=1": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "gated minus Best-of-N drawn, k=1": {
+       "mean": 0.0968,
+       "ci95": [
+        0.0621,
+        0.1333
+       ]
+      },
+      "gated minus plurality, k=5": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "gated minus Best-of-N drawn, k=5": {
+       "mean": 0.1317,
+       "ci95": [
+        0.0808,
+        0.1848
+       ]
+      },
+      "gated: A_K - A_1": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "judge": "GPT Terra",
+     "calls": 5,
+     "problems": 417,
+     "by_k": {
+      "1": {
+       "gated by two-call forecast": 0.5309,
+       "plurality": 0.4388,
+       "Best-of-N, ties over drawn copies": 0.5309,
+       "chosen from dev set with all K calls (reference)": 0.5309,
+       "better of the two in hindsight (upper bound)": 0.5309
+      },
+      "2": {
+       "gated by two-call forecast": 0.57,
+       "plurality": 0.4388,
+       "Best-of-N, ties over drawn copies": 0.57,
+       "chosen from dev set with all K calls (reference)": 0.57,
+       "better of the two in hindsight (upper bound)": 0.57
+      },
+      "3": {
+       "gated by two-call forecast": 0.5868,
+       "plurality": 0.4388,
+       "Best-of-N, ties over drawn copies": 0.5868,
+       "chosen from dev set with all K calls (reference)": 0.5868,
+       "better of the two in hindsight (upper bound)": 0.5868
+      },
+      "4": {
+       "gated by two-call forecast": 0.5979,
+       "plurality": 0.4388,
+       "Best-of-N, ties over drawn copies": 0.5979,
+       "chosen from dev set with all K calls (reference)": 0.5979,
+       "better of the two in hindsight (upper bound)": 0.5979
+      },
+      "5": {
+       "gated by two-call forecast": 0.6042,
+       "plurality": 0.4388,
+       "Best-of-N, ties over drawn copies": 0.6042,
+       "chosen from dev set with all K calls (reference)": 0.6042,
+       "better of the two in hindsight (upper bound)": 0.6042
+      }
+     },
+     "choices_by_held_out_fold": {
+      "0": {
+       "development_problems": 210,
+       "plurality_on_dev": 0.4048,
+       "forecast_BoN_on_dev": [
+        0.5456,
+        0.5877,
+        0.5602,
+        0.541,
+        0.5285
+       ],
+       "chosen": [
+        "Best-of-N",
+        "Best-of-N",
+        "Best-of-N",
+        "Best-of-N",
+        "Best-of-N"
+       ]
+      },
+      "1": {
+       "development_problems": 207,
+       "plurality_on_dev": 0.4734,
+       "forecast_BoN_on_dev": [
+        0.5375,
+        0.5817,
+        0.5561,
+        0.5398,
+        0.5273
+       ],
+       "chosen": [
+        "Best-of-N",
+        "Best-of-N",
+        "Best-of-N",
+        "Best-of-N",
+        "Best-of-N"
+       ]
+      }
+     },
+     "contrasts": {
+      "gated minus plurality, k=1": {
+       "mean": 0.0921,
+       "ci95": [
+        0.0529,
+        0.1319
+       ]
+      },
+      "gated minus Best-of-N drawn, k=1": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "gated minus plurality, k=5": {
+       "mean": 0.1654,
+       "ci95": [
+        0.1145,
+        0.2194
+       ]
+      },
+      "gated minus Best-of-N drawn, k=5": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "gated: A_K - A_1": {
+       "mean": 0.0733,
+       "ci95": [
+        0.0463,
+        0.1013
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cell": "math_repeat",
+   "label": "MATH main, 100 pools with a second batch of five GPT Luna calls",
+   "judges": [
+    {
+     "judge": "GPT Luna, 10 calls",
+     "calls": 10,
+     "problems": 100,
+     "by_k": {
+      "1": {
+       "gated by two-call forecast": 0.405,
+       "plurality": 0.405,
+       "Best-of-N, ties over drawn copies": 0.2904,
+       "chosen from dev set with all K calls (reference)": 0.405,
+       "better of the two in hindsight (upper bound)": 0.405
+      },
+      "2": {
+       "gated by two-call forecast": 0.405,
+       "plurality": 0.405,
+       "Best-of-N, ties over drawn copies": 0.2771,
+       "chosen from dev set with all K calls (reference)": 0.405,
+       "better of the two in hindsight (upper bound)": 0.405
+      },
+      "3": {
+       "gated by two-call forecast": 0.405,
+       "plurality": 0.405,
+       "Best-of-N, ties over drawn copies": 0.2607,
+       "chosen from dev set with all K calls (reference)": 0.405,
+       "better of the two in hindsight (upper bound)": 0.405
+      },
+      "4": {
+       "gated by two-call forecast": 0.405,
+       "plurality": 0.405,
+       "Best-of-N, ties over drawn copies": 0.2384,
+       "chosen from dev set with all K calls (reference)": 0.405,
+       "better of the two in hindsight (upper bound)": 0.405
+      },
+      "5": {
+       "gated by two-call forecast": 0.405,
+       "plurality": 0.405,
+       "Best-of-N, ties over drawn copies": 0.2401,
+       "chosen from dev set with all K calls (reference)": 0.405,
+       "better of the two in hindsight (upper bound)": 0.405
+      },
+      "6": {
+       "gated by two-call forecast": 0.405,
+       "plurality": 0.405,
+       "Best-of-N, ties over drawn copies": 0.2531,
+       "chosen from dev set with all K calls (reference)": 0.405,
+       "better of the two in hindsight (upper bound)": 0.405
+      },
+      "7": {
+       "gated by two-call forecast": 0.405,
+       "plurality": 0.405,
+       "Best-of-N, ties over drawn copies": 0.2483,
+       "chosen from dev set with all K calls (reference)": 0.405,
+       "better of the two in hindsight (upper bound)": 0.405
+      },
+      "8": {
+       "gated by two-call forecast": 0.405,
+       "plurality": 0.405,
+       "Best-of-N, ties over drawn copies": 0.265,
+       "chosen from dev set with all K calls (reference)": 0.405,
+       "better of the two in hindsight (upper bound)": 0.405
+      },
+      "9": {
+       "gated by two-call forecast": 0.405,
+       "plurality": 0.405,
+       "Best-of-N, ties over drawn copies": 0.2596,
+       "chosen from dev set with all K calls (reference)": 0.405,
+       "better of the two in hindsight (upper bound)": 0.405
+      },
+      "10": {
+       "gated by two-call forecast": 0.405,
+       "plurality": 0.405,
+       "Best-of-N, ties over drawn copies": 0.2519,
+       "chosen from dev set with all K calls (reference)": 0.405,
+       "better of the two in hindsight (upper bound)": 0.405
+      }
+     },
+     "choices_by_held_out_fold": {
+      "0": {
+       "development_problems": 43,
+       "plurality_on_dev": 0.3953,
+       "forecast_BoN_on_dev": [
+        0.2356,
+        0.1927,
+        0.1813,
+        0.1722,
+        0.1676,
+        0.1644,
+        0.1617,
+        0.1551,
+        0.1549,
+        0.1544
+       ],
+       "chosen": [
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality"
+       ]
+      },
+      "1": {
+       "development_problems": 57,
+       "plurality_on_dev": 0.4123,
+       "forecast_BoN_on_dev": [
+        0.2847,
+        0.2733,
+        0.2647,
+        0.2569,
+        0.2507,
+        0.2449,
+        0.2408,
+        0.2394,
+        0.2353,
+        0.2362
+       ],
+       "chosen": [
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality"
+       ]
+      }
+     },
+     "contrasts": {
+      "gated minus plurality, k=1": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "gated minus Best-of-N drawn, k=1": {
+       "mean": 0.1146,
+       "ci95": [
+        0.0481,
+        0.1828
+       ]
+      },
+      "gated minus plurality, k=10": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "gated minus Best-of-N drawn, k=10": {
+       "mean": 0.1531,
+       "ci95": [
+        0.0497,
+        0.2563
+       ]
+      },
+      "gated: A_K - A_1": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cell": "mul_gemini",
+   "label": "Multiplication, Gemini's answers",
+   "judges": [
+    {
+     "judge": "Gemini",
+     "calls": 5,
+     "problems": 66,
+     "by_k": {
+      "1": {
+       "gated by two-call forecast": 0.4651,
+       "plurality": 0.447,
+       "Best-of-N, ties over drawn copies": 0.4651,
+       "chosen from dev set with all K calls (reference)": 0.4651,
+       "better of the two in hindsight (upper bound)": 0.4651
+      },
+      "2": {
+       "gated by two-call forecast": 0.5621,
+       "plurality": 0.447,
+       "Best-of-N, ties over drawn copies": 0.5621,
+       "chosen from dev set with all K calls (reference)": 0.5621,
+       "better of the two in hindsight (upper bound)": 0.5621
+      },
+      "3": {
+       "gated by two-call forecast": 0.6373,
+       "plurality": 0.447,
+       "Best-of-N, ties over drawn copies": 0.6373,
+       "chosen from dev set with all K calls (reference)": 0.6373,
+       "better of the two in hindsight (upper bound)": 0.6373
+      },
+      "4": {
+       "gated by two-call forecast": 0.6966,
+       "plurality": 0.447,
+       "Best-of-N, ties over drawn copies": 0.6966,
+       "chosen from dev set with all K calls (reference)": 0.6966,
+       "better of the two in hindsight (upper bound)": 0.6966
+      },
+      "5": {
+       "gated by two-call forecast": 0.6265,
+       "plurality": 0.447,
+       "Best-of-N, ties over drawn copies": 0.7579,
+       "chosen from dev set with all K calls (reference)": 0.7579,
+       "better of the two in hindsight (upper bound)": 0.7579
+      }
+     },
+     "choices_by_held_out_fold": {
+      "0": {
+       "development_problems": 35,
+       "plurality_on_dev": 0.4429,
+       "forecast_BoN_on_dev": [
+        0.455,
+        0.5619,
+        0.5001,
+        0.4637,
+        0.4368
+       ],
+       "chosen": [
+        "Best-of-N",
+        "Best-of-N",
+        "Best-of-N",
+        "Best-of-N",
+        "plurality"
+       ]
+      },
+      "1": {
+       "development_problems": 31,
+       "plurality_on_dev": 0.4516,
+       "forecast_BoN_on_dev": [
+        0.4562,
+        0.562,
+        0.5167,
+        0.4889,
+        0.4683
+       ],
+       "chosen": [
+        "Best-of-N",
+        "Best-of-N",
+        "Best-of-N",
+        "Best-of-N",
+        "Best-of-N"
+       ]
+      }
+     },
+     "contrasts": {
+      "gated minus plurality, k=1": {
+       "mean": 0.0181,
+       "ci95": [
+        -0.0756,
+        0.1082
+       ]
+      },
+      "gated minus Best-of-N drawn, k=1": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "gated minus plurality, k=5": {
+       "mean": 0.1795,
+       "ci95": [
+        0.0896,
+        0.2753
+       ]
+      },
+      "gated minus Best-of-N drawn, k=5": {
+       "mean": -0.1314,
+       "ci95": [
+        -0.2217,
+        -0.0428
+       ]
+      },
+      "gated: A_K - A_1": {
+       "mean": 0.1614,
+       "ci95": [
+        0.0642,
+        0.2619
+       ]
+      }
+     }
+    },
+    {
+     "judge": "GPT Luna",
+     "calls": 5,
+     "problems": 66,
+     "by_k": {
+      "1": {
+       "gated by two-call forecast": 0.447,
+       "plurality": 0.447,
+       "Best-of-N, ties over drawn copies": 0.3132,
+       "chosen from dev set with all K calls (reference)": 0.447,
+       "better of the two in hindsight (upper bound)": 0.447
+      },
+      "2": {
+       "gated by two-call forecast": 0.3295,
+       "plurality": 0.447,
+       "Best-of-N, ties over drawn copies": 0.2952,
+       "chosen from dev set with all K calls (reference)": 0.447,
+       "better of the two in hindsight (upper bound)": 0.447
+      },
+      "3": {
+       "gated by two-call forecast": 0.447,
+       "plurality": 0.447,
+       "Best-of-N, ties over drawn copies": 0.2781,
+       "chosen from dev set with all K calls (reference)": 0.447,
+       "better of the two in hindsight (upper bound)": 0.447
+      },
+      "4": {
+       "gated by two-call forecast": 0.447,
+       "plurality": 0.447,
+       "Best-of-N, ties over drawn copies": 0.2695,
+       "chosen from dev set with all K calls (reference)": 0.447,
+       "better of the two in hindsight (upper bound)": 0.447
+      },
+      "5": {
+       "gated by two-call forecast": 0.447,
+       "plurality": 0.447,
+       "Best-of-N, ties over drawn copies": 0.268,
+       "chosen from dev set with all K calls (reference)": 0.447,
+       "better of the two in hindsight (upper bound)": 0.447
+      }
+     },
+     "choices_by_held_out_fold": {
+      "0": {
+       "development_problems": 35,
+       "plurality_on_dev": 0.4429,
+       "forecast_BoN_on_dev": [
+        0.2654,
+        0.2421,
+        0.2174,
+        0.2007,
+        0.1933
+       ],
+       "chosen": [
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality"
+       ]
+      },
+      "1": {
+       "development_problems": 31,
+       "plurality_on_dev": 0.4516,
+       "forecast_BoN_on_dev": [
+        0.4103,
+        0.4587,
+        0.4083,
+        0.3829,
+        0.3692
+       ],
+       "chosen": [
+        "plurality",
+        "Best-of-N",
+        "plurality",
+        "plurality",
+        "plurality"
+       ]
+      }
+     },
+     "contrasts": {
+      "gated minus plurality, k=1": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "gated minus Best-of-N drawn, k=1": {
+       "mean": 0.1338,
+       "ci95": [
+        0.0319,
+        0.2401
+       ]
+      },
+      "gated minus plurality, k=5": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "gated minus Best-of-N drawn, k=5": {
+       "mean": 0.1789,
+       "ci95": [
+        0.0335,
+        0.3227
+       ]
+      },
+      "gated: A_K - A_1": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "judge": "Jev",
+     "calls": 5,
+     "problems": 66,
+     "by_k": {
+      "1": {
+       "gated by two-call forecast": 0.447,
+       "plurality": 0.447,
+       "Best-of-N, ties over drawn copies": 0.3349,
+       "chosen from dev set with all K calls (reference)": 0.447,
+       "better of the two in hindsight (upper bound)": 0.447
+      },
+      "2": {
+       "gated by two-call forecast": 0.447,
+       "plurality": 0.447,
+       "Best-of-N, ties over drawn copies": 0.3218,
+       "chosen from dev set with all K calls (reference)": 0.447,
+       "better of the two in hindsight (upper bound)": 0.447
+      },
+      "3": {
+       "gated by two-call forecast": 0.447,
+       "plurality": 0.447,
+       "Best-of-N, ties over drawn copies": 0.3209,
+       "chosen from dev set with all K calls (reference)": 0.447,
+       "better of the two in hindsight (upper bound)": 0.447
+      },
+      "4": {
+       "gated by two-call forecast": 0.447,
+       "plurality": 0.447,
+       "Best-of-N, ties over drawn copies": 0.3216,
+       "chosen from dev set with all K calls (reference)": 0.447,
+       "better of the two in hindsight (upper bound)": 0.447
+      },
+      "5": {
+       "gated by two-call forecast": 0.447,
+       "plurality": 0.447,
+       "Best-of-N, ties over drawn copies": 0.3363,
+       "chosen from dev set with all K calls (reference)": 0.447,
+       "better of the two in hindsight (upper bound)": 0.447
+      }
+     },
+     "choices_by_held_out_fold": {
+      "0": {
+       "development_problems": 35,
+       "plurality_on_dev": 0.4429,
+       "forecast_BoN_on_dev": [
+        0.405,
+        0.4107,
+        0.3667,
+        0.3366,
+        0.3183
+       ],
+       "chosen": [
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality"
+       ]
+      },
+      "1": {
+       "development_problems": 31,
+       "plurality_on_dev": 0.4516,
+       "forecast_BoN_on_dev": [
+        0.3928,
+        0.3932,
+        0.3673,
+        0.3456,
+        0.3316
+       ],
+       "chosen": [
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality"
+       ]
+      }
+     },
+     "contrasts": {
+      "gated minus plurality, k=1": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "gated minus Best-of-N drawn, k=1": {
+       "mean": 0.1121,
+       "ci95": [
+        -0.019,
+        0.2463
+       ]
+      },
+      "gated minus plurality, k=5": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "gated minus Best-of-N drawn, k=5": {
+       "mean": 0.1106,
+       "ci95": [
+        -0.0327,
+        0.2576
+       ]
+      },
+      "gated: A_K - A_1": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cell": "mul_luna",
+   "label": "Multiplication, GPT Luna's answers (128 per problem)",
+   "judges": [
+    {
+     "judge": "GPT Luna",
+     "calls": 5,
+     "problems": 27,
+     "by_k": {
+      "1": {
+       "gated by two-call forecast": 0.463,
+       "plurality": 0.463,
+       "Best-of-N, ties over drawn copies": 0.3308,
+       "chosen from dev set with all K calls (reference)": 0.463,
+       "better of the two in hindsight (upper bound)": 0.463
+      },
+      "2": {
+       "gated by two-call forecast": 0.463,
+       "plurality": 0.463,
+       "Best-of-N, ties over drawn copies": 0.3093,
+       "chosen from dev set with all K calls (reference)": 0.463,
+       "better of the two in hindsight (upper bound)": 0.463
+      },
+      "3": {
+       "gated by two-call forecast": 0.463,
+       "plurality": 0.463,
+       "Best-of-N, ties over drawn copies": 0.3005,
+       "chosen from dev set with all K calls (reference)": 0.463,
+       "better of the two in hindsight (upper bound)": 0.463
+      },
+      "4": {
+       "gated by two-call forecast": 0.463,
+       "plurality": 0.463,
+       "Best-of-N, ties over drawn copies": 0.305,
+       "chosen from dev set with all K calls (reference)": 0.463,
+       "better of the two in hindsight (upper bound)": 0.463
+      },
+      "5": {
+       "gated by two-call forecast": 0.463,
+       "plurality": 0.463,
+       "Best-of-N, ties over drawn copies": 0.3314,
+       "chosen from dev set with all K calls (reference)": 0.463,
+       "better of the two in hindsight (upper bound)": 0.463
+      }
+     },
+     "choices_by_held_out_fold": {
+      "0": {
+       "development_problems": 15,
+       "plurality_on_dev": 0.4333,
+       "forecast_BoN_on_dev": [
+        0.2893,
+        0.2826,
+        0.2214,
+        0.2097,
+        0.2044
+       ],
+       "chosen": [
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality"
+       ]
+      },
+      "1": {
+       "development_problems": 12,
+       "plurality_on_dev": 0.5,
+       "forecast_BoN_on_dev": [
+        0.4105,
+        0.4112,
+        0.3418,
+        0.3089,
+        0.2829
+       ],
+       "chosen": [
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality"
+       ]
+      }
+     },
+     "contrasts": {
+      "gated minus plurality, k=1": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "gated minus Best-of-N drawn, k=1": {
+       "mean": 0.1322,
+       "ci95": [
+        0.0363,
+        0.2379
+       ]
+      },
+      "gated minus plurality, k=5": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "gated minus Best-of-N drawn, k=5": {
+       "mean": 0.1316,
+       "ci95": [
+        0.0195,
+        0.2631
+       ]
+      },
+      "gated: A_K - A_1": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cell": "trivia_luna",
+   "label": "Trivia, GPT Luna's answers",
+   "judges": [
+    {
+     "judge": "GPT Luna",
+     "calls": 5,
+     "problems": 52,
+     "by_k": {
+      "1": {
+       "gated by two-call forecast": 0.375,
+       "plurality": 0.375,
+       "Best-of-N, ties over drawn copies": 0.1668,
+       "chosen from dev set with all K calls (reference)": 0.375,
+       "better of the two in hindsight (upper bound)": 0.375
+      },
+      "2": {
+       "gated by two-call forecast": 0.375,
+       "plurality": 0.375,
+       "Best-of-N, ties over drawn copies": 0.1778,
+       "chosen from dev set with all K calls (reference)": 0.375,
+       "better of the two in hindsight (upper bound)": 0.375
+      },
+      "3": {
+       "gated by two-call forecast": 0.375,
+       "plurality": 0.375,
+       "Best-of-N, ties over drawn copies": 0.1659,
+       "chosen from dev set with all K calls (reference)": 0.375,
+       "better of the two in hindsight (upper bound)": 0.375
+      },
+      "4": {
+       "gated by two-call forecast": 0.375,
+       "plurality": 0.375,
+       "Best-of-N, ties over drawn copies": 0.1718,
+       "chosen from dev set with all K calls (reference)": 0.375,
+       "better of the two in hindsight (upper bound)": 0.375
+      },
+      "5": {
+       "gated by two-call forecast": 0.375,
+       "plurality": 0.375,
+       "Best-of-N, ties over drawn copies": 0.1398,
+       "chosen from dev set with all K calls (reference)": 0.375,
+       "better of the two in hindsight (upper bound)": 0.375
+      }
+     },
+     "choices_by_held_out_fold": {
+      "0": {
+       "development_problems": 27,
+       "plurality_on_dev": 0.3889,
+       "forecast_BoN_on_dev": [
+        0.2566,
+        0.251,
+        0.2393,
+        0.2239,
+        0.2174
+       ],
+       "chosen": [
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality"
+       ]
+      },
+      "1": {
+       "development_problems": 25,
+       "plurality_on_dev": 0.36,
+       "forecast_BoN_on_dev": [
+        0.2807,
+        0.2875,
+        0.2527,
+        0.2354,
+        0.2199
+       ],
+       "chosen": [
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality",
+        "plurality"
+       ]
+      }
+     },
+     "contrasts": {
+      "gated minus plurality, k=1": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "gated minus Best-of-N drawn, k=1": {
+       "mean": 0.2082,
+       "ci95": [
+        0.0921,
+        0.3285
+       ]
+      },
+      "gated minus plurality, k=5": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "gated minus Best-of-N drawn, k=5": {
+       "mean": 0.2352,
+       "ci95": [
+        0.0865,
+        0.3825
+       ]
+      },
+      "gated: A_K - A_1": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "cell": "math_pilot",
+   "label": "MATH pilot (60 MATH-500 problems), GPT Luna's answers",
+   "judges": [
+    {
+     "judge": "GPT Luna",
+     "calls": 5,
+     "problems": 26,
+     "by_k": {
+      "1": {
+       "gated by two-call forecast": 0.3863,
+       "plurality": 0.3462,
+       "Best-of-N, ties over drawn copies": 0.3863,
+       "chosen from dev set with all K calls (reference)": 0.3863,
+       "better of the two in hindsight (upper bound)": 0.3863
+      },
+      "2": {
+       "gated by two-call forecast": 0.4246,
+       "plurality": 0.3462,
+       "Best-of-N, ties over drawn copies": 0.4246,
+       "chosen from dev set with all K calls (reference)": 0.4246,
+       "better of the two in hindsight (upper bound)": 0.4246
+      },
+      "3": {
+       "gated by two-call forecast": 0.4365,
+       "plurality": 0.3462,
+       "Best-of-N, ties over drawn copies": 0.4365,
+       "chosen from dev set with all K calls (reference)": 0.4365,
+       "better of the two in hindsight (upper bound)": 0.4365
+      },
+      "4": {
+       "gated by two-call forecast": 0.4359,
+       "plurality": 0.3462,
+       "Best-of-N, ties over drawn copies": 0.4359,
+       "chosen from dev set with all K calls (reference)": 0.3453,
+       "better of the two in hindsight (upper bound)": 0.4359
+      },
+      "5": {
+       "gated by two-call forecast": 0.4268,
+       "plurality": 0.3462,
+       "Best-of-N, ties over drawn copies": 0.4268,
+       "chosen from dev set with all K calls (reference)": 0.3413,
+       "better of the two in hindsight (upper bound)": 0.4268
+      }
+     },
+     "choices_by_held_out_fold": {
+      "0": {
+       "development_problems": 9,
+       "plurality_on_dev": 0.2222,
+       "forecast_BoN_on_dev": [
+        0.3732,
+        0.5236,
+        0.4542,
+        0.4334,
+        0.4017
+       ],
+       "chosen": [
+        "Best-of-N",
+        "Best-of-N",
+        "Best-of-N",
+        "Best-of-N",
+        "Best-of-N"
+       ]
+      },
+      "1": {
+       "development_problems": 17,
+       "plurality_on_dev": 0.4118,
+       "forecast_BoN_on_dev": [
+        0.4799,
+        0.526,
+        0.4731,
+        0.4369,
+        0.4218
+       ],
+       "chosen": [
+        "Best-of-N",
+        "Best-of-N",
+        "Best-of-N",
+        "Best-of-N",
+        "Best-of-N"
+       ]
+      }
+     },
+     "contrasts": {
+      "gated minus plurality, k=1": {
+       "mean": 0.0402,
+       "ci95": [
+        -0.0779,
+        0.1509
+       ]
+      },
+      "gated minus Best-of-N drawn, k=1": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "gated minus plurality, k=5": {
+       "mean": 0.0807,
+       "ci95": [
+        -0.1,
+        0.2659
+       ]
+      },
+      "gated minus Best-of-N drawn, k=5": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "gated: A_K - A_1": {
+       "mean": 0.0405,
+       "ci95": [
+        -0.095,
+        0.17
+       ]
+      }
+     }
+    },
+    {
+     "judge": "GPT Terra",
+     "calls": 5,
+     "problems": 26,
+     "by_k": {
+      "1": {
+       "gated by two-call forecast": 0.6308,
+       "plurality": 0.3462,
+       "Best-of-N, ties over drawn copies": 0.6308,
+       "chosen from dev set with all K calls (reference)": 0.6308,
+       "better of the two in hindsight (upper bound)": 0.6308
+      },
+      "2": {
+       "gated by two-call forecast": 0.6649,
+       "plurality": 0.3462,
+       "Best-of-N, ties over drawn copies": 0.6649,
+       "chosen from dev set with all K calls (reference)": 0.6649,
+       "better of the two in hindsight (upper bound)": 0.6649
+      },
+      "3": {
+       "gated by two-call forecast": 0.6919,
+       "plurality": 0.3462,
+       "Best-of-N, ties over drawn copies": 0.6919,
+       "chosen from dev set with all K calls (reference)": 0.6919,
+       "better of the two in hindsight (upper bound)": 0.6919
+      },
+      "4": {
+       "gated by two-call forecast": 0.7092,
+       "plurality": 0.3462,
+       "Best-of-N, ties over drawn copies": 0.7092,
+       "chosen from dev set with all K calls (reference)": 0.7092,
+       "better of the two in hindsight (upper bound)": 0.7092
+      },
+      "5": {
+       "gated by two-call forecast": 0.7312,
+       "plurality": 0.3462,
+       "Best-of-N, ties over drawn copies": 0.7312,
+       "chosen from dev set with all K calls (reference)": 0.7312,
+       "better of the two in hindsight (upper bound)": 0.7312
+      }
+     },
+     "choices_by_held_out_fold": {
+      "0": {
+       "development_problems": 9,
+       "plurality_on_dev": 0.2222,
+       "forecast_BoN_on_dev": [
+        0.4766,
+        0.4631,
+        0.4868,
+        0.4948,
+        0.4981
+       ],
+       "chosen": [
+        "Best-of-N",
+        "Best-of-N",
+        "Best-of-N",
+        "Best-of-N",
+        "Best-of-N"
+       ]
+      },
+      "1": {
+       "development_problems": 17,
+       "plurality_on_dev": 0.4118,
+       "forecast_BoN_on_dev": [
+        0.6351,
+        0.7223,
+        0.6823,
+        0.6625,
+        0.6468
+       ],
+       "chosen": [
+        "Best-of-N",
+        "Best-of-N",
+        "Best-of-N",
+        "Best-of-N",
+        "Best-of-N"
+       ]
+      }
+     },
+     "contrasts": {
+      "gated minus plurality, k=1": {
+       "mean": 0.2846,
+       "ci95": [
+        0.1354,
+        0.4481
+       ]
+      },
+      "gated minus Best-of-N drawn, k=1": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "gated minus plurality, k=5": {
+       "mean": 0.385,
+       "ci95": [
+        0.211,
+        0.5683
+       ]
+      },
+      "gated minus Best-of-N drawn, k=5": {
+       "mean": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "gated: A_K - A_1": {
+       "mean": 0.1004,
+       "ci95": [
+        0.0097,
+        0.1985
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

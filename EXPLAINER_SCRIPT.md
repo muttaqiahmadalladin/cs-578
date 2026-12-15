@@ -1,133 +1,269 @@
-# Script: what we did and what we found
+# Explainer: the whole project as questions and answers
 
-A read-aloud walkthrough of the project as of 2 December 2026. About eight minutes at a normal
-pace. Every number comes from the files in `results/`; the file for each part is named at the end.
+Updated 15 December 2026. Use it to prepare for the video, the class and reviewers. Each answer is
+short enough to say aloud, and each one ends with the file its numbers come from. The talk is
+`slides/talk/578ppt_v3.pptx` and its script is `slides/talk/VIDEO_SCRIPT.md`.
+
+Three words are used the same way everywhere:
+
+- A **sample** is one answer the model gave. Ten samples can hold the same answer many times.
+- The **judge** is the second model that scores answers. The paper calls it the verifier.
+- A **call** is one request to the judge to score one answer.
+
+Where a source says `judge_map.json`, `limit_disjoint.md` or `reanalysis.md`, the file is in
+`results/kaxis/`.
 
 ---
 
-## 1. The question
+## Part 1. The idea
 
-Best-of-N is a simple idea. Ask a model the same question N times, have a second model, the
-verifier, score every answer, and keep the answer with the highest score.
+### What is Best-of-N?
 
-The usual belief is that more samples can only help. Our project asks when that is false. If the
-verifier is imperfect, every extra sample is also one more chance for a wrong answer to get a
-high score. So accuracy can go up, flatten, or come back down as N grows. We wanted to see which
-one happens, and why.
+Ask a model the same question N times. Let a judge give every answer a score from 0 to 100. Keep
+the answer with the top score. People use it because a model that is often wrong on one try is
+often right on at least one of many tries.
 
-## 2. The idea behind the maths
+### What question does the project ask?
 
-For one question, sort the verifier's scores into levels. Two things matter at each level: how
-often an answer lands there, and how often an answer at that level is correct.
+Does asking the judge more times always help? The usual belief is yes: ask the judge five times,
+average the five scores, and the pick gets better. We show that the answer is no. It depends on how
+good the judge is.
 
-As N grows, the winner comes more and more from the top level. So with endless samples, accuracy
-becomes "how often is a top-scored answer correct". If the top level is the most reliable level,
-more samples always help. If some lower level is more reliable than the top one, accuracy rises
-for a while and then falls.
+### What is a tie, and why is it a vote?
 
-This formula and the theorem about its shape are prior work, by Dorner and co-authors and by Gui
-and co-authors. We say so in the paper. Our contribution is the experiments.
+A tie is two different answers with the same top score. Take ten samples. Nine say the right
+answer and one says a wrong answer. The judge gives both answers 90. If we break the tie by
+drawing one of the ten tied samples, we pick the right answer 9 times in 10, because it has nine
+copies. So the tie works like a majority vote among the tied answers, and nobody had to ask for a
+vote.
 
-## 3. The data
+### Why would asking more hurt?
 
-We collected everything ourselves and saved every model answer.
+Asking again and averaging breaks ties. In the example, keep asking until one answer is ahead.
+Now each answer has one chance, however many copies it has, and the vote is gone. The judge has to
+pick the right answer more than 9 times in 10 to do better than the tie did. A good judge can. A
+judge that is close to guessing cannot.
 
-**Multiplication, Gemini answers.** Gemini Flash multiplied two numbers of five, six or seven
-digits in its head. 96 problems, 64 answers each. Exact grading.
+### So is more checking bad?
 
-**Multiplication, Luna answers.** GPT Luna did the same with four- and five-digit numbers. 50
-problems, 128 answers each. Luna is weaker: 48 percent right at four digits, 7 percent at five.
+No. More checking pays when the judge is good enough to beat the vote it destroys. In our MATH
+test, three of four judges gained from five calls. One judge, the one close to guessing, lost.
 
-**Trivia.** 100 questions from SimpleQA whose answer is a number or a date, 64 Luna answers
-each. About 30 percent of single answers are right.
+### Why do copies share a score at all?
 
-**Math Stack Exchange.** No generator here. We took 200 questions where the asker accepted
-exactly one answer, with 8 to 23 human answers each, 1,907 answers in total, and later 99 more
-questions with 16 to 29 answers. The verifier's job is to pick the accepted answer. We also had
-Luna and Terra reword every answer four times each, 15,256 rewrites.
+In our setup an answer is scored once per call and that score is used for every copy of it. So
+copies of one answer always tie with each other, and two different answers tie when the judge
+gives them the same number. A judge that answers in round numbers such as 90 ties often. Source:
+`README.md`, `experiments/kaxis/judge_map.py`.
 
-**Stronger generators.** Terra and Sol answered Luna's multiplication and trivia problems, 64
-times each, 19,200 answers.
+---
 
-**Three verifiers.** Gemini Flash and GPT Luna rate an answer from 0 to 100 without working it
-out. Jev returns a probability. Each verifier scored each distinct answer up to five separate
-times, so we can compare one call with the average of five.
+## Part 2. What we ran and what we found
 
-One detail matters throughout: an answer is scored once and the score is reused wherever that
-answer repeats. So ten copies of the right answer are one candidate, while the wrong answers
-keep piling up as different candidates.
+### What did you actually run?
 
-## 4. Result one: more verifier calls help one verifier and hurt another
+We took 900 problems from the MATH test set, levels 3 to 5, and had GPT Luna answer each one 64
+times. In 417 problems the 64 answers hold at least one right answer and one wrong answer. We call
+these mixed pools, and only they can show a difference between judges. Four judges then scored
+every distinct answer in those pools five separate times. We kept the answers fixed and compared
+the pick after one call with the pick after five. Source: `README.md` section "MATH: answer
+pools", `results/math_main_pools.json`.
 
-On the same 85 multiplication problems and the same answers, we went from one verifier call to
-five.
+### Who are the four judges?
 
-For Gemini, five calls raised accuracy at N equals 64 from 58.5 percent to 81.2 percent. For
-Luna, the drop between N equals 8 and N equals 64 got worse, from 4.3 points to 8.8. Jev drops
-about 8 to 9 points either way.
+GPT Luna and GPT Terra with no reasoning, and GPT Terra and GPT Sol with reasoning effort low. The
+slides call the last two "thinking" judges. The two thinking judges were added after the main
+analysis, under an addendum to the analysis plan that was written before their calls. Sol scored
+all 3,545 answers five times, which is 17,725 calls. Source: `data/math/ANALYSIS_PLAN.md`,
+`data/math/main_luna/votes_gpt-6.2-sol_effort-low.jsonl`.
 
-So "average more verifier calls" is not a safe fix. It sharpens whatever the verifier already
-believes, right or wrong.
+### What happened with five calls instead of one?
 
-## 5. Result two: the decline is real, and it shows up on trivia too
+| Judge | Right with one call | Right with five | Change, with 95% interval |
+|---|---|---|---|
+| GPT Luna | 34.20% | 30.72% | −3.49 [−6.32, −0.66] |
+| GPT Terra | 53.09% | 60.42% | +7.33 [4.63, 10.13] |
+| GPT Terra, thinking | 94.40% | 99.12% | +4.72 [3.55, 5.94] |
+| GPT Sol, thinking | 96.43% | 99.19% | +2.77 [1.95, 3.66] |
 
-With Jev on Gemini's multiplication answers, accuracy peaks at 52.5 percent at N equals 6 and is
-down to 44.0 percent at N equals 64. From 8 to 64 that is a loss of 8.1 points, and the interval
-excludes zero.
+The judge close to guessing lost 3.5 points. The decent judge gained 7.3. The two thinking judges
+were already nearly perfect and gained a few points. Source: `judge_map.json`.
 
-On trivia it is worse. Best-of-64 is below a single sample: 5.8 points lower with Jev and 6.5
-with Luna. Both verifiers are at chance at telling right from wrong there.
+### How does that compare with no judge at all?
 
-We wrote down two predictions for trivia before scoring, about rounding scores and about
-averaging calls. Neither was confirmed. We report that.
+A plain majority vote, which keeps the most common answer and uses no judge, is right on 43.88% of
+these problems. One sample drawn at random is right 37.37% of the time. So Luna as a judge is
+below a single random sample, with one call or with five. Terra is above the vote with one call
+and further above it with five. Source: `judge_map.json` (`plurality`), `reanalysis.md`.
 
-## 6. Result three: Math Stack Exchange
+### How do you know ties are the reason?
 
-Here accuracy rises with N. Jev picks the accepted answer 25 percent of the time from 8
-answers, against 11 percent for a random pick. Telling Jev when each answer was posted adds 9
-points. On the larger set it keeps rising up to N equals 16. Without the timing, Jev does no
-better than picking the earliest answer.
+Two measurements. First, five calls cut the share of problems with a tie at the top: for Luna
+from 83.3% to 40.8%, for Terra from 58.1% to 20.1%. Second, we replayed the same scores under a
+rule that ignores copies and picks evenly among the tied distinct answers. The gap between the
+usual rule and that rule is what the hidden vote adds. For Luna it is 9.69 points with one call
+and 5.10 with five. Source: `judge_map.json` (`top tie`, `vote`).
 
-Then the rewrite experiment. We put one target answer in a field of rivals and their rewordings
-and grew the field to 64. Against a reference where a rewrite gets the same score as its source,
-the target wins 10.3 points less often at N equals 64. Rewording alone, with no new ideas,
-creates rivals that outscore the right answer.
+### What happens if you take the vote away on purpose?
 
-## 7. Result four: the simulation
+Under the rule that ignores copies, five calls no longer hurt Luna: the change is +1.10 points,
+with an interval of −1.31 to 3.60 that includes zero. Under the usual rule the change is −3.49. So
+Luna's loss comes from the vote that the extra calls removed, not from Luna's scores getting
+worse. Source: `judge_map.json` (`change value`).
 
-We kept each verifier's real scores and set the generator's accuracy by hand, from 0 to 1.
+### Did you see this on anything besides MATH?
 
-At accuracy 0 the curve is flat at zero. At exactly 1 it is flat at one. In between, every curve
-heads to the same ceiling: how often the verifier's top-scored answer is correct. A generator
-below that ceiling gains from sampling. A generator above it loses. For Jev the ceiling is
-around 0.27 to 0.37, so in the simulation even a 90 percent accurate generator falls to about
-52 percent at N equals 64.
+On multiplication, with 66 mixed pools of Gemini's answers, we had three judges. Gemini gained
+29.29 points from five calls. GPT Luna changed by −4.52 points, but its interval, −11.30 to 2.78,
+includes zero, so that loss is not clear. Jev, a decision model from TypeSafe that returns a
+probability that a claim is true, changed by +0.15. Source: `judge_map.json`, `mul_gemini`.
 
-## 8. Result five: checking the simulation on real generators
+### What does the chart with every judge show?
 
-That last claim is a simulation, so we tested it. We used Luna's scored answers to predict what
-happens to Terra and Sol, which are stronger.
+Seven points, one for each judge on each task. Left to right is how well the judge ranks answers
+with one call. Up and down is what five calls did. The judge close to guessing loses. Decent
+judges gain the most, because they have many ties to break and the skill to break them. Very
+strong judges gain less, because little is left to fix. We do not draw a line through seven
+points. Source: `judge_map.json`.
 
-On trivia the prediction worked for both. Terra loses 5.3 points, we predicted 6.5. Sol loses
-10.5, we predicted 11.6.
+---
 
-On multiplication it did not work. Terra's wrong answers are almost never the ones Luna gave, and
-the prediction was off. Sol was 99.9 percent correct and lost nothing.
+## Part 3. Terms people ask about
 
-So the simulation holds where models make the same mistakes and fails where they make different
-ones. The paper now says exactly that.
+### What is AUROC?
 
-## 9. Where this leaves us
+It is a score for how well a judge ranks answers. Take one right answer and one wrong answer to
+the same problem. AUROC is how often the judge gives the right one the higher score, with a tie
+counted as half. 0.5 is a coin flip and 1.0 is perfect. Luna's is 0.520 on MATH, Terra's is 0.741,
+and the two thinking judges are at 0.965 and 0.980. Source: `judge_map.json` (`AUROC one`).
 
-What is solid: the decline with weak verifiers on two tasks, the opposite effect of extra
-verifier calls for Gemini and Luna, and the rewording result.
+### What is a majority vote here?
 
-What is weaker: the tasks are small, the verifiers are not well known, and the break-even rule
-is only partly confirmed.
+Keep the answer that appears most often among the 64 samples. It needs no judge and no extra
+calls. The paper calls it plurality. On the 417 mixed MATH problems it is right 43.88% of the
+time. Source: `judge_map.json`.
 
-It is a workshop paper today. `CONFERENCE_PLAN.md` lists what a conference version needs, mainly
-standard benchmarks such as MATH-500 and GSM8K with an open verifier. The ICLR 2027 main deadline
-has passed, so the targets are a workshop, ICML, TMLR or NeurIPS.
+### What is the "draw rule"?
+
+It is how we break a tie at the top: draw one of the tied samples at random. An answer with nine
+copies is nine times as likely to be drawn as an answer with one copy. This is the rule that
+makes a tie act like a vote. The other rule, the distinct-answer rule, picks evenly among the
+tied answers and ignores how many copies each has.
+
+### What does "points" mean?
+
+Percentage points of accuracy. Going from 34.2% right to 30.7% right is a loss of 3.5 points.
+
+### What is a 95% interval?
+
+A range that we expect to hold the true change, built by resampling the problems many times. If
+the range includes zero, we cannot say whether the true change is a gain or a loss.
+
+---
+
+## Part 4. The hard questions
+
+### Isn't Luna just a bad judge?
+
+Yes, on this task Luna is close to guessing: AUROC 0.520. We say so on the slide. That is the
+point of the result and also its limit. You might expect a bad judge to gain nothing from more
+calls. Ours lost 3.5 points, because the calls removed a vote that was doing better than the
+judge. Source: `judge_map.json`.
+
+### Luna wrote the answers and also judged them. Is that the real cause?
+
+We cannot separate the two. Luna is weak as a judge and it is rating its own answers, and both
+are true of the one judge that lost. Terra and Sol rated Luna's answers, not their own. We state
+this as a limit and do not claim the loss holds for a weak judge that rates another model's
+answers.
+
+### Did you show that a judge can rank better and still pick worse?
+
+Only in theory. In a model with two answers we prove that more calls can raise AUROC and lower
+accuracy at the same time. We also see it in our data when we set the shares of each answer
+ourselves. On natural data we have not shown it with a clear interval. On MATH,
+Luna's AUROC went from 0.520 to 0.529 and the interval of that change includes zero. On
+multiplication, Luna's AUROC rose by 0.065, interval 0.014 to 0.115, but the fall in accuracy
+there has an interval that includes zero. Source: `judge_map.json` (`change AUROC`).
+
+### Why only the 417 mixed problems? Isn't that cherry-picking?
+
+When all 64 answers are right, or all are wrong, no judge and no tie rule can change the result.
+So those problems add nothing but zeros. Over all 900 problems the changes are smaller and keep
+their signs: −1.61 points for Luna and +3.40 for Terra. Source: `README.md`, opening summary.
+
+### Can your theory predict which judge will lose?
+
+Partly. The theory gives the accuracy that a judge reaches with endless calls. Its sign matched
+the measured change in 62 of 67 groups of problems, and in all 39 groups where the measured
+change was clear of zero. But the groups share problems, so in effect this is one sign per
+judge. It also needs to know which answers are right, so it checks the theory and is not a tool
+anyone can deploy. And the limit does not tell you about five calls: the theory has cases where
+endless calls are perfect and five calls are still worse than one. Source: `limit_disjoint.md`.
+
+### A reviewer said the limit check used the same calls twice. Is that fixed?
+
+Yes. The prediction now uses calls 1 and 2 only, and the measured change uses calls 3 to 5 only,
+so no call is on both sides. With that fix the measured change for Luna is −2.5 points [−5.2,
+−0.0] against a predicted margin of −4.4, and for Terra +4.4 [2.1, 6.7] against +13.1. The sign
+is right and the size is not. Source: `limit_disjoint.md`.
+
+### Is there a way to pick that more calls cannot hurt?
+
+We built a selector that models both the scores and the number of copies, and picks the answer
+most likely to be right under that model. With 64 samples it went from 43.86% to 44.24% for Luna
+and from 56.07% to 58.99% for Terra, from one call to five. This is not a guarantee. It never
+fell by more than 0.8 points at any step in what we observed, and we chose it after other
+versions did worse. One of those fell 4.8 points over ten Luna calls. Source: `reanalysis.md`,
+`bayes_variants.md`.
+
+### Why not test open models as judges?
+
+We tried four open Qwen judges. We had set a bar before running them: AUROC of at least 0.55 in a
+pilot. The best reached 0.544, so none went into the main experiment. Source: the paper's
+open-judge pilot, `results/open_judge_pilot_*.json`.
+
+### Did you control the judge's temperature?
+
+No. We call the GPT judges through the Codex command-line client, and our code passes it only the
+model name and the reasoning effort. It has no temperature setting that we can set or read. So
+the spread between repeated calls is whatever that client produces. Source: `llm/codex.py`.
+
+### Does this matter for strong judges?
+
+Less. The thinking judges tie on 13.5% and 8.7% of problems with one call, against 83.3% for
+Luna, so there is little vote to lose. They still gained 4.7 and 2.8 points from five calls. For
+them, more calls are a small, safe gain. Source: `judge_map.json`.
+
+### What about the older results on sampling more answers?
+
+Earlier in the project we varied N, the number of samples, and found that a weak judge can do
+worse with more samples. On 100 trivia questions one sample is right 29.7% of the time, and the
+judge's favourite of 64 is right 23.9% with Jev and 23.3% with Luna. Those results stand. The
+new work changes the other dial, the number of judge calls, and explains the loss through ties.
+Source: `results/trivia_checks.json`.
+
+---
+
+## Part 5. What to take away
+
+### What can't you claim?
+
+Three things. The clear loss is for one judge that is close to guessing and that rated its own
+answers, on one benchmark. "Ranks better and picks worse" is proved for two answers and is not
+shown on real data. And the theory's limit gives the sign for each judge, not the size, and says
+nothing certain about five calls.
+
+### What should I do with this?
+
+1. Record how often your top score is tied, and how you break ties.
+2. On a small set of problems with known answers, compare one judge call with a majority vote.
+3. If the judge does not beat the vote, use the vote, or a rule that counts copies.
+4. If it does, spend the extra calls on the tied answers.
+
+### What is the one sentence to remember?
+
+More checking pays only if the judge is good enough to beat the vote it destroys.
 
 ---
 
@@ -135,11 +271,14 @@ has passed, so the targets are a workshop, ICML, TMLR or NeurIPS.
 
 | Part | File |
 |---|---|
-| One call against five | `paper/tab_votes_paired.tex`, `paper/make_votes_figure.py` |
-| Jev peak and decline on multiplication | `results/revision_checks.json` |
-| Trivia | `results/trivia_checks.json`, `data/trivia/ANALYSIS_PLAN.md` |
-| Stack Exchange, both sets | `results/mse_checks.json`, `results/mse_checks_large16.json` |
-| Rewrites | `results/mse_field.json`, `results/mse_paraphrase.json` |
-| Simulation | `results/simulate_base.json`, `figures/fig_sim.png` |
-| Real generators | `results/transfer.json`, `data/transfer/ANALYSIS_PLAN.md` |
-| Paper | `paper/main.pdf` |
+| One call against five, ties, the vote, AUROC, majority vote, all seven judge-and-task pairs | `results/kaxis/judge_map.json`, `python -m experiments.kaxis.judge_map` |
+| MATH pools: 900 problems, 417 mixed, 64 answers each | `results/math_main_pools.json`, `README.md` |
+| Luna and Terra on MATH, same numbers in the main repo | `results/story.json`, `README.md` table "Judges on the 417 mixed pools" |
+| All 900 problems: −1.61 and +3.40 | `README.md`, opening summary |
+| Limit check with separate calls | `results/kaxis/limit_disjoint.md` and `.json` |
+| Selector that models scores and copies, random sample 37.37% | `results/kaxis/reanalysis.md` |
+| The two thinking judges and their plan | `data/math/ANALYSIS_PLAN.md`, addendum of 13 December |
+| Trivia | `results/trivia_checks.json` |
+| Jev | `README.md`, "Jev verifier" |
+| How GPT judges are called | `llm/codex.py` |
+| Paper | `preprint/main.tex` |
