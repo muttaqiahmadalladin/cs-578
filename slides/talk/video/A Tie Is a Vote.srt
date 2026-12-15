@@ -1,0 +1,1531 @@
+1
+00:00:00,450 --> 00:00:03,739
+Hello. This is a project by Nalin Rajput,
+
+2
+00:00:03,739 --> 00:00:07,429
+Muttaqi Ahmad Alladin and Sai Dhanush Bharata.
+
+3
+00:00:07,879 --> 00:00:09,831
+It is called A Tie Is a Vote.
+
+4
+00:00:11,281 --> 00:00:14,606
+Many AI systems now check their own answers.
+
+5
+00:00:15,056 --> 00:00:20,562
+One model writes several answers, and a second model, a judge, picks the best one.
+
+6
+00:00:21,012 --> 00:00:25,454
+A common belief is that asking the judge more often can only help.
+
+7
+00:00:25,904 --> 00:00:28,014
+We asked: is that always true?
+
+8
+00:00:29,464 --> 00:00:30,725
+The answer is no.
+
+9
+00:00:31,175 --> 00:00:34,603
+The reason is something small that is easy to miss:
+
+10
+00:00:34,603 --> 00:00:37,897
+what happens when two answers get the same score.
+
+11
+00:00:39,347 --> 00:00:42,656
+We will go slowly and use one picture the whole way.
+
+12
+00:00:43,106 --> 00:00:45,334
+You do not need to know any machine learning.
+
+13
+00:00:47,383 --> 00:00:49,368
+What picture should you keep in mind?
+
+14
+00:00:49,818 --> 00:00:52,318
+A class of ten students and one teacher.
+
+15
+00:00:53,768 --> 00:00:56,641
+The teacher writes one math question on the board.
+
+16
+00:00:57,091 --> 00:01:01,677
+Each of the ten students hands in a paper with a final answer on it.
+
+17
+00:01:02,127 --> 00:01:06,409
+The teacher gives each answer a score from 0 to 100.
+
+18
+00:01:06,859 --> 00:01:11,784
+Then the class sends one paper to the principal: the paper with the top score.
+
+19
+00:01:13,234 --> 00:01:19,060
+In AI, the ten students are really one model that we ask the same question ten
+
+20
+00:01:19,060 --> 00:01:19,508
+times.
+
+21
+00:01:19,958 --> 00:01:23,785
+Each try is one paper, and we call each paper a sample.
+
+22
+00:01:24,235 --> 00:01:26,946
+Several samples can carry the same answer,
+
+23
+00:01:26,946 --> 00:01:30,238
+just as several students can write the same number.
+
+24
+00:01:31,688 --> 00:01:34,076
+The teacher is a second AI model.
+
+25
+00:01:34,526 --> 00:01:35,839
+We call it the judge.
+
+26
+00:01:36,289 --> 00:01:40,052
+Our paper calls it the verifier, and that is the same thing.
+
+27
+00:01:41,502 --> 00:01:44,240
+The whole method has a name: Best-of-N.
+
+28
+00:01:44,690 --> 00:01:46,650
+N is the number of samples.
+
+29
+00:01:47,100 --> 00:01:51,986
+Take N samples, let the judge score them, and keep the one with the top score.
+
+30
+00:01:54,017 --> 00:01:56,830
+Can the judge be wrong? Yes, and often.
+
+31
+00:01:58,280 --> 00:02:03,205
+A teacher can give a wrong answer a high score, and so can an AI judge.
+
+32
+00:02:03,655 --> 00:02:06,070
+An AI judge is also not steady.
+
+33
+00:02:06,520 --> 00:02:11,363
+Ask it to score the same answer twice, and it may give two different scores.
+
+34
+00:02:12,813 --> 00:02:14,813
+So people use a natural fix.
+
+35
+00:02:15,263 --> 00:02:18,990
+Ask the judge again, and again, and average the scores.
+
+36
+00:02:19,440 --> 00:02:23,835
+Each time we ask the judge to score one answer is called a call.
+
+37
+00:02:24,285 --> 00:02:29,718
+On the slide, three calls give 90, 70 and 80, and the average is 80.
+
+38
+00:02:30,168 --> 00:02:33,142
+That is an example we made up, not a result.
+
+39
+00:02:34,592 --> 00:02:37,872
+It seems obvious that five calls are better than one.
+
+40
+00:02:38,322 --> 00:02:39,901
+So here is our question.
+
+41
+00:02:40,351 --> 00:02:44,811
+Does asking the judge more often always help us pick the right answer?
+
+42
+00:02:46,261 --> 00:02:48,008
+We will show that it does not.
+
+43
+00:02:48,458 --> 00:02:50,761
+To see why, we need to look at ties.
+
+44
+00:02:52,783 --> 00:02:56,289
+What happens if two different answers get the same score?
+
+45
+00:02:56,739 --> 00:02:59,959
+We call that a tie, and we have to break it somehow.
+
+46
+00:03:01,409 --> 00:03:04,618
+Here is the example we will use for the whole talk.
+
+47
+00:03:05,068 --> 00:03:08,212
+Ten papers. Nine of them give the right answer.
+
+48
+00:03:08,662 --> 00:03:10,250
+One gives a wrong answer.
+
+49
+00:03:11,700 --> 00:03:14,170
+The teacher does not grade ten papers.
+
+50
+00:03:14,620 --> 00:03:17,573
+The teacher grades each different answer once,
+
+51
+00:03:17,573 --> 00:03:20,719
+and every paper with that answer gets that score.
+
+52
+00:03:21,169 --> 00:03:23,315
+So there are only two answers to grade.
+
+53
+00:03:24,765 --> 00:03:27,799
+Suppose the teacher gives both answers 90.
+
+54
+00:03:28,249 --> 00:03:29,960
+That is a tie at the top.
+
+55
+00:03:30,410 --> 00:03:33,300
+All ten papers now carry a score of 90.
+
+56
+00:03:34,750 --> 00:03:40,435
+The simplest way to break the tie is to put the ten papers in a hat and draw one.
+
+57
+00:03:40,885 --> 00:03:45,440
+That is what a system does when it picks at random among its top samples.
+
+58
+00:03:46,890 --> 00:03:49,035
+How often do we draw the right answer?
+
+59
+00:03:49,485 --> 00:03:51,648
+Nine of the ten papers have it.
+
+60
+00:03:52,098 --> 00:03:53,776
+So nine times in ten.
+
+61
+00:03:55,817 --> 00:03:57,693
+Why do we call that a hidden vote?
+
+62
+00:03:58,143 --> 00:04:01,548
+Because the copies counted, and nobody asked them to.
+
+63
+00:04:02,998 --> 00:04:05,635
+Think about another way to break the same tie.
+
+64
+00:04:06,085 --> 00:04:08,460
+Write each different answer on one slip.
+
+65
+00:04:08,910 --> 00:04:10,774
+Two answers, so two slips.
+
+66
+00:04:11,224 --> 00:04:14,258
+Draw a slip. Now we are right one time in two.
+
+67
+00:04:15,708 --> 00:04:18,541
+Same answers, same scores, same judge.
+
+68
+00:04:18,991 --> 00:04:21,860
+Drawing a paper is right nine times in ten.
+
+69
+00:04:22,310 --> 00:04:25,086
+Drawing a slip is right five times in ten.
+
+70
+00:04:25,536 --> 00:04:29,746
+The whole difference is that the right answer was on nine papers,
+
+71
+00:04:29,746 --> 00:04:32,401
+and each paper was one ticket in the hat.
+
+72
+00:04:33,851 --> 00:04:36,102
+That is what a majority vote does.
+
+73
+00:04:36,552 --> 00:04:39,307
+A majority vote means: forget the judge,
+
+74
+00:04:39,307 --> 00:04:42,750
+and keep the answer that the most papers agree on.
+
+75
+00:04:43,200 --> 00:04:47,599
+When we draw a paper from a tie, the popular answer usually wins.
+
+76
+00:04:48,049 --> 00:04:51,806
+So the tie is quietly running a vote among the tied answers.
+
+77
+00:04:53,256 --> 00:04:55,536
+That is the title of our project.
+
+78
+00:04:55,986 --> 00:04:57,249
+A tie is a vote.
+
+79
+00:04:59,283 --> 00:05:01,542
+So what does asking the judge again do?
+
+80
+00:05:01,992 --> 00:05:04,749
+It breaks the tie, and the vote goes with it.
+
+81
+00:05:06,199 --> 00:05:07,971
+Go back to the ten papers.
+
+82
+00:05:08,421 --> 00:05:10,184
+Both answers had 90.
+
+83
+00:05:10,634 --> 00:05:15,120
+Now we ask the teacher to score both answers again, and we average.
+
+84
+00:05:15,570 --> 00:05:17,897
+This time the averages differ a little.
+
+85
+00:05:18,347 --> 00:05:23,125
+Say the right answer gets 88 and the wrong answer gets 91.
+
+86
+00:05:23,575 --> 00:05:25,185
+Those are made-up numbers.
+
+87
+00:05:26,635 --> 00:05:28,008
+The tie is broken.
+
+88
+00:05:28,458 --> 00:05:31,357
+One answer is on top, and it wins alone.
+
+89
+00:05:31,807 --> 00:05:35,506
+It no longer matters that nine papers said the other thing.
+
+90
+00:05:36,956 --> 00:05:39,055
+Now everything rests on the judge.
+
+91
+00:05:39,505 --> 00:05:42,970
+Suppose this teacher, comparing these two answers,
+
+92
+00:05:42,970 --> 00:05:45,811
+prefers the right one four times in five.
+
+93
+00:05:46,261 --> 00:05:48,041
+That sounds like a good teacher.
+
+94
+00:05:48,491 --> 00:05:50,548
+Four in five is 80 percent.
+
+95
+00:05:50,998 --> 00:05:54,640
+But the hat gave us nine in ten, which is 90 percent.
+
+96
+00:05:56,090 --> 00:05:59,862
+We asked a fairly good judge for more help, and we got worse.
+
+97
+00:06:00,312 --> 00:06:02,040
+To do better than the tie,
+
+98
+00:06:02,040 --> 00:06:06,496
+the judge has to pick the right answer more than nine times in ten.
+
+99
+00:06:08,517 --> 00:06:10,397
+When does losing a tie hurt?
+
+100
+00:06:10,847 --> 00:06:13,351
+When the right answer is the popular one.
+
+101
+00:06:13,801 --> 00:06:16,014
+That is the first theorem in our paper.
+
+102
+00:06:16,464 --> 00:06:19,996
+Here is the idea, with numbers you can check in your head.
+
+103
+00:06:21,446 --> 00:06:24,456
+Ten papers again, but three different answers.
+
+104
+00:06:24,906 --> 00:06:27,067
+Six papers give the right answer.
+
+105
+00:06:27,517 --> 00:06:30,464
+Two give one wrong answer, and two give another.
+
+106
+00:06:30,914 --> 00:06:36,796
+Now imagine a judge that knows nothing, so the top scores land on answers at random.
+
+107
+00:06:38,246 --> 00:06:44,506
+If all three answers tie, we draw from ten papers, and six are right. Sixty percent.
+
+108
+00:06:45,956 --> 00:06:50,446
+If only two answers tie at the top, there are three possible pairs.
+
+109
+00:06:50,896 --> 00:06:55,228
+Two of those pairs hold the right answer, with six papers against two.
+
+110
+00:06:55,678 --> 00:06:58,727
+That is six in eight, or 75 percent.
+
+111
+00:06:59,177 --> 00:07:02,390
+The third pair holds two wrong answers, so zero.
+
+112
+00:07:02,840 --> 00:07:07,461
+The average of 75, 75 and zero is 50 percent.
+
+113
+00:07:08,911 --> 00:07:14,967
+If one answer wins alone, it is the right one a third of the time. 33 percent.
+
+114
+00:07:16,417 --> 00:07:20,889
+Sixty, fifty, thirty-three. Each time the tie shrinks, we lose.
+
+115
+00:07:22,339 --> 00:07:27,826
+And it flips. If the right answer were on only two of the papers,
+
+116
+00:07:27,826 --> 00:07:33,061
+the same sums give 20, 25 and 33, so a smaller tie would help.
+
+117
+00:07:34,511 --> 00:07:39,397
+The theorem says this holds in general for a judge whose scores carry no
+
+118
+00:07:39,397 --> 00:07:40,211
+information.
+
+119
+00:07:40,661 --> 00:07:44,443
+Smaller ties hurt when the right answer is the most popular,
+
+120
+00:07:44,443 --> 00:07:46,839
+and help when it is the least popular.
+
+121
+00:07:48,883 --> 00:07:50,193
+That was the idea.
+
+122
+00:07:50,643 --> 00:07:52,850
+How did we test it on real models?
+
+123
+00:07:54,300 --> 00:07:59,788
+We took 900 problems from a standard collection of math problems called MATH.
+
+124
+00:08:00,238 --> 00:08:05,339
+A model called GPT Luna answered each problem 64 times.
+
+125
+00:08:05,789 --> 00:08:09,061
+So here the class has 64 students, not ten.
+
+126
+00:08:10,511 --> 00:08:16,574
+On some problems all 64 papers were right, and on some all 64 were wrong.
+
+127
+00:08:17,024 --> 00:08:19,257
+There, no judge can change anything.
+
+128
+00:08:19,707 --> 00:08:25,822
+That leaves 417 problems where the pile holds at least one right answer and at
+
+129
+00:08:25,822 --> 00:08:27,625
+least one wrong answer.
+
+130
+00:08:28,075 --> 00:08:31,641
+All our main numbers are on those 417.
+
+131
+00:08:33,091 --> 00:08:37,598
+Then four judges scored every different answer, five separate times.
+
+132
+00:08:38,048 --> 00:08:44,448
+Two are quick judges that score without thinking first: GPT Luna and GPT Terra.
+
+133
+00:08:44,898 --> 00:08:48,047
+Two are judges that think a little before they score.
+
+134
+00:08:48,497 --> 00:08:51,122
+We call them Terra thinking and Sol thinking.
+
+135
+00:08:52,572 --> 00:08:53,755
+Two things to know.
+
+136
+00:08:54,205 --> 00:08:57,869
+The judge sees only the final answer, not the working.
+
+137
+00:08:58,319 --> 00:09:00,203
+And we never change the answers.
+
+138
+00:09:00,653 --> 00:09:05,334
+We keep the same papers, and compare one call with the average of five.
+
+139
+00:09:07,383 --> 00:09:09,151
+First question for the data.
+
+140
+00:09:09,601 --> 00:09:11,432
+Is the hidden vote really there?
+
+141
+00:09:11,882 --> 00:09:14,475
+Yes, for every judge in our experiment.
+
+142
+00:09:15,925 --> 00:09:17,195
+Why run this check?
+
+143
+00:09:17,645 --> 00:09:21,141
+Because the vote is only a story until we measure it.
+
+144
+00:09:21,591 --> 00:09:26,824
+We took each judge's scores from one call and broke ties in the two ways you saw.
+
+145
+00:09:27,274 --> 00:09:30,072
+Once by drawing a paper, where copies count.
+
+146
+00:09:30,522 --> 00:09:34,447
+Once by drawing a slip, where each answer gets one ticket.
+
+147
+00:09:34,897 --> 00:09:39,829
+The scores are the same both times, so the gap is what the hidden vote adds.
+
+148
+00:09:41,279 --> 00:09:45,879
+For Luna on the math problems, the vote adds 9.7 points.
+
+149
+00:09:46,329 --> 00:09:50,319
+A point means one percentage point of problems answered right.
+
+150
+00:09:50,769 --> 00:09:53,170
+For Terra it adds 6.2 points.
+
+151
+00:09:53,620 --> 00:09:59,973
+For the two thinking judges it adds 2.4 and 1.4, because they tie less often.
+
+152
+00:10:01,423 --> 00:10:06,772
+We also had a second task, multiplying large numbers, with three judges.
+
+153
+00:10:07,222 --> 00:10:12,418
+There the vote adds 18.3, 10.4 and 3.5 points.
+
+154
+00:10:13,868 --> 00:10:18,453
+In all seven cases, the range of uncertainty stays above zero.
+
+155
+00:10:18,903 --> 00:10:20,229
+The vote is real.
+
+156
+00:10:22,250 --> 00:10:24,601
+Why would ties be common enough to matter?
+
+157
+00:10:25,051 --> 00:10:29,905
+Because these judges mostly use just two scores: 0 and 100.
+
+158
+00:10:31,355 --> 00:10:34,244
+We allowed any score from 0 to 100.
+
+159
+00:10:34,695 --> 00:10:38,081
+But for the GPT and Gemini judges,
+
+160
+00:10:38,081 --> 00:10:45,153
+between 86 and 100 percent of the scores were exactly 0 or exactly 100.
+
+161
+00:10:45,603 --> 00:10:49,013
+If a teacher only ever writes "perfect" or "zero",
+
+162
+00:10:49,013 --> 00:10:51,946
+many different answers share the top score.
+
+163
+00:10:53,396 --> 00:10:57,632
+The chart shows how often the top score was shared by different answers.
+
+164
+00:10:58,082 --> 00:11:03,184
+With one call, Luna had a tie at the top on 83 percent of the problems.
+
+165
+00:11:03,634 --> 00:11:06,060
+With five calls, 41 percent.
+
+166
+00:11:06,510 --> 00:11:09,612
+For Terra it goes from 58 percent to 20.
+
+167
+00:11:10,062 --> 00:11:13,258
+The thinking judges tie much less to begin with.
+
+168
+00:11:14,708 --> 00:11:16,249
+So two things are true.
+
+169
+00:11:16,699 --> 00:11:20,228
+Ties are common. And asking again breaks many of them.
+
+170
+00:11:20,678 --> 00:11:24,293
+Every broken tie takes away a piece of the hidden vote.
+
+171
+00:11:26,317 --> 00:11:27,944
+Now the main experiment.
+
+172
+00:11:28,394 --> 00:11:32,168
+What did five calls do to the weakest judge? It got worse.
+
+173
+00:11:33,618 --> 00:11:35,349
+Why look at this judge first?
+
+174
+00:11:35,799 --> 00:11:40,622
+Because the idea says the danger is a judge that cannot beat the vote,
+
+175
+00:11:40,622 --> 00:11:42,206
+and Luna is that judge.
+
+176
+00:11:42,656 --> 00:11:45,211
+On these problems it is close to guessing.
+
+177
+00:11:46,661 --> 00:11:53,282
+With one call, keeping Luna's top answer was right on 34.2 percent of the problems.
+
+178
+00:11:53,732 --> 00:11:57,204
+With five calls averaged, 30.7 percent.
+
+179
+00:11:57,654 --> 00:12:02,176
+That is a loss of 3.5 points, for five times the cost.
+
+180
+00:12:02,626 --> 00:12:09,113
+The range of uncertainty runs from a loss of 6.3 points to a loss of 0.7,
+
+181
+00:12:09,113 --> 00:12:11,602
+so it does not include zero.
+
+182
+00:12:13,052 --> 00:12:14,965
+Now look at the other two bars.
+
+183
+00:12:15,415 --> 00:12:17,048
+They use no judge at all.
+
+184
+00:12:17,498 --> 00:12:21,933
+Hand in one paper at random: 37.4 percent.
+
+185
+00:12:22,383 --> 00:12:25,897
+Take a majority vote: 43.9 percent.
+
+186
+00:12:26,347 --> 00:12:31,975
+So Luna with one call is already below a random paper, and well below the vote.
+
+187
+00:12:32,425 --> 00:12:35,378
+Asking it four more times pushed it further down.
+
+188
+00:12:36,828 --> 00:12:42,332
+One caution. Luna also wrote these answers, so it is grading its own work.
+
+189
+00:12:42,782 --> 00:12:46,469
+We cannot separate being a weak judge from grading yourself.
+
+190
+00:12:48,517 --> 00:12:53,787
+Is that loss really about the vote, or did Luna's scores get worse with more calls?
+
+191
+00:12:54,237 --> 00:12:57,569
+It is about what losing the vote alone would predict.
+
+192
+00:12:59,019 --> 00:13:00,150
+Here is the check.
+
+193
+00:13:01,800 --> 00:13:05,747
+Take Luna's scores and hand them out to the answers at random,
+
+194
+00:13:05,747 --> 00:13:09,312
+like shuffling the grades before giving the papers back.
+
+195
+00:13:09,762 --> 00:13:13,133
+Now the scores know nothing about which answer is right.
+
+196
+00:13:13,583 --> 00:13:16,895
+The only thing five calls can still do is break ties.
+
+197
+00:13:18,345 --> 00:13:23,141
+In that shuffled version, five calls would cost 4.65 points.
+
+198
+00:13:23,591 --> 00:13:27,732
+The loss we measured with the real scores is 3.5 points,
+
+199
+00:13:27,732 --> 00:13:30,542
+and the two are not clearly different.
+
+200
+00:13:31,992 --> 00:13:36,063
+So for this judge, the extra calls break ties, the vote goes,
+
+201
+00:13:36,063 --> 00:13:38,399
+and nothing better takes its place.
+
+202
+00:13:40,417 --> 00:13:43,325
+What about the better judges? All three gained.
+
+203
+00:13:44,775 --> 00:13:48,436
+GPT Terra, the quick but decent judge,
+
+204
+00:13:48,436 --> 00:13:53,734
+went from 53.1 percent with one call to 60.4 with five.
+
+205
+00:13:54,184 --> 00:13:56,683
+That is a gain of 7.3 points.
+
+206
+00:13:57,133 --> 00:14:03,433
+Terra thinking went from 94.4 to 99.1, a gain of 4.7.
+
+207
+00:14:03,883 --> 00:14:09,925
+Sol thinking went from 96.4 to 99.2, a gain of 2.8.
+
+208
+00:14:11,375 --> 00:14:16,997
+The dashed line on the chart is the majority vote, at 43.9 percent.
+
+209
+00:14:17,447 --> 00:14:19,888
+Luna is below the line, and it loses.
+
+210
+00:14:20,338 --> 00:14:24,142
+The other three are above the line with one call, and they gain.
+
+211
+00:14:25,592 --> 00:14:29,714
+These judges lost some of the hidden vote too, when their ties broke.
+
+212
+00:14:30,164 --> 00:14:33,995
+The difference is that they had something better to put in its place.
+
+213
+00:14:34,445 --> 00:14:37,617
+Their judgment is worth more than the vote it removes.
+
+214
+00:14:39,067 --> 00:14:42,311
+So does asking the judge more often always help?
+
+215
+00:14:42,761 --> 00:14:46,518
+No. Did it help the judges that were already better than the vote?
+
+216
+00:14:46,968 --> 00:14:48,495
+In our data, yes.
+
+217
+00:14:50,517 --> 00:14:55,505
+Our theorem said that losing the vote hurts when the right answer is the popular
+
+218
+00:14:55,505 --> 00:14:57,936
+one, and helps when it is the rare one.
+
+219
+00:14:58,386 --> 00:14:59,949
+Did the real data do that?
+
+220
+00:15:00,399 --> 00:15:02,315
+Yes, for all four judges.
+
+221
+00:15:03,765 --> 00:15:07,713
+We sorted the 417 problems into three groups.
+
+222
+00:15:08,163 --> 00:15:14,348
+In 184 problems the right answer was the most popular answer in the pile.
+
+223
+00:15:14,798 --> 00:15:18,297
+In 74 problems it was the least popular.
+
+224
+00:15:18,747 --> 00:15:21,759
+The other 159 are in between.
+
+225
+00:15:23,209 --> 00:15:27,668
+Then we measured what the hidden vote added with one call, and with five.
+
+226
+00:15:28,118 --> 00:15:32,896
+Where the right answer was the most popular, the vote's help fell for every judge.
+
+227
+00:15:33,346 --> 00:15:36,288
+For Luna it fell by 13.3 points.
+
+228
+00:15:36,738 --> 00:15:40,891
+Where it was the least popular, the vote's help rose for every judge.
+
+229
+00:15:41,341 --> 00:15:44,067
+For Luna it rose by 6.3 points.
+
+230
+00:15:44,517 --> 00:15:47,467
+In between, no judge showed a clear change.
+
+231
+00:15:48,917 --> 00:15:52,452
+So the vote protects popular answers, right or wrong.
+
+232
+00:15:52,902 --> 00:15:56,491
+Take the vote away, and popular right answers suffer,
+
+233
+00:15:56,491 --> 00:15:59,063
+while rare right answers get a chance.
+
+234
+00:16:00,513 --> 00:16:04,815
+One caution. This is the change in the vote, not in accuracy.
+
+235
+00:16:05,265 --> 00:16:08,648
+For Terra, accuracy in the first group did not fall.
+
+236
+00:16:10,683 --> 00:16:15,330
+Can we tell from a judge's skill alone whether more calls will help? No.
+
+237
+00:16:16,780 --> 00:16:18,815
+Here is a simple measure of skill.
+
+238
+00:16:19,265 --> 00:16:24,135
+Give the judge one right answer and one wrong answer to the same problem.
+
+239
+00:16:24,585 --> 00:16:27,029
+How often does it score the right one higher?
+
+240
+00:16:27,479 --> 00:16:29,489
+A coin flip gets 50 percent.
+
+241
+00:16:29,939 --> 00:16:34,510
+Luna on the math problems gets 52. Terra gets 74.
+
+242
+00:16:35,960 --> 00:16:39,666
+On this chart, left to right is that skill with one call.
+
+243
+00:16:40,116 --> 00:16:42,577
+Up and down is what five calls did.
+
+244
+00:16:43,027 --> 00:16:45,646
+Each dot is one judge on one task.
+
+245
+00:16:47,096 --> 00:16:51,732
+Look at two dots from the multiplication task, Jev and Gemini.
+
+246
+00:16:52,182 --> 00:16:56,473
+They have almost the same skill, 69 and 68 percent.
+
+247
+00:16:56,923 --> 00:17:03,171
+Jev's change from five calls was 0.15 points, which we cannot tell from zero.
+
+248
+00:17:03,621 --> 00:17:06,372
+Gemini gained 29.3 points.
+
+249
+00:17:06,822 --> 00:17:12,508
+A likely reason is that Gemini's top score was tied on 90 percent of problems,
+
+250
+00:17:12,508 --> 00:17:14,622
+so it had many ties to break.
+
+251
+00:17:15,072 --> 00:17:19,538
+Jev gives fine-grained scores, and it tied on 35 percent.
+
+252
+00:17:20,988 --> 00:17:23,159
+So skill alone does not decide it.
+
+253
+00:17:23,609 --> 00:17:25,623
+Another question told us more:
+
+254
+00:17:25,623 --> 00:17:29,516
+does the judge already beat a majority vote with one call?
+
+255
+00:17:29,966 --> 00:17:32,293
+Gemini did, and Jev did not.
+
+256
+00:17:34,317 --> 00:17:36,461
+So far the vote was an accident.
+
+257
+00:17:36,911 --> 00:17:38,544
+Can we use it on purpose?
+
+258
+00:17:38,994 --> 00:17:42,552
+Yes, with one small change that we call the count rule.
+
+259
+00:17:44,002 --> 00:17:45,563
+The count rule says this.
+
+260
+00:17:46,013 --> 00:17:49,216
+When answers tie at the top, do not draw a paper.
+
+261
+00:17:49,666 --> 00:17:54,546
+Count the papers, and take the tied answer that the most papers agree on.
+
+262
+00:17:55,996 --> 00:17:57,587
+Back to our ten papers.
+
+263
+00:17:58,037 --> 00:18:03,141
+Nine give the right answer, one gives a wrong answer, and both score 90.
+
+264
+00:18:03,591 --> 00:18:06,478
+Drawing a paper was right nine times in ten.
+
+265
+00:18:06,928 --> 00:18:11,668
+The count rule looks at the tie, sees nine against one, and takes the nine.
+
+266
+00:18:12,118 --> 00:18:14,869
+In this example it is right every time.
+
+267
+00:18:16,319 --> 00:18:17,682
+It is not magic.
+
+268
+00:18:18,132 --> 00:18:22,904
+If the popular answer in the tie is a wrong one, the count rule picks wrong.
+
+269
+00:18:23,354 --> 00:18:26,853
+It helps when the right answer tends to be the popular one.
+
+270
+00:18:28,303 --> 00:18:29,917
+And notice what it costs.
+
+271
+00:18:30,367 --> 00:18:33,159
+Nothing. There are no extra calls to the judge.
+
+272
+00:18:33,609 --> 00:18:36,783
+We already know how many papers gave each answer.
+
+273
+00:18:37,233 --> 00:18:40,029
+We only change what we do when there is a tie.
+
+274
+00:18:42,050 --> 00:18:44,273
+Does the count rule help on real data?
+
+275
+00:18:44,723 --> 00:18:50,591
+Yes. With one call it raised accuracy for all seven pairs of judge and task,
+
+276
+00:18:50,591 --> 00:18:54,066
+and six of the seven gains are clear of zero.
+
+277
+00:18:55,516 --> 00:19:02,945
+For Luna on the math problems, accuracy went from 34.2 percent to 37.9.
+
+278
+00:19:03,395 --> 00:19:05,851
+That is 3.7 points for free.
+
+279
+00:19:06,301 --> 00:19:11,834
+For Terra, 53.1 to 56.4, a gain of 3.3.
+
+280
+00:19:13,284 --> 00:19:19,808
+On multiplication, Gemini went from 46.5 percent to 60.6.
+
+281
+00:19:20,258 --> 00:19:24,086
+That is 14.1 points without one extra call.
+
+282
+00:19:24,536 --> 00:19:30,294
+Luna on multiplication gained 5.2 points, and Jev gained 2.0.
+
+283
+00:19:31,744 --> 00:19:37,474
+For the thinking judges the gain is small, 0.7 and 0.3 points,
+
+284
+00:19:37,474 --> 00:19:39,692
+because they rarely tie.
+
+285
+00:19:40,142 --> 00:19:45,525
+For Sol, the range of uncertainty includes zero, so we do not claim a gain there.
+
+286
+00:19:46,975 --> 00:19:51,415
+So if your system already knows how many samples gave each answer,
+
+287
+00:19:51,415 --> 00:19:53,097
+use that when scores tie.
+
+288
+00:19:53,547 --> 00:19:56,203
+It is the cheapest improvement in this talk.
+
+289
+00:19:58,250 --> 00:20:01,365
+Now a question we hoped would have a happier answer.
+
+290
+00:20:01,815 --> 00:20:06,976
+Does the count rule rescue a weak judge from the harm of extra calls? No.
+
+291
+00:20:08,426 --> 00:20:10,224
+Take Luna with the count rule.
+
+292
+00:20:10,674 --> 00:20:15,437
+With one call it is right on 37.9 percent of problems.
+
+293
+00:20:15,886 --> 00:20:19,042
+With five calls it falls to 31.9.
+
+294
+00:20:19,492 --> 00:20:26,589
+That is a loss of 6.0 points, which is more than the 3.5 it lost under the old rule.
+
+295
+00:20:28,039 --> 00:20:31,021
+Why? The count rule only acts when there is a tie.
+
+296
+00:20:31,471 --> 00:20:33,694
+Five calls break many of the ties.
+
+297
+00:20:34,144 --> 00:20:38,160
+With fewer ties, the count rule has fewer chances to help,
+
+298
+00:20:38,160 --> 00:20:41,761
+and the weak judge decides more problems on its own.
+
+299
+00:20:43,211 --> 00:20:49,084
+Either way, Luna stays below the plain majority vote at 43.9 percent.
+
+300
+00:20:50,534 --> 00:20:53,506
+So we want to be exact about what the count rule is.
+
+301
+00:20:53,956 --> 00:20:56,040
+It is a better way to break ties.
+
+302
+00:20:56,490 --> 00:21:00,419
+It is not a cure for a judge that cannot tell right from wrong.
+
+303
+00:21:00,869 --> 00:21:04,285
+For that judge, the answer is not to ask more often.
+
+304
+00:21:04,735 --> 00:21:06,758
+It is to stop using the judge.
+
+305
+00:21:08,783 --> 00:21:10,936
+So everything depends on the judge.
+
+306
+00:21:11,386 --> 00:21:13,472
+How do you know if yours is good enough?
+
+307
+00:21:13,922 --> 00:21:18,146
+Test it against the majority vote before you pay for more calls.
+
+308
+00:21:19,596 --> 00:21:21,047
+Here is the recipe.
+
+309
+00:21:21,497 --> 00:21:25,551
+Take 100 problems where you already know the right answers.
+
+310
+00:21:26,001 --> 00:21:27,931
+On those, measure two things.
+
+311
+00:21:28,381 --> 00:21:31,653
+First, how often the plain majority vote is right.
+
+312
+00:21:32,103 --> 00:21:33,547
+That needs no judge.
+
+313
+00:21:33,997 --> 00:21:38,553
+Second, how often your judge is right with one call and the count rule.
+
+314
+00:21:40,003 --> 00:21:44,188
+Then decide. If the judge beats the vote, keep the judge,
+
+315
+00:21:44,188 --> 00:21:46,758
+and go ahead and ask it five times.
+
+316
+00:21:47,208 --> 00:21:52,451
+If the judge does not beat the vote, drop the judge and use the majority vote.
+
+317
+00:21:53,901 --> 00:21:55,424
+A school would do the same.
+
+318
+00:21:55,874 --> 00:21:59,348
+Before paying a teacher for five rounds of grading,
+
+319
+00:21:59,348 --> 00:22:04,798
+check on a small pile of papers whether one round beats the answer most students
+
+320
+00:22:04,798 --> 00:22:05,139
+gave.
+
+321
+00:22:07,183 --> 00:22:08,480
+Does that check work?
+
+322
+00:22:08,930 --> 00:22:10,431
+On our data, yes.
+
+323
+00:22:10,881 --> 00:22:13,990
+It turned the weak judge away and kept the good ones.
+
+324
+00:22:15,440 --> 00:22:16,809
+We tried it like this.
+
+325
+00:22:17,259 --> 00:22:25,860
+Split the 417 problems at random into 100 for the check and 317 to score the result.
+
+326
+00:22:26,310 --> 00:22:29,563
+Repeat that 2,000 times with different splits.
+
+327
+00:22:31,013 --> 00:22:36,357
+For Luna, the check said "do not use this judge" in 98 percent of the splits.
+
+328
+00:22:36,807 --> 00:22:40,763
+Following the recipe gave 43.7 percent,
+
+329
+00:22:40,763 --> 00:22:45,328
+almost the same as the majority vote at 43.9.
+
+330
+00:22:45,778 --> 00:22:52,134
+Without the check, five calls to Luna under the old rule gave 30.7 percent on the
+
+331
+00:22:52,134 --> 00:22:53,233
+same problems.
+
+332
+00:22:53,683 --> 00:22:56,070
+So the check saved about 13 points.
+
+333
+00:22:57,520 --> 00:23:02,909
+For Terra and the two thinking judges, the check said "use the judge" every time.
+
+334
+00:23:03,359 --> 00:23:11,640
+With five calls and the count rule they reached 61.3, 99.5 and 99.3 percent.
+
+335
+00:23:13,090 --> 00:23:18,532
+One honest note. We designed this check after seeing the results,
+
+336
+00:23:18,532 --> 00:23:21,797
+and we ran it on the same 417 problems.
+
+337
+00:23:22,247 --> 00:23:24,742
+So it shows that the recipe is sensible.
+
+338
+00:23:25,192 --> 00:23:27,191
+It is not a test on new data.
+
+339
+00:23:29,217 --> 00:23:30,466
+What did we not show?
+
+340
+00:23:30,916 --> 00:23:32,775
+Quite a lot, and you should know it.
+
+341
+00:23:34,225 --> 00:23:40,074
+One. We found one clear loss, for one weak judge that also graded its own answers.
+
+342
+00:23:40,524 --> 00:23:42,397
+That is one case, not a law.
+
+343
+00:23:43,847 --> 00:23:47,010
+Two. The loss depends on how many samples there are.
+
+344
+00:23:47,460 --> 00:23:50,502
+With 8 samples per problem there was no loss.
+
+345
+00:23:50,952 --> 00:23:53,881
+The change was about plus 0.2 points.
+
+346
+00:23:54,331 --> 00:24:01,645
+The loss appears as the pile grows, and at 64 samples it is the 3.5 points you saw.
+
+347
+00:24:02,095 --> 00:24:06,824
+We made 20 such comparisons across pile sizes and judges.
+
+348
+00:24:07,274 --> 00:24:11,611
+When we correct for that, this one result is borderline, not firm.
+
+349
+00:24:13,061 --> 00:24:18,566
+Three. Our numbers are for the 417 problems where a judge can matter.
+
+350
+00:24:19,016 --> 00:24:23,470
+Over all 900 problems the changes are smaller:
+
+351
+00:24:23,470 --> 00:24:28,214
+minus 1.6 points for Luna and plus 3.4 for Terra.
+
+352
+00:24:29,664 --> 00:24:31,557
+Four. The setting is narrow.
+
+353
+00:24:32,007 --> 00:24:36,243
+The answers are short, and the judge sees only the final answer.
+
+354
+00:24:36,693 --> 00:24:39,316
+One model wrote the answers for each task.
+
+355
+00:24:39,766 --> 00:24:42,497
+All the models are closed commercial ones,
+
+356
+00:24:42,497 --> 00:24:45,488
+and we did not set how random their output is.
+
+357
+00:24:46,938 --> 00:24:49,956
+Five. We proved, for a case with two answers,
+
+358
+00:24:49,956 --> 00:24:54,920
+that a judge can rank answers better with more calls and still pick worse.
+
+359
+00:24:55,370 --> 00:24:57,963
+We have not seen that clearly in real data.
+
+360
+00:24:59,983 --> 00:25:03,942
+So what should you do if you build one of these systems? Four things.
+
+361
+00:25:05,392 --> 00:25:10,411
+One. Write down how often your top score is tied, and how you break ties.
+
+362
+00:25:10,861 --> 00:25:14,033
+We saw that it can move the result by several points.
+
+363
+00:25:15,483 --> 00:25:18,263
+Two. When scores tie, use the count rule.
+
+364
+00:25:18,713 --> 00:25:21,808
+Take the tied answer that the most samples gave.
+
+365
+00:25:22,258 --> 00:25:24,087
+It costs no extra calls.
+
+366
+00:25:25,537 --> 00:25:29,095
+Three. Before you pay for more judge calls, run the check.
+
+367
+00:25:29,545 --> 00:25:32,476
+On about 100 problems with known answers,
+
+368
+00:25:32,476 --> 00:25:36,980
+see whether one call to your judge beats a plain majority vote.
+
+369
+00:25:38,430 --> 00:25:41,336
+Four. If it does, spend the extra calls.
+
+370
+00:25:41,786 --> 00:25:45,611
+If it does not, use the majority vote and save the money.
+
+371
+00:25:47,650 --> 00:25:50,247
+What should you remember? Three sentences.
+
+372
+00:25:51,697 --> 00:25:52,961
+A tie is a vote.
+
+373
+00:25:53,411 --> 00:25:58,839
+When copies of an answer share a score and we draw a paper to break the tie,
+
+374
+00:25:58,839 --> 00:26:01,124
+the popular answer usually wins.
+
+375
+00:26:02,574 --> 00:26:06,529
+Asking the judge again breaks ties, and takes that vote away.
+
+376
+00:26:07,979 --> 00:26:12,075
+So extra calls pay only if the judge is better than the vote.
+
+377
+00:26:12,525 --> 00:26:18,609
+In our math experiment, five calls cost the weakest judge 3.5 points,
+
+378
+00:26:18,609 --> 00:26:23,459
+and gained the three better judges between 2.8 and 7.3.
+
+379
+00:26:24,909 --> 00:26:27,330
+Think of the ten papers one last time.
+
+380
+00:26:27,780 --> 00:26:33,016
+Nine say one thing, one says another, and the teacher gives them the same score.
+
+381
+00:26:33,466 --> 00:26:36,657
+Before you ask the teacher again, ask yourself:
+
+382
+00:26:36,657 --> 00:26:40,053
+is this teacher right more than nine times in ten?
+
+383
+00:26:41,503 --> 00:26:45,663
+Thank you for watching, from Nalin, Muttaqi and Sai Dhanush.

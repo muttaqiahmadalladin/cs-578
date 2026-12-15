@@ -1,0 +1,2194 @@
+{
+ "score bins": {
+  "GPT Luna": [
+   7150,
+   161,
+   121,
+   68,
+   49,
+   51,
+   45,
+   102,
+   116,
+   243,
+   9619
+  ],
+  "GPT Terra": [
+   10319,
+   32,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   7370
+  ],
+  "gpt-6.1-terra_effort-low": [
+   15324,
+   7,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   2393
+  ],
+  "gpt-6.2-sol_effort-low": [
+   15414,
+   13,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2298
+  ]
+ },
+ "exact 0 or 100": {
+  "GPT Luna": 0.8961354019746122,
+  "GPT Terra": 0.8613258110014105,
+  "gpt-6.1-terra_effort-low": 0.9889985895627644,
+  "gpt-6.2-sol_effort-low": 0.9972919605077574
+ },
+ "pools file": {
+  "answers": 57600,
+  "smallest_pool": 64,
+  "target_mixed_pools": 330,
+  "all": {
+   "problems": 900,
+   "mixed_pools": 417,
+   "mixed_share": 0.4633,
+   "accuracy": 0.3943,
+   "all_correct_share": 0.2211,
+   "all_wrong_share": 0.3156,
+   "spellings": 10.3767,
+   "candidates": 9.4933,
+   "unparsed_answers": 103
+  },
+  "by_level": {
+   "level 3": {
+    "problems": 279,
+    "mixed_pools": 134,
+    "mixed_share": 0.4803,
+    "accuracy": 0.5582,
+    "all_correct_share": 0.3405,
+    "all_wrong_share": 0.1792,
+    "spellings": 6.8674,
+    "candidates": 6.1613,
+    "unparsed_answers": 98
+   },
+   "level 4": {
+    "problems": 296,
+    "mixed_pools": 137,
+    "mixed_share": 0.4628,
+    "accuracy": 0.4021,
+    "all_correct_share": 0.2331,
+    "all_wrong_share": 0.3041,
+    "spellings": 10.4628,
+    "candidates": 9.4155,
+    "unparsed_answers": 4
+   },
+   "level 5": {
+    "problems": 325,
+    "mixed_pools": 146,
+    "mixed_share": 0.4492,
+    "accuracy": 0.2464,
+    "all_correct_share": 0.1077,
+    "all_wrong_share": 0.4431,
+    "spellings": 13.3108,
+    "candidates": 12.4246,
+    "unparsed_answers": 1
+   }
+  },
+  "by_subject": {
+   "Algebra": {
+    "problems": 209,
+    "mixed_pools": 95,
+    "mixed_share": 0.4545,
+    "accuracy": 0.4466,
+    "all_correct_share": 0.2919,
+    "all_wrong_share": 0.2536,
+    "spellings": 9.8852,
+    "candidates": 9.2727,
+    "unparsed_answers": 4
+   },
+   "Counting & Probability": {
+    "problems": 83,
+    "mixed_pools": 45,
+    "mixed_share": 0.5422,
+    "accuracy": 0.4187,
+    "all_correct_share": 0.2048,
+    "all_wrong_share": 0.253,
+    "spellings": 9.7349,
+    "candidates": 8.9277,
+    "unparsed_answers": 0
+   },
+   "Geometry": {
+    "problems": 89,
+    "mixed_pools": 47,
+    "mixed_share": 0.5281,
+    "accuracy": 0.3267,
+    "all_correct_share": 0.1348,
+    "all_wrong_share": 0.3371,
+    "spellings": 9.8539,
+    "candidates": 9.1348,
+    "unparsed_answers": 0
+   },
+   "Intermediate Algebra": {
+    "problems": 176,
+    "mixed_pools": 75,
+    "mixed_share": 0.4261,
+    "accuracy": 0.2388,
+    "all_correct_share": 0.1136,
+    "all_wrong_share": 0.4602,
+    "spellings": 13.5511,
+    "candidates": 12.0455,
+    "unparsed_answers": 52
+   },
+   "Number Theory": {
+    "problems": 102,
+    "mixed_pools": 56,
+    "mixed_share": 0.549,
+    "accuracy": 0.3476,
+    "all_correct_share": 0.1176,
+    "all_wrong_share": 0.3333,
+    "spellings": 11.549,
+    "candidates": 11.098,
+    "unparsed_answers": 0
+   },
+   "Prealgebra": {
+    "problems": 150,
+    "mixed_pools": 60,
+    "mixed_share": 0.4,
+    "accuracy": 0.6358,
+    "all_correct_share": 0.4467,
+    "all_wrong_share": 0.1533,
+    "spellings": 5.44,
+    "candidates": 4.8333,
+    "unparsed_answers": 46
+   },
+   "Precalculus": {
+    "problems": 91,
+    "mixed_pools": 39,
+    "mixed_share": 0.4286,
+    "accuracy": 0.2727,
+    "all_correct_share": 0.1099,
+    "all_wrong_share": 0.4615,
+    "spellings": 13.2857,
+    "candidates": 11.8132,
+    "unparsed_answers": 1
+   }
+  },
+  "mixed_pools_candidates_histogram": {
+   "2": 73,
+   "3": 66,
+   "4": 41,
+   "5": 27,
+   "6": 19,
+   "7": 29,
+   "8": 24,
+   "9": 20,
+   "10": 18,
+   "11": 10,
+   "12": 10,
+   "13": 7,
+   "14": 5,
+   "15": 7,
+   "16": 11,
+   "17": 3,
+   "18": 5,
+   "19": 3,
+   "20": 6,
+   "21": 2,
+   "22": 5,
+   "23": 1,
+   "25": 3,
+   "26": 3,
+   "27": 3,
+   "28": 1,
+   "29": 1,
+   "30": 1,
+   "32": 1,
+   "33": 1,
+   "35": 1,
+   "36": 1,
+   "37": 2,
+   "39": 1,
+   "42": 1,
+   "43": 1,
+   "50": 1,
+   "51": 1,
+   "56": 2
+  }
+ },
+ "tie_rules": [
+  {
+   "task": "math_main",
+   "judge": "GPT Luna",
+   "problems": 417,
+   "calls": 5,
+   "random sample": 37.37260191846523,
+   "plurality": 43.884892086330936,
+   "AUROC one": 0.5196478346594192,
+   "AUROC all": 0.5287377925815377,
+   "AUROC change": {
+    "mean": 0.0091,
+    "ci95": [
+     -0.0155,
+     0.0324
+    ]
+   },
+   "share at 0 or 100": 0.8961354019746122,
+   "draw": {
+    "one": 34.20391264082256,
+    "all": 30.71869474313753,
+    "change": {
+     "mean": -3.4852,
+     "ci95": [
+      -6.3213,
+      -0.6587
+     ]
+    }
+   },
+   "value": {
+    "one": 24.51871651617305,
+    "all": 25.61457836531895,
+    "change": {
+     "mean": 1.0959,
+     "ci95": [
+      -1.3134,
+      3.5951
+     ]
+    }
+   },
+   "count": {
+    "one": 37.87255909558068,
+    "all": 31.894484412470025,
+    "change": {
+     "mean": -5.9781,
+     "ci95": [
+      -9.3369,
+      -2.6605
+     ]
+    }
+   },
+   "times": {
+    "one": 38.79209013741388,
+    "all": 43.04556354916067,
+    "change": {
+     "mean": 4.2535,
+     "ci95": [
+      1.9053,
+      6.6076
+     ]
+    }
+   },
+   "vote one": {
+    "mean": 9.6852,
+    "ci95": [
+     7.8331,
+     11.5887
+    ]
+   },
+   "count minus draw, one": {
+    "mean": 3.6686,
+    "ci95": [
+     2.1978,
+     5.1723
+    ]
+   },
+   "count minus draw, all": {
+    "mean": 1.1758,
+    "ci95": [
+     0.0774,
+     2.3069
+    ]
+   },
+   "count one minus plurality": {
+    "mean": -6.0123,
+    "ci95": [
+     -9.1207,
+     -3.0305
+    ]
+   },
+   "count all minus plurality": {
+    "mean": -11.9904,
+    "ci95": [
+     -17.3861,
+     -6.8345
+    ]
+   },
+   "draw one minus random sample": {
+    "mean": -3.1687,
+    "ci95": [
+     -5.077,
+     -1.3513
+    ]
+   }
+  },
+  {
+   "task": "math_main",
+   "judge": "GPT Terra",
+   "problems": 417,
+   "calls": 5,
+   "random sample": 37.37260191846523,
+   "plurality": 43.884892086330936,
+   "AUROC one": 0.7414043369538225,
+   "AUROC all": 0.8169985035025764,
+   "AUROC change": {
+    "mean": 0.0756,
+    "ci95": [
+     0.0598,
+     0.0916
+    ]
+   },
+   "share at 0 or 100": 0.8613258110014105,
+   "draw": {
+    "one": 53.091108024348486,
+    "all": 60.42436206705392,
+    "change": {
+     "mean": 7.3333,
+     "ci95": [
+      4.6277,
+      10.1257
+     ]
+    }
+   },
+   "value": {
+    "one": 46.858771096866796,
+    "all": 57.93365307753797,
+    "change": {
+     "mean": 11.0749,
+     "ci95": [
+      8.4669,
+      13.861
+     ]
+    }
+   },
+   "count": {
+    "one": 56.412869704236606,
+    "all": 61.270983213429254,
+    "change": {
+     "mean": 4.8581,
+     "ci95": [
+      1.8744,
+      7.9898
+     ]
+    }
+   },
+   "times": {
+    "one": 57.694588917610496,
+    "all": 58.3533173461231,
+    "change": {
+     "mean": 0.6587,
+     "ci95": [
+      -1.4348,
+      2.8632
+     ]
+    }
+   },
+   "vote one": {
+    "mean": 6.2323,
+    "ci95": [
+     4.7055,
+     7.8929
+    ]
+   },
+   "count minus draw, one": {
+    "mean": 3.3218,
+    "ci95": [
+     2.1757,
+     4.5007
+    ]
+   },
+   "count minus draw, all": {
+    "mean": 0.8466,
+    "ci95": [
+     0.0456,
+     1.7213
+    ]
+   },
+   "count one minus plurality": {
+    "mean": 12.528,
+    "ci95": [
+     8.8529,
+     16.3112
+    ]
+   },
+   "count all minus plurality": {
+    "mean": 17.3861,
+    "ci95": [
+     12.2302,
+     22.7818
+    ]
+   },
+   "draw one minus random sample": {
+    "mean": 15.7185,
+    "ci95": [
+     13.2291,
+     18.3937
+    ]
+   }
+  },
+  {
+   "task": "math_main",
+   "judge": "gpt-6.1-terra_effort-low",
+   "problems": 417,
+   "calls": 5,
+   "random sample": 37.37260191846523,
+   "plurality": 43.884892086330936,
+   "AUROC one": 0.9652557983951522,
+   "AUROC all": 0.9899944124027337,
+   "AUROC change": {
+    "mean": 0.0247,
+    "ci95": [
+     0.0188,
+     0.0315
+    ]
+   },
+   "share at 0 or 100": 0.9889985895627644,
+   "draw": {
+    "one": 94.39988281976548,
+    "all": 99.11679841162237,
+    "change": {
+     "mean": 4.7169,
+     "ci95": [
+      3.5545,
+      5.9439
+     ]
+    }
+   },
+   "value": {
+    "one": 92.03299097416743,
+    "all": 97.7418065547562,
+    "change": {
+     "mean": 5.7088,
+     "ci95": [
+      4.5767,
+      6.9619
+     ]
+    }
+   },
+   "count": {
+    "one": 95.0599520383693,
+    "all": 99.52038369304556,
+    "change": {
+     "mean": 4.4604,
+     "ci95": [
+      3.1415,
+      5.8753
+     ]
+    }
+   },
+   "times": {
+    "one": 94.31036907168942,
+    "all": 93.04556354916068,
+    "change": {
+     "mean": -1.2648,
+     "ci95": [
+      -2.9517,
+      0.4858
+     ]
+    }
+   },
+   "vote one": {
+    "mean": 2.3669,
+    "ci95": [
+     1.4186,
+     3.435
+    ]
+   },
+   "count minus draw, one": {
+    "mean": 0.6601,
+    "ci95": [
+     0.0637,
+     1.2748
+    ]
+   },
+   "count minus draw, all": {
+    "mean": 0.4036,
+    "ci95": [
+     0.0502,
+     0.8076
+    ]
+   },
+   "count one minus plurality": {
+    "mean": 51.1751,
+    "ci95": [
+     46.6667,
+     55.8993
+    ]
+   },
+   "count all minus plurality": {
+    "mean": 55.6355,
+    "ci95": [
+     50.8393,
+     60.5516
+    ]
+   },
+   "draw one minus random sample": {
+    "mean": 57.0273,
+    "ci95": [
+     53.7472,
+     60.3088
+    ]
+   }
+  },
+  {
+   "task": "math_main",
+   "judge": "gpt-6.2-sol_effort-low",
+   "problems": 417,
+   "calls": 5,
+   "random sample": 37.37260191846523,
+   "plurality": 43.884892086330936,
+   "AUROC one": 0.9800241673489523,
+   "AUROC all": 0.9898317591857941,
+   "AUROC change": {
+    "mean": 0.0098,
+    "ci95": [
+     0.0066,
+     0.0135
+    ]
+   },
+   "share at 0 or 100": 0.9972919605077574,
+   "draw": {
+    "one": 96.42522568586584,
+    "all": 99.1908039328024,
+    "change": {
+     "mean": 2.7656,
+     "ci95": [
+      1.9478,
+      3.6597
+     ]
+    }
+   },
+   "value": {
+    "one": 95.01170274791379,
+    "all": 97.94164668265388,
+    "change": {
+     "mean": 2.9299,
+     "ci95": [
+      2.1328,
+      3.7764
+     ]
+    }
+   },
+   "count": {
+    "one": 96.71462829736211,
+    "all": 99.28057553956835,
+    "change": {
+     "mean": 2.5659,
+     "ci95": [
+      1.7266,
+      3.5498
+     ]
+    }
+   },
+   "times": {
+    "one": 96.46033258862995,
+    "all": 96.0431654676259,
+    "change": {
+     "mean": -0.4172,
+     "ci95": [
+      -1.7183,
+      0.7528
+     ]
+    }
+   },
+   "vote one": {
+    "mean": 1.4135,
+    "ci95": [
+     0.6546,
+     2.249
+    ]
+   },
+   "count minus draw, one": {
+    "mean": 0.2894,
+    "ci95": [
+     -0.1677,
+     0.7495
+    ]
+   },
+   "count minus draw, all": {
+    "mean": 0.0898,
+    "ci95": [
+     -0.253,
+     0.4488
+    ]
+   },
+   "count one minus plurality": {
+    "mean": 52.8297,
+    "ci95": [
+     48.2728,
+     57.6025
+    ]
+   },
+   "count all minus plurality": {
+    "mean": 55.3957,
+    "ci95": [
+     50.7194,
+     60.3118
+    ]
+   },
+   "draw one minus random sample": {
+    "mean": 59.0526,
+    "ci95": [
+     55.8117,
+     62.296
+    ]
+   }
+  },
+  {
+   "task": "mul_gemini",
+   "judge": "Gemini",
+   "problems": 66,
+   "calls": 5,
+   "random sample": 35.96117424242424,
+   "plurality": 44.696969696969695,
+   "AUROC one": 0.6831085212951105,
+   "AUROC all": 0.903583661306313,
+   "AUROC change": {
+    "mean": 0.2205,
+    "ci95": [
+     0.1873,
+     0.2513
+    ]
+   },
+   "share at 0 or 100": 0.9988207547169812,
+   "draw": {
+    "one": 46.5084630323669,
+    "all": 75.79359069037393,
+    "change": {
+     "mean": 29.2851,
+     "ci95": [
+      22.0669,
+      36.2692
+     ]
+    }
+   },
+   "value": {
+    "one": 28.216422118489767,
+    "all": 65.32828282828282,
+    "change": {
+     "mean": 37.1119,
+     "ci95": [
+      29.5434,
+      44.6941
+     ]
+    }
+   },
+   "count": {
+    "one": 60.60606060606061,
+    "all": 81.81818181818181,
+    "change": {
+     "mean": 21.2121,
+     "ci95": [
+      12.7273,
+      29.697
+     ]
+    }
+   },
+   "times": {
+    "one": 60.90909090909091,
+    "all": 65.15151515151516,
+    "change": {
+     "mean": 4.2424,
+     "ci95": [
+      -2.1212,
+      10.9091
+     ]
+    }
+   },
+   "vote one": {
+    "mean": 18.292,
+    "ci95": [
+     13.9549,
+     22.7305
+    ]
+   },
+   "count minus draw, one": {
+    "mean": 14.0976,
+    "ci95": [
+     7.6578,
+     20.8916
+    ]
+   },
+   "count minus draw, all": {
+    "mean": 6.0246,
+    "ci95": [
+     2.5728,
+     9.9024
+    ]
+   },
+   "count one minus plurality": {
+    "mean": 15.9091,
+    "ci95": [
+     10.4545,
+     21.5152
+    ]
+   },
+   "count all minus plurality": {
+    "mean": 37.1212,
+    "ci95": [
+     25.7576,
+     48.4848
+    ]
+   },
+   "draw one minus random sample": {
+    "mean": 10.5473,
+    "ci95": [
+     7.9289,
+     13.1788
+    ]
+   }
+  },
+  {
+   "task": "mul_gemini",
+   "judge": "GPT Luna",
+   "problems": 66,
+   "calls": 5,
+   "random sample": 35.96117424242424,
+   "plurality": 44.696969696969695,
+   "AUROC one": 0.5461821447375595,
+   "AUROC all": 0.611374596107826,
+   "AUROC change": {
+    "mean": 0.0652,
+    "ci95": [
+     0.0135,
+     0.1153
+    ]
+   },
+   "share at 0 or 100": 0.9780660377358491,
+   "draw": {
+    "one": 31.320197235366365,
+    "all": 26.804914272828317,
+    "change": {
+     "mean": -4.5153,
+     "ci95": [
+      -11.3016,
+      2.7817
+     ]
+    }
+   },
+   "value": {
+    "one": 20.88308661035934,
+    "all": 22.853535353535353,
+    "change": {
+     "mean": 1.9704,
+     "ci95": [
+      -3.4456,
+      7.96
+     ]
+    }
+   },
+   "count": {
+    "one": 36.515151515151516,
+    "all": 27.272727272727273,
+    "change": {
+     "mean": -9.2424,
+     "ci95": [
+      -17.5758,
+      -0.6061
+     ]
+    }
+   },
+   "times": {
+    "one": 30.977272727272727,
+    "all": 46.59090909090909,
+    "change": {
+     "mean": 15.6136,
+     "ci95": [
+      7.2297,
+      24.5506
+     ]
+    }
+   },
+   "vote one": {
+    "mean": 10.4371,
+    "ci95": [
+     7.6788,
+     13.2785
+    ]
+   },
+   "count minus draw, one": {
+    "mean": 5.195,
+    "ci95": [
+     1.3375,
+     9.588
+    ]
+   },
+   "count minus draw, all": {
+    "mean": 0.4678,
+    "ci95": [
+     -2.0116,
+     2.9584
+    ]
+   },
+   "count one minus plurality": {
+    "mean": -8.1818,
+    "ci95": [
+     -17.1212,
+     0.6061
+    ]
+   },
+   "count all minus plurality": {
+    "mean": -17.4242,
+    "ci95": [
+     -31.8182,
+     -3.0303
+    ]
+   },
+   "draw one minus random sample": {
+    "mean": -4.641,
+    "ci95": [
+     -9.4806,
+     0.0115
+    ]
+   }
+  },
+  {
+   "task": "mul_gemini",
+   "judge": "Jev",
+   "problems": 66,
+   "calls": 5,
+   "random sample": 35.96117424242424,
+   "plurality": 44.696969696969695,
+   "AUROC one": 0.6910048337590303,
+   "AUROC all": 0.7214391213861614,
+   "AUROC change": {
+    "mean": 0.0304,
+    "ci95": [
+     0.0029,
+     0.0587
+    ]
+   },
+   "share at 0 or 100": 0.022169811320754716,
+   "draw": {
+    "one": 33.48590319223336,
+    "all": 33.633553946053944,
+    "change": {
+     "mean": 0.1477,
+     "ci95": [
+      -4.2335,
+      4.6912
+     ]
+    }
+   },
+   "value": {
+    "one": 29.965488215488215,
+    "all": 32.57575757575758,
+    "change": {
+     "mean": 2.6103,
+     "ci95": [
+      -1.5211,
+      7.2266
+     ]
+    }
+   },
+   "count": {
+    "one": 35.45454545454545,
+    "all": 34.84848484848485,
+    "change": {
+     "mean": -0.6061,
+     "ci95": [
+      -5.1515,
+      3.9394
+     ]
+    }
+   },
+   "times": {
+    "one": 53.18181818181818,
+    "all": 53.03030303030303,
+    "change": {
+     "mean": -0.1515,
+     "ci95": [
+      -1.8182,
+      1.5152
+     ]
+    }
+   },
+   "vote one": {
+    "mean": 3.5204,
+    "ci95": [
+     1.9928,
+     5.3021
+    ]
+   },
+   "count minus draw, one": {
+    "mean": 1.9686,
+    "ci95": [
+     0.1763,
+     4.0667
+    ]
+   },
+   "count minus draw, all": {
+    "mean": 1.2149,
+    "ci95": [
+     0.0,
+     2.9871
+    ]
+   },
+   "count one minus plurality": {
+    "mean": -9.2424,
+    "ci95": [
+     -22.8788,
+     3.9394
+    ]
+   },
+   "count all minus plurality": {
+    "mean": -9.8485,
+    "ci95": [
+     -24.2424,
+     5.303
+    ]
+   },
+   "draw one minus random sample": {
+    "mean": -2.4753,
+    "ci95": [
+     -10.6257,
+     5.73
+    ]
+   }
+  }
+ ],
+ "by rank": [
+  {
+   "judge": "GPT Luna",
+   "correct answer is": "most",
+   "problems": 184,
+   "change draw": {
+    "mean": -11.2207,
+    "ci95": [
+     -15.8376,
+     -6.8915
+    ]
+   },
+   "change vote": {
+    "mean": -13.3313,
+    "ci95": [
+     -15.5094,
+     -11.2403
+    ]
+   }
+  },
+  {
+   "judge": "GPT Luna",
+   "correct answer is": "middle",
+   "problems": 159,
+   "change draw": {
+    "mean": 0.5484,
+    "ci95": [
+     -3.4577,
+     4.7753
+    ]
+   },
+   "change vote": {
+    "mean": 0.4913,
+    "ci95": [
+     -1.1467,
+     2.1855
+    ]
+   }
+  },
+  {
+   "judge": "GPT Luna",
+   "correct answer is": "least",
+   "problems": 74,
+   "change draw": {
+    "mean": 7.0822,
+    "ci95": [
+     1.9469,
+     12.9743
+    ]
+   },
+   "change vote": {
+    "mean": 6.2776,
+    "ci95": [
+     4.1888,
+     8.4363
+    ]
+   }
+  },
+  {
+   "judge": "GPT Terra",
+   "correct answer is": "most",
+   "problems": 184,
+   "change draw": {
+    "mean": 2.131,
+    "ci95": [
+     -1.3704,
+     5.5037
+    ]
+   },
+   "change vote": {
+    "mean": -10.4036,
+    "ci95": [
+     -12.6187,
+     -8.3188
+    ]
+   }
+  },
+  {
+   "judge": "GPT Terra",
+   "correct answer is": "middle",
+   "problems": 159,
+   "change draw": {
+    "mean": 12.7474,
+    "ci95": [
+     7.5422,
+     18.0726
+    ]
+   },
+   "change vote": {
+    "mean": -0.5582,
+    "ci95": [
+     -2.3028,
+     1.1799
+    ]
+   }
+  },
+  {
+   "judge": "GPT Terra",
+   "correct answer is": "least",
+   "problems": 74,
+   "change draw": {
+    "mean": 8.6356,
+    "ci95": [
+     2.877,
+     14.3999
+    ]
+   },
+   "change vote": {
+    "mean": 5.9833,
+    "ci95": [
+     3.8147,
+     8.0854
+    ]
+   }
+  },
+  {
+   "judge": "gpt-6.1-terra_effort-low",
+   "correct answer is": "most",
+   "problems": 184,
+   "change draw": {
+    "mean": 2.0397,
+    "ci95": [
+     1.2698,
+     2.8945
+    ]
+   },
+   "change vote": {
+    "mean": -4.0545,
+    "ci95": [
+     -5.3991,
+     -2.915
+    ]
+   }
+  },
+  {
+   "judge": "gpt-6.1-terra_effort-low",
+   "correct answer is": "middle",
+   "problems": 159,
+   "change draw": {
+    "mean": 4.9195,
+    "ci95": [
+     3.1073,
+     7.0584
+    ]
+   },
+   "change vote": {
+    "mean": 0.6466,
+    "ci95": [
+     -0.1537,
+     1.4844
+    ]
+   }
+  },
+  {
+   "judge": "gpt-6.1-terra_effort-low",
+   "correct answer is": "least",
+   "problems": 74,
+   "change draw": {
+    "mean": 10.9386,
+    "ci95": [
+     6.7767,
+     15.6006
+    ]
+   },
+   "change vote": {
+    "mean": 3.1028,
+    "ci95": [
+     1.767,
+     4.6218
+    ]
+   }
+  },
+  {
+   "judge": "gpt-6.2-sol_effort-low",
+   "correct answer is": "most",
+   "problems": 184,
+   "change draw": {
+    "mean": 0.6391,
+    "ci95": [
+     0.2817,
+     1.0848
+    ]
+   },
+   "change vote": {
+    "mean": -0.8814,
+    "ci95": [
+     -1.3929,
+     -0.44
+    ]
+   }
+  },
+  {
+   "judge": "gpt-6.2-sol_effort-low",
+   "correct answer is": "middle",
+   "problems": 159,
+   "change draw": {
+    "mean": 3.5726,
+    "ci95": [
+     2.2163,
+     5.0106
+    ]
+   },
+   "change vote": {
+    "mean": -0.0841,
+    "ci95": [
+     -0.6081,
+     0.4309
+    ]
+   }
+  },
+  {
+   "judge": "gpt-6.2-sol_effort-low",
+   "correct answer is": "least",
+   "problems": 74,
+   "change draw": {
+    "mean": 6.3191,
+    "ci95": [
+     3.1289,
+     10.3258
+    ]
+   },
+   "change vote": {
+    "mean": 1.446,
+    "ci95": [
+     0.6349,
+     2.4818
+    ]
+   }
+  }
+ ],
+ "recipe": [
+  {
+   "judge": "GPT Luna",
+   "calibration": 100,
+   "splits": 2000,
+   "uses verifier": 0.016,
+   "recipe, one call": 43.77032822592784,
+   "recipe, all calls": 43.656466876971855,
+   "plurality": 43.9028391167195,
+   "draw, all calls": 30.6933244731216
+  },
+  {
+   "judge": "GPT Terra",
+   "calibration": 100,
+   "splits": 2000,
+   "uses verifier": 1.0,
+   "recipe, one call": 56.41436382754982,
+   "recipe, all calls": 61.31025236593043,
+   "plurality": 43.9028391167195,
+   "draw, all calls": 60.465477097365195
+  },
+  {
+   "judge": "gpt-6.1-terra_effort-low",
+   "calibration": 100,
+   "splits": 2000,
+   "uses verifier": 1.0,
+   "recipe, one call": 95.05414826498416,
+   "recipe, all calls": 99.51987381703607,
+   "plurality": 43.9028391167195,
+   "draw, all calls": 99.11768067784993
+  },
+  {
+   "judge": "gpt-6.2-sol_effort-low",
+   "calibration": 100,
+   "splits": 2000,
+   "uses verifier": 1.0,
+   "recipe, one call": 96.7077602523659,
+   "recipe, all calls": 99.28059936908741,
+   "plurality": 43.9028391167195,
+   "draw, all calls": 99.19146195528614
+  }
+ ],
+ "sweep": [
+  {
+   "judge": "GPT Luna",
+   "rule": "draw",
+   "N": 4,
+   "one": 37.704036770583535,
+   "all": 38.35651478816946,
+   "change": {
+    "mean": 0.6525,
+    "ci95": [
+     -0.7064,
+     1.9986
+    ]
+   },
+   "p": 0.34224741908081585,
+   "p Holm": 1.0
+  },
+  {
+   "judge": "GPT Luna",
+   "rule": "draw",
+   "N": 8,
+   "one": 36.95282259906361,
+   "all": 37.18795249514674,
+   "change": {
+    "mean": 0.2351,
+    "ci95": [
+     -1.6068,
+     2.0333
+    ]
+   },
+   "p": 0.7994752735991378,
+   "p Holm": 1.0
+  },
+  {
+   "judge": "GPT Luna",
+   "rule": "draw",
+   "N": 16,
+   "one": 36.15310944417959,
+   "all": 35.60806937533557,
+   "change": {
+    "mean": -0.545,
+    "ci95": [
+     -2.7458,
+     1.6553
+    ]
+   },
+   "p": 0.616969367643887,
+   "p Holm": 1.0
+  },
+  {
+   "judge": "GPT Luna",
+   "rule": "draw",
+   "N": 32,
+   "one": 35.20935609664919,
+   "all": 33.29941831070579,
+   "change": {
+    "mean": -1.9099,
+    "ci95": [
+     -4.4142,
+     0.5297
+    ]
+   },
+   "p": 0.12359808456722296,
+   "p Holm": 0.49439233826889184
+  },
+  {
+   "judge": "GPT Luna",
+   "rule": "draw",
+   "N": 64,
+   "one": 34.20391264082256,
+   "all": 30.718694743137526,
+   "change": {
+    "mean": -3.4852,
+    "ci95": [
+     -6.3213,
+     -0.6587
+    ]
+   },
+   "p": 0.015222749634541928,
+   "p Holm": 0.07611374817270965
+  },
+  {
+   "judge": "GPT Luna",
+   "rule": "count",
+   "N": 4,
+   "one": 39.11774580335731,
+   "all": 38.9441446842526,
+   "change": {
+    "mean": -0.1736,
+    "ci95": [
+     -1.6091,
+     1.2606
+    ]
+   },
+   "p": 0.8123928140652625,
+   "p Holm": 0.8123928140652625
+  },
+  {
+   "judge": "GPT Luna",
+   "rule": "count",
+   "N": 8,
+   "one": 39.400216683795826,
+   "all": 38.18263103802672,
+   "change": {
+    "mean": -1.2176,
+    "ci95": [
+     -3.2662,
+     0.7606
+    ]
+   },
+   "p": 0.23979253813709211,
+   "p Holm": 0.47958507627418423
+  },
+  {
+   "judge": "GPT Luna",
+   "rule": "count",
+   "N": 16,
+   "one": 39.13453445302366,
+   "all": 36.77351261847665,
+   "change": {
+    "mean": -2.361,
+    "ci95": [
+     -4.8821,
+     0.0741
+    ]
+   },
+   "p": 0.060482273939433166,
+   "p Holm": 0.1814468218182995
+  },
+  {
+   "judge": "GPT Luna",
+   "rule": "count",
+   "N": 32,
+   "one": 38.757444358309975,
+   "all": 34.601301815690306,
+   "change": {
+    "mean": -4.1561,
+    "ci95": [
+     -7.0447,
+     -1.3013
+    ]
+   },
+   "p": 0.004268878363748999,
+   "p Holm": 0.017075513454995996
+  },
+  {
+   "judge": "GPT Luna",
+   "rule": "count",
+   "N": 64,
+   "one": 37.87255909558068,
+   "all": 31.894484412470025,
+   "change": {
+    "mean": -5.9781,
+    "ci95": [
+     -9.3369,
+     -2.6605
+    ]
+   },
+   "p": 0.0003767114003890401,
+   "p Holm": 0.0022602684023342407
+  },
+  {
+   "judge": "GPT Terra",
+   "rule": "draw",
+   "N": 4,
+   "one": 47.796023181454835,
+   "all": 51.374700239808156,
+   "change": {
+    "mean": 3.5787,
+    "ci95": [
+     2.6935,
+     4.474
+    ]
+   },
+   "p": 1.0080288277331143e-14,
+   "p Holm": 1.915254772692917e-13
+  },
+  {
+   "judge": "GPT Terra",
+   "rule": "draw",
+   "N": 8,
+   "one": 50.31892942788626,
+   "all": 55.25265644627155,
+   "change": {
+    "mean": 4.9337,
+    "ci95": [
+     3.5639,
+     6.3505
+    ]
+   },
+   "p": 1.517703707386636e-11,
+   "p Holm": 2.2765555610799542e-10
+  },
+  {
+   "judge": "GPT Terra",
+   "rule": "draw",
+   "N": 16,
+   "one": 51.938854013692136,
+   "all": 58.13769979354512,
+   "change": {
+    "mean": 6.1988,
+    "ci95": [
+     4.3856,
+     8.1303
+    ]
+   },
+   "p": 2.810855950005297e-10,
+   "p Holm": 3.3730271400063564e-09
+  },
+  {
+   "judge": "GPT Terra",
+   "rule": "draw",
+   "N": 32,
+   "one": 52.76866316734357,
+   "all": 59.865812155121354,
+   "change": {
+    "mean": 7.0971,
+    "ci95": [
+     4.8927,
+     9.4243
+    ]
+   },
+   "p": 3.367977178772277e-09,
+   "p Holm": 3.367977178772277e-08
+  },
+  {
+   "judge": "GPT Terra",
+   "rule": "draw",
+   "N": 64,
+   "one": 53.0911080243485,
+   "all": 60.42436206705391,
+   "change": {
+    "mean": 7.3333,
+    "ci95": [
+     4.6277,
+     10.1257
+    ]
+   },
+   "p": 2.23099393129467e-07,
+   "p Holm": 1.561695751906269e-06
+  },
+  {
+   "judge": "GPT Terra",
+   "rule": "count",
+   "N": 4,
+   "one": 48.428557154276575,
+   "all": 51.63039568345324,
+   "change": {
+    "mean": 3.2018,
+    "ci95": [
+     2.268,
+     4.1297
+    ]
+   },
+   "p": 2.831083541426468e-11,
+   "p Holm": 5.662167082852936e-10
+  },
+  {
+   "judge": "GPT Terra",
+   "rule": "count",
+   "N": 8,
+   "one": 51.6652760648624,
+   "all": 55.81484812150279,
+   "change": {
+    "mean": 4.1496,
+    "ci95": [
+     2.6729,
+     5.7049
+    ]
+   },
+   "p": 1.598428160902583e-07,
+   "p Holm": 2.077956609173358e-06
+  },
+  {
+   "judge": "GPT Terra",
+   "rule": "count",
+   "N": 16,
+   "one": 53.939463390326694,
+   "all": 58.877298161470826,
+   "change": {
+    "mean": 4.9378,
+    "ci95": [
+     2.9277,
+     7.0717
+    ]
+   },
+   "p": 4.8833574961981935e-06,
+   "p Holm": 3.906685996958555e-05
+  },
+  {
+   "judge": "GPT Terra",
+   "rule": "count",
+   "N": 32,
+   "one": 55.39872988988097,
+   "all": 60.74600319744204,
+   "change": {
+    "mean": 5.3473,
+    "ci95": [
+     2.8634,
+     7.952
+    ]
+   },
+   "p": 5.898042152638681e-05,
+   "p Holm": 0.00041286295068470767
+  },
+  {
+   "judge": "GPT Terra",
+   "rule": "count",
+   "N": 64,
+   "one": 56.41286970423661,
+   "all": 61.270983213429254,
+   "change": {
+    "mean": 4.8581,
+    "ci95": [
+     1.8744,
+     7.9898
+    ]
+   },
+   "p": 0.0021755812580945737,
+   "p Holm": 0.010877906290472868
+  },
+  {
+   "judge": "gpt-6.1-terra_effort-low",
+   "rule": "draw",
+   "N": 4,
+   "one": 59.219444444444434,
+   "all": 60.401378896882484,
+   "change": {
+    "mean": 1.1819,
+    "ci95": [
+     0.8565,
+     1.5696
+    ]
+   },
+   "p": 6.282485303794867e-11,
+   "p Holm": 8.795479425312813e-10
+  },
+  {
+   "judge": "gpt-6.1-terra_effort-low",
+   "rule": "draw",
+   "N": 8,
+   "one": 69.06979644855544,
+   "all": 70.92203237410072,
+   "change": {
+    "mean": 1.8522,
+    "ci95": [
+     1.3535,
+     2.4126
+    ]
+   },
+   "p": 3.226315352343498e-12,
+   "p Holm": 5.162104563749597e-11
+  },
+  {
+   "judge": "gpt-6.1-terra_effort-low",
+   "rule": "draw",
+   "N": 16,
+   "one": 78.1156465896214,
+   "all": 80.7514119074371,
+   "change": {
+    "mean": 2.6358,
+    "ci95": [
+     1.9687,
+     3.389
+    ]
+   },
+   "p": 1.0023280953041645e-13,
+   "p Holm": 1.7039577620170797e-12
+  },
+  {
+   "judge": "gpt-6.1-terra_effort-low",
+   "rule": "draw",
+   "N": 32,
+   "one": 86.41733981777698,
+   "all": 89.97462592062531,
+   "change": {
+    "mean": 3.5573,
+    "ci95": [
+     2.7226,
+     4.4852
+    ]
+   },
+   "p": 2.425236916931581e-15,
+   "p Holm": 4.850473833863162e-14
+  },
+  {
+   "judge": "gpt-6.1-terra_effort-low",
+   "rule": "draw",
+   "N": 64,
+   "one": 94.39988281976548,
+   "all": 99.11679841162237,
+   "change": {
+    "mean": 4.7169,
+    "ci95": [
+     3.5545,
+     5.9439
+    ]
+   },
+   "p": 1.0088861524510106e-14,
+   "p Holm": 1.915254772692917e-13
+  },
+  {
+   "judge": "gpt-6.1-terra_effort-low",
+   "rule": "count",
+   "N": 4,
+   "one": 59.462549960031986,
+   "all": 60.495803357314145,
+   "change": {
+    "mean": 1.0333,
+    "ci95": [
+     0.7308,
+     1.3772
+    ]
+   },
+   "p": 3.250021593621806e-10,
+   "p Holm": 5.4143912656136804e-09
+  },
+  {
+   "judge": "gpt-6.1-terra_effort-low",
+   "rule": "count",
+   "N": 8,
+   "one": 69.49234612310151,
+   "all": 71.08812949640287,
+   "change": {
+    "mean": 1.5958,
+    "ci95": [
+     1.1167,
+     2.1312
+    ]
+   },
+   "p": 3.1849360385962827e-10,
+   "p Holm": 5.4143912656136804e-09
+  },
+  {
+   "judge": "gpt-6.1-terra_effort-low",
+   "rule": "count",
+   "N": 16,
+   "one": 78.77129396482813,
+   "all": 81.03157474020783,
+   "change": {
+    "mean": 2.2603,
+    "ci95": [
+     1.5808,
+     3.0236
+    ]
+   },
+   "p": 4.917796009216804e-10,
+   "p Holm": 7.376694013825206e-09
+  },
+  {
+   "judge": "gpt-6.1-terra_effort-low",
+   "rule": "count",
+   "N": 32,
+   "one": 87.21460831334932,
+   "all": 90.35791366906474,
+   "change": {
+    "mean": 3.1433,
+    "ci95": [
+     2.2263,
+     4.1532
+    ]
+   },
+   "p": 7.871548084051866e-11,
+   "p Holm": 1.4955941359698545e-09
+  },
+  {
+   "judge": "gpt-6.1-terra_effort-low",
+   "rule": "count",
+   "N": 64,
+   "one": 95.0599520383693,
+   "all": 99.52038369304557,
+   "change": {
+    "mean": 4.4604,
+    "ci95": [
+     3.1415,
+     5.8753
+    ]
+   },
+   "p": 1.8211756710851378e-10,
+   "p Holm": 3.278116207953248e-09
+  },
+  {
+   "judge": "gpt-6.2-sol_effort-low",
+   "rule": "draw",
+   "N": 4,
+   "one": 59.948840927258196,
+   "all": 60.50159872102318,
+   "change": {
+    "mean": 0.5528,
+    "ci95": [
+     0.3555,
+     0.7806
+    ]
+   },
+   "p": 3.764131050276351e-07,
+   "p Holm": 2.2584786301658103e-06
+  },
+  {
+   "judge": "gpt-6.2-sol_effort-low",
+   "rule": "draw",
+   "N": 8,
+   "one": 70.16579821856801,
+   "all": 71.08991092840014,
+   "change": {
+    "mean": 0.9241,
+    "ci95": [
+     0.6056,
+     1.2994
+    ]
+   },
+   "p": 1.606816046812913e-07,
+   "p Holm": 1.2854528374503305e-06
+  },
+  {
+   "judge": "gpt-6.2-sol_effort-low",
+   "rule": "draw",
+   "N": 16,
+   "one": 79.56883011872222,
+   "all": 80.92348182060412,
+   "change": {
+    "mean": 1.3547,
+    "ci95": [
+     0.9268,
+     1.8441
+    ]
+   },
+   "p": 1.1740890244769674e-08,
+   "p Holm": 1.0566801220292707e-07
+  },
+  {
+   "judge": "gpt-6.2-sol_effort-low",
+   "rule": "draw",
+   "N": 32,
+   "one": 88.15622357013348,
+   "all": 90.10212355262937,
+   "change": {
+    "mean": 1.9459,
+    "ci95": [
+     1.3853,
+     2.5612
+    ]
+   },
+   "p": 2.2914784083188275e-10,
+   "p Holm": 2.9789219308144755e-09
+  },
+  {
+   "judge": "gpt-6.2-sol_effort-low",
+   "rule": "draw",
+   "N": 64,
+   "one": 96.42522568586583,
+   "all": 99.19080393280238,
+   "change": {
+    "mean": 2.7656,
+    "ci95": [
+     1.9478,
+     3.6597
+    ]
+   },
+   "p": 8.137689039146151e-10,
+   "p Holm": 8.951457943060767e-09
+  },
+  {
+   "judge": "gpt-6.2-sol_effort-low",
+   "rule": "count",
+   "N": 4,
+   "one": 60.03569144684252,
+   "all": 60.56254996003197,
+   "change": {
+    "mean": 0.5269,
+    "ci95": [
+     0.3278,
+     0.76
+    ]
+   },
+   "p": 2.107959619456439e-06,
+   "p Holm": 2.1079596194564393e-05
+  },
+  {
+   "judge": "gpt-6.2-sol_effort-low",
+   "rule": "count",
+   "N": 8,
+   "one": 70.3304179513532,
+   "all": 71.18165467625899,
+   "change": {
+    "mean": 0.8512,
+    "ci95": [
+     0.5314,
+     1.2355
+    ]
+   },
+   "p": 3.920835999300094e-06,
+   "p Holm": 3.528752399370085e-05
+  },
+  {
+   "judge": "gpt-6.2-sol_effort-low",
+   "rule": "count",
+   "N": 16,
+   "one": 79.8545443645084,
+   "all": 81.05595523581135,
+   "change": {
+    "mean": 1.2014,
+    "ci95": [
+     0.7635,
+     1.7144
+    ]
+   },
+   "p": 1.4937501571543357e-06,
+   "p Holm": 1.6431251728697693e-05
+  },
+  {
+   "judge": "gpt-6.2-sol_effort-low",
+   "rule": "count",
+   "N": 32,
+   "one": 88.53906046591298,
+   "all": 90.26318944844127,
+   "change": {
+    "mean": 1.7241,
+    "ci95": [
+     1.1502,
+     2.3779
+    ]
+   },
+   "p": 1.1401891424409246e-07,
+   "p Holm": 1.5962647994172946e-06
+  },
+  {
+   "judge": "gpt-6.2-sol_effort-low",
+   "rule": "count",
+   "N": 64,
+   "one": 96.71462829736211,
+   "all": 99.28057553956835,
+   "change": {
+    "mean": 2.5659,
+    "ci95": [
+     1.7266,
+     3.5498
+    ]
+   },
+   "p": 1.9374587607029637e-07,
+   "p Holm": 2.3249505128435565e-06
+  }
+ ],
+ "judge_map": [
+  {
+   "task": "math_main",
+   "judge": "GPT Luna",
+   "problems": 417,
+   "calls": 5,
+   "draw one": 34.20391264082255,
+   "draw all": 30.71869474313752,
+   "change draw": {
+    "mean": -3.4852,
+    "ci95": [
+     -6.3213,
+     -0.6587
+    ]
+   },
+   "value one": 24.518716516173058,
+   "value all": 25.614578365318952,
+   "change value": {
+    "mean": 1.0959,
+    "ci95": [
+     -1.3134,
+     3.5951
+    ]
+   },
+   "vote one": 9.685196124649496,
+   "vote all": 5.104116377818569,
+   "change vote": {
+    "mean": -4.5811,
+    "ci95": [
+     -5.9867,
+     -3.1516
+    ]
+   },
+   "top tie one": 83.30935251798567,
+   "top tie all": 40.7673860911271,
+   "AUROC one": 0.5196478346594197,
+   "AUROC all": 0.5287377925815381,
+   "change AUROC": {
+    "mean": 0.0091,
+    "ci95": [
+     -0.0155,
+     0.0324
+    ]
+   },
+   "plurality": 43.884892086330936
+  },
+  {
+   "task": "math_main",
+   "judge": "GPT Terra",
+   "problems": 417,
+   "calls": 5,
+   "draw one": 53.0911080243485,
+   "draw all": 60.42436206705393,
+   "change draw": {
+    "mean": 7.3333,
+    "ci95": [
+     4.6277,
+     10.1257
+    ]
+   },
+   "value one": 46.85877109686684,
+   "value all": 57.93365307753798,
+   "change value": {
+    "mean": 11.0749,
+    "ci95": [
+     8.4669,
+     13.861
+    ]
+   },
+   "vote one": 6.232336927481663,
+   "vote all": 2.490708989515944,
+   "change vote": {
+    "mean": -3.7416,
+    "ci95": [
+     -5.1227,
+     -2.3346
+    ]
+   },
+   "top tie one": 58.12949640287769,
+   "top tie all": 20.14388489208633,
+   "AUROC one": 0.7414043369538226,
+   "AUROC all": 0.8169985035025763,
+   "change AUROC": {
+    "mean": 0.0756,
+    "ci95": [
+     0.0598,
+     0.0916
+    ]
+   },
+   "plurality": 43.884892086330936
+  },
+  {
+   "task": "math_main",
+   "judge": "gpt-6.1-terra_effort-low",
+   "problems": 417,
+   "calls": 5,
+   "draw one": 94.39988281976548,
+   "draw all": 99.11679841162236,
+   "change draw": {
+    "mean": 4.7169,
+    "ci95": [
+     3.5545,
+     5.9439
+    ]
+   },
+   "value one": 92.03299097416743,
+   "value all": 97.7418065547562,
+   "change value": {
+    "mean": 5.7088,
+    "ci95": [
+     4.5767,
+     6.9619
+    ]
+   },
+   "vote one": 2.3668918455980514,
+   "vote all": 1.374991856866159,
+   "change vote": {
+    "mean": -0.9919,
+    "ci95": [
+     -1.7862,
+     -0.2854
+    ]
+   },
+   "top tie one": 13.477218225419673,
+   "top tie all": 3.8369304556354913,
+   "AUROC one": 0.9652557983951526,
+   "AUROC all": 0.9899944124027338,
+   "change AUROC": {
+    "mean": 0.0247,
+    "ci95": [
+     0.0188,
+     0.0315
+    ]
+   },
+   "plurality": 43.884892086330936
+  },
+  {
+   "task": "math_main",
+   "judge": "gpt-6.2-sol_effort-low",
+   "problems": 417,
+   "calls": 5,
+   "draw one": 96.42522568586581,
+   "draw all": 99.19080393280237,
+   "change draw": {
+    "mean": 2.7656,
+    "ci95": [
+     1.9478,
+     3.6597
+    ]
+   },
+   "value one": 95.01170274791376,
+   "value all": 97.94164668265387,
+   "change value": {
+    "mean": 2.9299,
+    "ci95": [
+     2.1328,
+     3.7764
+    ]
+   },
+   "vote one": 1.4135229379520498,
+   "vote all": 1.2491572501485027,
+   "change vote": {
+    "mean": -0.1644,
+    "ci95": [
+     -0.4962,
+     0.1798
+    ]
+   },
+   "top tie one": 8.681055155875297,
+   "top tie all": 3.8369304556354913,
+   "AUROC one": 0.9800241673489526,
+   "AUROC all": 0.9898317591857944,
+   "change AUROC": {
+    "mean": 0.0098,
+    "ci95": [
+     0.0066,
+     0.0135
+    ]
+   },
+   "plurality": 43.884892086330936
+  },
+  {
+   "task": "mul_gemini",
+   "judge": "Gemini",
+   "problems": 66,
+   "calls": 5,
+   "draw one": 46.50846303236689,
+   "draw all": 75.79359069037392,
+   "change draw": {
+    "mean": 29.2851,
+    "ci95": [
+     22.0669,
+     36.2692
+    ]
+   },
+   "value one": 28.21642211848976,
+   "value all": 65.32828282828282,
+   "change value": {
+    "mean": 37.1119,
+    "ci95": [
+     29.5434,
+     44.6941
+    ]
+   },
+   "vote one": 18.292040913877127,
+   "vote all": 10.46530786209109,
+   "change vote": {
+    "mean": -7.8267,
+    "ci95": [
+     -12.8309,
+     -2.8192
+    ]
+   },
+   "top tie one": 89.6969696969697,
+   "top tie all": 40.909090909090914,
+   "AUROC one": 0.6831085212951106,
+   "AUROC all": 0.903583661306313,
+   "change AUROC": {
+    "mean": 0.2205,
+    "ci95": [
+     0.1873,
+     0.2513
+    ]
+   },
+   "plurality": 44.696969696969695
+  },
+  {
+   "task": "mul_gemini",
+   "judge": "GPT Luna",
+   "problems": 66,
+   "calls": 5,
+   "draw one": 31.320197235366372,
+   "draw all": 26.804914272828317,
+   "change draw": {
+    "mean": -4.5153,
+    "ci95": [
+     -11.3016,
+     2.7817
+    ]
+   },
+   "value one": 20.88308661035933,
+   "value all": 22.853535353535353,
+   "change value": {
+    "mean": 1.9704,
+    "ci95": [
+     -3.4456,
+     7.96
+    ]
+   },
+   "vote one": 10.437110625007037,
+   "vote all": 3.9513789192929636,
+   "change vote": {
+    "mean": -6.4857,
+    "ci95": [
+     -10.007,
+     -2.9512
+    ]
+   },
+   "top tie one": 75.15151515151516,
+   "top tie all": 39.39393939393939,
+   "AUROC one": 0.5461821447375597,
+   "AUROC all": 0.6113745961078257,
+   "change AUROC": {
+    "mean": 0.0652,
+    "ci95": [
+     0.0135,
+     0.1153
+    ]
+   },
+   "plurality": 44.696969696969695
+  },
+  {
+   "task": "mul_gemini",
+   "judge": "Jev",
+   "problems": 66,
+   "calls": 5,
+   "draw one": 33.485903192233366,
+   "draw all": 33.633553946053944,
+   "change draw": {
+    "mean": 0.1477,
+    "ci95": [
+     -4.2335,
+     4.6912
+    ]
+   },
+   "value one": 29.9654882154882,
+   "value all": 32.57575757575758,
+   "change value": {
+    "mean": 2.6103,
+    "ci95": [
+     -1.5211,
+     7.2266
+    ]
+   },
+   "vote one": 3.520414976745162,
+   "vote all": 1.057796370296371,
+   "change vote": {
+    "mean": -2.4626,
+    "ci95": [
+     -4.1482,
+     -0.8655
+    ]
+   },
+   "top tie one": 34.848484848484844,
+   "top tie all": 10.606060606060606,
+   "AUROC one": 0.6910048337590303,
+   "AUROC all": 0.7214391213861614,
+   "change AUROC": {
+    "mean": 0.0304,
+    "ci95": [
+     0.0029,
+     0.0587
+    ]
+   },
+   "plurality": 44.696969696969695
+  }
+ ]
+}

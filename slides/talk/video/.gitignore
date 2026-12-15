@@ -1,0 +1,11 @@
+env/
+models/
+audio/
+slides/
+fonts/
+build/
+media/
+timeline/
+chk/
+__pycache__/
+*.mp4
