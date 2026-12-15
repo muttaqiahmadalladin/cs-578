@@ -225,8 +225,8 @@ open-judge pilot, `results/open_judge_pilot_*.json`.
 
 ### Did you control the judge's temperature?
 
-No. We call the GPT judges through the Codex command-line client, and our code passes it only the
-model name and the reasoning effort. It has no temperature setting that we can set or read. So
+No. We call the GPT judges through the Codex command-line client. Our code sets the model name and
+the reasoning effort. It does not set a temperature, and the saved outputs do not report one. So
 the spread between repeated calls is whatever that client produces. Source: `llm/codex.py`.
 
 ### Does this matter for strong judges?

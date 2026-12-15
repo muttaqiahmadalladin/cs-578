@@ -1,4 +1,14 @@
 \section{Exact computation and checks}\label{app:dp}
+This appendix gives the exact counting behind every accuracy in Sections~\ref{sec:results} and~\ref{sec:policies}.
+
+\paragraph{Smaller numbers of samples.}
+For $N<64$ we average over all size-$N$ subsets of the saved samples without replacement, keeping the full-pool grouping, spellings and scores fixed. The spelling shown to the verifier can therefore depend on samples outside the subset, so these results describe subsampling from this cache. Let $R$ be the number of stored samples, $c$ the correct count, $t$ the number of samples with the correct answer's score (the correct ones included) and $\ell$ the number with a lower score. With one correct value and $c>0$, the expected accuracy of the draw rule is
+\begin{equation}
+ D_N=\frac{\binom{\ell+t}{N}-\binom{\ell}{N}}{\binom{R}{N}}\frac{c}{t}.
+ \label{eq:finite}
+\end{equation}
+The first factor is the probability that the highest sampled score equals the correct answer's score. Given that, each of the $t$ samples at that level is equally likely to be returned. Success is zero when $c=0$.
+
 \paragraph{Sampling over distinct winners.}
 At budget $N$ the top set and counts in \eqref{eq:rules} are those in the selected subset of draws. Use the notation of \eqref{eq:finite}. Let $b_1,\ldots,b_m$ be the counts of the incorrect values tied with the correct value. For each number $a$ of selected top-level draws and number $j$ of distinct tied rivals present, count subsets that include at least one correct draw. Initialize $W(a,0)=\binom{c}{a}$ for $1\leq a\leq\min(c,N)$ and all other entries to zero. For each rival with count $b$ use a fresh table and add
 \[
@@ -38,7 +48,7 @@ For three levels satisfying $m_1<m_2>m_3$, the first maximizing integer budget i
 The two terms in the increment have opposite signs and equal magnitude at the real threshold inside the ceiling. If that threshold is a positive integer the next integer also maximizes accuracy. These formulas assume a fixed joint distribution. They do not automatically apply to dependent scores induced by caching or to an average of heterogeneous prompt-specific curves.
 
 \section{Collection protocol and grading}\label{app:protocol}
-The generator was \texttt{gpt-6-luna}. The two verifiers were \texttt{gpt-6-luna} and \texttt{gpt-6.1-terra}, using the Codex client with reasoning effort set to \texttt{none} and tools disabled. Rounds progressed over problems ordered by SHA-1 of the problem identifier. We parse the last integer in a rating response and clip it to $[0,100]$. The offline audit checks that every included value has a rating in all five rounds. Model labels refer to saved run metadata, and an identifier may outlast the weights behind it. Reanalysis of these outputs requires no model access.
+The generator was \texttt{gpt-6-luna}. The verifiers were \texttt{gpt-6-luna} and \texttt{gpt-6.1-terra} with reasoning effort set to \texttt{none}, and \texttt{gpt-6.1-terra} and \texttt{gpt-6.2-sol} with reasoning effort set to \texttt{low}, all through the Codex client with tools disabled. Sol does not accept effort \texttt{none}. Each call passes the model name and the reasoning effort to the client and nothing else about sampling, so we neither set nor recorded a temperature. Rounds progressed over problems ordered by SHA-1 of the problem identifier. We parse the last integer in a rating response and clip it to $[0,100]$. The offline audit checks that every included value has a rating in all five rounds. Model labels refer to saved run metadata, and an identifier may outlast the weights behind it. Reanalysis of these outputs requires no model access.
 
 \paragraph{Generation instruction.}
 The following text preceded each problem, separated by a blank line.
@@ -91,6 +101,26 @@ SimpleQA, Luna & Luna &100&64&$-1.40\,[-4.87,2.32]$&$-0.40$&$-1.01$\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\paragraph{Three verifiers on the same multiplication answers.}
+Section~\ref{sec:cross} and Figure~\ref{fig:map} use the 66 mixed multiplication pools. Table~\ref{tab:cross} instead uses all 85 fully scored pools, including 19 where every sample is correct, so its numbers differ. Grouping uses integer equality, so it needs no answer key. On the 66 mixed pools plurality reaches 44.70\%. With one call the draw rule gives 46.51\% for Gemini, 31.32\% for Luna and 33.49\% for Jev, and with five calls 75.79\%, 26.81\% and 33.63\%. The changes are $+29.29$ points $[22.07,36.27]$, $-4.52$ $[-11.30,2.78]$ and $+0.15$ $[-4.23,4.69]$. A top tie occurs on 89.7\%, 75.2\% and 34.8\% of single calls. The within-problem AUROC rises from 0.683 to 0.904 for Gemini, from 0.546 to 0.611 for Luna (change $0.065$ $[0.014,0.115]$) and from 0.691 to 0.721 for Jev.
+
+\begin{table}[ht]
+\centering
+\caption{The same 85 multiplication problems and the same 64 Gemini samples per problem. $D_1$ and $D_5$ are draw accuracies (\%). Changes use unrounded accuracies and are in percentage points.}
+\label{tab:cross}
+\begin{tabular}{lrrrrr}
+\toprule
+Verifier & $D_1$ & $D_5$ & $\Delta D$ & $\Delta V$ & $\Delta B$\\
+\midrule
+Gemini &58.47 &81.20 &$+22.74$ &$+28.82$ &$-6.08$\\
+Luna   &46.67 &43.17 &$-3.51$ &$+1.53$ &$-5.04$\\
+Jev    &48.35 &48.47 &$+0.11$ &$+2.03$ &$-1.91$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the 85 pools, fewer ties do not mean better selection (Figure~\ref{fig:judges}). The share of top ties falls from 69.65\% to 31.76\% for Gemini, from 58.35\% to 30.59\% for Luna and from 27.06\% to 8.24\% for Jev. Yet Gemini improves at each step, while Luna and Jev show no clear change. Plurality reaches 57.06\% on these answers without any verifier. The vote explains little of the gap between verifiers. Gemini's gain from averaging exceeds Luna's by 26.25 points $[18.33,34.36]$, and by 27.29 $[19.78,34.85]$ under the value rule. The gap in $\Delta B$ is $-1.04$ $[-5.21,3.07]$. All three verifiers lose part of the vote, but only Gemini shows a clear net gain.
 
 \paragraph{Arithmetic and incomplete coverage.}
 Gemini Flash (\texttt{gemini-3.8-flash-low}) generated 64 products for 96 of 102 problems. Of these, 85 had five ratings per parsed value from Gemini, Luna and Jev (\texttt{jev-1.14.0}). Jev's saved probabilities were exact multiples of 0.01. We used integer percentages for all three. The shared set includes 34, 34 and 17 problems with 5-, 6- and 7-digit factors. Luna's within-problem AUROC rose from 0.546 to 0.611 on 66 mixed pools. Its draw-accuracy change on all 85 was inconclusive (Table~\ref{tab:extra}). The 95\% intervals for $\Delta B$ were $[-10.00,-2.17]$ for Gemini, $[-7.83,-2.28]$ for Luna and $[-3.20,-0.72]$ for Jev. Taking the first maximum in numeric sample order gave accuracy changes of $+23.29$, $-1.88$ and $-0.24$ points, respectively.
@@ -157,12 +187,18 @@ For Luna on multiplication, $\Delta R$ is positive $[1.35,11.53]$, yet imposing 
 \clearpage
 \section{When dependence changes the result}\label{app:limits}
 \paragraph{Duration under independent ratings.}
-In the symmetric case of Proposition~\ref{prop:threshold}, the central binomial probabilities give $\rho_k=2(2k+1)p(1-p)/(k+1)$. With $s=2p-1$ and $a=2r-1$ we obtain
+Take the symmetric case $q=1-p$ of Proposition~\ref{prop:threshold}. Adding the correct answer's passes to the wrong answer's fails gives a $\mathrm{Binomial}(2k,p)$ variable, and a tie means it equals $k$. So $\tau_k=\binom{2k}{k}[p(1-p)]^k$, and these central binomial probabilities give $\rho_k=2(2k+1)p(1-p)/(k+1)$. With $s=2p-1$ and $a=2r-1$ we obtain
 \begin{equation}
  \frac{2(D_{k+1}-D_k)}{\tau_k}=s(1-as)-\frac{a(1-s^2)}{2(k+1)} .
  \label{eq:duration}
 \end{equation}
-For $a\leq0$ every increment is positive. Otherwise the first nonnegative increment yields $k_{\min}$ in the main text. If it vanishes, both $k_{\min}$ and $k_{\min}+1$ attain the minimum. We also evaluated the general formulas by exact convolution for all $p,q$ on the grid $\{0.05,0.10,\ldots,0.95\}$ with $p>q$, five shares $r\in\{0.1,0.5,0.6,0.8,0.9\}$ and $k=1,\ldots,12$. All 10,260 comparisons agreed with the break-even condition.
+For $a\leq0$ every increment is positive. Otherwise the first nonnegative increment gives the first number of calls that minimizes accuracy,
+\[
+ k_{\min}=\max\left\{1,\left\lceil
+ \frac{a(1-s^2)}{2s(1-as)}-1
+ \right\rceil\right\}.
+\]
+In Figure~\ref{fig:threshold} this is four calls. If the increment vanishes, both $k_{\min}$ and $k_{\min}+1$ attain the minimum. We also evaluated the general formulas by exact convolution for all $p,q$ on the grid $\{0.05,0.10,\ldots,0.95\}$ with $p>q$, five shares $r\in\{0.1,0.5,0.6,0.8,0.9\}$ and $k=1,\ldots,12$. All 10,260 comparisons agreed with the break-even condition.
 
 \paragraph{A counterexample with the same marginals.}
 Keep the passes independent but couple the ratings within each pass. Let the score pairs (correct, incorrect) be $(1,0),(0,1),(1,1),(0,0)$ with probabilities $0.54,0.44,0.01,0.01$. The marginal probabilities remain $p=0.55$ and $q=0.45$, as in Figure~\ref{fig:threshold}. Now $w=0.02<2\sqrt{uv}$, so the variable $X$ in the proof can be negative. Path reflection still gives the fair-ranking identity, but the tie probabilities can oscillate. At $r=0.9$ the first five accuracies in percent are
@@ -230,7 +266,7 @@ Full rescoring changes two things at once: it gives every answer another chance 
 We average over the first call, the allocation lottery and every feasible subset of the four remaining rounds. The two rules agree for a unique winner and for a tie among all answers. Partial ties separate them in 60.34\% of Luna comparisons and 50.22\% of Terra comparisons. Spreading calls over all answers gives 56.66\% for Terra, so concentrating them on the tie gains 1.23 points $[0.23,2.31]$. For Luna spreading gives 30.47\%, and concentrating changes accuracy by $-0.37$ points $[-1.20,0.50]$. A rule can thus be competitive at a fixed expected budget and still trail a more expensive rule that rescores every answer five times. Two full calls take 17.00 calls on average and give 57.00\% for Terra. The tie rule uses 18.39 calls and gains 0.89 points $[-0.55,2.40]$ over it, which we cannot distinguish from zero. Unlike the tie rule, two full calls spend the same number of rounds on every problem regardless of the first scores.
 
 \section{Following the correct answer across calls}\label{app:flow}
-This appendix defines the move contributions summarized in Section~\ref{sec:flow}. Call the correct answer \emph{sole} when it wins alone, \emph{tied} when it shares the top score and \emph{below} otherwise. For each problem we pair each single call with the five-call mean, which gives five comparisons that we resample together. Let $X_j$ be the state on call $j$, $X_*$ the state after averaging, and $D_j,D_*$ the corresponding success probabilities. The contribution of a move from $u$ to $v$ is
+Proposition~\ref{prop:limit} splits accuracy into outright wins and the tie vote. Because all five calls rate the same answers, we can follow the correct answer from each single call to the five-call mean, and weight each move by the probability it gains or loses. This appendix defines these move contributions and supports Section~\ref{sec:results}. Call the correct answer \emph{sole} when it wins alone, \emph{tied} when it shares the top score and \emph{below} otherwise. For each problem we pair each single call with the five-call mean, which gives five comparisons that we resample together. Let $X_j$ be the state on call $j$, $X_*$ the state after averaging, and $D_j,D_*$ the corresponding success probabilities. The contribution of a move from $u$ to $v$ is
 \[
  C_{uv}=\E\!\left[
  \frac{1}{5}\sum_{j=1}^{5}\ind\{X_j=u,X_*=v\}(D_*-D_j)
@@ -240,54 +276,59 @@ The nine terms sum to $\Delta D$. Staying the sole winner or staying below contr
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{fig-transitions.pdf}
+\includegraphics[width=.6\linewidth]{fig-transitions.pdf}
 \caption{Contribution of each move of the correct answer to the change in draw accuracy on 417 mixed MATH problems, from a single call to the five-call mean. The two moves that are always zero are omitted. A negative bar is lost accuracy.}
 \label{fig:transitions}
 \end{figure}
 
-Figure~\ref{fig:transitions} shows all seven nonzero moves. Both verifiers gain about 1.6 points among answers that stay tied. A correct answer below the first-call top can also recover, which adds 2.63 points for Luna and 4.14 for Terra before subtracting the losses in the other direction. 
+Figure~\ref{fig:transitions} shows all seven nonzero moves. Both verifiers gain about 1.6 points among answers that stay tied. A correct answer below the first-call top can also recover, which adds 2.63 points for Luna and 4.14 for Terra before subtracting the losses in the other direction.
+
+The main difference between the two verifiers is which side wins when the correct answer leaves a tie. For Luna, the correct answer goes from tied to below the top in 28.44\% of comparisons, which costs 10.61 points, and from tied to sole winner in only 9.26\%, which restores 4.05. For Terra the same moves occur in 15.49\% and 17.99\% of comparisons and contribute $-5.33$ and $+7.76$ points.
+
 
 \section{Limit check, selectors and two-call forecast}\label{app:forecast}
-This appendix gives the details behind the limit check, the Bayes selector and the forecast in Section~\ref{sec:policies}. All of it is exploratory and reuses the saved ratings, with no new model calls.
+This appendix gives the details behind the limit check and the Bayes selector in Section~\ref{sec:policies}, and a forecast of the accuracy curve from two calls. All of it is exploratory and reuses the saved ratings, with no new model calls.
 
 \paragraph{Limit check.}
-$D_\infty$ is the posterior chance that the correct answer has the strictly highest pass rate among the answers present, from 400 draws of the pass rates per problem. The posterior uses each answer's first two calls, with priors from the other half. $W_1$ and $H_1\nu_1$ are computed on pass or fail versions of the later calls, one call at a time and averaged. The measured change is the draw rule with all later calls minus the mean over single later calls, on raw scores. So no call enters both the estimate and the measurement. At $N<64$ the samples are 48 random subsets per problem. Table~\ref{tab:limit} lists the 42 groups on the main pools. On the 100 ten-call Luna pools, with calls 3 to 10 measured, the margin is negative at all 11 groups (from $-5.7$ to $-20.4$), and the measured change is negative at 8, including the 2 whose intervals exclude zero. Within a verifier, the correlation across problems between the margin and the measured change at $N=64$ is 0.06 for Luna, 0.16 for Terra, 0.79 for Terra at effort low and $-0.07$ on the ten-call pools. An earlier version that measured the change on all five calls, overlapping the two used for the estimate, gave the same signs at 37 of 39 groups. Proposition~\ref{prop:limit} is about the limit, and Proposition~\ref{prop:threshold} allows the curve to fall before it rises, so agreement after three or five calls is not implied by the theory.
+The margin $D_\infty-D_1$ uses calls 1 and 2 only. $D_\infty$ is the posterior chance that the correct answer has the strictly highest pass rate among the answers present, from 400 draws of the pass rates per problem. The posterior uses each answer's first two calls, with priors from the other half. $D_1=W_1+H_1\nu_1$ is computed on pass or fail versions of calls 1 and 2, one call at a time and averaged. The measured change uses calls 3 to 5 only: the draw rule with all three of them minus the mean over single calls among them, on raw scores. So no call enters both the margin and the measurement. An earlier version of this check took $D_1$ from the later calls, so the two sides shared a term. Every number here is from the corrected version. At $N<64$ the samples are 48 random subsets per problem.
+
+Table~\ref{tab:limit} lists the 56 groups on the main pools. The sign of the margin matches the measured change at 12 of 14 groups for Luna and at all 14 for Terra, Terra low and Sol low. Among groups whose interval excludes zero it matches at 3 of 3, 8 of 8, 13 of 13 and 13 of 13. On the 100 ten-call Luna pools, with calls 3 to 10 measured, the margin at $N=64$ is $-9.3$ and the measured change is $-3.6$ $[-8.6,1.5]$. There the margin is negative at all 11 groups (from $-0.7$ to $-14.5$), and the measured change is negative at 8, including the 2 whose intervals exclude zero. In total the signs match at 62 of 67 groups and at all 39 clear ones. The groups share problems, so these are not independent tests, and in effect there is one sign per verifier. Within a verifier, the correlation across problems between the margin and the measured change at $N=64$ is 0.16 for Luna, 0.30 for Terra, 0.51 for Terra low, 0.46 for Sol low and $-0.06$ on the ten-call pools. Proposition~\ref{prop:limit} is about the limit, and Proposition~\ref{prop:threshold} allows the curve to fall before it rises, so agreement after three or five calls is not implied by the theory. The check uses correctness labels, so it is not a rule a system can deploy.
 
 \begin{table}[h]
 \centering
-\caption{Limit check on the 417 main pools with disjoint calls. Margin is $D_\infty-W_1-H_1\nu_1$ from calls 1 and 2; positive predicts that more calls help in the limit. Measured is the change from one to all of calls 3 to 5 on raw scores. Both in points. A star marks a measured change whose 95\% interval excludes zero. Terra low is Terra at reasoning effort low.}
+\caption{Limit check on the 417 main pools with disjoint calls. Margin is $D_\infty-D_1$ from calls 1 and 2 only. A positive margin predicts that more calls help in the limit. Measured is the change from one to all of calls 3 to 5 on raw scores. Both are in points. A star marks a measured change whose 95\% interval excludes zero.}
 \label{tab:limit}
 \small
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrrrrrr@{}}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
 \toprule
- & & \multicolumn{2}{c}{Luna} & \multicolumn{2}{c}{Terra} & \multicolumn{2}{c}{Terra low}\\
-\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
-Problems & $N$ & Margin & Meas. & Margin & Meas. & Margin & Meas.\\
+ & & \multicolumn{2}{c}{Luna} & \multicolumn{2}{c}{Terra} & \multicolumn{2}{c}{Terra low} & \multicolumn{2}{c}{Sol low}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+Problems & $N$ & Margin & Meas. & Margin & Meas. & Margin & Meas. & Margin & Meas.\\
 \midrule
-All 417 & 64 & $-4.9$ & $-2.5^*$ & $+13.4$ & $+4.4^*$ & $+4.8$ & $+3.8^*$ \\
-Level 3 (134) & 64 & $-5.2$ & $-5.2^*$ & $+11.9$ & $+5.0^*$ & $+5.1$ & $+3.5^*$ \\
-Level 4 (137) & 64 & $-5.9$ & $-1.2$ & $+14.3$ & $+5.5^*$ & $+5.2$ & $+3.6^*$ \\
-Level 5 (146) & 64 & $-3.7$ & $-1.3$ & $+14.0$ & $+2.8$ & $+4.2$ & $+4.4^*$ \\
-Algebra (95) & 64 & $-2.0$ & $-3.5$ & $+12.9$ & $+4.7$ & $+6.1$ & $+4.2^*$ \\
-Count.\ \& prob.\ (45) & 64 & $-8.5$ & $+3.5$ & $+12.6$ & $+4.8$ & $+6.3$ & $+3.8^*$ \\
-Geometry (47) & 64 & $-8.0$ & $-0.9$ & $+8.7$ & $+7.2^*$ & $+3.9$ & $+4.0^*$ \\
-Interm.\ algebra (75) & 64 & $-3.1$ & $-3.9$ & $+16.9$ & $+4.2$ & $+5.5$ & $+4.4^*$ \\
-Number theory (56) & 64 & $-6.2$ & $-8.5^*$ & $+16.4$ & $+0.9$ & $+5.0$ & $+4.3^*$ \\
-Prealgebra (60) & 64 & $-5.6$ & $-0.5$ & $+11.0$ & $+3.4$ & $+3.2$ & $+3.4^*$ \\
-Precalculus (39) & 64 & $-4.3$ & $-1.2$ & $+14.1$ & $+6.6^*$ & $+2.1$ & $+1.7$ \\
-All 417 & 8 & $+0.2$ & $-0.2$ & $+8.3$ & $+3.3^*$ & $+2.3$ & $+1.5^*$ \\
-All 417 & 16 & $-1.1$ & $-0.9$ & $+10.4$ & $+4.0^*$ & $+3.1$ & $+2.2^*$ \\
-All 417 & 32 & $-3.3$ & $-1.8$ & $+12.3$ & $+4.4^*$ & $+4.0$ & $+2.9^*$ \\
+All 417 & 64 & $-4.4$ & $-2.5^*$ & $+13.1$ & $+4.4^*$ & $+6.5$ & $+3.8^*$ & $+3.5$ & $+2.8^*$ \\
+Level 3 (134) & 64 & $-5.8$ & $-5.2^*$ & $+12.4$ & $+5.0^*$ & $+5.7$ & $+3.5^*$ & $+2.2$ & $+0.9^*$ \\
+Level 4 (137) & 64 & $-4.7$ & $-1.2$ & $+12.6$ & $+5.5^*$ & $+7.4$ & $+3.6^*$ & $+3.6$ & $+3.4^*$ \\
+Level 5 (146) & 64 & $-2.8$ & $-1.3$ & $+14.3$ & $+2.8$ & $+6.4$ & $+4.4^*$ & $+4.5$ & $+4.1^*$ \\
+Algebra (95) & 64 & $-4.2$ & $-3.5$ & $+13.1$ & $+4.7$ & $+5.5$ & $+4.2^*$ & $+2.9$ & $+2.9^*$ \\
+Count.\ \& prob. (45) & 64 & $-6.2$ & $+3.5$ & $+17.4$ & $+4.8$ & $+7.6$ & $+3.8^*$ & $+5.3$ & $+2.4^*$ \\
+Geometry (47) & 64 & $-7.9$ & $-0.9$ & $+14.3$ & $+7.2^*$ & $+7.8$ & $+4.0^*$ & $+7.1$ & $+6.4^*$ \\
+Interm.\ algebra (75) & 64 & $-0.5$ & $-3.9$ & $+13.7$ & $+4.2$ & $+8.8$ & $+4.4^*$ & $+2.5$ & $+2.3^*$ \\
+Number theory (56) & 64 & $-4.5$ & $-8.5^*$ & $+9.1$ & $+0.9$ & $+3.7$ & $+4.3^*$ & $+3.4$ & $+3.7^*$ \\
+Prealgebra (60) & 64 & $-7.9$ & $-0.5$ & $+10.9$ & $+3.4$ & $+8.5$ & $+3.4^*$ & $+2.7$ & $+1.5^*$ \\
+Precalculus (39) & 64 & $-0.4$ & $-1.2$ & $+14.9$ & $+6.6^*$ & $+2.6$ & $+1.7$ & $+1.3$ & $+0.4$ \\
+All 417 & 8 & $+0.9$ & $-0.2$ & $+8.3$ & $+3.3^*$ & $+2.8$ & $+1.5^*$ & $+1.4$ & $+1.0^*$ \\
+All 417 & 16 & $-0.4$ & $-0.9$ & $+10.2$ & $+4.0^*$ & $+3.9$ & $+2.2^*$ & $+1.9$ & $+1.4^*$ \\
+All 417 & 32 & $-2.6$ & $-1.8$ & $+11.8$ & $+4.4^*$ & $+5.1$ & $+2.9^*$ & $+2.7$ & $+2.0^*$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Terra at reasoning effort low.}
-This judge was added after the main analysis, with its own plan, and rated all 3,545 answers five times. On the mixed pools at $N=64$ the draw rule rises from 94.40\% to 99.12\% (change $4.72$ $[3.55,5.94]$) and the value rule from 92.03\% to 97.74\%. The vote falls from 2.37 to 1.37 points. A top tie occurs on 13.5\% of single calls and 3.8\% after five calls, and the within-problem AUROC rises from 0.965 to 0.990. Of its calls, 86.0\% are 0 and 12.9\% are 100.
+\paragraph{Terra low and Sol low.}
+These two verifier settings were added after the main analysis, under an addendum to the analysis plan. The addendum was written before their runs, except for 32 Terra low calls made earlier to test speed and format, whose scores were not compared with any label. Each rated all 3,545 answers five times. Table~\ref{tab:full} gives their accuracies, votes, tie rates and AUROC. Of Terra low's calls, 86.0\% are 0 and 12.9\% are 100.
 
 \paragraph{Bayes selector.}
-The count prior is a logistic regression of correctness on an answer's log count and log share of the $N$ samples, fitted separately for each $N$ on 8 random subsets per training problem. The score part is $\log\mathrm{BB}(x;k,\alpha_1,\beta_1)-\log\mathrm{BB}(x;k,\alpha_0,\beta_0)$ for $x$ passes in $k$ calls, with beta-binomial parameters for correct and wrong answers fitted by moments to all calls of the training half. Remaining ties are broken uniformly over distinct answers. Table~\ref{tab:bayes} gives its accuracy by $N$. It matches plurality for Luna, stays within two points of the five-call draw rule for Terra at every $N$, and matches the draw rule for Terra at effort low. Two other score models were tried: an isotonic likelihood ratio of the $k$-call mean score, which falls by up to 2.0 points between neighbouring $k$ on the ten-call pools, and a sum of per-call likelihood ratios, which treats calls as independent. The second reaches 62.7\% for Terra at five calls but falls from 39.8\% to 35.0\% over ten Luna calls.
+The count prior is a logistic regression of correctness on an answer's log count and log share of the $N$ samples, fitted separately for each $N$ on 8 random subsets per training problem. The score part is $\log\mathrm{BB}(x;k,\alpha_1,\beta_1)-\log\mathrm{BB}(x;k,\alpha_0,\beta_0)$ for $x$ passes in $k$ calls, with beta-binomial parameters for correct and wrong answers fitted by moments to all calls of the training half. Remaining ties are broken uniformly over distinct answers. Table~\ref{tab:bayes} gives its accuracy by $N$. It matches plurality for Luna, stays within two points of the five-call draw rule for Terra at every $N$, and matches the draw rule for Terra low. For Sol low at $N=64$ its accuracy from one to five calls is 96.71, 98.58, 98.82, 98.94 and 99.04\%, against 96.43, 98.50, 98.97, 99.10 and 99.19\% for the draw rule. So it never falls and ends slightly below the draw rule. This selector was chosen after others did worse, and the worst steps in Table~\ref{tab:bayes} are the largest falls we observed, not a bound. Two other score models were tried: an isotonic likelihood ratio of the $k$-call mean score, which falls by up to 2.0 points between neighbouring $k$ on the ten-call pools, and a sum of per-call likelihood ratios, which treats calls as independent. The second reaches 62.7\% for Terra at five calls but falls from 39.8\% to 35.0\% over ten Luna calls. It is also a Bayes rule under its own model, so being Bayes under a fitted model does not protect a selector on data.
 
 \begin{table}[h]
 \centering
@@ -314,6 +355,10 @@ Terra low & 8 & 41.9 & 70.8 & 69.3 & 70.9 & $+0.1$ $[0.0,0.1]$\\
  & 16 & 43.0 & 81.3 & 79.1 & 81.5 & $+0.1$ $[0.0,0.2]$\\
  & 32 & 43.6 & 90.1 & 87.1 & 90.3 & $+0.1$ $[0.0,0.2]$\\
  & 64 & 43.9 & 99.1 & 94.9 & 99.3 & $+0.2$ $[0.0,0.4]$\\
+Sol low & 8 & 41.9 & 70.9 & 70.2 & 71.0 & $+0.0$ $[-0.0,0.1]$\\
+ & 16 & 43.0 & 81.5 & 80.3 & 81.5 & $+0.1$ $[-0.0,0.2]$\\
+ & 32 & 43.6 & 90.2 & 88.6 & 90.2 & $+0.0$ $[-0.1,0.2]$\\
+ & 64 & 43.9 & 99.2 & 96.7 & 99.0 & $+0.1$ $[-0.1,0.3]$\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -374,6 +419,60 @@ Qwen3.5-9B &30.0&31.7&30.8&27.8&32.3\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+
+\section{The random-assignment reference in more detail}\label{app:exchange}
+This appendix supports Section~\ref{sec:exchange}. In the experiments $N$ in $G_d$ counts parsed samples only, because unparsed samples are left out of the permutation. The values of $G_h$ between $G_1$ and $G_d$ have a random denominator and cannot be obtained as a ratio of expectations. Corollary~\ref{cor:freq} also holds in expectation when the later top set is stochastically smaller for that problem.
+
+\paragraph{An intermediate frequency can reverse direction.}
+The order condition in Theorem~\ref{thm:mon} matters. Take counts $(3,1,6)$ and labels $(1,0,0)$. With one winner $G_1=1/3$. With two winners the three equally likely pairs succeed with probabilities $3/4$, $1/3$ and zero, so $G_2=13/36$. With all three $G_3=3/10$. The correct value benefits when the rare wrong answer joins it and loses more when the common wrong answer joins it, so the curve rises and then falls. Equation~\eqref{eq:delete} accounts for this through its denominators.
+
+\paragraph{A reference for observed scores.}
+The same calculation gives a baseline for a real verifier. For each observed top set define $L(T)=D(T)-G_{|T|}$, how much better the selected set does than a random set of the same size. Between two numbers of calls,
+\begin{equation}
+ \Delta D=\Delta G+\Delta L . \label{eq:align}
+\end{equation}
+We evaluate $G$ at the realized size on every call and then average. Equation~\eqref{eq:align} compares which values win with random assignment at fixed sizes. Equation~\eqref{eq:decomp} keeps the winners fixed and changes how probability is shared among them. Each accounts for the full change.
+
+\paragraph{How much survives random assignment?}
+For each pool we evaluate $G_h$ at the observed top-set sizes before and after averaging, and average the changes. This reference predicts a loss of 4.65 points for Luna and 3.21 for Terra. Subtracting it from the observed change leaves $+1.17$ $[-1.40,3.77]$ for Luna and $+10.55$ $[7.97,13.34]$ for Terra. In the frequency groups of Figure~\ref{fig:rank}, pools with all counts equal join the first group, and the middle group changes little. When the correct answer is least frequent, draw accuracy changes by $+7.08$ points $[1.95,12.97]$ for Luna and $+8.64$ $[2.88,14.40]$ for Terra. Frequency can protect a common error just as it protects a common correct answer.
+
+\section{Full MATH results}\label{app:budgets}
+This appendix gives the numbers behind Table~\ref{tab:main} and Section~\ref{sec:results} that the main text leaves out.
+
+\begin{table}[h]
+\centering
+\caption{The 417 mixed MATH pools at 64 samples, with one call and with the mean of five. Draw, value and vote are in percent or percentage points. Top tie is the share of calls with several distinct answers at the top score. AUROC is the mean within-problem value.}
+\label{tab:full}
+\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Draw $D$} & \multicolumn{2}{c}{Value $V$} & \multicolumn{2}{c}{Vote $B$} & \multicolumn{2}{c}{Top tie (\%)} & \multicolumn{2}{c}{AUROC}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+Verifier & One & Five & One & Five & One & Five & One & Five & One & Five\\
+\midrule
+GPT Luna &34.20&30.72&24.52&25.61&9.69&5.10&83.31&40.77&0.520&0.529\\
+GPT Terra &53.09&60.42&46.86&57.93&6.23&2.49&58.13&20.14&0.741&0.817\\
+Terra low &94.40&99.12&92.03&97.74&2.37&1.37&13.5&3.8&0.965&0.990\\
+Sol low &96.43&99.19&95.01&97.94&1.41&1.25&8.7&3.8&0.980&0.990\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{All 900 problems.}
+Over all 900 problems, Luna's draw accuracy goes from 37.96\% to 36.34\%, a change of $-1.61$ points $[-2.91,-0.30]$, and Terra's from 46.71\% to 50.11\%, a change of $+3.40$ $[2.10,4.75]$. Plurality reaches 42.44\% overall.
+
+\paragraph{Vote, errors and ranking for Luna and Terra.}
+The two verifiers' changes in the vote differ by only $0.84$ points $[-0.77,2.41]$. For Terra, five calls cut tie losses from 23.7\% to 4.8\% and raise outright losses from 23.2\% to 34.8\%, so only Terra removes more tie losses than it adds outright losses. Terra's AUROC rises by $0.076$ $[0.060,0.092]$ and Luna's by $0.009$ $[-0.016,0.032]$. The planned prediction that Luna's ranking improves is therefore inconclusive. Both main signs also hold when the system returns the first top-scoring sample in the original sample order, and when merged spellings and unparsed answers are excluded (Appendix~\ref{app:robust}).
+
+\paragraph{Number of samples.}
+In Figure~\ref{fig:budget}, Luna's five-call accuracy peaks at $N=2$ on the tested grid. In the interaction test of Section~\ref{sec:results}, the vote's share of the difference between the two verifiers is only $0.14$ points $[-1.24,1.48]$.
+
+\paragraph{Grouping without the answer key.}
+Grouping spellings without the reference solution leaves every group, count and verifier input unchanged on 406 of the 417 pools. There, five calls change draw accuracy by $-3.50$ points for Luna and $+6.78$ for Terra (Appendix~\ref{app:robust} bounds the other 11).
+
+\paragraph{Refining ties.}
+The refine-ties rule of Section~\ref{sec:policies} averages over which call serves as the first. It uses $d+4h\ind\{h>1\}$ calls and never brings back an answer that lost on the first call. For Terra, letting every answer compete again adds 2.53 points $[1.32,3.86]$. Count times score can promote an answer below the top score, so it depends on the score scale: adding a constant to every score can change its winner, which cannot happen under the draw rule. For Terra it changes accuracy by $-2.07$ points $[-6.35,2.17]$ relative to the five-call draw rule. With five calls the Bayes selector for Terra is 15.1 points $[11.0,19.3]$ above plurality.
 
 \ifdefined\blindversion\else
 \paragraph{Version history and reproducibility.}

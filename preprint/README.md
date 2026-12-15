@@ -4,17 +4,17 @@ Muttaqi Ahmad Alladin, Sai Dhanush Bharata, Nalin Rajput
 
 [Read the preprint](preprint.pdf) · [Download the arXiv source archive](arxiv-source.zip) · [Earlier Zenodo version](https://doi.org/10.5281/zenodo.24727509)
 
-This revision starts with the effect of answer multiplicity on tied verifier scores. It includes the fixed-pool theorem, a break-even theorem for independent binary ratings and a counterexample with dependent scores, the MATH experiments, arithmetic and factual checks, and comparisons of verifier cost. The original workshop manuscript remains in [paper](../paper).
+This revision asks whether asking the verifier more often always helps Best-of-N selection. It does not: a tie at the top acts as a vote among repeated answers, and extra calls remove it. The paper includes the fixed-pool theorem, a break-even result for independent binary ratings, a limit result for many answers, the MATH experiment with four GPT verifier settings, one figure with every verifier tested, and a short recipe. The measured loss is for a verifier close to guessing. Better ranking with worse selection is proved in a model and not shown on natural data. The original workshop manuscript remains in [paper](../paper).
 
 ## Comparing verifiers
 
-On 85 multiplication problems with identical Gemini-generated answers, the change from one to five ratings is +22.74 points for Gemini, −3.51 for Luna and +0.11 for Jev. The paired difference between the Gemini and Luna gains is +26.25 points [18.33, 34.36]. Section 6 and Figure 5 show the matched experiment. Eleven harder pools have complete Luna and Jev ratings only. Appendix D reports the sensitivity check on all 96.
+On 85 multiplication problems with identical Gemini-generated answers, the change from one to five ratings is +22.74 points for Gemini, −3.51 for Luna and +0.11 for Jev. The paired difference between the Gemini and Luna gains is +26.25 points [18.33, 34.36]. Appendix D shows the matched experiment and reports the sensitivity check on all 96 pools, since eleven harder pools have complete Luna and Jev ratings only. Figure 2 of the paper instead uses the 66 mixed pools, where the changes are +29.29, −4.52 and +0.15.
 
 [Cross-judge estimates](../results/cross_judges.json) include all five budgets on the 85 shared pools, first-maximum comparisons in numeric sample order, the 200-question Gemini MATH-500 probe and six one-rating Jev comparisons. [Qwen checks](../results/qwen_cache.json) use fixed heuristic scores on 15,360 archived samples. Neither fixed scoring nor the one-rating checks measure changes in verification effort. [Two-answer replay](../results/pair_replay.json) compares observed relative counts to an imposed 9-to-1 ratio on identical pairs. All three analyses reuse saved outputs and are exploratory.
 
 ## Rebuild
 
-From the repository root, use Python 3.10+ and a standard TeX Live installation with pdfLaTeX, BibTeX, Times, microtype, natbib, caption, eso-pic and forloop. The conference style and all five vector figures are included.
+From the repository root, use Python 3.10+ and a standard TeX Live installation with pdfLaTeX, BibTeX, Times, microtype, natbib, caption, eso-pic and forloop. The conference style and all six vector figures are included.
 
 ```sh
 python3 preprint/build.py --blind
@@ -49,6 +49,6 @@ The [audit](../results/tie_audit.txt) contains exact subset and permutation chec
 
 - **Primary category** cs.LG
 - **License selection** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for the manuscript. Third-party styles and data retain their own terms.
-- **Comments** 14 pages, 5 figures, 7 tables. Extends the earlier version at doi:10.5281/zenodo.24727509.
+- **Comments** 24 pages, 6 figures, 12 tables. Extends the earlier version at doi:10.5281/zenodo.24727509.
 - **Compiler** pdfLaTeX with main.tex as the entry point
 - **Title, authors and abstract** [Plain text for the submission form](metadata.txt)

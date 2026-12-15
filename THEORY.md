@@ -263,8 +263,13 @@ is nondecreasing in the same variable theta_c, so by the Harris (Chebyshev) asso
 where AUROC_w = P(theta_c > theta_w). With a common AUROC this is AUROC^(d-1) <= rho <= AUROC. (Corrected 14 December 2026: independence
 of the wrong rates given theta_c is not enough. Three mock reviewers gave counterexamples where
 the wrong rates are functions of theta_c, all a_w = 1/2, and rho = 0.) Since W_1 + tau_1 V_1 = A_1,
-the condition in (d) is just rho > A_1; the split only shows what is traded. If answers can share a
-pass rate, ties and the vote survive in the limit.
+the condition in (d) is just rho > A_1; the split only shows what is traded.
+
+(Corrected 15 December 2026. An earlier version said that if answers can share a pass rate, ties
+and the vote survive in the limit. That holds only when the shared top rate is 0 or 1, where the
+answers tie on every call. If several answers share a top rate strictly between 0 and 1, the chance
+of an exact tie after k calls goes to 0 like 1/sqrt(k), and by symmetry each of these answers wins
+equally often. The limit is then the distinct-answer (value) rule on that set, with no vote.)
 
 **(d) When more calls help in the limit.** From (a) at k = 1 and (b),
 
@@ -275,10 +280,13 @@ worth more than the vote they remove (tau_1 V_1). The condition uses only one-ca
 rho, so it predicts the sign before any extra call is made, given an estimate of rho.
 
 **(e) A verifier at chance.** If the pass rates are exchangeable across answers (the verifier knows
-nothing), rho = 1/d. If in addition one call ties every answer, A_1 = c_c / N, the correct answer's
-share of the samples. Then more calls hurt in the limit exactly when c_c / N > 1/d, that is, when the
-correct answer is sampled more often than the average distinct answer. This is the limiting case of
-Theorem 1 and Corollary 1 of the paper.
+nothing) and almost surely distinct, rho = 1/d, which is G_1 of Theorem 1 with one correct answer.
+The one-call scores are then exchangeable too, so given the number h of answers tied at the top,
+every set of h answers is equally likely, and A_1 is an average of G_h over the one-call tie sizes.
+By Theorem 1, G_h >= G_1 when the correct answer is the most frequent, so more calls weakly hurt
+in the limit, and G_h <= G_1 when it is the least frequent, so they weakly help. (Corrected 15
+December 2026. The earlier version also assumed that one call ties every answer, which cannot hold
+together with distinct pass rates.)
 
 **(f) A selector that cannot get worse.** Suppose the counts and the calls are independent given the
 labels, and the model above is the true one. Let the selector pick the answer with the highest
@@ -289,6 +297,6 @@ estimated rule can still fall. The reanalysis fits it by cross-fitting: logit P(
 log share) plus the beta-binomial log likelihood ratio of the pass count.
 
 **What this does not cover.** Between k = 1 and the limit the curve can fall and rise. Proposition 3
-gives the exact path for two answers, and Appendix H of the paper shows it can alternate under
+gives the exact path for two answers, and Appendix G of the paper shows it can alternate under
 dependence. (d) is about the limit only, and rho is estimated with correctness labels, so (d) is a
 diagnostic, not a deployable rule.

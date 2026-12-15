@@ -167,3 +167,42 @@ for field,l,lo,hi,step,title in [('tie',20,0,80,20,'Top ties (%)'),('D',149,40,9
         for x,y in coords: dot(x,y,color,j!=2,j==0)
 label(124,1,'Ratings per distinct value',8,ink,True,1)
 c.save()
+
+# Every verifier on one map. Numbers copied from results/kaxis/judge_map.json
+# (branch kaxis-experiments): one-call AUROC, change in draw accuracy from one to
+# five calls in points, and its paired 95% interval. No line is fitted.
+judge_map = [
+    ('MATH', 'Luna',      0.520,  -3.49,  -6.32,  -0.66),
+    ('MATH', 'Terra',     0.741,   7.33,   4.63,  10.13),
+    ('MATH', 'Terra low', 0.965,   4.72,   3.55,   5.94),
+    ('MATH', 'Sol low',   0.980,   2.77,   1.95,   3.66),
+    ('Mult', 'Gemini',    0.683,  29.29,  22.07,  36.27),
+    ('Mult', 'Luna',      0.546,  -4.52, -11.30,   2.78),
+    ('Mult', 'Jev',       0.691,   0.15,  -4.23,   4.69),
+]
+c=page('map',164)
+label(1,154,'Change in accuracy, one to five calls (points)',8,bold=True)
+X=lambda a: 30+(a-.5)*410
+Y=lambda v: 30+(v+17)*2.1
+for v in [-10,0,10,20,30]:
+    line(X(.5),Y(v),X(1)+4,Y(v),ink if v==0 else grid,.8 if v==0 else .45)
+    label(25,Y(v)-2.6,('+' if v>0 else '')+str(v),7.5,pos=2)
+for a in [.5,.6,.7,.8,.9,1.0]:
+    line(X(a),Y(-17),X(a),Y(-17)-3,ink,.5)
+    label(X(a),Y(-17)-11,'%.1f'%a,7.5,pos=1)
+label(X(.75),3,'Ranking with one call (AUROC, 0.5 is guessing)',8,bold=True,pos=1)
+for task,name,a,mid,lo,hi in judge_map:
+    tint = blue if task=='MATH' else orange
+    x=X(a)
+    line(x,Y(lo),x,Y(hi),tint,1.3)
+    for v in [lo,hi]: line(x-2,Y(v),x+2,Y(v),tint,.8)
+    dot(x,Y(mid),tint,task=='MATH',task!='MATH')
+    if name=='Terra low': label(x-3,Y(hi)+4,name,8,tint,True,1)
+    elif name=='Sol low': label(X(1)+4,Y(0)-10,name,8,tint,True,2)
+    elif (task,name)==('MATH','Luna'): label(x+6,Y(-17)+2.5,name,8,tint,True,2)
+    elif name=='Jev': label(x+5,Y(0)+3,name,8,tint,True)
+    else: label(x+5,Y(mid)-2.7,name,8,tint,True)
+for y,name,tint in [(Y(33),'MATH, 417 pools',blue),(Y(27.5),'Multiplication, 66 pools',orange)]:
+    dot(150,y,tint,tint==blue,tint!=blue)
+    label(156,y-2.7,name,8,tint,True)
+c.save()

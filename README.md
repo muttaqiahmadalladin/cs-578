@@ -2,7 +2,7 @@
 
 [Read the revised preprint](preprint/preprint.pdf) · [arXiv source archive](preprint/arxiv-source.zip) · [Reproduce the results](preprint/README.md)
 
-The revision leads with the theory of score ties and repeated answers. On 417 mixed MATH pools, averaging five ratings changes Best-of-64 accuracy by −3.49 points for Luna and +7.33 for Terra. Across all 900 problems the corresponding changes are −1.61 and +3.40 points. See the paper for intervals, grouping assumptions and alternative tie policies.
+**In one paragraph (15 December 2026).** Best-of-N samples N answers, lets a verifier score them and keeps the top one. When repeated answers share one score, a tie at the top is broken by drawing a tied sample, so the tie acts as a majority vote among the tied answers. Asking the verifier more often breaks ties and removes that vote. More calls therefore pay only if the verifier is good enough to beat the vote. On the same 417 mixed MATH pools and the same 64 answers, five calls instead of one change accuracy by −3.49 points for GPT Luna, whose single call is close to guessing (AUROC 0.52), and by +7.33 for GPT Terra (AUROC 0.74). Two settings that reason a little, Terra at effort low and GPT Sol at effort low, are nearly perfect, rarely tie and gain +4.72 and +2.77. A plain majority vote reaches 43.88% and beats Luna at one call and at five. The loss is for a near-guessing verifier. "Ranks better and still selects worse" is proved in a two-answer model and is not shown on natural data with a clear interval. Across all 900 problems the changes for Luna and Terra are −1.61 and +3.40 points. See the paper for intervals, grouping assumptions and alternative tie rules.
 
 ## Earlier project materials
 
@@ -21,7 +21,10 @@ prediction about changing the scores was confirmed.
 
 The [LM Studio Qwen experiments](lm_studio_qwen_experiments/README.md) contain a separate completed run with 240 integer-answer prompts, raw responses, and results.
 
-## Status (1 Dec 2026)
+## Status
+
+Current state (15 December 2026): the [revised preprint](preprint/preprint.pdf) is the main result. It covers the tie theory, the MATH experiment with four GPT verifier settings (GPT Sol at effort low rated all 3,545 answers five times, 17,725 calls), the multiplication comparison with Gemini, GPT Luna and Jev, and a short recipe. The table below is the state of the original course proposal as of 1 December 2026 and is kept for the record.
+
 
 | Part of the proposal | State |
 |---|---|

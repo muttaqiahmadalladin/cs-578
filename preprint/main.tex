@@ -35,27 +35,26 @@
 ]
 \printAffiliationsAndNotice{}
 \begin{abstract}
-Best-of-$N$ selection samples $N$ answers from a language model and returns the one that a second model, the verifier, scores highest. Suppose nine of ten samples give the same correct answer, the tenth gives a wrong one, and the verifier scores both answers 90 out of 100. Picking one of the ten tied samples at random returns the correct answer with probability 0.9, because a tie acts as a vote weighted by how often each answer was sampled. Asking the verifier again until one answer wins outright removes that vote. The extra calls then help only if the verifier picks the correct answer more than nine times in ten. For two answers with independent pass or fail scores, we prove that a verifier can rank them better with every extra call and still select the correct answer less often, and that such a decline can only come first. On 417 MATH problems whose 64 samples mix correct and wrong answers, averaging five verifier calls instead of using one changes Best-of-64 accuracy by $-3.49$ percentage points for GPT Luna and $+7.33$ for GPT Terra. Breaking ties over distinct answers instead removes Luna's loss but little of the gap between the verifiers. With a little reasoning, Terra rates answers almost perfectly, ties become rare, and five calls raise its accuracy from 94.40\% to 99.12\%, so the vote matters most for weak or coarse verifiers. A selector that weighs counts against pass counts loses at most 0.8 points as calls are added. Systems that share one score across repeated answers should report their tie rule and compare it with plurality voting before paying for more calls.
+Best-of-$N$ selection samples $N$ answers from a language model and returns the one that a second model, the verifier, scores highest. Many samples repeat the same answer, so a system can score each distinct answer once. Suppose nine of ten samples give the same correct answer, the tenth gives a wrong one, and the verifier scores both answers 90 out of 100. Picking one of the ten tied samples at random returns the correct answer nine times in ten, so a tie acts as a vote weighted by how often each answer was sampled. Asking the verifier again until one answer wins removes that vote. The extra calls then help only if the verifier picks the correct answer more than nine times in ten. Does asking the verifier more often always help? No. It depends on how good the verifier is. On 417 MATH problems with the same 64 sampled answers each, averaging five verifier calls instead of one lowered accuracy by 3.5 percentage points for a verifier close to guessing and raised it by 7.3 points for a moderately accurate one. Two verifiers that reason a little were nearly perfect, rarely tied, and gained 2.8 and 4.7 points. So the only clear loss we measured is for a verifier close to guessing. In a model with two answers we also prove that a verifier can rank the answers better with every call and still select the correct one less often. We did not observe this with a clear interval on natural data. Before paying for more verifier calls, check on a small labelled set that one call beats a plain majority vote, and report how ties are broken.
 \end{abstract}
 
 \section{Introduction}
 Suppose a language model answers a math problem ten times. Nine samples give the same correct answer, and the tenth gives a different, wrong answer. A second model, the verifier, scores each answer from 0 to 100 and gives both answers 90. If we pick one of the ten tied samples at random, we return the correct answer with probability 0.9. Now suppose we ask the verifier for more scores until one answer wins outright. The correct answer must then win more than nine times in ten to beat the tie. Even a verifier that wins four comparisons in five would make selection worse. When does asking the verifier more often make Best-of-$N$ selection worse?
 
-\emph{Best-of-$N$ selection} draws $N$ samples and returns one with the highest verifier score. Many samples repeat the same final answer. When the verifier sees only that answer, a system can score each \emph{distinct answer} once and copy the score to every sample that gives it. This saves calls. It also means that a top score shared by several distinct answers, a \emph{tie}, is broken by drawing one of the tied \emph{samples}. An answer sampled nine times is then nine times as likely to be returned as an answer sampled once. So a tie acts as a vote weighted by how often each answer was sampled. Each extra verifier \emph{call} adds one more score per distinct answer. Averaging the calls breaks ties, and with them the vote. A verifier that improves at ranking answers can therefore still select worse, because the outright wins it adds are worth less than the vote it removes.
+\emph{Best-of-$N$ selection} draws $N$ samples and returns one with the highest verifier score. Many samples repeat the same final answer. When the verifier sees only that answer, a system can score each \emph{distinct answer} once and copy the score to every sample that gives it. This saves calls. It also means that a top score shared by several distinct answers, a \emph{tie}, is broken by drawing one of the tied \emph{samples}. An answer sampled nine times is then nine times as likely to be returned as an answer sampled once. So a tie acts as a vote weighted by how often each answer was sampled. Each extra verifier \emph{call} adds one more score per distinct answer. Averaging the calls breaks ties, and with them the vote. So more calls pay only if the verifier is good enough to beat the vote it removes.
 
 Prior work studies how selection changes as the number of samples $N$ grows, including discrete scores with uniform tie-breaking \citep{dorner2025rocnreroll,gui2026whether}. \citet{abdaljalil2026discrete} also analyze discrete judges and show that averaging repeated judgments makes the top score rarer. What these analyses leave out is that duplicate samples share one score, so a tie between two distinct answers can carry a frequency vote. We hold the samples fixed and vary the number of calls, and we measure the vote directly by replaying the same scores under two tie rules: one draws a tied sample, the other a tied distinct answer.
 
-We ask three questions. When does a smaller tie hurt selection? Can a verifier that ranks answers better with every call still select worse? On real verifiers, how much of the change from extra calls comes from losing the vote, and can a system tell in advance whether more calls will help? We answer them with a theorem, two propositions and an experiment on 900 MATH problems with three GPT verifier settings, plus a three-verifier comparison on multiplication. Our claims are:
+We ask three questions. Why can losing a tie hurt selection? Can a verifier that ranks answers better with every call still select worse? On real verifiers, what decides whether extra calls help? We answer them with a theorem, two propositions and an experiment on 900 MATH problems with four GPT verifier settings, plus three verifiers on multiplication. The loss we measure belongs to a verifier that is close to guessing. Stronger verifiers gain from extra calls. Our claims are:
 \begin{enumerate}
 \item \textbf{Losing a tie hurts when the correct answer is the most frequent.} If verifier scores were assigned to answers at random, a smaller tie lowers expected accuracy whenever the correct answer is the most frequent one, and raises it when it is the least frequent (Section~\ref{sec:theory}).
-\item \textbf{In a simple model, a verifier can rank better with every call and still select worse.} For two answers with independent pass or fail scores, we give the exact break-even point and prove that any decline happens first, before accuracy rises for good.
-\item \textbf{On MATH, the lost vote accounts for GPT Luna's loss but not the gap between verifiers.} Five calls lower Luna's Best-of-64 accuracy by 3.49 points and raise GPT Terra's by 7.33. With ties broken over distinct answers, Luna's change becomes $+1.10$, yet Terra's gain still exceeds Luna's by about ten points (Section~\ref{sec:results}).
-\item \textbf{The limit of many calls shows when they pay.} For any number of answers, accuracy tends to the chance that the correct answer has the highest pass rate, so more calls help in the limit exactly when the outright wins they add outweigh the vote they remove. Estimated with labels from two calls and checked on the other calls, its sign matches the measured change for all three verifiers. A selector that weighs counts against pass counts loses at most 0.8 points as calls are added (Section~\ref{sec:policies}).
+\item \textbf{In a two-answer model, a verifier can rank better with every call and still select worse.} For two answers with independent pass or fail scores, we give the exact break-even point and prove that any decline happens first. This is a result about a model. On natural data we see the pattern only when we impose how often each answer appears, and not with a clear interval otherwise.
+\item \textbf{On MATH, five calls hurt the weakest verifier and help the stronger ones.} On the same 417 problems and the same answers, five calls lower Best-of-64 accuracy by 3.49 points for GPT Luna, whose single call ranks answers barely better than guessing, and raise it by 7.33 for GPT Terra. Two settings that reason a little are nearly perfect, rarely tie, and gain 4.72 and 2.77 points. Breaking ties over distinct answers removes Luna's loss but little of the gap between Luna and Terra (Section~\ref{sec:results}).
+\item \textbf{A comparison with plurality voting says what to do.} Plurality voting, which uses no verifier, beats Luna at one call and at five. In our data extra calls helped where one call beat plurality, and for GPT Terra most of the gain came from rescoring only the tied answers. The limit of many calls shows whether calls help eventually. It does not show whether five do (Section~\ref{sec:policies}).
 \end{enumerate}
-On multiplication answers, five calls raise Gemini Flash's accuracy by 22.74 points and change Luna's and Jev's by amounts we cannot tell from zero. Plurality voting beats both of Luna's verification budgets on MATH.
 
-\section{What a top tie preserves}\label{sec:theory}
-We first make the vote precise and ask when removing it hurts. Consider $N$ sampled answers grouped into $d$ distinct values. Value $i$ has count $c_i>0$, correctness $y_i\in\{0,1\}$ and ratings $s_{i1},\ldots,s_{ik}$ from $k$ verifier calls. Every copy shares the mean score $s_i=k^{-1}\sum_j s_{ij}$. Let $T=\arg\max_i s_i$ be the top set, $h=|T|$ the number of tied values and $C_T=\sum_{i\in T}c_i$ their total count. We count ties between \emph{distinct} values, so $h=1$ is a unique winner even if it appears many times. In the opening example $d=2$, the counts are 9 and 1, and both values are in $T$.
+\section{Why is a tie a vote?}\label{sec:theory}
+Every copy of an answer shares one score, so a tie between two answers is broken by drawing a sample, and a frequent answer holds more samples. This section makes the vote precise and asks when removing it hurts. Consider $N$ sampled answers grouped into $d$ distinct values. Value $i$ has count $c_i>0$, correctness $y_i\in\{0,1\}$ and ratings $s_{i1},\ldots,s_{ik}$ from $k$ verifier calls. Every copy shares the mean score $s_i=k^{-1}\sum_j s_{ij}$. Let $T=\arg\max_i s_i$ be the top set, $h=|T|$ the number of tied values and $C_T=\sum_{i\in T}c_i$ their total count. We count ties between \emph{distinct} values, so $h=1$ is a unique winner even if it appears many times. In the opening example $d=2$, the counts are 9 and 1, and both values are in $T$.
 
 \subsection{Two selection rules}
 The \emph{draw rule} picks a winning sample uniformly and succeeds with probability $D(T)$. The \emph{value rule} picks a winning distinct value uniformly and succeeds with probability $V(T)$:
@@ -78,13 +77,13 @@ Let $\Delta$ denote a difference between two numbers of calls, with the same ave
 \end{equation}
 This compares two rules on the same scores. $\Delta V$ still depends on which answers tie and how many, so it is not a pure measure of verifier skill. Equation~\eqref{eq:decomp} is an accounting identity, not a causal decomposition.
 
-\subsection{A reference with randomly assigned scores}\label{sec:exchange}
-To see what ties do by themselves, imagine that the verifier's scores carry no information about which answer they belong to. Fix the counts, the labels and all rating vectors, and permute the complete vectors uniformly across the $d$ values. This keeps each vector's internal dependence, every top-set size and the overlap of winners across numbers of calls. It removes any systematic link between particular vectors and frequent or correct answers. Given $h$, every set of $h$ values is equally likely to win. The expected value of $V$ is always $\bar y=d^{-1}\sum_i y_i$. For $D$ it is
+\subsection{When does losing a tie hurt?}\label{sec:exchange}
+It hurts when the correct answer is the most frequent one, if the scores say nothing about which answer is correct. To see what ties do by themselves, imagine that the verifier's scores carry no information about which answer they belong to. Fix the counts, the labels and all rating vectors, and permute the complete vectors uniformly across the $d$ values. This keeps each vector's internal dependence, every top-set size and the overlap of winners across numbers of calls. It removes any systematic link between particular vectors and frequent or correct answers. Given $h$, every set of $h$ values is equally likely to win. The expected value of $V$ is always $\bar y=d^{-1}\sum_i y_i$. For $D$ it is
 \begin{equation}
  G_h=\binom{d}{h}^{-1}\sum_{|T|=h}D(T).
  \label{eq:gh}
 \end{equation}
-At one extreme $G_1=\bar y$. At the other $G_d=\sum_i c_i y_i/N$, the success rate of a single random sample. In the experiments $N$ here counts parsed samples only, because unparsed samples are left out of the permutation. The values in between have a random denominator and cannot be obtained as a ratio of expectations.
+At one extreme $G_1=\bar y$. At the other $G_d=\sum_i c_i y_i/N$, the success rate of a single random sample.
 
 \begin{theorem}[Effect of the number of winners]\label{thm:mon}
 If $(c_i-c_j)(y_i-y_j)\geq 0$ for every pair, then $G_1\leq\cdots\leq G_d$. If every such product is nonpositive, the inequalities reverse. In either case every step is strict if at least one product is nonzero.
@@ -102,28 +101,17 @@ Use $y_i-D(U)=\sum_{j\in U}c_j(y_i-y_j)/C$ and group the two orders of each pair
 \end{equation}
 Every denominator is positive. Averaging over $U$ gives $G_{h+1}-G_h$. Every pair occurs with positive probability for all $2\leq m\leq d$, which proves strictness.
 \end{proof}
-The condition is sufficient, not necessary.
 
 \begin{corollary}\label{cor:freq}
 With one correct value, shrinking a randomly assigned top set weakly lowers expected draw accuracy if the correct value is the most frequent and weakly raises it if it is the least frequent. Ties in counts are allowed.
 \end{corollary}
-The same holds in expectation when the later top set is stochastically smaller for that problem. The direction can differ across problems, so a drop in the share of ties alone determines neither the sign nor the size of the change. If instead scores are permuted across all $N$ individual samples, every sample wins with probability $1/N$ and expected success is the single-sample rate at every tie size. Sharing one score across duplicates is what creates the effect.
+The condition in the theorem is sufficient, not necessary, and a correct answer of intermediate frequency can go either way (Appendix~\ref{app:exchange}). The direction can also differ across problems, so a drop in the share of ties alone determines neither the sign nor the size of the change. If scores are instead permuted across all $N$ individual samples, every sample wins with probability $1/N$ and expected success is the single-sample rate at every tie size. Sharing one score across duplicates is what creates the effect.
 
-\paragraph{An intermediate frequency can reverse direction.}
-The order condition matters. Take counts $(3,1,6)$ and labels $(1,0,0)$. With one winner $G_1=1/3$. With two winners the three equally likely pairs succeed with probabilities $3/4$, $1/3$ and zero, so $G_2=13/36$. With all three $G_3=3/10$. The correct value benefits when the rare wrong answer joins it and loses more when the common wrong answer joins it, so the curve rises and then falls. Equation~\eqref{eq:delete} accounts for this through its denominators.
-
-\paragraph{A reference for observed scores.}
-The same calculation gives a baseline for a real verifier. For each observed top set define $L(T)=D(T)-G_{|T|}$, how much better the selected set does than a random set of the same size. Between two numbers of calls,
-\begin{equation}
- \Delta D=\Delta G+\Delta L . \label{eq:align}
-\end{equation}
-We evaluate $G$ at the realized size on every call and then average. Equation~\eqref{eq:align} compares which values win with random assignment at fixed sizes. Equation~\eqref{eq:decomp} keeps the winners fixed and changes how probability is shared among them. Each accounts for the full change.
-
-\subsection{An informative verifier can still lose accuracy}
-Return to two answers. The correct one makes up a share $r$ of the samples. Each call gives the correct and the wrong answer a score of 1 (pass) or 0 (fail), with pass probabilities $p$ and $q$, where $0<q<p<1$, independently across answers and calls. Let $S_k$ be the correct answer's lead in total score after $k$ calls, $\tau_k=\Pr(S_k=0)$ the tie probability and $\rho_k=\tau_{k+1}/\tau_k$. Write $D_k$ and $V_k$ for expected accuracy under the two rules.
+\subsection{Can a verifier rank better and still select worse?}
+Yes, in a model with two answers. Return to the opening example. The correct answer makes up a share $r$ of the samples. Each call gives the correct and the wrong answer a score of 1 (pass) or 0 (fail), with pass probabilities $p$ and $q$, where $0<q<p<1$. Let $S_k$ be the correct answer's lead in total score after $k$ calls, $\tau_k=\Pr(S_k=0)$ the tie probability and $\rho_k=\tau_{k+1}/\tau_k$. Write $D_k$ and $V_k$ for expected accuracy under the two rules. With two answers, $V_k$ is also how well the verifier ranks them: the chance that the correct answer scores higher, with half credit for a tie.
 
 \begin{proposition}[Break-even condition]\label{prop:threshold}
-For $k\geq0$, the ratios $\rho_k$ increase strictly in $(0,1)$ and
+Suppose the ratings are independent between the two answers and across calls. For $k\geq0$, the ratios $\rho_k$ increase strictly in $(0,1)$ and
 \begin{align}
  V_{k+1}-V_k&=\tfrac12(p-q)\tau_k>0,\label{eq:fair}\\
  D_{k+1}-D_k&=\tfrac12\tau_k\big[p-q\nonumber\\
@@ -148,94 +136,84 @@ For uniform $\Theta$ on $[0,2\pi]$, put $X=w+2\sqrt{uv}\cos\Theta$. Expanding th
 \label{fig:threshold}
 \end{figure}
 
-\paragraph{How long does the loss last?}
-If $q=1-p$, adding the correct answer's passes to the wrong answer's fails gives a $\mathrm{Binomial}(2k,p)$ variable, and a tie means it equals $k$. So $\tau_k=\binom{2k}{k}[p(1-p)]^k$. With $s=2p-1$ and $a=2r-1>0$, \eqref{eq:threshold} gives the first number of calls that minimizes accuracy:
-\[
- k_{\min}=\max\left\{1,\left\lceil
- \frac{a(1-s^2)}{2s(1-as)}-1
- \right\rceil\right\}.
-\]
-In Figure~\ref{fig:threshold} the value rule improves from $55.00\%$ to $62.14\%$ between one and five calls. The draw rule falls from $74.80\%$ to $71.50\%$ over the same calls, with its minimum at four. When the two answers' scores on the same call are dependent, draw accuracy can change direction repeatedly even with these same pass probabilities (Appendix~\ref{app:limits}).
+In Figure~\ref{fig:threshold} the ranking improves with every call: the value rule rises from $55.00\%$ to $62.14\%$ between one and five calls. The draw rule falls from $74.80\%$ to $71.50\%$ over the same calls, with its minimum at four. Appendix~\ref{app:limits} gives the number of calls at the minimum in closed form. It also shows that when the two answers' scores on the same call are dependent, draw accuracy can change direction repeatedly with these same pass probabilities.
 
-\subsection{Many answers and many calls}\label{sec:limit}
-The limit extends to any number of answers. Give answer $i$ a pass rate $\theta_i$, and let calls be independent passes or fails given the pass rates. After $k$ calls, let $W_k$ be the chance that the correct answer $c$ wins outright, $H_k$ the chance that it ties at the top with a wrong answer, and $\nu_k$ its expected share of the tied samples in that case.
+\subsection{What happens with many answers and many calls?}\label{sec:limit}
+Accuracy tends to the chance that the correct answer has the highest pass rate. Give answer $i$ a pass rate $\theta_i$. After $k$ calls, let $W_k$ be the chance that the correct answer $c$ wins outright, $H_k$ the chance that it ties at the top with a wrong answer, and $\nu_k$ its expected share of the tied samples in that case.
 
 \begin{proposition}[Many calls]\label{prop:limit}
-For every $k$, $D_k=W_k+H_k\nu_k$. If the pass rates are almost surely distinct, then $H_k\to0$ and $D_k\to D_\infty=\Pr(\theta_c>\max_w\theta_w)$, where $w$ ranges over wrong answers. Always $D_\infty\le\min_w a_w$, where $a_w=\Pr(\theta_c>\theta_w)$, and if all pass rates are independent, $D_\infty\ge\prod_w a_w$. So more calls help in the limit exactly when $D_\infty-W_1>H_1\nu_1$.
+Suppose that, given the pass rates, the ratings are independent passes or fails across answers and calls. For every $k$, $D_k=W_k+H_k\nu_k$. If the pass rates are almost surely distinct, then $H_k\to0$ and $D_k\to D_\infty=\Pr(\theta_c>\max_w\theta_w)$, where $w$ ranges over wrong answers. Always $D_\infty\le\min_w a_w$, where $a_w=\Pr(\theta_c>\theta_w)$, and if all pass rates are independent, $D_\infty\ge\prod_w a_w$.
 \end{proposition}
 \begin{proof}
 The identity splits on how $c$ stands at the top. By the strong law every pass fraction tends to its rate, so the top set is eventually the answer with the largest rate, and dominated convergence gives the limit. The upper bound holds because the event lies inside each pairwise event. For the lower bound, independence gives $D_\infty=\E\prod_w G_w(\theta_c)$, where $G_w$ is the distribution function of $\theta_w$. Each $G_w$ is nondecreasing, so Harris's inequality gives at least $\prod_w\E G_w(\theta_c)=\prod_w a_w$.
 \end{proof}
-Since $W_1+H_1\nu_1=D_1$, the condition is $D_\infty>D_1$. The split shows what is traded: the left side is the outright wins that more calls can add, and the right side is the vote they remove. If answers can share a pass rate, as when a verifier always gives 100, ties and the vote survive in the limit. If the verifier knows nothing and one call ties every answer, $D_\infty=1/d$ and $D_1=c_c/N$, so more calls hurt exactly when the correct answer is more frequent than average, as in Theorem~\ref{thm:mon}.
+Since $W_1+H_1\nu_1=D_1$, more calls help in the limit exactly when $D_\infty>D_1$. Writing this as $D_\infty-W_1>H_1\nu_1$ is an interpretation, not a further result: the left side is the outright wins that more calls can add, and the right side is the vote they remove. The limit says nothing about a small number of calls. In Figure~\ref{fig:threshold} the limit is 1, and five calls are still worse than one.
 
-\section{Measuring the effect on fixed answer pools}\label{sec:design}
-The theory says the sign of the change depends on the verifier and on how often the correct answer is sampled. To measure it we fix a large set of real samples, collect five verifier calls for every distinct answer once, and replay every rule and number of calls on the same scores.
+Proposition~\ref{prop:limit} also connects to Theorem~\ref{thm:mon}. Suppose the verifier knows nothing, so the pass rates are exchangeable across answers as well as distinct, and one answer is correct. Then $D_\infty=1/d=G_1$, while $D_1$ is an average of $G_h$ over the one-call tie sizes. By Theorem~\ref{thm:mon}, more calls then weakly hurt in the limit when the correct answer is the most frequent.
+
+If several answers share the top pass rate, the outcome depends on that rate. At a shared rate of 0 or 1 these answers tie on every call, so the tie and the vote remain. At a shared rate strictly between 0 and 1, the chance of an exact tie after $k$ calls falls to zero like $1/\sqrt{k}$, and by symmetry each of these answers wins equally often. The limit is then the value rule on that set.
+
+\section{How do we measure the effect?}\label{sec:design}
+We fix a large set of real samples, collect five verifier calls for every distinct answer once, and replay every rule and number of calls on the same scores. The theory says the sign of the change depends on the verifier and on how often the correct answer is sampled, so we vary the verifier and keep everything else fixed.
 
 \paragraph{Problems and samples.}
-We selected 900 problems from levels 3 to 5 of the MATH test split \citep{hendrycks2021math}, stratified by subject and difficulty with a fixed seed\ifdefined\blindversion\else{} (578)\fi{} and excluding MATH-500. Three further problems were ineligible because the grader rejected the reference answer against itself. GPT Luna (\texttt{gpt-6-luna}) produced 64 samples per problem, each asked for a boxed answer without a derivation. A random sample is correct on 39.43\% of the 57,600 samples. Of the 900 pools of 64 samples, 199 contain only correct samples and 284 only wrong ones. Selection can change accuracy only on the remaining 417 \emph{mixed} pools. We report results on mixed pools, where the decision matters, and on all 900, which gives the average effect on this benchmark sample.
+We selected 900 problems from levels 3 to 5 of the MATH test split \citep{hendrycks2021math}, stratified by subject and difficulty with a fixed seed\ifdefined\blindversion\else{} (578)\fi{} and excluding MATH-500. Three further problems were ineligible because the grader rejected the reference answer against itself. GPT Luna (\texttt{gpt-6-luna}) produced 64 samples per problem, each asked for a boxed answer without a derivation. A random sample is correct on 39.43\% of the 57,600 samples. Of the 900 pools of 64 samples, 199 contain only correct samples and 284 only wrong ones. Selection can change accuracy only on the remaining 417 \emph{mixed} pools, so we report results on those. On them a random sample is correct 37.37\% of the time.
 
 \paragraph{Grouping samples into distinct answers.}
-We extracted the last boxed answer and compared answers with \texttt{math-verify} 0.9.0, with the corrections in Appendix~\ref{app:protocol}. All answers graded correct for a problem form one distinct answer, and equivalent wrong answers are grouped. The verifier saw the most frequent spelling in each group and no counts. Unparsed samples, 103 across the 900 problems, received score $-1$ and count as wrong. Because the correct group uses the reference answer, we estimate an offline policy given this grouping. A deployed system would have to group without labels. Section~\ref{sec:results} checks a grouping rule that never consults the answer key.
+We extracted the last boxed answer and compared answers with \texttt{math-verify} 0.9.0, with the corrections in Appendix~\ref{app:protocol}. All answers graded correct for a problem form one distinct answer, and equivalent wrong answers are grouped. The verifier saw the most frequent spelling in each group and no counts. Unparsed samples, 103 across the 900 problems, received score $-1$ and count as wrong. Because the correct group uses the reference answer, we estimate an offline policy given this grouping. A deployed system would have to group without labels. A grouping rule that never consults the answer key leaves 406 of the 417 pools unchanged, and both main signs survive the worst and best outcomes on the other 11 (Appendix~\ref{app:robust}).
 
 \paragraph{Verifier calls.}
-GPT Luna and GPT Terra (\texttt{gpt-6.1-terra}) each rated all 3,545 distinct parsed answers in the mixed pools five times, giving 17,725 ratings per verifier. So Luna rates its own answers and Terra rates Luna's. Both received the problem and the proposed answer and were asked for an integer from 0 to 100, through the Codex client with reasoning effort \texttt{none} and no tools (Appendix~\ref{app:protocol}). No mixed pool was dropped. For $k$ calls we average the accuracy over every size-$k$ subset of the five calls. So the one-call estimate averages five selections, while the five-call estimate makes one selection from the mean scores. The two differ because taking a maximum is nonlinear.
-
-\paragraph{Smaller numbers of samples.}
-For $N<64$ we average over all size-$N$ subsets of the saved samples without replacement, keeping the full-pool grouping, spellings and scores fixed. The spelling shown to the verifier can therefore depend on samples outside the subset, so these results describe subsampling from this cache. Let $R$ be the number of stored samples, $c$ the correct count, $t$ the number of samples with the correct answer's score (the correct ones included) and $\ell$ the number with a lower score. With one correct value and $c>0$, the expected accuracy of the draw rule is
-\begin{equation}
- D_N=\frac{\binom{\ell+t}{N}-\binom{\ell}{N}}{\binom{R}{N}}\frac{c}{t}.
- \label{eq:finite}
-\end{equation}
-The first factor is the probability that the highest sampled score equals the correct answer's score. Given that, each of the $t$ samples at that level is equally likely to be returned. Success is zero when $c=0$. Appendix~\ref{app:dp} gives an exact counting algorithm for $V_N$ and for $G_h$.
+Four verifier settings each rated all 3,545 distinct parsed answers in the mixed pools five times, giving 17,725 ratings per setting. GPT Luna and GPT Terra (\texttt{gpt-6.1-terra}) ran with reasoning effort \texttt{none}. Luna therefore rates its own answers, so its weakness and its self-rating cannot be separated here. \emph{Terra low} is the same Terra model at reasoning effort \texttt{low}, and \emph{Sol low} is GPT Sol (\texttt{gpt-6.2-sol}) at effort \texttt{low}. We added these two after the main analysis, under an addendum to the analysis plan written before their runs, apart from a 32-call speed test (Appendix~\ref{app:forecast}). Every verifier received the problem and the proposed answer and was asked for an integer from 0 to 100, through the Codex client with no tools (Appendix~\ref{app:protocol}). Our calls set only the model and the reasoning effort. We did not set a sampling temperature, and the saved outputs do not report one. No mixed pool was dropped. For $k$ calls we average the accuracy over every size-$k$ subset of the five calls. So the one-call estimate averages five selections, while the five-call estimate makes one selection from the mean scores.
 
 \paragraph{Analysis plan and uncertainty.}
-We wrote the MATH analysis plan after generation and grading and before the main pools were scored. It specified the draw rule, the one-call comparison with the value rule, pairwise ranking, the two error types and the interaction between 8 and 64 samples. We replaced planned Monte Carlo subsampling by exact counting. Everything else, including the limit check, the Bayes selector and the two-call forecast, is exploratory. The plan was internal, not an external preregistration. Intervals are pointwise 95\% percentile intervals from 4,000 paired bootstrap resamples of problems (seed 0). Each problem carries all its samples and ratings and has equal weight. Intervals condition on the saved runs and are not adjusted for multiplicity.
+We wrote the MATH analysis plan after generation and grading and before the main pools were scored. It specified the draw rule, the one-call comparison with the value rule, pairwise ranking, the two error types and the interaction between 8 and 64 samples. We replaced planned Monte Carlo subsampling by exact counting (Appendix~\ref{app:dp}). Everything else, including the limit check and the Bayes selector, is exploratory. The plan was internal, not an external preregistration. Intervals are pointwise 95\% percentile intervals from 4,000 paired bootstrap resamples of problems (seed 0). Each problem carries all its samples and ratings and has equal weight. Intervals condition on the saved runs and are not adjusted for multiplicity.
 
 \begin{table*}[t]
-\caption{Changing from one rating to the mean of five on the same 64 samples. Accuracies are percentages. Changes and paired 95\% intervals are in percentage points. $B$ is the difference between the first two rules within a verifier. Rounding follows calculation of the changes.}
+\caption{One verifier call against the mean of five, on the same 64 samples of the 417 mixed MATH pools. Rows are ordered by AUROC, how well one call ranks a correct sample above a wrong one (0.5 is guessing). Top tie is the share of single calls on which several distinct answers share the top score. Accuracies are percentages. Changes and paired 95\% intervals are in percentage points. The vote is $B=D-V$. Plurality voting, with no verifier, reaches 43.88\%. Terra low and Sol low were added after the main analysis.}
 \label{tab:main}
 \centering
-\begin{tabular}{llrrcrrc}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrrccc}
 \toprule
- & &\multicolumn{3}{c}{Luna}&\multicolumn{3}{c}{Terra}\\
-\cmidrule(lr){3-5}\cmidrule(lr){6-8}
-Pools & Quantity & One & Five & Change [95\% CI] & One & Five & Change [95\% CI]\\
+ & & &\multicolumn{3}{c}{Draw rule $D$}&Value rule $V$&Vote $B$\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-7}\cmidrule(lr){8-8}
+Verifier & AUROC & Top tie & One & Five & Change [95\% CI] & Change [95\% CI] & Change [95\% CI]\\
 \midrule
-Mixed & Draw $D$ &34.20&30.72&$-3.49\,[-6.32,-0.66]$ &53.09&60.42&$+7.33\,[4.63,10.13]$\\
-$(417)$ & Value $V$ &24.52&25.61&$+1.10\,[-1.31,3.60]$ &46.86&57.93&$+11.07\,[8.47,13.86]$\\
- & $B=D-V$ &9.69&5.10&$-4.58\,[-5.99,-3.15]$ &6.23&2.49&$-3.74\,[-5.12,-2.33]$\\
-\midrule
-All $(900)$ & Draw $D$ &37.96&36.34&$-1.61\,[-2.91,-0.30]$ &46.71&50.11&$+3.40\,[2.10,4.75]$\\
+GPT Luna &0.520&83.3\%&34.20&30.72&$-3.49\,[-6.32,-0.66]$&$+1.10\,[-1.31,3.60]$&$-4.58\,[-5.99,-3.15]$\\
+GPT Terra &0.741&58.1\%&53.09&60.42&$+7.33\,[4.63,10.13]$&$+11.07\,[8.47,13.86]$&$-3.74\,[-5.12,-2.33]$\\
+Terra low &0.965&13.5\%&94.40&99.12&$+4.72\,[3.55,5.94]$&$+5.71\,[4.58,6.96]$&$-0.99\,[-1.79,-0.29]$\\
+Sol low &0.980&8.7\%&96.43&99.19&$+2.77\,[1.95,3.66]$&$+2.93\,[2.13,3.78]$&$-0.16\,[-0.50,0.18]$\\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-\section{Results}\label{sec:results}
-\subsection{Do five calls help on MATH?}
-For Terra, yes. For Luna, no. Table~\ref{tab:main} shows that five calls lower Luna's draw accuracy by 3.49 points on the mixed pools and raise Terra's by 7.33. Over all 900 problems these changes shrink by the factor $417/900$, because the two budgets agree on every pool that is all correct or all wrong. Plurality voting, which picks uniformly among the most frequent answers and uses no verifier, reaches 43.88\% on mixed pools and 42.44\% overall. It beats Luna at both budgets and trails Terra at both. With reasoning effort low instead of none, the same Terra model, run after the main analysis, rates answers almost perfectly (AUROC 0.965). It ties at the top on only 13.5\% of calls, and five calls raise its accuracy from 94.40\% to 99.12\% (change $4.72$ $[3.55,5.94]$), with the vote falling from 2.37 to 1.37 points (Appendix~\ref{app:forecast}).
+\section{What decides whether more calls help?}\label{sec:results}
+On MATH, how good the verifier is. We show this first, then ask what the lost vote explains. Then we place every verifier on one figure, where ranking skill alone turns out not to be enough.
 
-Does losing the vote account for Luna's loss? Yes, in the accounting of Equation~\eqref{eq:decomp}. For Luna the vote $B$ falls from 9.69 to 5.10 points, and under the value rule the change becomes $+1.10$. That interval includes zero, so the value rule removes the loss but does not show a gain. Does the vote also account for why Terra does better? No. Terra's gain exceeds Luna's by $10.82$ points $[6.89,14.72]$ under the draw rule and by $9.98$ $[6.31,13.73]$ under the value rule. The two verifiers' changes in the vote differ by only $0.84$ $[-0.77,2.41]$.
+\subsection{Do five calls help on MATH?}
+They hurt the verifier that is close to guessing and help the other three. We measure a verifier's strength by its \emph{AUROC}: compare every correct sample with every parsed wrong sample of the same problem, with half credit for equal scores, and average over problems. A value of 0.5 is guessing and 1 is perfect. Luna's single call scores 0.52, and five calls lower its draw accuracy by 3.49 points (Table~\ref{tab:main}). Terra scores 0.74 and gains 7.33 points. Terra low and Sol low rank answers almost perfectly with one call. They tie at the top on few calls, so little vote is at stake, and five calls take both above 99\%.
+
+Plurality voting picks uniformly among the most frequent answers and uses no verifier. At 43.88\% it beats Luna at both numbers of calls and trails the other three settings at both. Over all 900 problems the changes shrink by the factor $417/900$, because one and five calls agree on every pool that is all correct or all wrong (Appendix~\ref{app:budgets}).
+
+\subsection{Does the lost vote explain Luna's loss?}
+Yes, in the accounting of Equation~\eqref{eq:decomp}. For Luna the vote $B$ falls from 9.69 to 5.10 points, and under the value rule the change becomes $+1.10$. That interval includes zero, so the value rule removes the loss but does not show a gain. Luna's errors show the trade. With a correct answer always present, selection fails either in a \emph{tie loss}, where the correct answer shares the top score and the tie-break picks a wrong sample, or in an \emph{outright loss}, where the correct answer scores below the top. Five calls cut Luna's tie losses from 31.2\% to 8.4\% but raise its outright losses from 34.6\% to 60.9\%. Terra is the reverse: it removes more tie losses than it adds outright losses (Appendix~\ref{app:budgets}).
+
+The vote does not explain why Terra does better than Luna. Luna and Terra lose similar amounts of the vote. Terra's gain exceeds Luna's by $10.82$ points $[6.89,14.72]$ under the draw rule and still by $9.98$ $[6.31,13.73]$ under the value rule. What differs between the two is the outright wins that extra calls add.
+
+\paragraph{Did Luna rank better and select worse?}
+We cannot say so. Luna's AUROC barely moves with five calls, from 0.520 to 0.529, and the interval of the change includes zero. So for Luna on MATH we establish only the selection loss, for a verifier close to guessing that also rates its own answers. Proposition~\ref{prop:threshold} shows better ranking with worse selection in a model. The closest we come on real scores is multiplication, described below, where Luna's ranking does improve with five calls. On pairs of one correct and one wrong product, its pairwise accuracy rises by 6.52 points, and imposing nine correct copies per wrong copy turns this into a selection loss of 8.23 points. At the observed shares, no verifier clearly loses on such pairs (Appendix~\ref{app:pairs}).
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{fig-budget.pdf}
-\caption{Accuracy on mixed MATH pools. Left, changing the number of samples at one or five ratings per answer. Right, changing the number of ratings at 64 samples. Markers average all subsets of the given size, and lines connect measured budgets.}
-\label{fig:budget}
+\includegraphics[width=\linewidth]{fig-map.pdf}
+\caption{The seven verifier and task pairs with five full calls on these tasks. Across is how well one call ranks a correct sample above a wrong one. Up is the change in draw accuracy from one call to five, with paired 95\% intervals. Filled circles are the 417 mixed MATH pools, and open diamonds are the 66 mixed multiplication pools. The verifier nearest to guessing loses on both tasks, and the middle of the range holds both the largest gain and no gain.}
+\label{fig:map}
 \end{figure}
 
-\paragraph{Where the errors go.}
-With a correct answer always present, selection can fail in two ways, whose probabilities sum to $1-D$. In a \emph{tie loss} the correct answer shares the top score and the tie-break picks a wrong sample. In an \emph{outright loss} the correct answer scores below the top. For Luna, five calls cut tie losses from 31.2\% to 8.4\% but raise outright losses from 34.6\% to 60.9\%. For Terra tie losses fall from 23.7\% to 4.8\% and outright losses rise from 23.2\% to 34.8\%. Only Terra removes more tie losses than it adds outright losses. A top tie occurs on 83.31\% of single calls for Luna and 40.77\% after five calls, and on 58.13\% and 20.14\% for Terra.
+\subsection{Is one-call ranking enough to predict the change?}\label{sec:cross}
+No. Figure~\ref{fig:map} adds three verifiers on a second task. Gemini Flash (\texttt{gemini-3.8-flash-low}) generated 64 products for each multiplication problem. Gemini, GPT Luna and Jev each rated every distinct product five times. Jev (\texttt{jev-1.14.0}) is TypeSafe's decision model, which returns a probability that a claim is true. The figure uses the 66 mixed pools. This comparison is exploratory and changes both the generator and the task.
 
-\paragraph{Pairwise ranking.}
-We compare every correct sample with every parsed wrong sample of the same problem, with half credit for equal scores. This mean within-problem AUROC rises from 0.741 to 0.817 for Terra (change $0.076$, $[0.060,0.092]$) but barely moves for Luna, from 0.520 to 0.529 ($0.009$, $[-0.016,0.032]$). The planned prediction that Luna's ranking improves is therefore inconclusive. Proposition~\ref{prop:threshold} gives a controlled case of better ranking with worse selection. For Luna on MATH we establish only the selection loss. Both signs also hold when the system returns the first top-scoring sample in the original sample order, and when merged spellings and unparsed answers are excluded (Appendix~\ref{app:robust}).
-
-\subsection{How the two budgets interact}
-Figure~\ref{fig:budget} varies the number of samples and the number of calls separately. Luna's five-call accuracy peaks at $N=2$ on the tested grid. At $N=8$, five calls change Luna by $+0.27$ points and Terra by $+4.88$. At $N=64$, going from one to five calls moves Luna from 34.20\% through 32.33\%, 31.17\% and 30.33\% to 30.72\%. Terra improves at every step, most on the second call.
-
-To ask whether extra calls matter more as the pool grows, define $I_P=\Delta P_{64}-\Delta P_8$ for a rule $P$. Under the draw rule, $I_D$ is $-3.75$ points $[-5.75,-1.80]$ for Luna and $+2.45$ $[0.41,4.52]$ for Terra, a difference of $6.20$ $[3.41,8.95]$. Under the value rule the difference is still $6.06$ $[3.53,8.74]$, and the vote's share is only $0.14$ $[-1.24,1.48]$. So losing the vote matters within each verifier but explains little of the gap between them.
-
-\subsection{Which problems lose the most?}
-The corollary predicts that the sign depends on whether the correct answer is frequent. We therefore divide the mixed pools by the correct answer's rank in count among parsed answers. It is tied for or holds first place in 184 pools, last in 74, and strictly between in 159. Pools with all counts equal join the first group. These groups use the true answer, so they are retrospective.
+Three things stand out. The verifier nearest to guessing loses on both tasks, although on multiplication Luna's change of $-4.52$ points has an interval that includes zero. Moderately accurate verifiers can gain the most, because they have ties to break and the skill to break them: Gemini gains 29.29 points. The two nearly perfect verifiers gain less, because little is left to fix. But Jev, whose one-call AUROC of 0.69 matches Gemini's 0.68, gains nothing. So one-call ranking alone does not decide the change, and we fit no line through seven points. Appendix~\ref{app:more} gives the multiplication results on all 85 fully scored pools, which include 19 where every sample is correct.
 
 \begin{figure}[t]
 \centering
@@ -244,21 +222,25 @@ The corollary predicts that the sign depends on whether the correct answer is fr
 \label{fig:rank}
 \end{figure}
 
-When the correct answer is the most frequent, both verifiers lose a large part of the vote (Figure~\ref{fig:rank}): Luna 13.33 points and Terra 10.40. When it is the least frequent, both gain roughly six points, and the middle group changes little. These directions match the random-assignment calculation, even though real verifiers are informative and the theorem does not constrain their top sets.
+\subsection{Which problems lose the most?}
+Those where the correct answer is the most frequent, as Corollary~\ref{cor:freq} predicts. We divide the mixed pools by the correct answer's rank in count among parsed answers. It is tied for or holds first place in 184 pools, last in 74, and strictly between in 159. These groups use the true answer, so they are retrospective.
 
-The net effects still differ in the first group. Luna's draw accuracy changes by $-11.22$ points $[-15.84,-6.89]$ and Terra's by $+2.13$ $[-1.37,5.50]$. When the correct answer is least frequent the changes are $+7.08$ $[1.95,12.97]$ and $+8.64$ $[2.88,14.40]$. Frequency can protect a common error just as it protects a common correct answer.
+When the correct answer is the most frequent, Luna and Terra both lose a large part of the vote (Figure~\ref{fig:rank}): Luna 13.33 points and Terra 10.40. When it is the least frequent, both gain roughly six points. These directions match the random-assignment calculation. The net effects still differ in the first group, where Luna's draw accuracy changes by $-11.22$ points $[-15.84,-6.89]$ and Terra's by $+2.13$ $[-1.37,5.50]$. Appendix~\ref{app:flow} follows the correct answer from each single call to the five-call mean.
 
-\paragraph{How much survives random assignment?}
-For each pool we evaluate $G_h$ at the observed top-set sizes before and after averaging, and average the changes. This reference predicts a loss of 4.65 points for Luna and 3.21 for Terra. Subtracting it from the observed change leaves $+1.17$ $[-1.40,3.77]$ for Luna and $+10.55$ $[7.97,13.34]$ for Terra.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig-budget.pdf}
+\caption{Accuracy on mixed MATH pools for Luna and Terra. Left, changing the number of samples at one or five ratings per answer. Right, changing the number of ratings at 64 samples. Markers average all subsets of the given size, and lines connect measured budgets.}
+\label{fig:budget}
+\end{figure}
 
-\paragraph{Would grouping without the answer key change the result?}
-No. Grouping spellings without the reference solution leaves every group, count and verifier input unchanged on 406 of the 417 pools. There, five calls change draw accuracy by $-3.50$ points for Luna and $+6.78$ for Terra, and both signs survive the worst and best outcomes on the other 11 (Appendix~\ref{app:robust}).
+\subsection{Does the number of samples matter?}
+Yes. For Luna, extra calls hurt more as the pool grows, and for Terra they help more. Figure~\ref{fig:budget} varies the number of samples $N$ and the number of calls separately, for the two verifiers in the original plan. At $N=8$, five calls change Luna by $+0.27$ points and Terra by $+4.88$. At $N=64$, going from one to five calls moves Luna from 34.20\% through 32.33\%, 31.17\% and 30.33\% to 30.72\%. Terra improves at every step, most on the second call.
 
-\subsection{Following the correct answer across calls}\label{sec:flow}
-Proposition~\ref{prop:limit} splits accuracy into outright wins and the tie vote. Because all five calls rate the same answers, we can follow the correct answer from each single call to the five-call mean, and weight each move by the probability it gains or loses (Appendix~\ref{app:flow}). For Luna, the correct answer goes from tied to below the top in 28.44\% of comparisons, which costs 10.61 points, and from tied to sole winner in only 9.26\%, which restores 4.05. For Terra the same moves occur in 15.49\% and 17.99\% of comparisons and contribute $-5.33$ and $+7.76$ points. The main difference is which side wins when the correct answer leaves a tie.
+The plan tested this with $I_D=\Delta D_{64}-\Delta D_8$, the change from five calls at 64 samples minus the same change at 8. It is $-3.75$ points $[-5.75,-1.80]$ for Luna and $+2.45$ $[0.41,4.52]$ for Terra, a difference of $6.20$ $[3.41,8.95]$. Under the value rule the difference is still $6.06$ $[3.53,8.74]$. So here too the vote matters within each verifier but explains little of the gap between them.
 
-\section{What should extra calls buy?}\label{sec:policies}
-A practitioner does not know which answer is correct but can still choose how to use calls and counts. We compare rules on the same pools of 64 samples and count verifier calls, without assuming a common price per call across verifiers.
+\section{What should a system do with extra calls?}\label{sec:policies}
+It should first check that one call beats plurality voting, and then spend extra calls on tied answers. A practitioner does not know which answer is correct but can still choose how to use calls and counts. We compare rules on the same pools of 64 samples for Luna and Terra, and count verifier calls without assuming a common price per call.
 
 \begin{table}[t]
 \centering
@@ -286,59 +268,45 @@ Bayes, five &42.51&44.24&42.51&58.99\\
 \end{table}
 
 \paragraph{Refine only first-call ties.}
-Score each distinct answer once. If one answer wins outright, return it. Otherwise collect four more ratings for each answer tied at the top and apply the draw rule to their five-call means, averaging over which call serves as the first. This uses $d+4h\ind\{h>1\}$ calls and never brings back an answer that lost on the first call. For Terra it saves 56.7\% of calls relative to rating everything five times (Table~\ref{tab:policies}) and recovers 4.80 points $[2.61,7.10]$ of the 7.33-point gain. Letting every answer compete again adds 2.53 points $[1.32,3.86]$. For Luna, refining ties changes accuracy by $-4.10$ points $[-6.56,-1.76]$ relative to one call. Appendix~\ref{app:robust} compares the rules at equal expected numbers of calls.
+Score each distinct answer once. If one answer wins outright, return it. Otherwise collect four more ratings for each answer tied at the top and apply the draw rule to their five-call means. For Terra this saves 56.7\% of the calls of rating everything five times (Table~\ref{tab:policies}) and recovers 4.80 points $[2.61,7.10]$ of the 7.33-point gain. For Luna, refining ties changes accuracy by $-4.10$ points $[-6.56,-1.76]$ relative to one call. Appendix~\ref{app:robust} compares the rules at equal expected numbers of calls.
 
 \paragraph{Use counts explicitly.}
-\emph{Top plurality} chooses the most frequent answer among those tied for the top score. \emph{Count times score} maximizes $c_i s_i$ over all answers. Both break remaining ties uniformly over distinct answers. With one call, top plurality improves on the draw rule by 3.67 points $[2.20,5.17]$ for Luna and 3.32 $[2.18,4.50]$ for Terra. Count times score can promote an answer below the top score, so it depends on the score scale. It brings Luna's five-call accuracy to 43.05\%, within a point of plurality, but for Terra it changes accuracy by $-2.07$ points $[-6.35,2.17]$ relative to the five-call draw rule. None of these rules wins for both verifiers.
-
-\paragraph{Predict the direction.}
-Proposition~\ref{prop:limit} tells from one call and $D_\infty$ whether more calls eventually help. We treat a score of at least 50 as a pass and estimate $D_\infty$ from each answer's first two calls, with beta priors for correct and wrong answers fitted on the other half of the problems. This uses correctness labels, so it checks the theory and is not a deployable rule. We then measure the change on the remaining calls only, so no call is used twice. The sign of $D_\infty-D_1$ matches the measured change for each verifier: negative for Luna, positive for Terra at both effort settings. Splitting by level, subject and $N$ gives the same sign at 48 of 53 groups and at all 26 whose interval excludes zero, but the groups share problems, so these are not independent tests. Across problems within a verifier the margin predicts the change well only for Terra at effort low (correlation 0.79, against 0.06 for Luna and 0.16 for Terra; Appendix~\ref{app:forecast}). Simulated forward from two calls, the model forecasts Luna's curve no better than carrying two-call accuracy forward.
+\emph{Top plurality} chooses the most frequent answer among those tied for the top score. \emph{Count times score} maximizes $c_i s_i$ over all answers. Both break remaining ties uniformly over distinct answers. With one call, top plurality improves on the draw rule by 3.67 points $[2.20,5.17]$ for Luna and 3.32 $[2.18,4.50]$ for Terra. Count times score brings Luna's five-call accuracy to 43.05\%, within a point of plurality, but it depends on the score scale and does not clearly help Terra. None of these rules wins for both verifiers.
 
 \paragraph{A count-aware Bayes selector.}
-The Bayes selector returns the answer with the highest estimated log odds of being correct: a logistic function of its log count and sample share plus the beta-binomial log likelihood ratio of its passes among the $k$ calls, all fitted on the other half of the problems. Under its model, accuracy cannot fall as $k$ grows, since $k$ calls are $k+1$ calls with one dropped \citep{blackwell1953}. In the data it never falls by more than 0.8 points from one $k$ to the next, for any verifier or $N$ from 8 to 64, and every such fall has an interval containing zero. With five calls it reaches 44.24\% for Luna, where it nearly reduces to plurality, 99.3\% for Terra at effort low, and 58.99\% for Terra, 15.1 points $[11.0,19.3]$ above plurality and 1.4 points $[-5.3,2.8]$ below the draw rule (Table~\ref{tab:policies}).
+The Bayes selector returns the answer with the highest estimated log odds of being correct. The estimate adds a logistic function of the answer's log count and sample share to the log likelihood ratio of its passes among the $k$ calls, all fitted on the other half of the problems. If its fitted model were true, its expected accuracy could not fall as $k$ grows, since $k$ calls are $k+1$ calls with one dropped \citep{blackwell1953}. That is a statement about the model and not a guarantee on data. A sibling selector that treats calls as independent is also Bayes under its own model, and it fell 4.8 points over ten Luna calls. We chose the reported selector after other versions did worse (Appendix~\ref{app:forecast}). Its largest observed fall from one $k$ to the next is 0.8 points, over all four verifier settings, the ten-call Luna pools and $N$ from 8 to 64, and every fall has an interval containing zero. With five calls it reaches 44.24\% for Luna, where it nearly reduces to plurality, and 58.99\% for Terra, 1.4 points $[-5.3,2.8]$ below the draw rule. For Terra low and Sol low it reaches 99.3\% and 99.0\%, about the same as the draw rule.
 
-\section{Three verifiers on the same arithmetic answers}\label{sec:cross}
-The MATH verifiers are related GPT models. To test whether the vote explains differences between more distant verifiers, we compared Gemini Flash (\texttt{gemini-3.8-flash-low}), GPT Luna and Jev (\texttt{jev-1.14.0}) on identical proposed products for multiplication problems, where Gemini also generated the 64 samples. Grouping uses integer equality, so it needs no answer key. All 85 fully scored pools enter Table~\ref{tab:cross}, including 19 where every sample is correct. This comparison is exploratory and changes both the generator and the task.
+\paragraph{Does the limit predict what five calls do?}
+Only its sign, in our data, and Section~\ref{sec:limit} shows that even the sign is not implied. We treat a score of at least 50 as a pass and estimate $D_\infty-D_1$ from each answer's first two calls only. We then measure the change on calls 3 to 5 only, so no call is used twice. The estimate is negative for Luna and positive for Terra, Terra low and Sol low, and each measured change has the same sign. Splitting by level, subject and $N$ gives the same sign in 62 of 67 groups and in all 39 whose interval excludes zero. The groups share problems, so in effect this is one sign per verifier. The estimate uses correctness labels, so it checks the theory and is not a tool a system can deploy (Appendix~\ref{app:forecast}).
 
-\begin{table}[t]
-\centering
-\caption{The same 85 multiplication problems and the same 64 Gemini samples per problem. $D_1$ and $D_5$ are draw accuracies (\%). Changes use unrounded accuracies and are in percentage points.}
-\label{tab:cross}
-\begin{tabular}{lrrrrr}
-\toprule
-Verifier & $D_1$ & $D_5$ & $\Delta D$ & $\Delta V$ & $\Delta B$\\
-\midrule
-Gemini &58.47 &81.20 &$+22.74$ &$+28.82$ &$-6.08$\\
-Luna   &46.67 &43.17 &$-3.51$ &$+1.53$ &$-5.04$\\
-Jev    &48.35 &48.47 &$+0.11$ &$+2.03$ &$-1.91$\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Fewer ties do not mean better selection (Figure~\ref{fig:judges} in Appendix~\ref{app:more}). The share of top ties falls from 69.65\% to 31.76\% for Gemini, from 58.35\% to 30.59\% for Luna and from 27.06\% to 8.24\% for Jev. Yet Gemini improves at each step, while Luna and Jev show no clear change. Plurality reaches 57.06\% on these answers without any verifier.
-
-Again the vote explains little of the gap. Gemini's gain from averaging exceeds Luna's by 26.25 points $[18.33,34.36]$, and by 27.29 $[19.78,34.85]$ under the value rule. The gap in $\Delta B$ is $-1.04$ $[-5.21,3.07]$. All three verifiers lose part of the vote, but only Gemini shows a clear net gain, and the intervals for Luna and Jev include zero. Appendices~\ref{app:more} and~\ref{app:single} give individual intervals, 11 further pools and single-call ratings.
-
-On pairs of one correct and one wrong product, five calls raise Luna's pairwise accuracy by 6.52 points, yet imposing nine correct copies per wrong copy turns this into a selection loss of 8.23 points (Appendix~\ref{app:pairs}).
+\paragraph{A recipe.}
+The results suggest four steps for a system that shares one score across repeated answers.
+\begin{enumerate}
+\item Log how often the top score is tied, and state how ties are broken.
+\item On a small labelled set, compare one verifier call with plurality voting.
+\item If one call does not beat plurality, return the plurality answer or use a count-aware rule, and do not pay for more calls.
+\item If it does, spend the extra calls on the answers tied at the top.
+\end{enumerate}
+In our data, one call beat plurality for Terra, Terra low, Sol low and Gemini, the four verifiers that clearly gained from five calls. It trailed plurality for Luna on both tasks and for Jev, which did not gain. These are seven cases examined after the fact, not a test of the recipe.
 
 \section{Relation to prior work}
 \paragraph{Sampling and voting.}
-Outcome verifiers rank finished solutions \citep{cobbe2021training}, and process supervision scores intermediate steps \citep{lightman2023lets}. Self-consistency aggregates final answers across reasoning paths \citep{wang2023self}. When all answers tie, the draw rule samples in proportion to frequency, and plurality takes the most frequent.
+Outcome verifiers rank finished solutions \citep{cobbe2021training}, and process supervision scores intermediate steps \citep{lightman2023lets}. Self-consistency aggregates final answers across reasoning paths \citep{wang2023self}. \citet{brown2024monkeys} show that more samples keep raising the chance that some sample is correct, while majority voting and reward models stop improving after a few hundred samples. We study that selection step. When all answers tie, the draw rule samples in proportion to frequency, and plurality takes the most frequent.
 
 \paragraph{Scaling the number of samples.}
 Imperfect verification can limit the returns to sampling \citep{stroebl2024flaws,dorner2025rocnreroll}. \citet{chen2024more} find that majority voting can first improve and then worsen with more calls, because easy and hard queries move in opposite directions. Here the samples are fixed, and the turn comes from the tie vote. \citet{gui2026whether} relate turns in the accuracy curve to the reward profile for continuous scores and give a finite-pool result with ties. \citet{abdaljalil2026discrete} analyze discrete judges with independent pairs of candidate quality and score, including repeated judgments. Appendix~\ref{app:shape} treats discrete independent samples. Our main result instead conditions on the counts of repeated answers and permutes score vectors across distinct answers, so a tie can carry a frequency vote.
 
 \paragraph{Scaling verification.}
-\citet{saadfalcon2025weaver} report losses from aggregating judgments across prompts. \citet{iyengar2026sample} studies how to allocate calls to imperfect verifiers, and \citet{buvanesh2026limits} separate bias and variance in repeated self-evaluation. Compute can be allocated by difficulty \citep{snell2025scaling}. Weighted voting \citep{li2023diverse,wu2024scaling} sums scores across samples, which gives $c_i s_i$ when scores are shared. Unlike the draw rule, this product can change its winner when a constant is added to every score.
+\citet{zhang2025generative} train verifiers that write out a check before scoring, and average several such checks per solution. \citet{zhao2025sample} scale a model's verification of its own samples by scoring each sample many times and comparing close candidates directly. Both report gains from more verification. We add the vote that such averaging removes when duplicates share a score. \citet{singhi2025solve} compare spending compute on more solutions with spending it on more verifications, and find that self-consistency is the better use at most budgets. Their trade is between the two budgets. Ours is inside the verification budget, at fixed samples. \citet{saadfalcon2025weaver} report losses from aggregating judgments across prompts. \citet{iyengar2026sample} studies how to allocate calls to imperfect verifiers, and \citet{buvanesh2026limits} separate bias and variance in repeated self-evaluation. Compute can be allocated by difficulty \citep{snell2025scaling}. Weighted voting \citep{li2023diverse,wu2024scaling} sums scores across samples, which gives $c_i s_i$ when scores are shared.
 
 \section{Limitations and conclusion}
-Our MATH experiment uses short answers from one generator and verifiers from one family, one of which rates its own answers. A verifier that reasons a little makes the effect small. Neither study shows what happens when a verifier reads a full derivation. None of four open-weight Qwen verifiers, up to 9B parameters, was usable on a MATH pilot, so no verifier here can be rerun by others (Appendix~\ref{app:open}). The one-reversal guarantee and the limit check assume independent pass or fail ratings given each answer. Our grouping uses the answer key, so a deployment test should group answers without labels.
+The loss we measured is for one verifier that is close to guessing and rates its own answers. Better ranking with worse selection is proved in a model and seen only at imposed answer shares. Our MATH experiment uses short answers from one generator and verifiers from one family, and a verifier that reasons a little makes the effect small. No study here shows what happens when a verifier reads a full derivation. None of four open-weight Qwen verifiers, up to 9B parameters, was usable on a MATH pilot, so no verifier here can be rerun by others (Appendix~\ref{app:open}). The one-reversal guarantee and the limit check assume independent pass or fail ratings given each answer. Our grouping uses the answer key, and the recipe has not been tested on new problems.
 
-Back to the ten samples: a shared score turns a tie into a vote, and averaging more calls takes the vote away. More calls pay only if the outright wins they add outweigh that vote. A system that shares scores should log each tied winner with its count and compare both tie rules with plurality.
+Back to the ten samples: a shared score turns a tie into a vote, and averaging more calls takes the vote away. More calls pay only if the verifier is good enough to beat that vote. On MATH, five calls cost a near-guessing verifier 3.49 points and gained a moderately accurate one 7.33. A system that shares scores should say how it breaks ties and compare one call with plurality before paying for more.
 
 \clearpage
 \section*{AI Disclosure Statement}
-The study uses language models to generate and rate answers: GPT Luna and GPT Terra through the Codex client, Gemini Flash, Jev, and Qwen models served locally. AI assistants, including Claude (Anthropic), also contributed to experimental design, code, mathematical derivations and proofs, analysis, literature review, figure generation and manuscript drafting. Claude performed the pre-scoring audit of grades and merged groups in Appendix~\ref{app:protocol}, without an independent human second reader. Checks of the AI-assisted analysis included comparing exact selection formulas with exhaustive enumeration on small pools, reconstructing sample counts from saved outputs, independently recomputing the accuracy changes from the original rating files, checking transition totals, and testing the binary identities with exact rational arithmetic. These checks cannot establish the correctness of every grade or proof. The authors bear responsibility for the manuscript.
+The study uses language models to generate and rate answers: GPT Luna, GPT Terra and GPT Sol through the Codex client, Gemini Flash, Jev, and Qwen models served locally. AI assistants, including Claude (Anthropic), also contributed to experimental design, code, mathematical derivations and proofs, analysis, literature review, figure generation and manuscript drafting. Claude performed the pre-scoring audit of grades and merged groups in Appendix~\ref{app:protocol}, without an independent human second reader. Checks of the AI-assisted analysis included comparing exact selection formulas with exhaustive enumeration on small pools, reconstructing sample counts from saved outputs, independently recomputing the accuracy changes from the original rating files, checking transition totals, and testing the binary identities with exact rational arithmetic. These checks cannot establish the correctness of every grade or proof. The authors bear responsibility for the manuscript.
 
 \section*{Impact Statement}
 Automated selection can favor a frequent misconception or discard a correct minority answer. Confidence scores alone can hide this when the selection rule changes between evaluations. Reporting tie rules and verification cost can help users judge reliability and resource demands. The benchmarks here do not establish reliability for decisions affecting people, including automated educational assessment.
