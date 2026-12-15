@@ -83,7 +83,7 @@ The plan predicted improved ranking, lower tie loss, higher outright loss and a 
 The 100 mixed problems with smallest SHA-1 hashes of their identifiers received a second batch of five Luna ratings per value. On exactly these problems, $\dpair$ was $-3.55$ points $[-8.36,1.84]$ in the first batch and $-3.42$ $[-8.27,1.51]$ in the second. $\Delta B$ was $-3.92$ $[-6.64,-1.14]$ and $-5.51$ $[-8.56,-2.46]$. The repeated ratings probe variability conditional on fixed answers. These 100 problems also defined the exploratory calibration split below, which used first-batch ratings only.
 
 \paragraph{Exploratory calibration split.}
-We selected the most accurate of the eight rows in Table~\ref{tab:policies} on the 100 calibration problems and evaluated it on the remaining 317. For Luna the selected rule was plurality. It gained 12.16 points $[6.19,18.58]$ over the five-pass draw rule on the remainder. For Terra the selected five-pass product rule lost 4.18 points $[-8.80,0.39]$. We designed this comparison after examining aggregate results. A prospective evaluation would need fresh problems and a policy chosen before seeing them.
+We selected the most accurate of eight rules in Table~\ref{tab:policies} (all but the random sample and the Bayes selector) on the 100 calibration problems and evaluated it on the remaining 317. For Luna the selected rule was plurality. It gained 12.16 points $[6.19,18.58]$ over the five-call draw rule on the remainder. For Terra the selected rule, count times score with five calls, lost 4.18 points $[-8.80,0.39]$. We designed this comparison after examining aggregate results. A prospective evaluation would need fresh problems and a policy chosen before seeing them.
 
 \begin{table}[ht]
 \centering
@@ -287,12 +287,12 @@ The main difference between the two verifiers is which side wins when the correc
 
 
 \section{Limit check, selectors and two-call forecast}\label{app:forecast}
-This appendix gives the details behind the limit check and the Bayes selector in Section~\ref{sec:policies}, and a forecast of the accuracy curve from two calls. All of it is exploratory and reuses the saved ratings, with no new model calls.
+This appendix checks Proposition~\ref{prop:limit} on the saved ratings, describes the Bayes selector mentioned in Section~\ref{sec:policies}, and gives a forecast of the accuracy curve from two calls. All of it is exploratory and reuses the saved ratings, with no new model calls.
 
 \paragraph{Limit check.}
-The margin $D_\infty-D_1$ uses calls 1 and 2 only. $D_\infty$ is the posterior chance that the correct answer has the strictly highest pass rate among the answers present, from 400 draws of the pass rates per problem. The posterior uses each answer's first two calls, with priors from the other half. $D_1=W_1+H_1\nu_1$ is computed on pass or fail versions of calls 1 and 2, one call at a time and averaged. The measured change uses calls 3 to 5 only: the draw rule with all three of them minus the mean over single calls among them, on raw scores. So no call enters both the margin and the measurement. An earlier version of this check took $D_1$ from the later calls, so the two sides shared a term. Every number here is from the corrected version. At $N<64$ the samples are 48 random subsets per problem.
+Does the limit of many calls predict what a few calls do? Only its sign, in our data. We treat a score of at least 50 as a pass, so an answer's long-run mean is its pass rate. The margin $D_\infty-D_1$ uses calls 1 and 2 only. $D_\infty$ is the posterior chance that the correct answer has the strictly highest pass rate among the answers present, from 400 draws of the pass rates per problem. The posterior uses each answer's first two calls, with priors from the other half. $D_1=W_1+H_1\nu_1$ is computed on pass or fail versions of calls 1 and 2, one call at a time and averaged. The measured change uses calls 3 to 5 only: the draw rule with all three of them minus the mean over single calls among them, on raw scores. So no call enters both the margin and the measurement. An earlier version of this check took $D_1$ from the later calls, so the two sides shared a term. Every number here is from the corrected version. At $N<64$ the samples are 48 random subsets per problem.
 
-Table~\ref{tab:limit} lists the 56 groups on the main pools. The sign of the margin matches the measured change at 12 of 14 groups for Luna and at all 14 for Terra, Terra low and Sol low. Among groups whose interval excludes zero it matches at 3 of 3, 8 of 8, 13 of 13 and 13 of 13. On the 100 ten-call Luna pools, with calls 3 to 10 measured, the margin at $N=64$ is $-9.3$ and the measured change is $-3.6$ $[-8.6,1.5]$. There the margin is negative at all 11 groups (from $-0.7$ to $-14.5$), and the measured change is negative at 8, including the 2 whose intervals exclude zero. In total the signs match at 62 of 67 groups and at all 39 clear ones. The groups share problems, so these are not independent tests, and in effect there is one sign per verifier. Within a verifier, the correlation across problems between the margin and the measured change at $N=64$ is 0.16 for Luna, 0.30 for Terra, 0.51 for Terra low, 0.46 for Sol low and $-0.06$ on the ten-call pools. Proposition~\ref{prop:limit} is about the limit, and Proposition~\ref{prop:threshold} allows the curve to fall before it rises, so agreement after three or five calls is not implied by the theory. The check uses correctness labels, so it is not a rule a system can deploy.
+Table~\ref{tab:limit} lists the 56 groups on the main pools. The sign of the margin matches the measured change at 12 of 14 groups for Luna and at all 14 for Terra, Terra low and Sol low. Among groups whose interval excludes zero it matches at 3 of 3, 8 of 8, 13 of 13 and 13 of 13. On the 100 ten-call Luna pools, with calls 3 to 10 measured, the margin at $N=64$ is $-9.3$ and the measured change is $-3.6$ $[-8.6,1.5]$. There the margin is negative at all 11 groups (from $-0.7$ to $-14.5$), and the measured change is negative at 8, including the 2 whose intervals exclude zero. In total the signs match at 62 of 67 groups and at all 39 clear ones. The groups share problems, so these are not independent tests, and in effect there is one sign per verifier. Within a verifier, the correlation across problems between the margin and the measured change at $N=64$ is 0.16 for Luna, 0.30 for Terra, 0.51 for Terra low, 0.46 for Sol low and $-0.06$ on the ten-call pools. Proposition~\ref{prop:limit} is about the limit, and Proposition~\ref{prop:threshold} allows the curve to fall before it rises, so agreement after three or five calls is not implied by the theory. The model behind the margin gives every answer a pass rate strictly between 0 and 1, all distinct, while most real scores are exactly 0 or 100, and the margins are often larger than the measured changes. So this is a check of consistency and not strong evidence. It uses correctness labels, so it is not a rule a system can deploy.
 
 \begin{table}[h]
 \centering
@@ -328,7 +328,7 @@ All 417 & 32 & $-2.6$ & $-1.8$ & $+11.8$ & $+4.4^*$ & $+5.1$ & $+2.9^*$ & $+2.7$
 These two verifier settings were added after the main analysis, under an addendum to the analysis plan. The addendum was written before their runs, except for 32 Terra low calls made earlier to test speed and format, whose scores were not compared with any label. Each rated all 3,545 answers five times. Table~\ref{tab:full} gives their accuracies, votes, tie rates and AUROC. Of Terra low's calls, 86.0\% are 0 and 12.9\% are 100.
 
 \paragraph{Bayes selector.}
-The count prior is a logistic regression of correctness on an answer's log count and log share of the $N$ samples, fitted separately for each $N$ on 8 random subsets per training problem. The score part is $\log\mathrm{BB}(x;k,\alpha_1,\beta_1)-\log\mathrm{BB}(x;k,\alpha_0,\beta_0)$ for $x$ passes in $k$ calls, with beta-binomial parameters for correct and wrong answers fitted by moments to all calls of the training half. Remaining ties are broken uniformly over distinct answers. Table~\ref{tab:bayes} gives its accuracy by $N$. It matches plurality for Luna, stays within two points of the five-call draw rule for Terra at every $N$, and matches the draw rule for Terra low. For Sol low at $N=64$ its accuracy from one to five calls is 96.71, 98.58, 98.82, 98.94 and 99.04\%, against 96.43, 98.50, 98.97, 99.10 and 99.19\% for the draw rule. So it never falls and ends slightly below the draw rule. This selector was chosen after others did worse, and the worst steps in Table~\ref{tab:bayes} are the largest falls we observed, not a bound. Two other score models were tried: an isotonic likelihood ratio of the $k$-call mean score, which falls by up to 2.0 points between neighbouring $k$ on the ten-call pools, and a sum of per-call likelihood ratios, which treats calls as independent. The second reaches 62.7\% for Terra at five calls but falls from 39.8\% to 35.0\% over ten Luna calls. It is also a Bayes rule under its own model, so being Bayes under a fitted model does not protect a selector on data.
+The Bayes selector returns the answer with the highest estimated log odds of being correct: a count prior plus the log likelihood ratio of its passes among the $k$ calls, all fitted on the other half of the problems. If its fitted model were true, its expected accuracy could not fall as $k$ grows, since $k$ calls are $k+1$ calls with one dropped \citep{blackwell1953}. That is a statement about the model and not a guarantee on data. The count prior is a logistic regression of correctness on an answer's log count and log share of the $N$ samples, fitted separately for each $N$ on 8 random subsets per training problem. The score part is $\log\mathrm{BB}(x;k,\alpha_1,\beta_1)-\log\mathrm{BB}(x;k,\alpha_0,\beta_0)$ for $x$ passes in $k$ calls, with beta-binomial parameters for correct and wrong answers fitted by moments to all calls of the training half. Remaining ties are broken uniformly over distinct answers. Table~\ref{tab:bayes} gives its accuracy by $N$. It matches plurality for Luna, stays within two points of the five-call draw rule for Terra at every $N$, and matches the draw rule for Terra low. For Sol low at $N=64$ its accuracy from one to five calls is 96.71, 98.58, 98.82, 98.94 and 99.04\%, against 96.43, 98.50, 98.97, 99.10 and 99.19\% for the draw rule. So it never falls and ends slightly below the draw rule. This selector was chosen after others did worse, and the worst steps in Table~\ref{tab:bayes} are the largest falls we observed, not a bound. Two other score models were tried: an isotonic likelihood ratio of the $k$-call mean score, which falls by up to 2.0 points between neighbouring $k$ on the ten-call pools, and a sum of per-call likelihood ratios, which treats calls as independent. The second reaches 62.7\% for Terra at five calls but falls from 39.8\% to 35.0\% over ten Luna calls. It is also a Bayes rule under its own model, so being Bayes under a fitted model does not protect a selector on data.
 
 \begin{table}[h]
 \centering
@@ -437,6 +437,12 @@ We evaluate $G$ at the realized size on every call and then average. Equation~\e
 \paragraph{How much survives random assignment?}
 For each pool we evaluate $G_h$ at the observed top-set sizes before and after averaging, and average the changes. This reference predicts a loss of 4.65 points for Luna and 3.21 for Terra. Subtracting it from the observed change leaves $+1.17$ $[-1.40,3.77]$ for Luna and $+10.55$ $[7.97,13.34]$ for Terra. In the frequency groups of Figure~\ref{fig:rank}, pools with all counts equal join the first group, and the middle group changes little. When the correct answer is least frequent, draw accuracy changes by $+7.08$ points $[1.95,12.97]$ for Luna and $+8.64$ $[2.88,14.40]$ for Terra. Frequency can protect a common error just as it protects a common correct answer.
 
+\paragraph{Proof of Proposition~\ref{prop:limit}.}
+\begin{proof}
+The identity splits on how $c$ stands at the top. By the strong law every mean score tends to $\mu_i$, so the top set is eventually the answer with the largest mean, and dominated convergence gives the limit. The upper bound holds because the event lies inside each pairwise event. For the lower bound, independence gives $D_\infty=\E\prod_w F_w(\mu_c)$ with $F_w(x)=\Pr(\mu_w<x)$. Each $F_w$ is nondecreasing, so Harris's inequality gives at least $\prod_w\E F_w(\mu_c)=\prod_w a_w$.
+\end{proof}
+The condition $D_\infty>D_1$ can also be written as $D_\infty-W_1>H_1\nu_1$. The left side is the outright wins that more calls can add, and the right side is the vote they remove. This is an interpretation and not a further result.
+
 \section{Full MATH results}\label{app:budgets}
 This appendix gives the numbers behind Table~\ref{tab:main} and Section~\ref{sec:results} that the main text leaves out.
 
@@ -459,6 +465,9 @@ Sol low &96.43&99.19&95.01&97.94&1.41&1.25&8.7&3.8&0.980&0.990\\
 \end{tabular}
 \end{table}
 
+\paragraph{Changes under the value rule.}
+From one to five calls, value-rule accuracy on MATH changes by $+1.10$ points $[-1.31,3.60]$ for Luna, $+11.07$ $[8.47,13.86]$ for Terra, $+5.71$ $[4.58,6.96]$ for Terra low and $+2.93$ $[2.13,3.78]$ for Sol low. On the 66 mixed multiplication pools it changes by $+1.97$ $[-3.45,7.96]$ for Luna, $+37.11$ $[29.54,44.69]$ for Gemini and $+2.61$ $[-1.52,7.23]$ for Jev.
+
 \paragraph{All 900 problems.}
 Over all 900 problems, Luna's draw accuracy goes from 37.96\% to 36.34\%, a change of $-1.61$ points $[-2.91,-0.30]$, and Terra's from 46.71\% to 50.11\%, a change of $+3.40$ $[2.10,4.75]$. Plurality reaches 42.44\% overall.
 
@@ -478,3 +487,125 @@ The refine-ties rule of Section~\ref{sec:policies} averages over which call serv
 \paragraph{Version history and reproducibility.}
 Our \href{https://doi.org/10.5281/zenodo.24727509}{December 1, 2026 preprint} covers sampling and arithmetic. This version adds MATH, tie theory and policy comparisons. The \href{https://github.com/muttaqiahmadalladin/cs-578/tree/paper/verification-ties}{repository} contains the analysis and saved results.
 \fi
+
+\section{Tie rules, frequency groups and sample sizes}\label{app:rules}
+This appendix gives the full numbers behind Sections~\ref{sec:rank} and~\ref{sec:policies}. All of it is exploratory and uses only the saved ratings.
+
+\begin{table}[h]
+\centering
+\caption{Accuracy (\%) of four rules with one and five calls on the mixed pools. The second column is the share of scores that are exactly 0 or 100. Plurality reaches 43.88\% on MATH and 44.70\% on multiplication.}
+\label{tab:rules}
+\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Value rule} & \multicolumn{2}{c}{Draw rule} & \multicolumn{2}{c}{Count rule} & \multicolumn{2}{c}{Count times score}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+Verifier & 0 or 100 & One & Five & One & Five & One & Five & One & Five\\
+\midrule
+\multicolumn{10}{@{}l}{\emph{MATH}}\\
+GPT Luna & 89.6 & 24.52 & 25.61 & 34.20 & 30.72 & 37.87 & 31.89 & 38.79 & 43.05\\
+GPT Terra & 86.1 & 46.86 & 57.93 & 53.09 & 60.42 & 56.41 & 61.27 & 57.69 & 58.35\\
+Terra low & 98.9 & 92.03 & 97.74 & 94.40 & 99.12 & 95.06 & 99.52 & 94.31 & 93.05\\
+Sol low & 99.7 & 95.01 & 97.94 & 96.43 & 99.19 & 96.71 & 99.28 & 96.46 & 96.04\\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Multiplication}}\\
+GPT Luna & 97.8 & 20.88 & 22.85 & 31.32 & 26.80 & 36.52 & 27.27 & 30.98 & 46.59\\
+Gemini & 99.9 & 28.22 & 65.33 & 46.51 & 75.79 & 60.61 & 81.82 & 60.91 & 65.15\\
+Jev & 2.2 & 29.97 & 32.58 & 33.49 & 33.63 & 35.45 & 34.85 & 53.18 & 53.03\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Accuracy (\%) and mean verifier calls per mixed MATH problem. All rules use the same 64 samples. Under count times score, unparsed samples, scored $-1$, never beat a parsed answer. The Bayes selector is fitted on the other half of the problems.}
+\label{tab:policies}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Luna} & \multicolumn{2}{c}{Terra}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Selection rule & Calls & Acc. & Calls & Acc.\\
+\midrule
+Random sample & 0 & 37.37 & 0 & 37.37\\
+Plurality & 0 & 43.88 & 0 & 43.88\\
+Draw, one call & 8.50 & 34.20 & 8.50 & 53.09\\
+Count rule, one &8.50&37.87&8.50&56.41\\
+Count times score, one &8.50&38.79&8.50&57.69\\
+Refine ties &25.53&30.10&18.39&57.89\\
+Draw, five calls &42.51&30.72&42.51&60.42\\
+Count rule, five &42.51&31.89&42.51&61.27\\
+Count times score, five &42.51&43.05&42.51&58.35\\
+Bayes, one &8.50&43.86&8.50&56.07\\
+Bayes, five &42.51&44.24&42.51&58.99\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Count times score.}
+Count times score is the one rule here that helps where the verifier is weak or its scores are fine-grained. On multiplication it reaches 46.59\% for Luna with five calls and 53.03\% for Jev, above plurality in both cases. But it lets a popular answer with a lower score win, which costs accuracy when the verifier is nearly always right: with five calls it gives 93.05\% for Terra low, against 99.52\% for the count rule.
+
+\begin{table}[h]
+\centering
+\caption{Change in the vote $B$ and in draw accuracy $D$ from one to five calls on MATH, by the correct answer's rank in count, in points with paired 95\% intervals.}
+\label{tab:rank}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Most frequent (184) & Intermediate (159) & Least frequent (74)\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Vote $B$}}\\
+GPT Luna & $-13.33\,[-15.51,-11.24]$ & $+0.49\,[-1.15,2.19]$ & $+6.28\,[4.19,8.44]$\\
+GPT Terra & $-10.40\,[-12.62,-8.32]$ & $-0.56\,[-2.30,1.18]$ & $+5.98\,[3.81,8.09]$\\
+Terra low & $-4.05\,[-5.40,-2.92]$ & $+0.65\,[-0.15,1.48]$ & $+3.10\,[1.77,4.62]$\\
+Sol low & $-0.88\,[-1.39,-0.44]$ & $-0.08\,[-0.61,0.43]$ & $+1.45\,[0.63,2.48]$\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Draw accuracy $D$}}\\
+GPT Luna & $-11.22\,[-15.84,-6.89]$ & $+0.55\,[-3.46,4.78]$ & $+7.08\,[1.95,12.97]$\\
+GPT Terra & $+2.13\,[-1.37,5.50]$ & $+12.75\,[7.54,18.07]$ & $+8.64\,[2.88,14.40]$\\
+Terra low & $+2.04\,[1.27,2.89]$ & $+4.92\,[3.11,7.06]$ & $+10.94\,[6.78,15.60]$\\
+Sol low & $+0.64\,[0.28,1.08]$ & $+3.57\,[2.22,5.01]$ & $+6.32\,[3.13,10.33]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Frequency groups.}
+Equation~\eqref{eq:cov} explains part of Table~\ref{tab:rank} directly. Within one tie, the vote favors the correct answer exactly when it is sampled more often than the average tied answer. What the data add is how much of the vote five calls remove, and that this is clear for all four verifiers.
+
+\begin{table}[h]
+\centering
+\caption{Change from one to five calls by number of samples $N$ on the 417 mixed MATH pools, in points with paired 95\% intervals. Below 64 the samples are 200 random subsets per problem, so values differ slightly from the exact ones in the text. Holm $p$ adjusts a two-sided paired test for the 20 comparisons in each column.}
+\label{tab:sweep}
+\small
+\begin{tabular}{@{}lrcrcr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Draw rule} & \multicolumn{2}{c}{Count rule}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Verifier & $N$ & Change [95\% CI] & Holm $p$ & Change [95\% CI] & Holm $p$\\
+\midrule
+GPT Luna & 4 & $+0.65\,[-0.71,2.00]$ & 1.00 & $-0.17\,[-1.61,1.26]$ & 0.81\\
+ & 8 & $+0.24\,[-1.61,2.03]$ & 1.00 & $-1.22\,[-3.27,0.76]$ & 0.48\\
+ & 16 & $-0.55\,[-2.75,1.66]$ & 1.00 & $-2.36\,[-4.88,0.07]$ & 0.18\\
+ & 32 & $-1.91\,[-4.41,0.53]$ & 0.49 & $-4.16\,[-7.04,-1.30]$ & 0.017\\
+ & 64 & $-3.49\,[-6.32,-0.66]$ & 0.076 & $-5.98\,[-9.34,-2.66]$ & 0.002\\
+GPT Terra & 4 & $+3.58\,[2.69,4.47]$ & $<0.001$ & $+3.20\,[2.27,4.13]$ & $<0.001$\\
+ & 8 & $+4.93\,[3.56,6.35]$ & $<0.001$ & $+4.15\,[2.67,5.70]$ & $<0.001$\\
+ & 16 & $+6.20\,[4.39,8.13]$ & $<0.001$ & $+4.94\,[2.93,7.07]$ & $<0.001$\\
+ & 32 & $+7.10\,[4.89,9.42]$ & $<0.001$ & $+5.35\,[2.86,7.95]$ & $<0.001$\\
+ & 64 & $+7.33\,[4.63,10.13]$ & $<0.001$ & $+4.86\,[1.87,7.99]$ & 0.011\\
+Terra low & 4 & $+1.18\,[0.86,1.57]$ & $<0.001$ & $+1.03\,[0.73,1.38]$ & $<0.001$\\
+ & 8 & $+1.85\,[1.35,2.41]$ & $<0.001$ & $+1.60\,[1.12,2.13]$ & $<0.001$\\
+ & 16 & $+2.64\,[1.97,3.39]$ & $<0.001$ & $+2.26\,[1.58,3.02]$ & $<0.001$\\
+ & 32 & $+3.56\,[2.72,4.49]$ & $<0.001$ & $+3.14\,[2.23,4.15]$ & $<0.001$\\
+ & 64 & $+4.72\,[3.55,5.94]$ & $<0.001$ & $+4.46\,[3.14,5.88]$ & $<0.001$\\
+Sol low & 4 & $+0.55\,[0.36,0.78]$ & $<0.001$ & $+0.53\,[0.33,0.76]$ & $<0.001$\\
+ & 8 & $+0.92\,[0.61,1.30]$ & $<0.001$ & $+0.85\,[0.53,1.24]$ & $<0.001$\\
+ & 16 & $+1.35\,[0.93,1.84]$ & $<0.001$ & $+1.20\,[0.76,1.71]$ & $<0.001$\\
+ & 32 & $+1.95\,[1.39,2.56]$ & $<0.001$ & $+1.72\,[1.15,2.38]$ & $<0.001$\\
+ & 64 & $+2.77\,[1.95,3.66]$ & $<0.001$ & $+2.57\,[1.73,3.55]$ & $<0.001$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Number of samples.}
+Luna's loss grows with $N$ under both rules (Table~\ref{tab:sweep}). Under the draw rule it is borderline at $N=64$ after the adjustment. Under the count rule it is clear at $N=32$ and $N=64$.
